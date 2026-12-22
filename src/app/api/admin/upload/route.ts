@@ -4,11 +4,7 @@ import path from "path";
 import crypto from "crypto";
 import { getAdminSession } from "@/lib/auth";
 
-const ALLOWED_IMAGE_TYPES = new Set([
-  "image/jpeg",
-  "image/png",
-  "image/webp",
-]);
+const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
 
 const ALLOWED_DOC_TYPES = new Set([
   "image/jpeg",
@@ -55,10 +51,12 @@ export async function POST(request: Request) {
     }
 
     const folder = kind === "avatar" ? "avatars" : "documents";
-    const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
+    const uploadDir = path.join(process.cwd(), "storage", "uploads", folder);
     await mkdir(uploadDir, { recursive: true });
 
-    const ext = path.extname(file.name) || (file.type === "application/pdf" ? ".pdf" : ".png");
+    const ext =
+      path.extname(file.name) ||
+      (file.type === "application/pdf" ? ".pdf" : ".png");
     const safeBase = path
       .basename(file.name, ext)
       .toLowerCase()
@@ -71,7 +69,7 @@ export async function POST(request: Request) {
     await writeFile(path.join(uploadDir, uniqueName), buffer);
 
     return NextResponse.json({
-      fileUrl: `/uploads/${folder}/${uniqueName}`,
+      fileUrl: `/api/uploads/${folder}/${uniqueName}`,
       fileName: file.name,
       fileSize: file.size,
       mimeType: file.type,

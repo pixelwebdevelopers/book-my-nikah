@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
 import { AdminShell } from "@/components/admin/AdminShell";
-import { AdminDashboardView } from "@/components/admin/AdminDashboardView";
+import { AdminAnalyticsView } from "@/components/admin/AdminAnalyticsView";
 
 async function AdminAnalyticsContent() {
   const session = await getAdminSession();
@@ -12,7 +12,7 @@ async function AdminAnalyticsContent() {
 
   return (
     <AdminShell adminName={session.name} adminEmail={session.email}>
-      <AdminDashboardView />
+      <AdminAnalyticsView />
     </AdminShell>
   );
 }

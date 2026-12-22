@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -32,13 +32,40 @@ const NAV_ITEMS = [
 
 export function AdminShell({
   children,
-  adminName = "Admin",
-  adminEmail = "",
+  adminName,
+  adminEmail,
 }: AdminShellProps) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
+  const [resolvedUser, setResolvedUser] = useState<{
+    name: string;
+    email: string;
+  } | null>(
+    adminName ? { name: adminName, email: adminEmail || "" } : null
+  );
+
+  useEffect(() => {
+    if (adminName) return;
+    let active = true;
+    fetch("/api/admin/me")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (!active || !json?.user) return;
+        setResolvedUser({
+          name: json.user.name || "Admin",
+          email: json.user.email || "",
+        });
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [adminName]);
+
+  const displayName = resolvedUser?.name || "Admin";
+  const displayEmail = resolvedUser?.email || "";
 
   async function handleLogout() {
     setLoggingOut(true);
@@ -119,11 +146,11 @@ export function AdminShell({
         <div className="flex items-center justify-between rounded-lg bg-slate-800/70 px-3 py-2.5">
           <div className="min-w-0">
             <p className="truncate text-xs font-semibold text-white">
-              {adminName}
+              {displayName}
             </p>
-            {adminEmail ? (
+            {displayEmail ? (
               <p className="truncate text-[11px] text-slate-400">
-                {adminEmail}
+                {displayEmail}
               </p>
             ) : null}
           </div>

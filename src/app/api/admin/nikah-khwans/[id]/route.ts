@@ -1,4 +1,6 @@
 import { NextResponse } from "next/server";
+import { unlink } from "fs/promises";
+import path from "path";
 import { db } from "@/lib/db";
 import { getAdminSession } from "@/lib/auth";
 import type { ServiceType, DocumentType } from "@prisma/client";
@@ -27,6 +29,15 @@ function parseDateFilter(searchParams: URLSearchParams) {
     return { gte: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000) };
   }
   return undefined;
+}
+
+async function removeLocalUpload(fileUrl: string | null | undefined) {
+  if (!fileUrl || !fileUrl.startsWith("/api/uploads/")) return;
+  const relative = fileUrl.replace("/api/uploads/", "");
+  const baseDir = path.resolve(process.cwd(), "storage", "uploads");
+  const target = path.resolve(baseDir, relative);
+  if (!target.startsWith(baseDir + path.sep)) return;
+  await unlink(target).catch(() => {});
 }
 
 export async function GET(
@@ -141,13 +152,50 @@ export async function PATCH(
   try {
     const body = await request.json();
 
-    const servicesInput:
+    if (
+      typeof body.phoneNumber === "string" &&
+      body.phoneNumber.replace(/\D/g, "").length < 7
+    ) {
+      return NextResponse.json(
+        { error: "Phone number must contain at least 7 digits." },
+        { status: 400 }
+      );
+    }
+
+    if (
+      typeof body.whatsappNumber === "string" &&
+      body.whatsappNumber.replace(/\D/g, "").length < 7
+    ) {
+      return NextResponse.json(
+        { error: "WhatsApp number must contain at least 7 digits." },
+        { status: 400 }
+      );
+    }
+
+    let servicesInput:
       | Array<{
           serviceType: ServiceType;
           startingFee?: number | null;
           notes?: string | null;
         }>
-      | undefined = Array.isArray(body.services) ? body.services : undefined;
+      | undefined;
+
+    if (Array.isArray(body.services)) {
+      const map = new Map<
+        ServiceType,
+        { serviceType: ServiceType; startingFee?: number | null; notes?: string | null }
+      >();
+      for (const s of body.services) {
+        if (s && s.serviceType) map.set(s.serviceType, s);
+      }
+      servicesInput = Array.from(map.values());
+      if (servicesInput.length === 0) {
+        return NextResponse.json(
+          { error: "Please select at least one Nikah service." },
+          { status: 400 }
+        );
+      }
+    }
 
     const documentsInput:
       | Array<{
@@ -268,7 +316,29 @@ export async function DELETE(
   }
 
   try {
+    const existing = await db.nikahKhwan.findUnique({
+      where: { id: nikahKhwanId },
+      select: {
+        avatarUrl: true,
+        documents: { select: { fileUrl: true } },
+      },
+    });
+
+    if (!existing) {
+      return NextResponse.json(
+        { error: "Nikah Khwan not found." },
+        { status: 404 }
+      );
+    }
+
     await db.nikahKhwan.delete({ where: { id: nikahKhwanId } });
+
+    // Best-effort cleanup of uploaded files on disk
+    await Promise.all([
+      removeLocalUpload(existing.avatarUrl),
+      ...existing.documents.map((d) => removeLocalUpload(d.fileUrl)),
+    ]);
+
     return NextResponse.json({ ok: true });
   } catch (error) {
     console.error("DELETE /api/admin/nikah-khwans/[id] error:", error);

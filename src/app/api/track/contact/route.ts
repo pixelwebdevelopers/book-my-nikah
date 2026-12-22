@@ -4,6 +4,8 @@ import { db } from "@/lib/db";
 import { buildTelUrl, buildWhatsAppUrl } from "@/lib/nikah-khwan";
 import type { ContactChannel, ServiceType } from "@prisma/client";
 
+const DEDUPE_WINDOW_MS = 60 * 1000; // 60 seconds
+
 export async function POST(request: Request) {
   try {
     const body = await request.json();
@@ -54,24 +56,43 @@ export async function POST(request: Request) {
         ? (body.serviceType as ServiceType)
         : null;
 
-    await db.contactEvent.create({
-      data: {
-        nikahKhwanId: nk.id,
-        channel,
-        serviceType,
-        city: nk.city,
-        visitorIpHash,
-        userAgent: request.headers.get("user-agent")?.slice(0, 500) || null,
-        referrer: request.headers.get("referer")?.slice(0, 500) || null,
-      },
-    });
+    // Prevent accidental double-click / rapid spam from inflating billable leads
+    let isDuplicate = false;
+    if (visitorIpHash) {
+      const recent = await db.contactEvent.findFirst({
+        where: {
+          nikahKhwanId: nk.id,
+          channel,
+          visitorIpHash,
+          createdAt: { gte: new Date(Date.now() - DEDUPE_WINDOW_MS) },
+        },
+        select: { id: true },
+      });
+      if (recent) {
+        isDuplicate = true;
+      }
+    }
+
+    if (!isDuplicate) {
+      await db.contactEvent.create({
+        data: {
+          nikahKhwanId: nk.id,
+          channel,
+          serviceType,
+          city: nk.city,
+          visitorIpHash,
+          userAgent: request.headers.get("user-agent")?.slice(0, 500) || null,
+          referrer: request.headers.get("referer")?.slice(0, 500) || null,
+        },
+      });
+    }
 
     const redirectUrl =
       channel === "CALL"
         ? buildTelUrl(nk.phoneNumber)
         : buildWhatsAppUrl(nk.whatsappNumber, nk.name);
 
-    return NextResponse.json({ redirectUrl });
+    return NextResponse.json({ redirectUrl, deduplicated: isDuplicate });
   } catch (error) {
     console.error("POST /api/track/contact error:", error);
     return NextResponse.json(

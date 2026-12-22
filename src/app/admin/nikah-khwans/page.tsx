@@ -35,15 +35,28 @@ interface NikahKhwanRow {
 export default function NikahKhwansListPage() {
   const [items, setItems] = useState<NikahKhwanRow[]>([]);
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
   const [serviceFilter, setServiceFilter] = useState("");
   const [period, setPeriod] = useState("30d");
   const [loading, setLoading] = useState(true);
+  const [confirmTarget, setConfirmTarget] = useState<{
+    id: number;
+    name: string;
+  } | null>(null);
   const [deletingId, setDeletingId] = useState<number | null>(null);
+
+  // Debounce search input by 300ms
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebouncedSearch(search.trim());
+    }, 300);
+    return () => clearTimeout(timer);
+  }, [search]);
 
   useEffect(() => {
     let active = true;
     const params = new URLSearchParams();
-    if (search.trim()) params.set("search", search.trim());
+    if (debouncedSearch) params.set("search", debouncedSearch);
     if (serviceFilter) params.set("service", serviceFilter);
     params.set("period", period);
 
@@ -61,10 +74,11 @@ export default function NikahKhwansListPage() {
     return () => {
       active = false;
     };
-  }, [search, serviceFilter, period]);
+  }, [debouncedSearch, serviceFilter, period]);
 
-  async function handleDelete(id: number, name: string) {
-    if (!confirm(`Remove "${name}" and all their documents/stats?`)) return;
+  async function confirmDelete() {
+    if (!confirmTarget) return;
+    const { id } = confirmTarget;
     setDeletingId(id);
     try {
       const res = await fetch(`/api/admin/nikah-khwans/${id}`, {
@@ -72,6 +86,7 @@ export default function NikahKhwansListPage() {
       });
       if (res.ok) {
         setItems((prev) => prev.filter((item) => item.id !== id));
+        setConfirmTarget(null);
       }
     } finally {
       setDeletingId(null);
@@ -115,7 +130,10 @@ export default function NikahKhwansListPage() {
 
           <select
             value={serviceFilter}
-            onChange={(e) => setServiceFilter(e.target.value)}
+            onChange={(e) => {
+              setLoading(true);
+              setServiceFilter(e.target.value);
+            }}
             className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
           >
             <option value="">All Services</option>
@@ -128,7 +146,10 @@ export default function NikahKhwansListPage() {
 
           <select
             value={period}
-            onChange={(e) => setPeriod(e.target.value)}
+            onChange={(e) => {
+              setLoading(true);
+              setPeriod(e.target.value);
+            }}
             className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
           >
             <option value="7d">Stats: Last 7 Days</option>
@@ -281,7 +302,9 @@ export default function NikahKhwansListPage() {
                           <button
                             type="button"
                             disabled={deletingId === nk.id}
-                            onClick={() => handleDelete(nk.id, nk.name)}
+                            onClick={() =>
+                              setConfirmTarget({ id: nk.id, name: nk.name })
+                            }
                             className="rounded-md p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                             aria-label={`Remove ${nk.name}`}
                           >
@@ -297,6 +320,51 @@ export default function NikahKhwansListPage() {
           </div>
         </div>
       </div>
+
+      {/* Confirmation Dialog */}
+      {confirmTarget ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="delete-dialog-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4"
+        >
+          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-lg">
+            <h2
+              id="delete-dialog-title"
+              className="text-lg font-semibold text-slate-900"
+            >
+              Remove Nikah Khwan
+            </h2>
+            <p className="mt-2 text-sm text-slate-600">
+              Are you sure you want to remove{" "}
+              <span className="font-semibold text-slate-900">
+                {confirmTarget.name}
+              </span>
+              ? This will permanently delete their profile, uploaded documents,
+              and tracked contact history.
+            </p>
+            <div className="mt-6 flex items-center justify-end gap-3">
+              <button
+                type="button"
+                onClick={() => setConfirmTarget(null)}
+                disabled={deletingId !== null}
+                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={confirmDelete}
+                disabled={deletingId !== null}
+                className="rounded-lg bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-60"
+              >
+                {deletingId !== null ? "Removing..." : "Remove"}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </AdminShell>
   );
 }

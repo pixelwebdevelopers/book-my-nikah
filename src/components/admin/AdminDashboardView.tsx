@@ -21,6 +21,7 @@ interface StatsResponse {
     totalWhatsapp: number;
     totalContacts: number;
     totalVisitors: number;
+    uniqueVisitors: number;
   };
   dailySeries: Array<{ date: string; calls: number; whatsapp: number }>;
   servicesBreakdown: Array<{ serviceType: ServiceTypeKey; count: number }>;
@@ -144,7 +145,10 @@ export function AdminDashboardView() {
               <button
                 key={opt.id}
                 type="button"
-                onClick={() => setPeriod(opt.id)}
+                onClick={() => {
+                  if (opt.id !== "custom") setLoading(true);
+                  setPeriod(opt.id);
+                }}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                   period === opt.id
                     ? "bg-emerald-600 text-white"
@@ -198,15 +202,17 @@ export function AdminDashboardView() {
         <div className="rounded-xl border border-slate-200 bg-white p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
-              Platform Visitors
+              Unique Visitors
             </span>
             <Eye className="h-4 w-4 text-slate-400" />
           </div>
           <p className="mt-3 text-2xl font-semibold tabular-nums text-slate-900">
-            {loading ? "—" : data?.summary.totalVisitors.toLocaleString()}
+            {loading ? "—" : data?.summary.uniqueVisitors.toLocaleString()}
           </p>
           <p className="mt-1 text-xs text-slate-500">
-            First-party tracked page views
+            {loading
+              ? "Loading..."
+              : `${data?.summary.totalVisitors.toLocaleString() ?? 0} total page views`}
           </p>
         </div>
 
@@ -286,7 +292,9 @@ export function AdminDashboardView() {
 
           {loading ? (
             <div className="mt-6 h-48 animate-pulse rounded-lg bg-slate-100" />
-          ) : data && data.dailySeries.length > 0 ? (
+          ) : data &&
+            data.dailySeries.length > 0 &&
+            data.summary.totalContacts > 0 ? (
             <div className="mt-6 flex h-48 items-end gap-2 overflow-x-auto pb-2">
               {data.dailySeries.map((day) => {
                 const total = day.calls + day.whatsapp;

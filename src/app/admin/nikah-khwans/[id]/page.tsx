@@ -170,7 +170,10 @@ function NikahKhwanDetailContent() {
                     <button
                       key={opt.id}
                       type="button"
-                      onClick={() => setPeriod(opt.id)}
+                      onClick={() => {
+                        if (opt.id !== "custom") setLoading(true);
+                        setPeriod(opt.id);
+                      }}
                       className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                         period === opt.id
                           ? "bg-emerald-600 text-white"

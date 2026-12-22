@@ -138,11 +138,30 @@ export async function POST(request: Request) {
       );
     }
 
-    const servicesInput: Array<{
+    if (
+      phoneNumber.replace(/\D/g, "").length < 7 ||
+      whatsappNumber.replace(/\D/g, "").length < 7
+    ) {
+      return NextResponse.json(
+        { error: "Phone and WhatsApp numbers must contain at least 7 digits." },
+        { status: 400 }
+      );
+    }
+
+    const rawServices: Array<{
       serviceType: ServiceType;
       startingFee?: number | null;
       notes?: string | null;
     }> = Array.isArray(body.services) ? body.services : [];
+
+    const serviceMap = new Map<
+      ServiceType,
+      { serviceType: ServiceType; startingFee?: number | null; notes?: string | null }
+    >();
+    for (const s of rawServices) {
+      if (s && s.serviceType) serviceMap.set(s.serviceType, s);
+    }
+    const servicesInput = Array.from(serviceMap.values());
 
     if (servicesInput.length === 0) {
       return NextResponse.json(
