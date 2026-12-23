@@ -183,7 +183,7 @@ async function HomeContent() {
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(180deg, rgba(12,38,26,0.92) 0%, rgba(12,38,26,0.82) 26%, rgba(12,38,26,0.35) 38%, rgba(12,38,26,0) 48%, rgba(12,38,26,0) 70%, rgba(12,38,26,0.55) 84%, rgba(12,38,26,0.92) 94%, #0c261a 100%)",
+                        "linear-gradient(180deg, rgba(12,38,26,0.96) 0%, rgba(12,38,26,0.90) 32%, rgba(12,38,26,0.50) 44%, rgba(12,38,26,0) 54%, rgba(12,38,26,0) 70%, rgba(12,38,26,0.55) 84%, rgba(12,38,26,0.92) 94%, #0c261a 100%)",
                     }}
                   />
                 </div>
