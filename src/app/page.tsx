@@ -214,26 +214,39 @@ async function HomeContent() {
             </div>
           </div>
 
-          {/* Organic Curved Bottom Edge */}
+          {/* Organic Curved Bottom Edge with Overlapping Ribbon Accent */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 z-10 overflow-hidden leading-none"
           >
             <svg
-              viewBox="0 0 1440 72"
+              viewBox="0 0 1440 110"
               preserveAspectRatio="none"
-              className="h-8 w-full sm:h-12 lg:h-16"
+              className="h-12 w-full sm:h-16 lg:h-24"
             >
+              {/* Subtle warm gold arc sweeping up on the bottom right */}
               <path
-                d="M0,24 C360,72 1080,72 1440,18 L1440,72 L0,72 Z"
-                fill="var(--color-brand-bg)"
+                d="M920,95 C1120,62 1290,26 1440,6 L1440,110 L920,110 Z"
+                fill="var(--color-brand-accent-light)"
+                fillOpacity="0.9"
               />
+              {/* Overlapping deep forest-emerald circular arc */}
               <path
-                d="M0,22 C360,68 1080,68 1440,15"
+                d="M960,104 C1140,74 1300,42 1440,22 L1440,110 L960,110 Z"
+                fill="var(--color-brand-primary)"
+              />
+              {/* Gold highlight rim along the emerald curve */}
+              <path
+                d="M0,56 C380,106 1020,104 1440,48"
                 fill="none"
                 stroke="var(--color-brand-accent-light)"
-                strokeWidth="2"
-                strokeOpacity="0.6"
+                strokeWidth="2.5"
+                strokeOpacity="0.75"
+              />
+              {/* Main warm ivory foreground curve */}
+              <path
+                d="M0,60 C380,110 1020,108 1440,52 L1440,110 L0,110 Z"
+                fill="var(--color-brand-bg)"
               />
             </svg>
           </div>
