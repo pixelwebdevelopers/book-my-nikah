@@ -28,16 +28,16 @@ export function SiteFooter() {
         alt=""
         fill
         sizes="100vw"
-        className="object-cover object-center opacity-75"
+        className="object-cover object-center"
       />
 
-      {/* Center Radial & Vertical Gradient for Crisp Text Readability */}
+      {/* Light Center Radial Gradient for Text Legibility while Keeping Image Visible */}
       <div
         aria-hidden="true"
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(12,38,26,0.88) 0%, rgba(19,58,40,0.72) 58%, rgba(12,38,26,0.55) 100%)",
+            "radial-gradient(ellipse at center, rgba(12,38,26,0.48) 0%, rgba(19,58,40,0.24) 55%, rgba(12,38,26,0.06) 100%)",
         }}
       />
 
@@ -48,9 +48,9 @@ export function SiteFooter() {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 pb-8 pt-12 sm:px-6 lg:px-8 lg:pt-14">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 lg:grid-cols-12 lg:gap-8">
           {/* Brand Column */}
-          <div className="sm:col-span-2 lg:col-span-4">
+          <div className="col-span-2 lg:col-span-4">
             <Link href="/" aria-label={`${siteConfig.name} home`}>
               <BrandLogo
                 variant="full"
@@ -66,7 +66,7 @@ export function SiteFooter() {
           </div>
 
           {/* Services Column */}
-          <div className="lg:col-span-3 lg:border-l lg:border-brand-accent/40 lg:pl-7">
+          <div className="col-span-1 lg:col-span-3 lg:border-l lg:border-brand-accent/40 lg:pl-7">
             <h3 className="font-serif text-sm font-bold uppercase tracking-wider text-brand-accent-light">
               Services
             </h3>
@@ -90,7 +90,7 @@ export function SiteFooter() {
           </div>
 
           {/* Cities Column */}
-          <div className="lg:col-span-2 lg:border-l lg:border-brand-accent/40 lg:pl-7">
+          <div className="col-span-1 lg:col-span-2 lg:border-l lg:border-brand-accent/40 lg:pl-7">
             <h3 className="font-serif text-sm font-bold uppercase tracking-wider text-brand-accent-light">
               Cities
             </h3>
@@ -114,7 +114,7 @@ export function SiteFooter() {
           </div>
 
           {/* Company Column */}
-          <div className="lg:col-span-3 lg:border-l lg:border-brand-accent/40 lg:pl-7">
+          <div className="col-span-2 lg:col-span-3 lg:border-l lg:border-brand-accent/40 lg:pl-7">
             <h3 className="font-serif text-sm font-bold uppercase tracking-wider text-brand-accent-light">
               Company
             </h3>
