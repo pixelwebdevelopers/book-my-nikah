@@ -41,7 +41,7 @@ export function SiteHeader() {
           aria-label={`${siteConfig.name} home`}
           className="shrink-0"
         >
-          <BrandLogo variant="full" surface="light" size="md" />
+          <BrandLogo variant="full" surface="light" size="lg" className="h-11 sm:h-12" />
         </Link>
 
         {/* Desktop Navigation */}
