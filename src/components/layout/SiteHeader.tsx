@@ -1,8 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ChevronDown, Home, Menu, X } from "lucide-react";
+import {
+  ArrowRight,
+  ChevronDown,
+  Home,
+  MapPin,
+  Menu,
+  ShieldCheck,
+  X,
+} from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { siteConfig } from "@/config/site";
 
@@ -32,184 +40,342 @@ const DROPDOWN_MENUS = {
 
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openSection, setOpenSection] = useState<
+    "nikahKhwans" | "services" | "resources" | null
+  >("services");
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setMobileOpen(false);
+    }
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-brand-border bg-brand-bg">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <Link
-          href="/"
-          aria-label={`${siteConfig.name} home`}
-          className="shrink-0"
-        >
-          <BrandLogo variant="full" surface="light" size="lg" className="h-11 sm:h-12" />
-        </Link>
-
-        {/* Desktop Navigation */}
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-7 lg:flex"
-        >
+    <>
+      <header className="sticky top-0 z-40 border-b border-brand-border bg-brand-bg">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 border-b-2 border-brand-accent pb-1 text-sm font-semibold text-brand-ink"
+            aria-label={`${siteConfig.name} home`}
+            className="shrink-0"
           >
-            <Home className="h-3.5 w-3.5 text-brand-primary" />
-            <span>Home</span>
+            <BrandLogo
+              variant="full"
+              surface="light"
+              size="lg"
+              className="h-11 sm:h-12"
+            />
           </Link>
 
-          <div className="group relative">
-            <Link
-              href="/nikah-khwans"
-              className="inline-flex items-center gap-1 pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
-            >
-              <span>Nikah Khwans</span>
-              <ChevronDown className="h-3.5 w-3.5" />
-            </Link>
-            <div className="invisible absolute left-0 top-full z-50 w-52 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
-              <div className="rounded-xl border border-brand-border bg-brand-surface p-2 shadow-lg">
-                {DROPDOWN_MENUS.nikahKhwans.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    className="block rounded-lg px-3 py-2 text-sm text-brand-ink-secondary transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div className="group relative">
-            <Link
-              href="/#services"
-              className="inline-flex items-center gap-1 pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
-            >
-              <span>Our Services</span>
-              <ChevronDown className="h-3.5 w-3.5" />
-            </Link>
-            <div className="invisible absolute left-0 top-full z-50 w-52 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
-              <div className="rounded-xl border border-brand-border bg-brand-surface p-2 shadow-lg">
-                {DROPDOWN_MENUS.services.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    className="block rounded-lg px-3 py-2 text-sm text-brand-ink-secondary transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <Link
-            href="/#cities"
-            className="pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
+          {/* Desktop Navigation */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center gap-7 lg:flex"
           >
-            About Us
-          </Link>
-
-          <div className="group relative">
-            <Link
-              href="/#faq"
-              className="inline-flex items-center gap-1 pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
-            >
-              <span>Resources</span>
-              <ChevronDown className="h-3.5 w-3.5" />
-            </Link>
-            <div className="invisible absolute left-0 top-full z-50 w-52 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
-              <div className="rounded-xl border border-brand-border bg-brand-surface p-2 shadow-lg">
-                {DROPDOWN_MENUS.resources.map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    className="block rounded-lg px-3 py-2 text-sm text-brand-ink-secondary transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <Link
-            href="/#reviews"
-            className="pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
-          >
-            Reviews
-          </Link>
-        </nav>
-
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="inline-flex items-center justify-center rounded-lg border border-brand-border bg-brand-surface p-2 text-brand-ink lg:hidden"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? (
-            <X className="h-5 w-5" />
-          ) : (
-            <Menu className="h-5 w-5" />
-          )}
-        </button>
-      </div>
-
-      {/* Mobile Navigation Drawer */}
-      {mobileOpen ? (
-        <nav
-          aria-label="Mobile navigation"
-          className="border-t border-brand-border bg-brand-surface px-4 py-4 lg:hidden"
-        >
-          <div className="space-y-1">
             <Link
               href="/"
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-2 rounded-lg bg-brand-primary-soft px-3 py-2.5 text-sm font-semibold text-brand-primary"
+              className="inline-flex items-center gap-1.5 border-b-2 border-brand-accent pb-1 text-sm font-semibold text-brand-ink"
             >
-              <Home className="h-4 w-4" />
+              <Home className="h-3.5 w-3.5 text-brand-primary" />
               <span>Home</span>
             </Link>
-            <Link
-              href="/nikah-khwans"
-              onClick={() => setMobileOpen(false)}
-              className="block rounded-lg px-3 py-2.5 text-sm font-medium text-brand-ink hover:bg-brand-surface-subtle"
-            >
-              Nikah Khwans
-            </Link>
-            <Link
-              href="/#services"
-              onClick={() => setMobileOpen(false)}
-              className="block rounded-lg px-3 py-2.5 text-sm font-medium text-brand-ink hover:bg-brand-surface-subtle"
-            >
-              Our Services
-            </Link>
+
+            <div className="group relative">
+              <Link
+                href="/nikah-khwans"
+                className="inline-flex items-center gap-1 pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
+              >
+                <span>Nikah Khwans</span>
+                <ChevronDown className="h-3.5 w-3.5" />
+              </Link>
+              <div className="invisible absolute left-0 top-full z-50 w-52 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
+                <div className="rounded-xl border border-brand-border bg-brand-surface p-2 shadow-lg">
+                  {DROPDOWN_MENUS.nikahKhwans.map((item) => (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      className="block rounded-lg px-3 py-2 text-sm text-brand-ink-secondary transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="group relative">
+              <Link
+                href="/#services"
+                className="inline-flex items-center gap-1 pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
+              >
+                <span>Our Services</span>
+                <ChevronDown className="h-3.5 w-3.5" />
+              </Link>
+              <div className="invisible absolute left-0 top-full z-50 w-52 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
+                <div className="rounded-xl border border-brand-border bg-brand-surface p-2 shadow-lg">
+                  {DROPDOWN_MENUS.services.map((item) => (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      className="block rounded-lg px-3 py-2 text-sm text-brand-ink-secondary transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+
             <Link
               href="/#cities"
-              onClick={() => setMobileOpen(false)}
-              className="block rounded-lg px-3 py-2.5 text-sm font-medium text-brand-ink hover:bg-brand-surface-subtle"
+              className="pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
             >
               About Us
             </Link>
-            <Link
-              href="/#faq"
-              onClick={() => setMobileOpen(false)}
-              className="block rounded-lg px-3 py-2.5 text-sm font-medium text-brand-ink hover:bg-brand-surface-subtle"
-            >
-              Resources
-            </Link>
+
+            <div className="group relative">
+              <Link
+                href="/#faq"
+                className="inline-flex items-center gap-1 pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
+              >
+                <span>Resources</span>
+                <ChevronDown className="h-3.5 w-3.5" />
+              </Link>
+              <div className="invisible absolute left-0 top-full z-50 w-52 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
+                <div className="rounded-xl border border-brand-border bg-brand-surface p-2 shadow-lg">
+                  {DROPDOWN_MENUS.resources.map((item) => (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      className="block rounded-lg px-3 py-2 text-sm text-brand-ink-secondary transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+
             <Link
               href="/#reviews"
-              onClick={() => setMobileOpen(false)}
-              className="block rounded-lg px-3 py-2.5 text-sm font-medium text-brand-ink hover:bg-brand-surface-subtle"
+              className="pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
             >
               Reviews
             </Link>
-          </div>
-        </nav>
+          </nav>
+
+          {/* Mobile Sidebar Trigger */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className="inline-flex items-center justify-center rounded-xl border border-brand-border bg-brand-surface p-2.5 text-brand-primary shadow-xs transition-colors hover:bg-brand-surface-warm lg:hidden"
+            aria-label="Open navigation menu"
+            aria-expanded={mobileOpen}
+          >
+            <Menu className="h-5 w-5" />
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile Slide-Over Sidebar Drawer */}
+      {mobileOpen ? (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile navigation drawer"
+          className="fixed inset-0 z-50 flex justify-end lg:hidden"
+        >
+          {/* Backdrop */}
+          <div
+            className="fixed inset-0 bg-brand-primary-deep/70 backdrop-blur-xs transition-opacity"
+            onClick={() => setMobileOpen(false)}
+          />
+
+          {/* Sidebar Panel */}
+          <aside className="relative z-10 flex h-full w-80 max-w-[86vw] flex-col bg-brand-primary text-brand-ink-on-dark shadow-2xl">
+            <div className="flex items-center justify-between border-b border-brand-primary-hover px-5 py-4">
+              <Link
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                aria-label={`${siteConfig.name} home`}
+              >
+                <BrandLogo
+                  variant="full"
+                  surface="dark"
+                  size="sm"
+                  className="h-9 w-auto"
+                />
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg border border-brand-primary-hover bg-brand-primary-deep/50 p-2 text-brand-ink-on-dark-muted transition-colors hover:text-brand-ink-on-dark"
+                aria-label="Close navigation menu"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <nav
+              aria-label="Mobile navigation"
+              className="flex-1 space-y-1.5 overflow-y-auto px-4 py-5"
+            >
+              <Link
+                href="/"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-3 rounded-xl bg-brand-accent px-3.5 py-2.5 text-sm font-semibold text-brand-ink-on-dark shadow-xs"
+              >
+                <Home className="h-4 w-4" />
+                <span>Home</span>
+              </Link>
+
+              {/* Nikah Khwans Accordion */}
+              <div className="rounded-xl bg-brand-primary-deep/40">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setOpenSection((p) =>
+                      p === "nikahKhwans" ? null : "nikahKhwans"
+                    )
+                  }
+                  className="flex w-full items-center justify-between px-3.5 py-2.5 text-sm font-medium text-brand-ink-on-dark"
+                >
+                  <span className="flex items-center gap-3">
+                    <MapPin className="h-4 w-4 text-brand-accent-light" />
+                    <span>Nikah Khwans</span>
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 text-brand-ink-on-dark-muted transition-transform ${
+                      openSection === "nikahKhwans" ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+                {openSection === "nikahKhwans" ? (
+                  <div className="space-y-0.5 pb-2 pl-10 pr-3">
+                    {DROPDOWN_MENUS.nikahKhwans.map((item) => (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand-ink-on-dark-muted hover:bg-brand-primary-hover hover:text-brand-ink-on-dark"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+
+              {/* Our Services Accordion */}
+              <div className="rounded-xl bg-brand-primary-deep/40">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setOpenSection((p) => (p === "services" ? null : "services"))
+                  }
+                  className="flex w-full items-center justify-between px-3.5 py-2.5 text-sm font-medium text-brand-ink-on-dark"
+                >
+                  <span className="flex items-center gap-3">
+                    <ShieldCheck className="h-4 w-4 text-brand-accent-light" />
+                    <span>Our Services</span>
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 text-brand-ink-on-dark-muted transition-transform ${
+                      openSection === "services" ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+                {openSection === "services" ? (
+                  <div className="space-y-0.5 pb-2 pl-10 pr-3">
+                    {DROPDOWN_MENUS.services.map((item) => (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand-ink-on-dark-muted hover:bg-brand-primary-hover hover:text-brand-ink-on-dark"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+
+              <Link
+                href="/#cities"
+                onClick={() => setMobileOpen(false)}
+                className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-brand-ink-on-dark-muted transition-colors hover:bg-brand-primary-hover hover:text-brand-ink-on-dark"
+              >
+                About Us
+              </Link>
+
+              {/* Resources Accordion */}
+              <div className="rounded-xl bg-brand-primary-deep/40">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setOpenSection((p) =>
+                      p === "resources" ? null : "resources"
+                    )
+                  }
+                  className="flex w-full items-center justify-between px-3.5 py-2.5 text-sm font-medium text-brand-ink-on-dark"
+                >
+                  <span>Resources</span>
+                  <ChevronDown
+                    className={`h-4 w-4 text-brand-ink-on-dark-muted transition-transform ${
+                      openSection === "resources" ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+                {openSection === "resources" ? (
+                  <div className="space-y-0.5 pb-2 pl-6 pr-3">
+                    {DROPDOWN_MENUS.resources.map((item) => (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand-ink-on-dark-muted hover:bg-brand-primary-hover hover:text-brand-ink-on-dark"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+
+              <Link
+                href="/#reviews"
+                onClick={() => setMobileOpen(false)}
+                className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-brand-ink-on-dark-muted transition-colors hover:bg-brand-primary-hover hover:text-brand-ink-on-dark"
+              >
+                Reviews
+              </Link>
+            </nav>
+
+            {/* Drawer Footer CTA */}
+            <div className="border-t border-brand-primary-hover bg-brand-primary-deep/60 p-4">
+              <Link
+                href="/nikah-khwans"
+                onClick={() => setMobileOpen(false)}
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-accent-light px-4 py-2.5 text-sm font-semibold text-brand-primary-deep transition-colors hover:bg-brand-accent hover:text-brand-ink-on-dark"
+              >
+                <span>Browse Nikah Khwans</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+              <p className="mt-2.5 text-center text-[11px] text-brand-ink-on-dark-muted">
+                Verified Nikah Services Across Pakistan
+              </p>
+            </div>
+          </aside>
+        </div>
       ) : null}
-    </header>
+    </>
   );
 }
