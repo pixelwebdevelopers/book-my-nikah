@@ -188,7 +188,7 @@ async function HomeContent() {
                   />
                 </div>
 
-                <div className="relative z-10 flex flex-col items-center text-center md:items-start md:text-left">
+                <div className="relative z-10">
                   <span className="inline-flex items-center rounded-full bg-brand-accent px-4 py-1 text-xs font-semibold tracking-wide text-brand-ink-on-dark shadow-sm">
                     Pakistan&apos;s Premier Nikah Services Platform
                   </span>
@@ -202,7 +202,7 @@ async function HomeContent() {
                     Just a Click Away
                   </h1>
 
-                  <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-brand-ink-on-dark-muted sm:text-lg md:mx-0">
+                  <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-ink-on-dark-muted sm:text-lg">
                     Find trusted Nikah Khwans, book online, and make your
                     special day hassle-free across Pakistan.
                   </p>
