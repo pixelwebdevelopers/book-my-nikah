@@ -88,19 +88,19 @@ export function AdminShell({
 
   const sidebarContent = (
     <div className="flex h-full flex-col bg-brand-primary text-brand-ink-on-dark">
-      <div className="flex h-16 items-center justify-between border-b border-brand-primary-hover px-4">
-        <Link href="/admin" className="flex items-center">
+      <div className="relative flex min-h-16 items-center justify-center border-b border-brand-primary-hover px-4 py-3">
+        <Link href="/admin" className="flex w-full items-center justify-center">
           <BrandLogo
             variant="full"
             surface="dark"
-            size="md"
-            className="max-w-[208px]"
+            size="lg"
+            className="h-auto w-full"
           />
         </Link>
         <button
           type="button"
           onClick={() => setMobileOpen(false)}
-          className="rounded-lg p-1.5 text-brand-ink-on-dark-muted hover:bg-brand-primary-hover hover:text-brand-ink-on-dark lg:hidden"
+          className="absolute right-3 top-3 rounded-lg p-1.5 text-brand-ink-on-dark-muted hover:bg-brand-primary-hover hover:text-brand-ink-on-dark lg:hidden"
           aria-label="Close navigation"
         >
           <X className="h-5 w-5" />
