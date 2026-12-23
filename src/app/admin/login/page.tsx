@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Lock, Mail } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
@@ -43,12 +44,14 @@ export default function AdminLoginPage() {
     <main className="flex min-h-screen items-center justify-center bg-brand-bg px-4 py-12">
       <div className="w-full max-w-md rounded-2xl border border-brand-border bg-brand-surface p-8 shadow-sm">
         <div className="flex flex-col items-center">
-          <BrandLogo
-            variant="full"
-            surface="light"
-            size="lg"
-            className="h-auto w-full max-w-[280px]"
-          />
+          <Link href="/" aria-label="BookMyNikah home">
+            <BrandLogo
+              variant="full"
+              surface="light"
+              size="lg"
+              className="h-auto w-full max-w-[280px]"
+            />
+          </Link>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-5">
