@@ -168,7 +168,7 @@ async function HomeContent() {
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <div className="relative -mx-4 -mt-8 px-4 pt-8 sm:-mx-6 sm:-mt-14 sm:px-6 sm:pt-14 md:static md:mx-0 md:mt-0 md:px-0 md:pt-0">
-                <div className="absolute inset-x-0 bottom-0 top-24 block md:hidden sm:top-28">
+                <div className="absolute inset-x-0 bottom-0 top-44 block sm:top-48 md:hidden">
                   <Image
                     src="/images/hero-mobile.jpg"
                     alt="Pakistani groom and bride signing Nikah Nama at a traditional ceremony"
@@ -183,7 +183,7 @@ async function HomeContent() {
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(180deg, #0c261a 0%, rgba(12,38,26,0.92) 22%, rgba(12,38,26,0.55) 38%, rgba(12,38,26,0) 54%, rgba(12,38,26,0) 68%, rgba(12,38,26,0.55) 82%, rgba(12,38,26,0.92) 94%, #0c261a 100%)",
+                        "linear-gradient(180deg, #0c261a 0%, rgba(12,38,26,0.85) 16%, rgba(12,38,26,0.35) 28%, rgba(12,38,26,0) 38%, rgba(12,38,26,0) 70%, rgba(12,38,26,0.55) 84%, rgba(12,38,26,0.92) 94%, #0c261a 100%)",
                     }}
                   />
                 </div>
@@ -207,8 +207,8 @@ async function HomeContent() {
                     special day hassle-free across Pakistan.
                   </p>
 
-                  {/* Mobile spacer revealing the full couple before the image fades out */}
-                  <div className="h-72 sm:h-80 md:hidden" aria-hidden="true" />
+                  {/* Mobile spacer revealing the full couple below the subtitle */}
+                  <div className="h-80 sm:h-96 md:hidden" aria-hidden="true" />
                 </div>
               </div>
 
