@@ -146,19 +146,12 @@ async function HomeContent() {
           {/* Desktop Hero Image */}
           <div className="absolute inset-0 hidden md:block">
             <Image
-              src="/images/hero-desktop.jpg"
+              src="/images/hero-desktop.webp"
               alt="Pakistani groom and bride signing Nikah Nama at a traditional ceremony"
               fill
               priority
               sizes="100vw"
               className="object-cover object-center"
-            />
-            <div
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(90deg, rgba(12,38,26,0.92) 0%, rgba(19,58,40,0.75) 36%, rgba(19,58,40,0.18) 50%, rgba(19,58,40,0) 58%)",
-              }}
             />
           </div>
 
