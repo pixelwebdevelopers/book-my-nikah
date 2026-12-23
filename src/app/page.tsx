@@ -199,22 +199,45 @@ async function HomeContent() {
               <HeroSearchBar cities={allCities} />
 
               {/* Trust Indicators */}
-              <div className="mt-7 grid grid-cols-2 gap-x-6 gap-y-3 sm:flex sm:flex-wrap sm:items-center sm:gap-7">
-                <div className="flex items-center gap-2 text-xs font-medium text-brand-ink-on-dark-muted sm:text-sm">
-                  <ShieldCheck className="h-4 w-4 shrink-0 text-brand-accent-light" />
-                  <span>Verified Nikah Khwans</span>
+              <div className="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 sm:flex sm:flex-wrap sm:items-center sm:gap-8">
+                <div className="flex items-center gap-3">
+                  <ShieldCheck className="h-7 w-7 shrink-0 text-brand-accent-light" />
+                  <span className="text-xs font-medium leading-tight text-brand-ink-on-dark-muted sm:text-[13px]">
+                    <span className="block font-semibold text-brand-ink-on-dark">
+                      Verified
+                    </span>
+                    Nikah Khwans
+                  </span>
                 </div>
-                <div className="flex items-center gap-2 text-xs font-medium text-brand-ink-on-dark-muted sm:text-sm">
-                  <Star className="h-4 w-4 shrink-0 text-brand-accent-light" />
-                  <span>Real Reviews &amp; Ratings</span>
+
+                <div className="flex items-center gap-3">
+                  <Star className="h-7 w-7 shrink-0 text-brand-accent-light" />
+                  <span className="text-xs font-medium leading-tight text-brand-ink-on-dark-muted sm:text-[13px]">
+                    <span className="block font-semibold text-brand-ink-on-dark">
+                      Real Reviews
+                    </span>
+                    &amp; Ratings
+                  </span>
                 </div>
-                <div className="flex items-center gap-2 text-xs font-medium text-brand-ink-on-dark-muted sm:text-sm">
-                  <Headphones className="h-4 w-4 shrink-0 text-brand-accent-light" />
-                  <span>Dedicated Support</span>
+
+                <div className="flex items-center gap-3">
+                  <Headphones className="h-7 w-7 shrink-0 text-brand-accent-light" />
+                  <span className="text-xs font-medium leading-tight text-brand-ink-on-dark-muted sm:text-[13px]">
+                    <span className="block font-semibold text-brand-ink-on-dark">
+                      Dedicated
+                    </span>
+                    Support
+                  </span>
                 </div>
-                <div className="flex items-center gap-2 text-xs font-medium text-brand-ink-on-dark-muted sm:text-sm">
-                  <Zap className="h-4 w-4 shrink-0 text-brand-accent-light" />
-                  <span>Instant Booking</span>
+
+                <div className="flex items-center gap-3">
+                  <Zap className="h-7 w-7 shrink-0 text-brand-accent-light" />
+                  <span className="text-xs font-medium leading-tight text-brand-ink-on-dark-muted sm:text-[13px]">
+                    <span className="block font-semibold text-brand-ink-on-dark">
+                      Instant
+                    </span>
+                    Booking
+                  </span>
                 </div>
               </div>
             </div>
