@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   BarChart3,
   ExternalLink,
@@ -36,7 +36,6 @@ export function AdminShell({
   adminEmail,
 }: AdminShellProps) {
   const pathname = usePathname();
-  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
   const [resolvedUser, setResolvedUser] = useState<{
@@ -69,9 +68,16 @@ export function AdminShell({
 
   async function handleLogout() {
     setLoggingOut(true);
-    await fetch("/api/admin/logout", { method: "POST" });
-    router.push("/admin/login");
-    router.refresh();
+    try {
+      await fetch("/api/admin/logout", {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+      });
+    } finally {
+      setMobileOpen(false);
+      window.location.assign("/admin/login");
+    }
   }
 
   function isActive(href: string) {
