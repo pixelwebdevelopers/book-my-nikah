@@ -3,7 +3,7 @@ import { siteConfig } from "@/config/site";
 
 interface BrandLogoProps {
   variant?: "full" | "icon";
-  size?: "sm" | "md" | "lg";
+  size?: "xs" | "sm" | "md" | "lg";
   /**
    * "light" = for light backgrounds (uses dark-green text logo `/brand/logo-dark.webp`)
    * "dark"  = for dark backgrounds (uses white text logo `/brand/logo-light.webp`)
@@ -19,7 +19,8 @@ export function BrandLogo({
   className = "",
 }: BrandLogoProps) {
   if (variant === "icon") {
-    const dim = size === "sm" ? 28 : size === "lg" ? 48 : 36;
+    const dim =
+      size === "xs" ? 24 : size === "sm" ? 28 : size === "lg" ? 48 : 36;
     return (
       <Image
         src="/brand/icon.webp"
@@ -33,7 +34,13 @@ export function BrandLogo({
   }
 
   const heightClass =
-    size === "sm" ? "h-8" : size === "lg" ? "h-12" : "h-10";
+    size === "xs"
+      ? "h-6 max-w-[155px]"
+      : size === "sm"
+        ? "h-7 max-w-[175px]"
+        : size === "lg"
+          ? "h-12"
+          : "h-10";
   const src =
     surface === "dark" ? "/brand/logo-light.webp" : "/brand/logo-dark.webp";
 

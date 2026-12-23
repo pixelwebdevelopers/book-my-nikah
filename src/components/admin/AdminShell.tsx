@@ -88,9 +88,14 @@ export function AdminShell({
 
   const sidebarContent = (
     <div className="flex h-full flex-col bg-brand-primary text-brand-ink-on-dark">
-      <div className="flex h-16 items-center justify-between border-b border-brand-primary-hover px-5">
+      <div className="flex h-16 items-center justify-between border-b border-brand-primary-hover px-4">
         <Link href="/admin" className="flex items-center">
-          <BrandLogo variant="full" surface="dark" size="sm" />
+          <BrandLogo
+            variant="full"
+            surface="dark"
+            size="md"
+            className="max-w-[208px]"
+          />
         </Link>
         <button
           type="button"
