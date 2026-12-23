@@ -184,15 +184,24 @@ async function HomeContent() {
                 day hassle-free across Pakistan.
               </p>
 
-              {/* Mobile-only unobstructed couple showcase between subtitle and search bar */}
-              <div className="relative mt-6 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-brand-accent-light/35 shadow-xl md:hidden">
+              {/* Mobile-only seamless edge-to-edge couple photo blended top & bottom */}
+              <div className="relative -mx-4 -mb-6 mt-2 h-72 overflow-hidden sm:-mx-6 sm:h-80 md:hidden">
                 <Image
                   src="/images/hero-mobile.jpg"
                   alt="Pakistani groom and bride signing Nikah Nama at a traditional ceremony"
                   fill
                   priority
-                  sizes="(max-width: 768px) 100vw, 0px"
+                  sizes="100vw"
                   className="object-cover object-top"
+                />
+                {/* Seamless top & bottom emerald fade so the photo melts into the hero */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, #0c261a 0%, rgba(19,58,40,0.65) 14%, rgba(19,58,40,0) 32%, rgba(19,58,40,0) 68%, rgba(19,58,40,0.75) 86%, #0c261a 100%)",
+                  }}
                 />
               </div>
 
