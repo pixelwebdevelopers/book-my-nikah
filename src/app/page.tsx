@@ -216,7 +216,7 @@ async function HomeContent() {
               <HeroSearchBar cities={allCities} />
 
               {/* Trust Indicators */}
-              <div className="mx-auto mt-7 grid max-w-sm grid-cols-2 justify-items-center gap-x-6 gap-y-4 sm:max-w-none sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-8 md:mx-0 md:justify-start">
+              <div className="mx-auto mt-7 grid w-fit grid-cols-2 justify-items-start gap-x-8 gap-y-4 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-center sm:gap-8 md:mx-0 md:justify-start">
                 <div className="flex items-center gap-3 text-left">
                   <ShieldCheck className="h-7 w-7 shrink-0 text-brand-accent-light" />
                   <span className="text-xs font-medium leading-tight text-brand-ink-on-dark-muted sm:text-[13px]">
