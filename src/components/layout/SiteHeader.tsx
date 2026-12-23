@@ -199,8 +199,8 @@ export function SiteHeader() {
           />
 
           {/* Sidebar Panel */}
-          <aside className="relative z-10 flex h-full w-80 max-w-[86vw] flex-col bg-brand-primary text-brand-ink-on-dark shadow-2xl">
-            <div className="flex items-center justify-between border-b border-brand-primary-hover px-5 py-4">
+          <aside className="relative z-10 flex h-full w-80 max-w-[86vw] flex-col border-l border-brand-border bg-brand-bg text-brand-ink shadow-2xl">
+            <div className="flex items-center justify-between border-b border-brand-border px-5 py-4">
               <Link
                 href="/"
                 onClick={() => setMobileOpen(false)}
@@ -208,7 +208,7 @@ export function SiteHeader() {
               >
                 <BrandLogo
                   variant="full"
-                  surface="dark"
+                  surface="light"
                   size="sm"
                   className="h-9 w-auto"
                 />
@@ -216,7 +216,7 @@ export function SiteHeader() {
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-lg border border-brand-primary-hover bg-brand-primary-deep/50 p-2 text-brand-ink-on-dark-muted transition-colors hover:text-brand-ink-on-dark"
+                className="rounded-lg border border-brand-border bg-brand-surface p-2 text-brand-ink-secondary transition-colors hover:text-brand-ink"
                 aria-label="Close navigation menu"
               >
                 <X className="h-4 w-4" />
@@ -230,14 +230,14 @@ export function SiteHeader() {
               <Link
                 href="/"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-3 rounded-xl bg-brand-accent px-3.5 py-2.5 text-sm font-semibold text-brand-ink-on-dark shadow-xs"
+                className="flex items-center gap-3 rounded-xl bg-brand-primary-soft px-3.5 py-2.5 text-sm font-semibold text-brand-primary"
               >
                 <Home className="h-4 w-4" />
                 <span>Home</span>
               </Link>
 
               {/* Nikah Khwans Accordion */}
-              <div className="rounded-xl bg-brand-primary-deep/40">
+              <div className="rounded-xl border border-brand-border bg-brand-surface">
                 <button
                   type="button"
                   onClick={() =>
@@ -245,14 +245,14 @@ export function SiteHeader() {
                       p === "nikahKhwans" ? null : "nikahKhwans"
                     )
                   }
-                  className="flex w-full items-center justify-between px-3.5 py-2.5 text-sm font-medium text-brand-ink-on-dark"
+                  className="flex w-full items-center justify-between px-3.5 py-2.5 text-sm font-medium text-brand-ink"
                 >
                   <span className="flex items-center gap-3">
-                    <MapPin className="h-4 w-4 text-brand-accent-light" />
+                    <MapPin className="h-4 w-4 text-brand-accent" />
                     <span>Nikah Khwans</span>
                   </span>
                   <ChevronDown
-                    className={`h-4 w-4 text-brand-ink-on-dark-muted transition-transform ${
+                    className={`h-4 w-4 text-brand-ink-muted transition-transform ${
                       openSection === "nikahKhwans" ? "rotate-180" : ""
                     }`}
                   />
@@ -264,7 +264,7 @@ export function SiteHeader() {
                         key={item.label}
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
-                        className="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand-ink-on-dark-muted hover:bg-brand-primary-hover hover:text-brand-ink-on-dark"
+                        className="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand-ink-secondary hover:bg-brand-surface-subtle hover:text-brand-primary"
                       >
                         {item.label}
                       </Link>
@@ -274,20 +274,20 @@ export function SiteHeader() {
               </div>
 
               {/* Our Services Accordion */}
-              <div className="rounded-xl bg-brand-primary-deep/40">
+              <div className="rounded-xl border border-brand-border bg-brand-surface">
                 <button
                   type="button"
                   onClick={() =>
                     setOpenSection((p) => (p === "services" ? null : "services"))
                   }
-                  className="flex w-full items-center justify-between px-3.5 py-2.5 text-sm font-medium text-brand-ink-on-dark"
+                  className="flex w-full items-center justify-between px-3.5 py-2.5 text-sm font-medium text-brand-ink"
                 >
                   <span className="flex items-center gap-3">
-                    <ShieldCheck className="h-4 w-4 text-brand-accent-light" />
+                    <ShieldCheck className="h-4 w-4 text-brand-accent" />
                     <span>Our Services</span>
                   </span>
                   <ChevronDown
-                    className={`h-4 w-4 text-brand-ink-on-dark-muted transition-transform ${
+                    className={`h-4 w-4 text-brand-ink-muted transition-transform ${
                       openSection === "services" ? "rotate-180" : ""
                     }`}
                   />
@@ -299,7 +299,7 @@ export function SiteHeader() {
                         key={item.label}
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
-                        className="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand-ink-on-dark-muted hover:bg-brand-primary-hover hover:text-brand-ink-on-dark"
+                        className="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand-ink-secondary hover:bg-brand-surface-subtle hover:text-brand-primary"
                       >
                         {item.label}
                       </Link>
@@ -311,13 +311,13 @@ export function SiteHeader() {
               <Link
                 href="/#cities"
                 onClick={() => setMobileOpen(false)}
-                className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-brand-ink-on-dark-muted transition-colors hover:bg-brand-primary-hover hover:text-brand-ink-on-dark"
+                className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-brand-ink-secondary transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
               >
                 About Us
               </Link>
 
               {/* Resources Accordion */}
-              <div className="rounded-xl bg-brand-primary-deep/40">
+              <div className="rounded-xl border border-brand-border bg-brand-surface">
                 <button
                   type="button"
                   onClick={() =>
@@ -325,11 +325,11 @@ export function SiteHeader() {
                       p === "resources" ? null : "resources"
                     )
                   }
-                  className="flex w-full items-center justify-between px-3.5 py-2.5 text-sm font-medium text-brand-ink-on-dark"
+                  className="flex w-full items-center justify-between px-3.5 py-2.5 text-sm font-medium text-brand-ink"
                 >
                   <span>Resources</span>
                   <ChevronDown
-                    className={`h-4 w-4 text-brand-ink-on-dark-muted transition-transform ${
+                    className={`h-4 w-4 text-brand-ink-muted transition-transform ${
                       openSection === "resources" ? "rotate-180" : ""
                     }`}
                   />
@@ -341,7 +341,7 @@ export function SiteHeader() {
                         key={item.label}
                         href={item.href}
                         onClick={() => setMobileOpen(false)}
-                        className="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand-ink-on-dark-muted hover:bg-brand-primary-hover hover:text-brand-ink-on-dark"
+                        className="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand-ink-secondary hover:bg-brand-surface-subtle hover:text-brand-primary"
                       >
                         {item.label}
                       </Link>
@@ -353,18 +353,18 @@ export function SiteHeader() {
               <Link
                 href="/#reviews"
                 onClick={() => setMobileOpen(false)}
-                className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-brand-ink-on-dark-muted transition-colors hover:bg-brand-primary-hover hover:text-brand-ink-on-dark"
+                className="block rounded-xl px-3.5 py-2.5 text-sm font-medium text-brand-ink-secondary transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
               >
                 Reviews
               </Link>
             </nav>
 
             {/* Drawer Footer CTA */}
-            <div className="border-t border-brand-primary-hover p-4">
+            <div className="border-t border-brand-border p-4">
               <Link
                 href="/nikah-khwans"
                 onClick={() => setMobileOpen(false)}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-accent-light px-4 py-2.5 text-sm font-semibold text-brand-primary-deep transition-colors hover:bg-brand-accent hover:text-brand-ink-on-dark"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-accent px-4 py-2.5 text-sm font-semibold text-brand-ink-on-dark transition-colors hover:bg-brand-accent-hover"
               >
                 <span>Browse Nikah Khwans</span>
                 <ArrowRight className="h-4 w-4" />
