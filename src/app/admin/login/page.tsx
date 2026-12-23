@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Lock, Mail, ShieldCheck } from "lucide-react";
+import { Lock, Mail } from "lucide-react";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -41,18 +42,12 @@ export default function AdminLoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-brand-bg px-4 py-12">
       <div className="w-full max-w-md rounded-2xl border border-brand-border bg-brand-surface p-8 shadow-sm">
-        <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-primary text-brand-accent-light">
-            <ShieldCheck className="h-5 w-5" />
-          </div>
-          <div>
-            <h1 className="text-xl font-semibold tracking-tight text-brand-ink">
-              BookMyNikah Admin
-            </h1>
-            <p className="text-sm text-brand-ink-secondary">
-              Sign in to manage Nikah Khwans &amp; platform analytics
-            </p>
-          </div>
+        <div className="flex flex-col items-start gap-3">
+          <BrandLogo variant="full" size="md" />
+          <p className="text-sm text-brand-ink-secondary">
+            Admin Console — Sign in to manage Nikah Khwans &amp; platform
+            analytics
+          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-5">

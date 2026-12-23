@@ -10,11 +10,11 @@ import {
   LogOut,
   Menu,
   Settings,
-  ShieldCheck,
   UserPlus,
   Users,
   X,
 } from "lucide-react";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 
 interface AdminShellProps {
   children: React.ReactNode;
@@ -89,18 +89,8 @@ export function AdminShell({
   const sidebarContent = (
     <div className="flex h-full flex-col bg-brand-primary text-brand-ink-on-dark">
       <div className="flex h-16 items-center justify-between border-b border-brand-primary-hover px-5">
-        <Link href="/admin" className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-accent text-brand-ink-on-dark">
-            <ShieldCheck className="h-4 w-4" />
-          </div>
-          <div className="leading-tight">
-            <span className="block text-sm font-semibold tracking-tight text-brand-ink-on-dark">
-              BookMyNikah
-            </span>
-            <span className="block text-[11px] text-brand-ink-on-dark-muted">
-              Admin Console
-            </span>
-          </div>
+        <Link href="/admin" className="flex items-center">
+          <BrandLogo variant="lockup" size="sm" tone="dark" />
         </Link>
         <button
           type="button"

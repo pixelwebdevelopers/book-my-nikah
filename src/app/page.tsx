@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { BrandLogo } from "@/components/brand/BrandLogo";
 import { siteConfig } from "@/config/site";
 import { constructMetadata } from "@/lib/seo";
 
@@ -12,11 +14,11 @@ export default function HomePage() {
       <header className="border-b border-brand-border bg-brand-bg">
         <nav
           aria-label="Primary navigation"
-          className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4"
+          className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5"
         >
-          <span className="text-lg font-semibold tracking-tight text-brand-primary">
-            {siteConfig.name}
-          </span>
+          <Link href="/" aria-label={`${siteConfig.name} home`}>
+            <BrandLogo variant="full" size="md" />
+          </Link>
         </nav>
       </header>
 
