@@ -154,12 +154,12 @@ async function HomeContent() {
               sizes="100vw"
               className="object-cover object-right"
             />
-            {/* Light left-side readability overlay (30%-40% left screen) */}
+            {/* Light left-side readability overlay (~45% left screen) */}
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(12,38,26,0.72) 0%, rgba(19,58,40,0.45) 28%, rgba(19,58,40,0.12) 40%, rgba(19,58,40,0) 48%)",
+                  "linear-gradient(90deg, rgba(12,38,26,0.78) 0%, rgba(19,58,40,0.58) 35%, rgba(19,58,40,0.25) 45%, rgba(19,58,40,0) 55%)",
               }}
             />
           </div>
