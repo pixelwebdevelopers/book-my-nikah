@@ -259,13 +259,13 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         {/* Left 2 columns: Profile, Location, Services */}
         <div className="space-y-6 xl:col-span-2">
-          <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-            <h2 className="text-base font-semibold text-slate-900">
+          <section className="rounded-xl border border-brand-border bg-white p-5 sm:p-6">
+            <h2 className="text-base font-semibold text-brand-ink">
               Basic Information
             </h2>
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2 flex flex-col gap-4 sm:flex-row sm:items-center">
-                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border border-slate-200 bg-slate-100">
+                <div className="h-20 w-20 shrink-0 overflow-hidden rounded-full border border-brand-border bg-brand-surface-warm">
                   {avatarUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -274,13 +274,13 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center text-slate-400">
+                    <div className="flex h-full w-full items-center justify-center text-brand-ink-muted">
                       <ImagePlus className="h-6 w-6" />
                     </div>
                   )}
                 </div>
                 <div>
-                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-brand-border-strong bg-white px-3.5 py-2 text-xs font-medium text-brand-ink hover:bg-brand-surface-subtle">
                     {uploadingAvatar ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
@@ -296,14 +296,14 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                       className="hidden"
                     />
                   </label>
-                  <p className="mt-1.5 text-xs text-slate-500">
+                  <p className="mt-1.5 text-xs text-brand-ink-secondary">
                     JPG, PNG or WebP up to 10MB.
                   </p>
                 </div>
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-sm font-medium text-slate-700">
+                <label className="block text-sm font-medium text-brand-ink">
                   Full Name *
                 </label>
                 <input
@@ -312,12 +312,12 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Maulana Ahmad Raza Qadri"
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  className="mt-1.5 w-full rounded-lg border border-brand-border-strong px-3 py-2 text-sm focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label className="block text-sm font-medium text-brand-ink">
                   City *
                 </label>
                 <input
@@ -326,12 +326,12 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   placeholder="e.g. Lahore"
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  className="mt-1.5 w-full rounded-lg border border-brand-border-strong px-3 py-2 text-sm focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label className="block text-sm font-medium text-brand-ink">
                   Area / Locality *
                 </label>
                 <input
@@ -340,12 +340,12 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                   value={area}
                   onChange={(e) => setArea(e.target.value)}
                   placeholder="e.g. DHA Phase 5 / Gulberg"
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  className="mt-1.5 w-full rounded-lg border border-brand-border-strong px-3 py-2 text-sm focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label className="block text-sm font-medium text-brand-ink">
                   Experience (Years)
                 </label>
                 <input
@@ -354,12 +354,12 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                   max={80}
                   value={experienceYears}
                   onChange={(e) => setExperienceYears(e.target.value)}
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm tabular-nums focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  className="mt-1.5 w-full rounded-lg border border-brand-border-strong px-3 py-2 text-sm tabular-nums focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label className="block text-sm font-medium text-brand-ink">
                   Qualification
                 </label>
                 <input
@@ -367,12 +367,12 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                   value={qualification}
                   onChange={(e) => setQualification(e.target.value)}
                   placeholder="e.g. Dars-e-Nizami / Registered Nikah Registrar"
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  className="mt-1.5 w-full rounded-lg border border-brand-border-strong px-3 py-2 text-sm focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label className="block text-sm font-medium text-brand-ink">
                   Languages Spoken
                 </label>
                 <input
@@ -380,12 +380,12 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                   value={languages}
                   onChange={(e) => setLanguages(e.target.value)}
                   placeholder="e.g. Urdu, English, Arabic, Punjabi"
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  className="mt-1.5 w-full rounded-lg border border-brand-border-strong px-3 py-2 text-sm focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label className="block text-sm font-medium text-brand-ink">
                   License / Registration No.
                 </label>
                 <input
@@ -393,12 +393,12 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                   value={licenseNumber}
                   onChange={(e) => setLicenseNumber(e.target.value)}
                   placeholder="e.g. UC-42-NR-109"
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  className="mt-1.5 w-full rounded-lg border border-brand-border-strong px-3 py-2 text-sm focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label className="block text-sm font-medium text-slate-700">
+                <label className="block text-sm font-medium text-brand-ink">
                   Bio / Introduction
                 </label>
                 <textarea
@@ -406,17 +406,17 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                   value={bio}
                   onChange={(e) => setBio(e.target.value)}
                   placeholder="Brief overview of experience, ceremony style, and availability..."
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  className="mt-1.5 w-full rounded-lg border border-brand-border-strong px-3 py-2 text-sm focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                 />
               </div>
             </div>
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-            <h2 className="text-base font-semibold text-slate-900">
+          <section className="rounded-xl border border-brand-border bg-white p-5 sm:p-6">
+            <h2 className="text-base font-semibold text-brand-ink">
               Services Offered *
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-brand-ink-secondary">
               Select all Nikah services this officiant provides.
             </p>
             <div className="mt-4 space-y-3">
@@ -429,8 +429,8 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                       key={key}
                       className={`flex flex-col gap-3 rounded-lg border p-3.5 sm:flex-row sm:items-center sm:justify-between ${
                         state.enabled
-                          ? "border-emerald-600 bg-emerald-50/40"
-                          : "border-slate-200 bg-white"
+                          ? "border-brand-accent bg-brand-accent-soft/50"
+                          : "border-brand-border bg-white"
                       }`}
                     >
                       <label className="flex cursor-pointer items-start gap-3">
@@ -446,13 +446,13 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                               },
                             }))
                           }
-                          className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-600"
+                          className="mt-0.5 h-4 w-4 rounded border-brand-border-strong text-brand-primary focus:ring-brand-accent"
                         />
                         <div>
-                          <span className="block text-sm font-medium text-slate-900">
+                          <span className="block text-sm font-medium text-brand-ink">
                             {meta.label}
                           </span>
-                          <span className="block text-xs text-slate-500">
+                          <span className="block text-xs text-brand-ink-secondary">
                             {meta.description}
                           </span>
                         </div>
@@ -474,7 +474,7 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                                 },
                               }))
                             }
-                            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs tabular-nums focus:border-emerald-600 focus:outline-none"
+                            className="w-full rounded-lg border border-brand-border-strong bg-white px-3 py-1.5 text-xs tabular-nums focus:border-brand-accent focus:outline-none"
                           />
                         </div>
                       ) : null}
@@ -485,11 +485,11 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
             </div>
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-            <h2 className="text-base font-semibold text-slate-900">
+          <section className="rounded-xl border border-brand-border bg-white p-5 sm:p-6">
+            <h2 className="text-base font-semibold text-brand-ink">
               Verification Documents (3–4 Documents)
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-brand-ink-secondary">
               Upload CNIC, Nikah Registrar License, Qualification Certificates,
               or supporting PDFs/images.
             </p>
@@ -500,12 +500,12 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                 value={docTitle}
                 onChange={(e) => setDocTitle(e.target.value)}
                 placeholder="Document title (e.g. CNIC Front)"
-                className="rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="rounded-lg border border-brand-border-strong px-3 py-2 text-sm focus:border-brand-accent focus:outline-none"
               />
               <select
                 value={docType}
                 onChange={(e) => setDocType(e.target.value as DocumentTypeKey)}
-                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none"
+                className="rounded-lg border border-brand-border-strong bg-white px-3 py-2 text-sm focus:border-brand-accent focus:outline-none"
               >
                 {(Object.keys(DOCUMENT_TYPE_META) as DocumentTypeKey[]).map(
                   (key) => (
@@ -515,7 +515,7 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                   )
                 )}
               </select>
-              <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-emerald-600 bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700 hover:bg-emerald-100">
+              <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-brand-accent bg-brand-primary-soft px-3 py-2 text-sm font-medium text-brand-accent-ink hover:bg-brand-accent-soft">
                 {uploadingDoc ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
                 ) : (
@@ -532,24 +532,24 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
             </div>
 
             {documents.length > 0 ? (
-              <ul className="mt-4 divide-y divide-slate-200 rounded-lg border border-slate-200">
+              <ul className="mt-4 divide-y divide-brand-border rounded-lg border border-brand-border">
                 {documents.map((doc, idx) => (
                   <li
                     key={`${doc.fileUrl}-${idx}`}
                     className="flex items-center justify-between gap-3 px-4 py-3 text-sm"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <FileText className="h-4 w-4 shrink-0 text-slate-400" />
+                      <FileText className="h-4 w-4 shrink-0 text-brand-ink-muted" />
                       <div className="min-w-0">
                         <a
                           href={doc.fileUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="block truncate font-medium text-emerald-700 hover:underline"
+                          className="block truncate font-medium text-brand-accent-ink hover:underline"
                         >
                           {doc.title}
                         </a>
-                        <span className="block truncate text-xs text-slate-500">
+                        <span className="block truncate text-xs text-brand-ink-secondary">
                           {DOCUMENT_TYPE_META[doc.documentType]?.label ||
                             doc.documentType}{" "}
                           · {doc.fileName}
@@ -561,7 +561,7 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                       onClick={() =>
                         setDocuments((prev) => prev.filter((_, i) => i !== idx))
                       }
-                      className="rounded-md p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                      className="rounded-md p-1.5 text-brand-ink-muted hover:bg-red-50 hover:text-red-600"
                       aria-label={`Remove ${doc.title}`}
                     >
                       <Trash2 className="h-4 w-4" />
@@ -570,7 +570,7 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                 ))}
               </ul>
             ) : (
-              <p className="mt-4 rounded-lg border border-dashed border-slate-200 px-4 py-6 text-center text-xs text-slate-500">
+              <p className="mt-4 rounded-lg border border-dashed border-brand-border px-4 py-6 text-center text-xs text-brand-ink-secondary">
                 No documents uploaded yet. Upload up to 3–4 verification
                 documents above.
               </p>
@@ -580,17 +580,17 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
 
         {/* Right column: Private Contact Numbers & Status */}
         <div className="space-y-6">
-          <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-            <h2 className="text-base font-semibold text-slate-900">
+          <section className="rounded-xl border border-brand-border bg-white p-5 sm:p-6">
+            <h2 className="text-base font-semibold text-brand-ink">
               Tracked Contact Numbers
             </h2>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-brand-ink-secondary">
               Numbers are kept private on the server. Visitors click Call or
               WhatsApp buttons which log billable events before redirecting.
             </p>
             <div className="mt-4 space-y-4">
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label className="block text-sm font-medium text-brand-ink">
                   Phone Number (Call) *
                 </label>
                 <input
@@ -599,12 +599,12 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                   value={phoneNumber}
                   onChange={(e) => setPhoneNumber(e.target.value)}
                   placeholder="e.g. +923001234567"
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm tabular-nums focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  className="mt-1.5 w-full rounded-lg border border-brand-border-strong px-3 py-2 text-sm tabular-nums focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label className="block text-sm font-medium text-brand-ink">
                   WhatsApp Number *
                 </label>
                 <input
@@ -613,12 +613,12 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                   value={whatsappNumber}
                   onChange={(e) => setWhatsappNumber(e.target.value)}
                   placeholder="e.g. +923001234567"
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm tabular-nums focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  className="mt-1.5 w-full rounded-lg border border-brand-border-strong px-3 py-2 text-sm tabular-nums focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700">
+                <label className="block text-sm font-medium text-brand-ink">
                   Fee Range Display (Optional)
                 </label>
                 <input
@@ -626,23 +626,23 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                   value={feeRange}
                   onChange={(e) => setFeeRange(e.target.value)}
                   placeholder="e.g. PKR 10,000 - 25,000"
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+                  className="mt-1.5 w-full rounded-lg border border-brand-border-strong px-3 py-2 text-sm focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                 />
               </div>
             </div>
           </section>
 
-          <section className="rounded-xl border border-slate-200 bg-white p-5 sm:p-6">
-            <h2 className="text-base font-semibold text-slate-900">
+          <section className="rounded-xl border border-brand-border bg-white p-5 sm:p-6">
+            <h2 className="text-base font-semibold text-brand-ink">
               Visibility &amp; Verification
             </h2>
             <div className="mt-4 space-y-3">
-              <label className="flex cursor-pointer items-center justify-between rounded-lg border border-slate-200 p-3">
+              <label className="flex cursor-pointer items-center justify-between rounded-lg border border-brand-border p-3">
                 <div>
-                  <span className="block text-sm font-medium text-slate-900">
+                  <span className="block text-sm font-medium text-brand-ink">
                     Verified Badge
                   </span>
-                  <span className="block text-xs text-slate-500">
+                  <span className="block text-xs text-brand-ink-secondary">
                     Mark after reviewing documents
                   </span>
                 </div>
@@ -650,16 +650,16 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                   type="checkbox"
                   checked={isVerified}
                   onChange={(e) => setIsVerified(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-600"
+                  className="h-4 w-4 rounded border-brand-border-strong text-brand-primary focus:ring-brand-accent"
                 />
               </label>
 
-              <label className="flex cursor-pointer items-center justify-between rounded-lg border border-slate-200 p-3">
+              <label className="flex cursor-pointer items-center justify-between rounded-lg border border-brand-border p-3">
                 <div>
-                  <span className="block text-sm font-medium text-slate-900">
+                  <span className="block text-sm font-medium text-brand-ink">
                     Active Listing
                   </span>
-                  <span className="block text-xs text-slate-500">
+                  <span className="block text-xs text-brand-ink-secondary">
                     Show on public marketplace
                   </span>
                 </div>
@@ -667,7 +667,7 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                   type="checkbox"
                   checked={isActive}
                   onChange={(e) => setIsActive(e.target.checked)}
-                  className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-600"
+                  className="h-4 w-4 rounded border-brand-border-strong text-brand-primary focus:ring-brand-accent"
                 />
               </label>
             </div>
@@ -677,7 +677,7 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
             <button
               type="submit"
               disabled={saving}
-              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-700 disabled:opacity-60"
+              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-brand-accent px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-accent-hover disabled:opacity-60"
             >
               {saving ? (
                 <>
@@ -693,7 +693,7 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
             <button
               type="button"
               onClick={() => router.back()}
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-brand-border-strong bg-white px-4 py-2.5 text-sm font-medium text-brand-ink hover:bg-brand-surface-subtle"
             >
               Cancel
             </button>

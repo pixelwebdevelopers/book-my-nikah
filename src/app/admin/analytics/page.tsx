@@ -20,7 +20,7 @@ async function AdminAnalyticsContent() {
 export default function AdminAnalyticsPage() {
   return (
     <Suspense
-      fallback={<div className="min-h-screen bg-slate-50" aria-busy="true" />}
+      fallback={<div className="min-h-screen bg-brand-bg" aria-busy="true" />}
     >
       <AdminAnalyticsContent />
     </Suspense>

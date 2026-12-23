@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { VisitorTracker } from "@/components/analytics/VisitorTracker";
 import { siteConfig } from "@/config/site";
+import { THEME_COLORS } from "@/config/theme";
 import {
   buildOrganizationSchema,
   buildWebsiteSchema,
@@ -26,8 +27,8 @@ const geistMono = Geist_Mono({
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+    { media: "(prefers-color-scheme: light)", color: THEME_COLORS.bg },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.primaryDeep },
   ],
   width: "device-width",
   initialScale: 1,
@@ -52,7 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang={siteConfig.language}
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50">
+      <body className="min-h-full flex flex-col bg-brand-bg text-brand-ink">
         <JsonLd data={[buildOrganizationSchema(), buildWebsiteSchema()]} />
         <Suspense fallback={null}>
           <GoogleAnalytics />

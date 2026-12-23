@@ -87,17 +87,17 @@ export function AdminShell({
   }
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-slate-900 text-slate-100">
-      <div className="flex h-16 items-center justify-between border-b border-slate-800 px-5">
+    <div className="flex h-full flex-col bg-brand-primary text-brand-ink-on-dark">
+      <div className="flex h-16 items-center justify-between border-b border-brand-primary-hover px-5">
         <Link href="/admin" className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
+          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-accent text-brand-ink-on-dark">
             <ShieldCheck className="h-4 w-4" />
           </div>
           <div className="leading-tight">
-            <span className="block text-sm font-semibold tracking-tight text-white">
+            <span className="block text-sm font-semibold tracking-tight text-brand-ink-on-dark">
               BookMyNikah
             </span>
-            <span className="block text-[11px] text-slate-400">
+            <span className="block text-[11px] text-brand-ink-on-dark-muted">
               Admin Console
             </span>
           </div>
@@ -105,7 +105,7 @@ export function AdminShell({
         <button
           type="button"
           onClick={() => setMobileOpen(false)}
-          className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden"
+          className="rounded-lg p-1.5 text-brand-ink-on-dark-muted hover:bg-brand-primary-hover hover:text-brand-ink-on-dark lg:hidden"
           aria-label="Close navigation"
         >
           <X className="h-5 w-5" />
@@ -123,8 +123,8 @@ export function AdminShell({
               onClick={() => setMobileOpen(false)}
               className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                 active
-                  ? "bg-emerald-600 text-white"
-                  : "text-slate-300 hover:bg-slate-800 hover:text-white"
+                  ? "bg-brand-accent text-brand-ink-on-dark"
+                  : "text-brand-ink-on-dark-muted hover:bg-brand-primary-hover hover:text-brand-ink-on-dark"
               }`}
             >
               <Icon className="h-4 w-4 shrink-0" />
@@ -134,22 +134,22 @@ export function AdminShell({
         })}
       </nav>
 
-      <div className="border-t border-slate-800 p-3">
+      <div className="border-t border-brand-primary-hover p-3">
         <Link
           href="/"
           target="_blank"
-          className="mb-2 flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-slate-400 transition-colors hover:bg-slate-800 hover:text-white"
+          className="mb-2 flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium text-brand-ink-on-dark-muted transition-colors hover:bg-brand-primary-hover hover:text-brand-ink-on-dark"
         >
           <span>View Public Website</span>
           <ExternalLink className="h-3.5 w-3.5" />
         </Link>
-        <div className="flex items-center justify-between rounded-lg bg-slate-800/70 px-3 py-2.5">
+        <div className="flex items-center justify-between rounded-lg bg-brand-primary-deep/70 px-3 py-2.5">
           <div className="min-w-0">
-            <p className="truncate text-xs font-semibold text-white">
+            <p className="truncate text-xs font-semibold text-brand-ink-on-dark">
               {displayName}
             </p>
             {displayEmail ? (
-              <p className="truncate text-[11px] text-slate-400">
+              <p className="truncate text-[11px] text-brand-ink-on-dark-muted">
                 {displayEmail}
               </p>
             ) : null}
@@ -159,7 +159,7 @@ export function AdminShell({
             onClick={handleLogout}
             disabled={loggingOut}
             title="Sign out"
-            className="ml-2 rounded-md p-1.5 text-slate-400 transition-colors hover:bg-slate-700 hover:text-white disabled:opacity-50"
+            className="ml-2 rounded-md p-1.5 text-brand-ink-on-dark-muted transition-colors hover:bg-brand-primary-hover hover:text-brand-ink-on-dark disabled:opacity-50"
           >
             <LogOut className="h-4 w-4" />
           </button>
@@ -169,7 +169,7 @@ export function AdminShell({
   );
 
   return (
-    <div className="flex min-h-screen bg-slate-50 text-slate-900">
+    <div className="flex min-h-screen bg-brand-bg text-brand-ink">
       {/* Desktop sidebar */}
       <aside className="hidden w-64 shrink-0 lg:fixed lg:inset-y-0 lg:left-0 lg:block">
         {sidebarContent}
@@ -179,7 +179,7 @@ export function AdminShell({
       {mobileOpen ? (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-slate-950/60 backdrop-blur-xs"
+            className="fixed inset-0 bg-brand-primary-deep/60 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
           <aside className="relative z-10 w-64 max-w-[80vw]">
@@ -190,24 +190,24 @@ export function AdminShell({
 
       {/* Main workspace */}
       <div className="flex min-w-0 flex-1 flex-col lg:pl-64">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-brand-border bg-brand-surface px-4 sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-lg border border-slate-200 p-2 text-slate-600 hover:bg-slate-50 lg:hidden"
+              className="rounded-lg border border-brand-border p-2 text-brand-ink-secondary hover:bg-brand-surface-subtle lg:hidden"
               aria-label="Open navigation"
             >
               <Menu className="h-5 w-5" />
             </button>
-            <span className="text-sm font-medium text-slate-500">
+            <span className="text-sm font-medium text-brand-ink-secondary">
               Nikah Khwan Marketplace Console
             </span>
           </div>
           <div className="flex items-center gap-3">
             <Link
               href="/admin/nikah-khwans/new"
-              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white transition-colors hover:bg-emerald-700 sm:text-sm"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-brand-accent px-3 py-2 text-xs font-semibold text-brand-ink-on-dark transition-colors hover:bg-brand-accent-hover sm:text-sm"
             >
               <UserPlus className="h-4 w-4" />
               <span className="hidden sm:inline">Add Nikah Khwan</span>

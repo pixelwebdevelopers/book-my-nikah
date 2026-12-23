@@ -14,10 +14,10 @@ async function NewNikahKhwanContent() {
     <AdminShell adminName={session.name} adminEmail={session.email}>
       <div className="space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-brand-ink">
             Add Nikah Khwan
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-brand-ink-secondary">
             Create a new Nikah Khwan profile with services, private tracked
             contact numbers, and verification documents.
           </p>
@@ -32,7 +32,7 @@ async function NewNikahKhwanContent() {
 export default function NewNikahKhwanPage() {
   return (
     <Suspense
-      fallback={<div className="min-h-screen bg-slate-50" aria-busy="true" />}
+      fallback={<div className="min-h-screen bg-brand-bg" aria-busy="true" />}
     >
       <NewNikahKhwanContent />
     </Suspense>

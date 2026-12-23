@@ -48,10 +48,10 @@ export default function AdminSettingsPage() {
     <AdminShell>
       <div className="max-w-2xl space-y-6">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-brand-ink">
             Platform Settings &amp; Analytics
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-brand-ink-secondary">
             Connect Google Analytics 4 alongside BookMyNikah&apos;s built-in
             MySQL visitor &amp; lead tracking.
           </p>
@@ -59,7 +59,7 @@ export default function AdminSettingsPage() {
 
         <form
           onSubmit={handleSave}
-          className="space-y-5 rounded-xl border border-slate-200 bg-white p-6"
+          className="space-y-5 rounded-xl border border-brand-border bg-white p-6"
         >
           {error ? (
             <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
@@ -68,7 +68,7 @@ export default function AdminSettingsPage() {
           ) : null}
 
           {saved ? (
-            <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+            <div className="flex items-center gap-2 rounded-lg border border-brand-border-strong bg-brand-primary-soft px-4 py-3 text-sm text-brand-primary">
               <CheckCircle2 className="h-4 w-4" />
               <span>Settings saved to MySQL.</span>
             </div>
@@ -77,7 +77,7 @@ export default function AdminSettingsPage() {
           <div>
             <label
               htmlFor="ga-id"
-              className="block text-sm font-medium text-slate-700"
+              className="block text-sm font-medium text-brand-ink"
             >
               Google Analytics 4 Measurement ID
             </label>
@@ -88,9 +88,9 @@ export default function AdminSettingsPage() {
               value={gaMeasurementId}
               onChange={(e) => setGaMeasurementId(e.target.value)}
               placeholder="G-XXXXXXXXXX"
-              className="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/20"
+              className="mt-1.5 w-full rounded-lg border border-brand-border-strong px-3 py-2 text-sm focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
             />
-            <p className="mt-1.5 text-xs text-slate-500">
+            <p className="mt-1.5 text-xs text-brand-ink-secondary">
               You can also set <code>NEXT_PUBLIC_GA_MEASUREMENT_ID</code> in
               Hostinger environment variables. First-party MySQL visitor &amp;
               Call/WhatsApp tracking always runs automatically.
@@ -100,7 +100,7 @@ export default function AdminSettingsPage() {
           <button
             type="submit"
             disabled={saving || loading}
-            className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg bg-brand-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-accent-hover disabled:opacity-60"
           >
             {saving ? (
               <Loader2 className="h-4 w-4 animate-spin" />

@@ -20,7 +20,7 @@ async function AdminOverviewContent() {
 export default function AdminHomePage() {
   return (
     <Suspense
-      fallback={<div className="min-h-screen bg-slate-50" aria-busy="true" />}
+      fallback={<div className="min-h-screen bg-brand-bg" aria-busy="true" />}
     >
       <AdminOverviewContent />
     </Suspense>

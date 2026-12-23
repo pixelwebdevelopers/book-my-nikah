@@ -124,17 +124,17 @@ export function AdminDashboardView() {
       {/* Header & Period Filter */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-semibold tracking-tight text-brand-ink">
             Platform Overview
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-brand-ink-secondary">
             Monitor visitor traffic, tracked Call &amp; WhatsApp leads, and Nikah
             Khwan performance.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center rounded-lg border border-slate-200 bg-white p-1">
+          <div className="inline-flex items-center rounded-lg border border-brand-border bg-white p-1">
             {[
               { id: "7d", label: "7D" },
               { id: "30d", label: "30D" },
@@ -151,8 +151,8 @@ export function AdminDashboardView() {
                 }}
                 className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                   period === opt.id
-                    ? "bg-emerald-600 text-white"
-                    : "text-slate-600 hover:bg-slate-100"
+                    ? "bg-brand-accent text-white"
+                    : "text-brand-ink-secondary hover:bg-brand-surface-warm"
                 }`}
               >
                 {opt.label}
@@ -166,19 +166,19 @@ export function AdminDashboardView() {
                 type="date"
                 value={fromDate}
                 onChange={(e) => setFromDate(e.target.value)}
-                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                className="rounded-lg border border-brand-border-strong bg-white px-2.5 py-1.5 text-xs"
               />
-              <span className="text-xs text-slate-400">to</span>
+              <span className="text-xs text-brand-ink-muted">to</span>
               <input
                 type="date"
                 value={toDate}
                 onChange={(e) => setToDate(e.target.value)}
-                className="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                className="rounded-lg border border-brand-border-strong bg-white px-2.5 py-1.5 text-xs"
               />
               <button
                 type="button"
                 onClick={fetchStats}
-                className="inline-flex items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-800"
+                className="inline-flex items-center gap-1 rounded-lg bg-brand-primary px-3 py-1.5 text-xs font-medium text-white hover:bg-brand-primary-hover"
               >
                 <Calendar className="h-3.5 w-3.5" />
                 Apply
@@ -199,64 +199,64 @@ export function AdminDashboardView() {
 
       {/* KPI Strip */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-xl border border-brand-border bg-white p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-medium uppercase tracking-wider text-brand-ink-secondary">
               Unique Visitors
             </span>
-            <Eye className="h-4 w-4 text-slate-400" />
+            <Eye className="h-4 w-4 text-brand-ink-muted" />
           </div>
-          <p className="mt-3 text-2xl font-semibold tabular-nums text-slate-900">
+          <p className="mt-3 text-2xl font-semibold tabular-nums text-brand-ink">
             {loading ? "—" : data?.summary.uniqueVisitors.toLocaleString()}
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-brand-ink-secondary">
             {loading
               ? "Loading..."
               : `${data?.summary.totalVisitors.toLocaleString() ?? 0} total page views`}
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-xl border border-brand-border bg-white p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-medium uppercase tracking-wider text-brand-ink-secondary">
               Call Button Clicks
             </span>
-            <PhoneCall className="h-4 w-4 text-emerald-600" />
+            <PhoneCall className="h-4 w-4 text-brand-primary" />
           </div>
-          <p className="mt-3 text-2xl font-semibold tabular-nums text-slate-900">
+          <p className="mt-3 text-2xl font-semibold tabular-nums text-brand-ink">
             {loading ? "—" : data?.summary.totalCalls.toLocaleString()}
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-brand-ink-secondary">
             Tracked direct phone inquiries
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-xl border border-brand-border bg-white p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-medium uppercase tracking-wider text-brand-ink-secondary">
               WhatsApp Clicks
             </span>
-            <MessageCircle className="h-4 w-4 text-emerald-600" />
+            <MessageCircle className="h-4 w-4 text-brand-primary" />
           </div>
-          <p className="mt-3 text-2xl font-semibold tabular-nums text-slate-900">
+          <p className="mt-3 text-2xl font-semibold tabular-nums text-brand-ink">
             {loading ? "—" : data?.summary.totalWhatsapp.toLocaleString()}
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-brand-ink-secondary">
             Tracked WhatsApp leads
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5">
+        <div className="rounded-xl border border-brand-border bg-white p-5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
+            <span className="text-xs font-medium uppercase tracking-wider text-brand-ink-secondary">
               Nikah Khwans
             </span>
-            <Users className="h-4 w-4 text-slate-400" />
+            <Users className="h-4 w-4 text-brand-ink-muted" />
           </div>
-          <p className="mt-3 text-2xl font-semibold tabular-nums text-slate-900">
+          <p className="mt-3 text-2xl font-semibold tabular-nums text-brand-ink">
             {loading ? "—" : data?.summary.activeNikahKhwans.toLocaleString()}
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-brand-ink-secondary">
             {loading
               ? "Loading..."
               : `${data?.summary.verifiedNikahKhwans ?? 0} verified · ${
@@ -268,30 +268,30 @@ export function AdminDashboardView() {
 
       {/* Chart + Services Breakdown */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <section className="rounded-xl border border-slate-200 bg-white p-5 lg:col-span-2">
+        <section className="rounded-xl border border-brand-border bg-white p-5 lg:col-span-2">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-brand-ink">
                 Daily Contact Leads
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-brand-ink-secondary">
                 Combined Call and WhatsApp button clicks
               </p>
             </div>
-            <div className="flex items-center gap-4 text-xs text-slate-600">
+            <div className="flex items-center gap-4 text-xs text-brand-ink-secondary">
               <span className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs bg-slate-800" />
+                <span className="h-2.5 w-2.5 rounded-xs bg-brand-primary" />
                 Calls
               </span>
               <span className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs bg-emerald-600" />
+                <span className="h-2.5 w-2.5 rounded-xs bg-brand-accent" />
                 WhatsApp
               </span>
             </div>
           </div>
 
           {loading ? (
-            <div className="mt-6 h-48 animate-pulse rounded-lg bg-slate-100" />
+            <div className="mt-6 h-48 animate-pulse rounded-lg bg-brand-surface-warm" />
           ) : data &&
             data.dailySeries.length > 0 &&
             data.summary.totalContacts > 0 ? (
@@ -306,20 +306,20 @@ export function AdminDashboardView() {
                     className="flex min-w-[28px] flex-1 flex-col items-center gap-1.5"
                     title={`${day.date}: ${day.calls} calls, ${day.whatsapp} WhatsApp`}
                   >
-                    <span className="text-[10px] font-medium tabular-nums text-slate-500">
+                    <span className="text-[10px] font-medium tabular-nums text-brand-ink-secondary">
                       {total}
                     </span>
-                    <div className="flex h-36 w-full max-w-[32px] flex-col justify-end overflow-hidden rounded-t-md bg-slate-100">
+                    <div className="flex h-36 w-full max-w-[32px] flex-col justify-end overflow-hidden rounded-t-md bg-brand-surface-warm">
                       <div
                         style={{ height: `${waPct}%` }}
-                        className="w-full bg-emerald-600 transition-all"
+                        className="w-full bg-brand-accent transition-all"
                       />
                       <div
                         style={{ height: `${callPct}%` }}
-                        className="w-full bg-slate-800 transition-all"
+                        className="w-full bg-brand-primary transition-all"
                       />
                     </div>
-                    <span className="text-[10px] tabular-nums text-slate-400">
+                    <span className="text-[10px] tabular-nums text-brand-ink-muted">
                       {day.date.slice(5)}
                     </span>
                   </div>
@@ -327,17 +327,17 @@ export function AdminDashboardView() {
               })}
             </div>
           ) : (
-            <div className="mt-6 flex h-48 items-center justify-center rounded-lg border border-dashed border-slate-200 text-sm text-slate-500">
+            <div className="mt-6 flex h-48 items-center justify-center rounded-lg border border-dashed border-brand-border text-sm text-brand-ink-secondary">
               No contact clicks recorded in this period yet.
             </div>
           )}
         </section>
 
-        <section className="rounded-xl border border-slate-200 bg-white p-5">
-          <h2 className="text-base font-semibold text-slate-900">
+        <section className="rounded-xl border border-brand-border bg-white p-5">
+          <h2 className="text-base font-semibold text-brand-ink">
             Services Coverage
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-xs text-brand-ink-secondary">
             Nikah Khwans listed per service category
           </p>
 
@@ -355,17 +355,17 @@ export function AdminDashboardView() {
                 return (
                   <div key={key}>
                     <div className="flex items-center justify-between text-sm">
-                      <span className="font-medium text-slate-700">
+                      <span className="font-medium text-brand-ink">
                         {meta.label}
                       </span>
-                      <span className="font-semibold tabular-nums text-slate-900">
+                      <span className="font-semibold tabular-nums text-brand-ink">
                         {count}
                       </span>
                     </div>
-                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-slate-100">
+                    <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-brand-surface-warm">
                       <div
                         style={{ width: `${pct}%` }}
-                        className="h-full rounded-full bg-emerald-600"
+                        className="h-full rounded-full bg-brand-accent"
                       />
                     </div>
                   </div>
@@ -378,19 +378,19 @@ export function AdminDashboardView() {
 
       {/* Leaderboard & Recent Activity */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
-        <section className="rounded-xl border border-slate-200 bg-white xl:col-span-2">
-          <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
+        <section className="rounded-xl border border-brand-border bg-white xl:col-span-2">
+          <div className="flex items-center justify-between border-b border-brand-border px-5 py-4">
             <div>
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-brand-ink">
                 Top Nikah Khwans (Billable Leads)
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-brand-ink-secondary">
                 Call &amp; WhatsApp clicks per officiant for the selected period
               </p>
             </div>
             <Link
               href="/admin/nikah-khwans"
-              className="text-xs font-semibold text-emerald-700 hover:underline"
+              className="text-xs font-semibold text-brand-accent-ink hover:underline"
             >
               View All
             </Link>
@@ -398,7 +398,7 @@ export function AdminDashboardView() {
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm">
-              <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
+              <thead className="border-b border-brand-border bg-brand-surface-subtle text-xs uppercase text-brand-ink-secondary">
                 <tr>
                   <th className="px-5 py-3 font-medium">Nikah Khwan</th>
                   <th className="px-5 py-3 font-medium">Location</th>
@@ -407,31 +407,31 @@ export function AdminDashboardView() {
                   <th className="px-5 py-3 text-right font-medium">Total</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200">
+              <tbody className="divide-y divide-brand-border">
                 {data && data.leaderboard.length > 0 ? (
                   data.leaderboard.map((row) => (
-                    <tr key={row.id} className="hover:bg-slate-50">
+                    <tr key={row.id} className="hover:bg-brand-surface-subtle">
                       <td className="px-5 py-3.5">
                         <Link
                           href={`/admin/nikah-khwans/${row.id}`}
-                          className="flex items-center gap-2 font-medium text-slate-900 hover:text-emerald-700"
+                          className="flex items-center gap-2 font-medium text-brand-ink hover:text-brand-accent-ink"
                         >
                           <span>{row.name}</span>
                           {row.isVerified ? (
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
+                            <CheckCircle2 className="h-3.5 w-3.5 text-brand-primary" />
                           ) : null}
                         </Link>
                       </td>
-                      <td className="px-5 py-3.5 text-slate-600">
+                      <td className="px-5 py-3.5 text-brand-ink-secondary">
                         {row.area}, {row.city}
                       </td>
-                      <td className="px-5 py-3.5 text-right tabular-nums text-slate-700">
+                      <td className="px-5 py-3.5 text-right tabular-nums text-brand-ink">
                         {row.calls}
                       </td>
-                      <td className="px-5 py-3.5 text-right tabular-nums text-slate-700">
+                      <td className="px-5 py-3.5 text-right tabular-nums text-brand-ink">
                         {row.whatsapp}
                       </td>
-                      <td className="px-5 py-3.5 text-right font-semibold tabular-nums text-emerald-700">
+                      <td className="px-5 py-3.5 text-right font-semibold tabular-nums text-brand-accent-ink">
                         {row.totalContacts}
                       </td>
                     </tr>
@@ -440,7 +440,7 @@ export function AdminDashboardView() {
                   <tr>
                     <td
                       colSpan={5}
-                      className="px-5 py-8 text-center text-sm text-slate-500"
+                      className="px-5 py-8 text-center text-sm text-brand-ink-secondary"
                     >
                       {loading
                         ? "Loading leaderboard..."
@@ -453,16 +453,16 @@ export function AdminDashboardView() {
           </div>
         </section>
 
-        <section className="rounded-xl border border-slate-200 bg-white">
-          <div className="border-b border-slate-200 px-5 py-4">
-            <h2 className="text-base font-semibold text-slate-900">
+        <section className="rounded-xl border border-brand-border bg-white">
+          <div className="border-b border-brand-border px-5 py-4">
+            <h2 className="text-base font-semibold text-brand-ink">
               Recent Inquiries
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-brand-ink-secondary">
               Latest tracked Call &amp; WhatsApp actions
             </p>
           </div>
-          <div className="divide-y divide-slate-200">
+          <div className="divide-y divide-brand-border">
             {data && data.recentContacts.length > 0 ? (
               data.recentContacts.map((ev) => (
                 <div
@@ -473,8 +473,8 @@ export function AdminDashboardView() {
                     <span
                       className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                         ev.channel === "WHATSAPP"
-                          ? "bg-emerald-50 text-emerald-600"
-                          : "bg-slate-100 text-slate-700"
+                          ? "bg-brand-primary-soft text-brand-primary"
+                          : "bg-brand-surface-warm text-brand-ink"
                       }`}
                     >
                       {ev.channel === "WHATSAPP" ? (
@@ -486,23 +486,23 @@ export function AdminDashboardView() {
                     <div className="min-w-0">
                       <Link
                         href={`/admin/nikah-khwans/${ev.nikahKhwan.id}`}
-                        className="block truncate font-medium text-slate-900 hover:text-emerald-700"
+                        className="block truncate font-medium text-brand-ink hover:text-brand-accent-ink"
                       >
                         {ev.nikahKhwan.name}
                       </Link>
-                      <span className="block truncate text-xs text-slate-500">
+                      <span className="block truncate text-xs text-brand-ink-secondary">
                         {ev.channel === "WHATSAPP" ? "WhatsApp" : "Phone Call"}{" "}
                         · {ev.nikahKhwan.city}
                       </span>
                     </div>
                   </div>
-                  <span className="shrink-0 text-xs tabular-nums text-slate-400">
+                  <span className="shrink-0 text-xs tabular-nums text-brand-ink-muted">
                     {new Date(ev.createdAt).toLocaleDateString()}
                   </span>
                 </div>
               ))
             ) : (
-              <p className="px-5 py-8 text-center text-sm text-slate-500">
+              <p className="px-5 py-8 text-center text-sm text-brand-ink-secondary">
                 No recent contact clicks yet.
               </p>
             )}
