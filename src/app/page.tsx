@@ -220,39 +220,48 @@ async function HomeContent() {
             </div>
           </div>
 
-          {/* Organic Curved Bottom Edge with Overlapping Ribbon Accent */}
+          {/* Organic Curved Bottom Edge with Proportional Overlapping Crescent */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 z-10 overflow-hidden leading-none"
           >
+            {/* Full-width gentle ivory foreground arch */}
             <svg
-              viewBox="0 0 1440 110"
+              viewBox="0 0 1440 80"
               preserveAspectRatio="none"
-              className="h-12 w-full sm:h-16 lg:h-24"
+              className="block h-10 w-full sm:h-14 lg:h-20"
             >
-              {/* Main warm ivory foreground curve */}
               <path
-                d="M0,62 C400,110 1040,110 1440,62 L1440,110 L0,110 Z"
+                d="M0,28 Q720,86 1440,28 L1440,80 L0,80 Z"
                 fill="var(--color-brand-bg)"
               />
-              {/* Bottom-right overlapping deep forest-emerald ribbon */}
+            </svg>
+
+            {/* Bottom-right aspect-preserved overlapping emerald & gold circular crescent */}
+            <svg
+              viewBox="0 0 480 130"
+              className="absolute bottom-0 right-0 h-auto w-[240px] sm:w-[360px] lg:w-[480px]"
+            >
+              {/* Deep forest-emerald crescent body */}
               <path
-                d="M1140,104 C1260,72 1360,36 1440,16 L1440,94 C1350,98 1250,104 1140,104 Z"
+                d="M70,130 C210,115 355,68 480,6 L480,104 C365,112 225,126 70,130 Z"
                 fill="var(--color-brand-primary)"
               />
-              {/* Gold highlight arcs on bottom-right */}
+              {/* Outer thick champagne-gold curved rim */}
               <path
-                d="M1140,104 C1260,72 1360,36 1440,16"
+                d="M70,130 C210,115 355,68 480,6"
                 fill="none"
                 stroke="var(--color-brand-accent-light)"
-                strokeWidth="2.5"
+                strokeWidth="4.5"
+                strokeLinecap="round"
               />
+              {/* Inner champagne-gold curved accent */}
               <path
-                d="M1230,106 C1315,82 1385,60 1440,46"
+                d="M170,130 C285,112 390,80 480,44"
                 fill="none"
-                stroke="var(--color-brand-accent-light)"
-                strokeWidth="2"
-                strokeOpacity="0.85"
+                stroke="var(--color-brand-accent)"
+                strokeWidth="3"
+                strokeLinecap="round"
               />
             </svg>
           </div>
