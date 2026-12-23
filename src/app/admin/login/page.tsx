@@ -42,17 +42,13 @@ export default function AdminLoginPage() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-brand-bg px-4 py-12">
       <div className="w-full max-w-md rounded-2xl border border-brand-border bg-brand-surface p-8 shadow-sm">
-        <div className="flex flex-col items-center gap-3 text-center">
+        <div className="flex flex-col items-center">
           <BrandLogo
             variant="full"
             surface="light"
             size="lg"
             className="h-auto w-full max-w-[280px]"
           />
-          <p className="text-sm text-brand-ink-secondary">
-            Admin Console — Sign in to manage Nikah Khwans &amp; platform
-            analytics
-          </p>
         </div>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-5">
