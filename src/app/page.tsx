@@ -154,12 +154,12 @@ async function HomeContent() {
               sizes="100vw"
               className="object-cover object-right"
             />
-            {/* Left-side readability scrim for smaller laptops where the image's dark left edge shifts off-screen */}
+            {/* Light left-side readability overlay (30%-40% left screen) */}
             <div
-              className="absolute inset-0 xl:hidden"
+              className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(12,38,26,0.92) 0%, rgba(19,58,40,0.78) 38%, rgba(19,58,40,0.22) 52%, rgba(19,58,40,0) 62%)",
+                  "linear-gradient(90deg, rgba(12,38,26,0.72) 0%, rgba(19,58,40,0.45) 28%, rgba(19,58,40,0.12) 40%, rgba(19,58,40,0) 48%)",
               }}
             />
           </div>
