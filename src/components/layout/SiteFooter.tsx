@@ -32,13 +32,13 @@ export function SiteFooter() {
         className="object-cover object-center"
       />
 
-      {/* Very Light Center Scrim so Arch & Corner Roses Stay Visible */}
+      {/* Rich Dark Emerald Gradient for Crisp Text Readability Across Desktop, Laptop & Mobile */}
       <div
         aria-hidden="true"
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(12,38,26,0.28) 0%, rgba(12,38,26,0.10) 60%, rgba(12,38,26,0) 100%)",
+            "radial-gradient(ellipse at center, rgba(12,38,26,0.88) 0%, rgba(12,38,26,0.80) 55%, rgba(12,38,26,0.66) 100%)",
         }}
       />
 
