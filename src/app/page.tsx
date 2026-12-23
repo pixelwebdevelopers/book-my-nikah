@@ -243,7 +243,7 @@ async function HomeContent() {
             </div>
           </div>
 
-          {/* Organic Curved Bottom Edge with Seamless Emerald & Gold Crescent */}
+          {/* Organic Curved Bottom Edge with Nested Bottom-Right Curves */}
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 bottom-0 z-10 overflow-hidden leading-none"
@@ -251,33 +251,38 @@ async function HomeContent() {
             <svg
               viewBox="0 0 1440 120"
               preserveAspectRatio="none"
-              className="block h-14 w-full sm:h-20 lg:h-28"
+              className="block h-16 w-full sm:h-24 lg:h-28"
             >
-              {/* Main warm ivory foreground curve */}
+              {/* First (taller) curve: starts up on right edge, curves down toward the left */}
               <path
-                d="M0,36 C420,108 1020,108 1440,36 L1440,120 L0,120 Z"
-                fill="var(--color-brand-bg)"
-              />
-              {/* Seamless bottom-right deep forest-emerald crescent sitting directly on the ivory curve */}
-              <path
-                d="M1080,92 C1215,74 1340,38 1440,4 L1440,36 C1325,66 1200,84 1080,92 Z"
+                d="M1440,20 C1310,34 1190,68 1090,112 L1440,112 Z"
                 fill="var(--color-brand-primary)"
               />
-              {/* Gold highlight along the top edge of the emerald crescent */}
               <path
-                d="M1080,92 C1215,74 1340,38 1440,4"
+                d="M1440,20 C1310,34 1190,68 1090,112"
                 fill="none"
                 stroke="var(--color-brand-accent-light)"
                 strokeWidth="3"
                 strokeLinecap="round"
               />
-              {/* Subtle gold highlight where the crescent meets the ivory curve */}
+
+              {/* Second (lower) curve: starts from less height on right edge, curves down toward the left */}
               <path
-                d="M1080,92 C1200,84 1325,66 1440,36"
+                d="M1440,58 C1345,66 1260,86 1195,112 L1440,112 Z"
+                fill="var(--color-brand-primary-deep)"
+              />
+              <path
+                d="M1440,58 C1345,66 1260,86 1195,112"
                 fill="none"
                 stroke="var(--color-brand-accent)"
                 strokeWidth="2.5"
                 strokeLinecap="round"
+              />
+
+              {/* Gentle full-width warm ivory bottom edge */}
+              <path
+                d="M0,96 Q720,116 1440,96 L1440,120 L0,120 Z"
+                fill="var(--color-brand-bg)"
               />
             </svg>
           </div>
