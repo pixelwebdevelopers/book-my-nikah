@@ -121,3 +121,85 @@ export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
     })),
   };
 }
+
+export function buildHomeServicesAndFaqSchema() {
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      serviceType: "Nikah & Islamic Marriage Services",
+      provider: {
+        "@type": "Organization",
+        name: siteConfig.name,
+        url: siteConfig.url,
+      },
+      areaServed: {
+        "@type": "Country",
+        name: "Pakistan",
+      },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Nikah Services",
+        itemListElement: [
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Traditional Nikah",
+              description:
+                "In-person Nikah ceremony with verified, experienced Nikah Khwans across Pakistan.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Online Nikah",
+              description:
+                "Shariah-compliant, secure, and legally documented online Nikah ceremony.",
+            },
+          },
+          {
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: "Court Marriage",
+              description:
+                "Complete legal marriage registration and court Nikah documentation support.",
+            },
+          },
+        ],
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: [
+        {
+          "@type": "Question",
+          name: "How do I book a verified Nikah Khwan on BookMyNikah?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Select your city and preferred service (Traditional Nikah, Online Nikah, or Court Marriage) in the search bar to browse verified Nikah Khwans and connect directly via Call or WhatsApp.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Are Online Nikah ceremonies Shariah-compliant and legally valid?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. Verified Nikah Khwans on BookMyNikah conduct online Nikah ceremonies following Islamic Shariah requirements with witnesses and proper Nikah Nama registration.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Which cities in Pakistan does BookMyNikah cover?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "BookMyNikah connects couples with verified Nikah Khwans across major cities in Pakistan including Lahore, Karachi, Islamabad, Faisalabad, Rawalpindi, and Multan.",
+          },
+        },
+      ],
+    },
+  ];
+}

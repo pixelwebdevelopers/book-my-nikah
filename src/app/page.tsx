@@ -1,49 +1,461 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { BrandLogo } from "@/components/brand/BrandLogo";
-import { siteConfig } from "@/config/site";
-import { constructMetadata } from "@/lib/seo";
+import {
+  ArrowRight,
+  Headphones,
+  MapPin,
+  ShieldCheck,
+  Star,
+  Users,
+  Zap,
+} from "lucide-react";
+import { db } from "@/lib/db";
+import {
+  buildHomeServicesAndFaqSchema,
+  constructMetadata,
+} from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { HeroSearchBar } from "@/components/home/HeroSearchBar";
 
 export const metadata: Metadata = constructMetadata({
+  title: "BookMyNikah — Find Trusted Nikah Khwans Across Pakistan",
+  description:
+    "Find verified Nikah Khwans for Traditional Nikah, Online Nikah, and Court Marriage across Lahore, Karachi, Islamabad, Faisalabad, and all of Pakistan.",
   path: "/",
 });
 
-export default function HomePage() {
-  return (
-    <>
-      <header className="border-b border-brand-border bg-brand-bg">
-        <nav
-          aria-label="Primary navigation"
-          className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5"
-        >
-          <Link href="/" aria-label={`${siteConfig.name} home`}>
-            <BrandLogo variant="full" surface="light" size="md" />
-          </Link>
-        </nav>
-      </header>
+const SERVICES = [
+  {
+    title: "Traditional Nikah",
+    description: "In-Person Ceremony with Experienced Nikah Khwan",
+    image: "/images/service-traditional.jpg",
+    alt: "Grand Pakistani mosque courtyard for Traditional Nikah ceremony",
+    href: "/nikah-khwans?service=TRADITIONAL_NIKAH",
+  },
+  {
+    title: "Online Nikah",
+    description: "Get Your Nikah Done Online, Securely & Legally",
+    image: "/images/service-online.jpg",
+    alt: "Laptop displaying secure Online Nikah ceremony with Islamic scholar",
+    href: "/nikah-khwans?service=ONLINE_NIKAH",
+  },
+  {
+    title: "Court Marriage",
+    description: "Register Your Marriage through Court",
+    image: "/images/service-court.jpg",
+    alt: "Judge gavel and legal marriage contract for Court Marriage registration",
+    href: "/nikah-khwans?service=COURT_MARRIAGE",
+  },
+  {
+    title: "Special Packages",
+    description: "Tailored Packages for Your Convenience",
+    image: "/images/service-packages.jpg",
+    alt: "Gold wedding rings representing tailored Nikah packages",
+    href: "/nikah-khwans",
+  },
+];
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 py-20">
-        <section aria-labelledby="hero-heading" className="max-w-2xl">
-          <span className="inline-flex rounded-full bg-brand-accent px-3.5 py-1 text-xs font-semibold text-brand-ink-on-dark">
-            Pakistan&apos;s Premier Nikah Services Platform
-          </span>
-          <h1
-            id="hero-heading"
-            className="mt-4 text-4xl font-bold tracking-tight text-brand-ink sm:text-5xl"
+const FEATURED_CITIES = [
+  {
+    name: "Lahore",
+    image: "/images/city-lahore.jpg",
+    alt: "Badshahi Mosque in Lahore, Pakistan",
+  },
+  {
+    name: "Karachi",
+    image: "/images/city-karachi.jpg",
+    alt: "Mazar-e-Quaid in Karachi, Pakistan",
+  },
+  {
+    name: "Islamabad",
+    image: "/images/city-islamabad.jpg",
+    alt: "Shah Faisal Mosque in Islamabad, Pakistan",
+  },
+  {
+    name: "Faisalabad",
+    image: "/images/city-faisalabad.jpg",
+    alt: "Ghanta Ghar Clock Tower in Faisalabad, Pakistan",
+  },
+];
+
+const FAQS = [
+  {
+    question: "How do I book a verified Nikah Khwan on BookMyNikah?",
+    answer:
+      "Select your city and preferred service (Traditional Nikah, Online Nikah, or Court Marriage) above, compare verified profiles, and connect directly via Call or WhatsApp.",
+  },
+  {
+    question: "Are Online Nikah ceremonies Shariah-compliant and legally valid?",
+    answer:
+      "Yes. Verified Nikah Khwans conduct online Nikah ceremonies following Islamic Shariah requirements with witnesses and official Nikah Nama documentation.",
+  },
+  {
+    question: "What documents are required for Traditional or Court Marriage?",
+    answer:
+      "Typically valid CNICs of bride, groom, and witnesses, passport-sized photographs, and guardian details where applicable. Your chosen Nikah Khwan guides you step-by-step.",
+  },
+];
+
+async function getCityData() {
+  try {
+    const grouped = await db.nikahKhwan.groupBy({
+      by: ["city"],
+      where: { isActive: true },
+      _count: { id: true },
+    });
+
+    const countByCity = new Map<string, number>();
+    const dbCities: string[] = [];
+
+    for (const row of grouped) {
+      const normalized = row.city.trim();
+      countByCity.set(normalized.toLowerCase(), row._count.id);
+      if (normalized) dbCities.push(normalized);
+    }
+
+    const defaultCities = ["Lahore", "Karachi", "Islamabad", "Faisalabad"];
+    const allCities = Array.from(new Set([...defaultCities, ...dbCities]));
+
+    return { countByCity, allCities };
+  } catch {
+    return {
+      countByCity: new Map<string, number>(),
+      allCities: ["Lahore", "Karachi", "Islamabad", "Faisalabad"],
+    };
+  }
+}
+
+async function HomeContent() {
+  const { countByCity, allCities } = await getCityData();
+
+  return (
+    <div className="flex min-h-screen flex-col bg-brand-bg text-brand-ink">
+      <JsonLd data={buildHomeServicesAndFaqSchema()} />
+      <SiteHeader />
+
+      <main className="flex-1">
+        {/* Curved Hero Section */}
+        <section
+          aria-labelledby="hero-heading"
+          className="relative overflow-hidden bg-brand-primary-deep pb-16 pt-10 sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-16"
+        >
+          {/* Desktop Hero Image */}
+          <div className="absolute inset-0 hidden md:block">
+            <Image
+              src="/images/hero-desktop.jpg"
+              alt="Pakistani groom and bride signing Nikah Nama at a traditional ceremony"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0c261a]/95 via-[#133a28]/80 to-[#133a28]/20" />
+          </div>
+
+          {/* Mobile Hero Image */}
+          <div className="absolute inset-0 block md:hidden">
+            <Image
+              src="/images/hero-mobile.jpg"
+              alt="Pakistani groom and bride signing Nikah Nama"
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-top"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#0c261a]/85 via-[#133a28]/75 to-[#0c261a]/95" />
+          </div>
+
+          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <span className="inline-flex items-center rounded-full bg-brand-accent px-4 py-1 text-xs font-semibold tracking-wide text-brand-ink-on-dark shadow-sm">
+                Pakistan&apos;s Premier Nikah Services Platform
+              </span>
+
+              <h1
+                id="hero-heading"
+                className="mt-4 font-serif text-4xl font-bold leading-[1.12] tracking-tight text-brand-ink-on-dark sm:text-5xl lg:text-[54px]"
+              >
+                Your Perfect Nikah,
+                <br />
+                Just a Click Away
+              </h1>
+
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-ink-on-dark-muted sm:text-lg">
+                Find trusted Nikah Khwans, book online, and make your special
+                day hassle-free across Pakistan.
+              </p>
+
+              {/* Search Bar: City + Service + Search (No Date) */}
+              <HeroSearchBar cities={allCities} />
+
+              {/* Trust Indicators */}
+              <div className="mt-7 grid grid-cols-2 gap-x-6 gap-y-3 sm:flex sm:flex-wrap sm:items-center sm:gap-7">
+                <div className="flex items-center gap-2 text-xs font-medium text-brand-ink-on-dark-muted sm:text-sm">
+                  <ShieldCheck className="h-4 w-4 shrink-0 text-brand-accent-light" />
+                  <span>Verified Nikah Khwans</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-medium text-brand-ink-on-dark-muted sm:text-sm">
+                  <Star className="h-4 w-4 shrink-0 text-brand-accent-light" />
+                  <span>Real Reviews &amp; Ratings</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-medium text-brand-ink-on-dark-muted sm:text-sm">
+                  <Headphones className="h-4 w-4 shrink-0 text-brand-accent-light" />
+                  <span>Dedicated Support</span>
+                </div>
+                <div className="flex items-center gap-2 text-xs font-medium text-brand-ink-on-dark-muted sm:text-sm">
+                  <Zap className="h-4 w-4 shrink-0 text-brand-accent-light" />
+                  <span>Instant Booking</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Organic Curved Bottom Edge */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 overflow-hidden leading-none"
           >
-            {siteConfig.name}
-          </h1>
-          <p className="mt-6 text-lg leading-8 text-brand-ink-secondary">
-            {siteConfig.description}
-          </p>
+            <svg
+              viewBox="0 0 1440 72"
+              preserveAspectRatio="none"
+              className="h-8 w-full sm:h-12 lg:h-16"
+            >
+              <path
+                d="M0,24 C360,72 1080,72 1440,18 L1440,72 L0,72 Z"
+                fill="var(--color-brand-bg)"
+              />
+              <path
+                d="M0,22 C360,68 1080,68 1440,15"
+                fill="none"
+                stroke="var(--color-brand-accent-light)"
+                strokeWidth="2"
+                strokeOpacity="0.6"
+              />
+            </svg>
+          </div>
+        </section>
+
+        {/* Our Services Section */}
+        <section
+          id="services"
+          aria-labelledby="services-heading"
+          className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16"
+        >
+          <div className="flex flex-col items-center text-center">
+            <div className="flex w-full max-w-xl items-center gap-4">
+              <span className="h-px flex-1 bg-brand-border-strong" />
+              <h2
+                id="services-heading"
+                className="font-serif text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl"
+              >
+                Our Services
+              </h2>
+              <span className="h-px flex-1 bg-brand-border-strong" />
+            </div>
+            <p className="mt-2 text-sm text-brand-ink-secondary sm:text-base">
+              Complete Nikah Solutions Under One Roof
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {SERVICES.map((service) => (
+              <article
+                key={service.title}
+                className="group flex overflow-hidden rounded-2xl border border-brand-border bg-brand-surface p-3 shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-accent/60 hover:shadow-md"
+              >
+                <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-xl bg-brand-surface-warm">
+                  <Image
+                    src={service.image}
+                    alt={service.alt}
+                    fill
+                    sizes="(max-width: 640px) 112px, 120px"
+                    className="object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <div className="ml-3.5 flex min-w-0 flex-1 flex-col justify-between py-0.5">
+                  <div>
+                    <h3 className="font-serif text-base font-bold leading-snug text-brand-ink">
+                      {service.title}
+                    </h3>
+                    <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-brand-ink-secondary">
+                      {service.description}
+                    </p>
+                  </div>
+                  <Link
+                    href={service.href}
+                    className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-accent-ink transition-colors hover:text-brand-primary"
+                  >
+                    <span>Learn More</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Cities & Reviews Split Section */}
+        <section
+          id="cities"
+          aria-labelledby="cities-heading"
+          className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8 lg:pb-18"
+        >
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+            {/* Dark Emerald City Showcase */}
+            <div className="rounded-3xl bg-brand-primary p-6 text-brand-ink-on-dark shadow-sm sm:p-8 lg:col-span-9">
+              <div className="flex flex-col gap-6 xl:flex-row xl:items-center">
+                <div className="xl:w-64 xl:shrink-0">
+                  <h2
+                    id="cities-heading"
+                    className="font-serif text-2xl font-bold leading-tight sm:text-3xl"
+                  >
+                    Find Trusted
+                    <br />
+                    Nikah Khwans Near You
+                  </h2>
+                  <p className="mt-3 text-sm leading-relaxed text-brand-ink-on-dark-muted">
+                    Explore verified professionals in major cities across
+                    Pakistan.
+                  </p>
+                  <Link
+                    href="/nikah-khwans"
+                    className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand-accent-light px-5 py-2.5 text-xs font-semibold text-brand-primary-deep transition-colors hover:bg-brand-accent hover:text-brand-ink-on-dark sm:text-sm"
+                  >
+                    <span>Browse All Nikah Khwans</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+
+                <div className="grid flex-1 grid-cols-2 gap-3 sm:grid-cols-4">
+                  {FEATURED_CITIES.map((city) => {
+                    const count =
+                      countByCity.get(city.name.toLowerCase()) ?? 0;
+                    return (
+                      <Link
+                        key={city.name}
+                        href={`/nikah-khwans?city=${encodeURIComponent(city.name)}`}
+                        className="group relative aspect-[4/4.3] overflow-hidden rounded-2xl border border-brand-primary-hover bg-brand-primary-deep"
+                      >
+                        <Image
+                          src={city.image}
+                          alt={city.alt}
+                          fill
+                          sizes="(max-width: 640px) 45vw, (max-width: 1024px) 22vw, 180px"
+                          className="object-cover transition-transform duration-300 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#0c261a]/95 via-[#0c261a]/30 to-transparent" />
+                        <div className="absolute inset-x-0 bottom-0 p-3 text-center">
+                          <div className="inline-flex items-center justify-center gap-1 text-sm font-semibold text-brand-ink-on-dark">
+                            <MapPin className="h-3.5 w-3.5 text-brand-accent-light" />
+                            <span>{city.name}</span>
+                          </div>
+                          <p className="mt-0.5 text-[11px] tabular-nums text-brand-ink-on-dark-muted">
+                            ({count}{" "}
+                            {count === 1 ? "Nikah Khwan" : "Nikah Khwans"})
+                          </p>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Warm Sand Reviews Card */}
+            <aside
+              id="reviews"
+              aria-labelledby="reviews-heading"
+              className="flex flex-col items-center justify-center rounded-3xl border border-brand-border bg-brand-surface-warm p-6 text-center sm:p-7 lg:col-span-3"
+            >
+              <div className="flex items-center gap-3">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-accent-soft text-brand-accent-ink">
+                  <Users className="h-5 w-5" />
+                </div>
+                <h2
+                  id="reviews-heading"
+                  className="text-left font-serif text-lg font-bold leading-snug text-brand-ink"
+                >
+                  Join Thousands of Happy Couples
+                </h2>
+              </div>
+
+              <div className="mt-4 flex items-center justify-center gap-1">
+                {Array.from({ length: 5 }).map((_, i) => (
+                  <Star
+                    key={i}
+                    className="h-4 w-4 fill-brand-rating text-brand-rating"
+                  />
+                ))}
+                <span className="ml-1.5 text-sm font-bold tabular-nums text-brand-ink">
+                  4.9/5
+                </span>
+              </div>
+
+              <blockquote className="mt-3 text-sm italic leading-relaxed text-brand-ink-secondary">
+                &ldquo;BookMyNikah made our special day even more
+                memorable!&rdquo;
+              </blockquote>
+              <p className="mt-2 text-xs font-semibold text-brand-ink">
+                &ndash; Ayesha &amp; Umair, Lahore
+              </p>
+            </aside>
+          </div>
+        </section>
+
+        {/* SEO & AEO Frequently Asked Questions */}
+        <section
+          id="faq"
+          aria-labelledby="faq-heading"
+          className="border-t border-brand-border bg-brand-surface py-12 lg:py-14"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center">
+              <h2
+                id="faq-heading"
+                className="font-serif text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl"
+              >
+                Frequently Asked Questions
+              </h2>
+              <p className="mt-2 text-sm text-brand-ink-secondary">
+                Everything you need to know about booking a verified Nikah Khwan
+                in Pakistan
+              </p>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+              {FAQS.map((faq) => (
+                <article
+                  key={faq.question}
+                  className="rounded-2xl border border-brand-border bg-brand-bg p-5"
+                >
+                  <h3 className="font-serif text-base font-bold text-brand-ink">
+                    {faq.question}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-brand-ink-secondary">
+                    {faq.answer}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
         </section>
       </main>
 
-      <footer className="border-t border-brand-border bg-brand-surface-warm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-6 text-sm text-brand-ink-secondary">
-          <p>&copy; 2026 {siteConfig.name}. All rights reserved.</p>
-        </div>
-      </footer>
-    </>
+      <SiteFooter />
+    </div>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <Suspense
+      fallback={<div className="min-h-screen bg-brand-bg" aria-busy="true" />}
+    >
+      <HomeContent />
+    </Suspense>
   );
 }
