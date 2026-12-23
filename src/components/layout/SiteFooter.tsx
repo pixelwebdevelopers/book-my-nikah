@@ -38,7 +38,7 @@ export function SiteFooter() {
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(10,32,22,0.94) 0%, rgba(12,38,26,0.88) 55%, rgba(12,38,26,0.78) 100%)",
+            "radial-gradient(ellipse at center, rgba(8,26,18,0.97) 0%, rgba(10,32,22,0.93) 55%, rgba(12,38,26,0.86) 100%)",
         }}
       />
 
