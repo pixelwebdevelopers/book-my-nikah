@@ -188,7 +188,7 @@ async function HomeContent() {
                   />
                 </div>
 
-                <div className="relative z-10">
+                <div className="relative z-10 flex flex-col items-center text-center md:items-start md:text-left">
                   <span className="inline-flex items-center rounded-full bg-brand-accent px-4 py-1 text-xs font-semibold tracking-wide text-brand-ink-on-dark shadow-sm">
                     Pakistan&apos;s Premier Nikah Services Platform
                   </span>
@@ -202,7 +202,7 @@ async function HomeContent() {
                     Just a Click Away
                   </h1>
 
-                  <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-ink-on-dark-muted sm:text-lg">
+                  <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-brand-ink-on-dark-muted sm:text-lg md:mx-0">
                     Find trusted Nikah Khwans, book online, and make your
                     special day hassle-free across Pakistan.
                   </p>
@@ -216,8 +216,8 @@ async function HomeContent() {
               <HeroSearchBar cities={allCities} />
 
               {/* Trust Indicators */}
-              <div className="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 sm:flex sm:flex-wrap sm:items-center sm:gap-8">
-                <div className="flex items-center gap-3">
+              <div className="mx-auto mt-7 grid max-w-sm grid-cols-2 justify-items-center gap-x-6 gap-y-4 sm:max-w-none sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-8 md:mx-0 md:justify-start">
+                <div className="flex items-center gap-3 text-left">
                   <ShieldCheck className="h-7 w-7 shrink-0 text-brand-accent-light" />
                   <span className="text-xs font-medium leading-tight text-brand-ink-on-dark-muted sm:text-[13px]">
                     <span className="block font-semibold text-brand-ink-on-dark">

@@ -55,7 +55,7 @@ export function HeroSearchBar({ cities }: HeroSearchBarProps) {
       onSubmit={handleSearch}
       role="search"
       aria-label="Find a Nikah Khwan"
-      className="relative z-20 mt-7 flex w-full max-w-lg flex-col gap-1.5 rounded-2xl border border-brand-border bg-brand-surface p-1.5 shadow-xl sm:w-fit sm:max-w-none sm:flex-row sm:items-center sm:rounded-full"
+      className="relative z-20 mx-auto mt-7 flex w-full max-w-lg flex-col gap-1.5 rounded-2xl border border-brand-border bg-brand-surface p-1.5 shadow-xl sm:w-fit sm:max-w-none sm:flex-row sm:items-center sm:rounded-full md:mx-0"
     >
       {/* Select City Custom Dropdown */}
       <div className="relative sm:w-44">
