@@ -173,14 +173,14 @@ async function HomeContent() {
               priority
               unoptimized
               sizes="100vw"
-              className="object-cover object-[center_22%]"
+              className="object-cover object-center"
             />
             <div
               aria-hidden="true"
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(12,38,26,0.95) 0%, rgba(19,58,40,0.88) 26%, rgba(19,58,40,0.25) 38%, rgba(19,58,40,0) 46%, rgba(19,58,40,0.12) 68%, rgba(12,38,26,0.92) 82%, #0c261a 94%)",
+                  "linear-gradient(180deg, rgba(12,38,26,0.95) 0%, rgba(19,58,40,0.88) 28%, rgba(19,58,40,0.28) 40%, rgba(19,58,40,0) 48%, rgba(19,58,40,0.12) 64%, rgba(12,38,26,0.90) 78%, #0c261a 92%)",
               }}
             />
           </div>
@@ -206,7 +206,7 @@ async function HomeContent() {
               </p>
 
               {/* Mobile spacer so the couple in the background photo appears clearly between text and search bar */}
-              <div className="h-80 sm:h-96 md:hidden" aria-hidden="true" />
+              <div className="h-72 sm:h-80 md:hidden" aria-hidden="true" />
 
               {/* Search Bar: City + Service + Search (No Date) */}
               <HeroSearchBar cities={allCities} />
