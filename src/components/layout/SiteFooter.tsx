@@ -1,19 +1,62 @@
+import Image from "next/image";
 import Link from "next/link";
+import { ChevronRight } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 import { siteConfig } from "@/config/site";
 
+const SERVICE_LINKS = [
+  { label: "Traditional Nikah", href: "/nikah-khwans?service=TRADITIONAL_NIKAH" },
+  { label: "Online Nikah", href: "/nikah-khwans?service=ONLINE_NIKAH" },
+  { label: "Court Marriage", href: "/nikah-khwans?service=COURT_MARRIAGE" },
+  { label: "Special Packages", href: "/#services" },
+];
+
+const CITY_LINKS = ["Lahore", "Karachi", "Islamabad", "Faisalabad"];
+
+const COMPANY_LINKS = [
+  { label: "All Nikah Khwans", href: "/nikah-khwans" },
+  { label: "Reviews", href: "/#reviews" },
+  { label: "FAQs", href: "/#faq" },
+];
+
 export function SiteFooter() {
   return (
-    <footer className="border-t border-brand-accent/30 bg-brand-primary text-brand-ink-on-dark">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:grid-cols-12">
-          <div className="col-span-2 sm:col-span-4 lg:col-span-5">
+    <footer className="relative overflow-hidden bg-brand-primary-deep text-brand-ink-on-dark">
+      {/* Custom Background Image */}
+      <Image
+        src="/images/footer-bg.jpg"
+        alt=""
+        fill
+        sizes="100vw"
+        className="object-cover object-center opacity-75"
+      />
+
+      {/* Center Radial & Vertical Gradient for Crisp Text Readability */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(12,38,26,0.88) 0%, rgba(19,58,40,0.72) 58%, rgba(12,38,26,0.55) 100%)",
+        }}
+      />
+
+      {/* Subtle Top Gold Border */}
+      <div
+        aria-hidden="true"
+        className="relative z-10 h-px w-full bg-gradient-to-r from-transparent via-brand-accent to-transparent"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 pb-8 pt-12 sm:px-6 lg:px-8 lg:pt-14">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          {/* Brand Column */}
+          <div className="sm:col-span-2 lg:col-span-4">
             <Link href="/" aria-label={`${siteConfig.name} home`}>
               <BrandLogo
                 variant="full"
                 surface="dark"
                 size="lg"
-                className="h-11 w-auto"
+                className="h-12 w-auto"
               />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-ink-on-dark-muted">
@@ -22,108 +65,99 @@ export function SiteFooter() {
             </p>
           </div>
 
-          <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-brand-accent-light">
+          {/* Services Column */}
+          <div className="lg:col-span-3 lg:border-l lg:border-brand-accent/40 lg:pl-7">
+            <h3 className="font-serif text-sm font-bold uppercase tracking-wider text-brand-accent-light">
               Services
             </h3>
+            <span
+              aria-hidden="true"
+              className="mt-1.5 block h-px w-9 bg-brand-accent"
+            />
             <ul className="mt-4 space-y-2.5 text-sm text-brand-ink-on-dark-muted">
-              <li>
-                <Link
-                  href="/nikah-khwans?service=TRADITIONAL_NIKAH"
-                  className="transition-colors hover:text-brand-ink-on-dark"
-                >
-                  Traditional Nikah
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/nikah-khwans?service=ONLINE_NIKAH"
-                  className="transition-colors hover:text-brand-ink-on-dark"
-                >
-                  Online Nikah
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/nikah-khwans?service=COURT_MARRIAGE"
-                  className="transition-colors hover:text-brand-ink-on-dark"
-                >
-                  Court Marriage
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#services"
-                  className="transition-colors hover:text-brand-ink-on-dark"
-                >
-                  Special Packages
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="lg:col-span-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-brand-accent-light">
-              Cities
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-brand-ink-on-dark-muted">
-              {["Lahore", "Karachi", "Islamabad", "Faisalabad"].map((city) => (
-                <li key={city}>
+              {SERVICE_LINKS.map((item) => (
+                <li key={item.label}>
                   <Link
-                    href={`/nikah-khwans?city=${city}`}
-                    className="transition-colors hover:text-brand-ink-on-dark"
+                    href={item.href}
+                    className="group inline-flex items-center gap-1.5 transition-colors hover:text-brand-ink-on-dark"
                   >
-                    {city}
+                    <ChevronRight className="h-3.5 w-3.5 text-brand-accent transition-transform group-hover:translate-x-0.5" />
+                    <span>{item.label}</span>
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="col-span-2 sm:col-span-2 lg:col-span-3">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-brand-accent-light">
+          {/* Cities Column */}
+          <div className="lg:col-span-2 lg:border-l lg:border-brand-accent/40 lg:pl-7">
+            <h3 className="font-serif text-sm font-bold uppercase tracking-wider text-brand-accent-light">
+              Cities
+            </h3>
+            <span
+              aria-hidden="true"
+              className="mt-1.5 block h-px w-9 bg-brand-accent"
+            />
+            <ul className="mt-4 space-y-2.5 text-sm text-brand-ink-on-dark-muted">
+              {CITY_LINKS.map((city) => (
+                <li key={city}>
+                  <Link
+                    href={`/nikah-khwans?city=${city}`}
+                    className="group inline-flex items-center gap-1.5 transition-colors hover:text-brand-ink-on-dark"
+                  >
+                    <ChevronRight className="h-3.5 w-3.5 text-brand-accent transition-transform group-hover:translate-x-0.5" />
+                    <span>{city}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Company Column */}
+          <div className="lg:col-span-3 lg:border-l lg:border-brand-accent/40 lg:pl-7">
+            <h3 className="font-serif text-sm font-bold uppercase tracking-wider text-brand-accent-light">
               Company
             </h3>
+            <span
+              aria-hidden="true"
+              className="mt-1.5 block h-px w-9 bg-brand-accent"
+            />
             <ul className="mt-4 space-y-2.5 text-sm text-brand-ink-on-dark-muted">
-              <li>
-                <Link
-                  href="/nikah-khwans"
-                  className="transition-colors hover:text-brand-ink-on-dark"
-                >
-                  All Nikah Khwans
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#reviews"
-                  className="transition-colors hover:text-brand-ink-on-dark"
-                >
-                  Reviews
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/#faq"
-                  className="transition-colors hover:text-brand-ink-on-dark"
-                >
-                  FAQs
-                </Link>
-              </li>
+              {COMPANY_LINKS.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    href={item.href}
+                    className="group inline-flex items-center gap-1.5 transition-colors hover:text-brand-ink-on-dark"
+                  >
+                    <ChevronRight className="h-3.5 w-3.5 text-brand-accent transition-transform group-hover:translate-x-0.5" />
+                    <span>{item.label}</span>
+                  </Link>
+                </li>
+              ))}
               <li>
                 <a
                   href={`mailto:${siteConfig.contactEmail}`}
-                  className="transition-colors hover:text-brand-ink-on-dark"
+                  className="group inline-flex items-center gap-1.5 transition-colors hover:text-brand-ink-on-dark"
                 >
-                  {siteConfig.contactEmail}
+                  <ChevronRight className="h-3.5 w-3.5 text-brand-accent transition-transform group-hover:translate-x-0.5" />
+                  <span>{siteConfig.contactEmail}</span>
                 </a>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-brand-primary-hover pt-6 text-xs text-brand-ink-on-dark-muted sm:flex-row">
+        {/* Bottom Copyright & Tagline Bar */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-b border-t border-brand-accent/45 py-4 text-xs text-brand-ink-on-dark-muted sm:flex-row">
           <p>&copy; 2026 {siteConfig.name}. All rights reserved.</p>
-          <p>Find &bull; Book &bull; Celebrate</p>
+          <p className="flex items-center gap-2.5 tracking-wide">
+            <span className="text-brand-accent">|</span>
+            <span>Find</span>
+            <span className="text-brand-accent">|</span>
+            <span>Book</span>
+            <span className="text-brand-accent">|</span>
+            <span>Celebrate</span>
+          </p>
         </div>
       </div>
     </footer>
