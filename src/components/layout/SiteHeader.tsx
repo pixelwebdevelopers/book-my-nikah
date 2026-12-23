@@ -360,7 +360,7 @@ export function SiteHeader() {
             </nav>
 
             {/* Drawer Footer CTA */}
-            <div className="border-t border-brand-primary-hover bg-brand-primary-deep/60 p-4">
+            <div className="border-t border-brand-primary-hover p-4">
               <Link
                 href="/nikah-khwans"
                 onClick={() => setMobileOpen(false)}
@@ -369,9 +369,6 @@ export function SiteHeader() {
                 <span>Browse Nikah Khwans</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
-              <p className="mt-2.5 text-center text-[11px] text-brand-ink-on-dark-muted">
-                Verified Nikah Services Across Pakistan
-              </p>
             </div>
           </aside>
         </div>
