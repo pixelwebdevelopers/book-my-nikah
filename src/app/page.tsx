@@ -164,6 +164,27 @@ async function HomeContent() {
             />
           </div>
 
+          {/* Mobile Hero Background Image (full-section background with clear middle window for couple) */}
+          <div className="absolute inset-0 block md:hidden">
+            <Image
+              src="/images/hero-mobile.jpg"
+              alt="Pakistani groom and bride signing Nikah Nama at a traditional ceremony"
+              fill
+              priority
+              unoptimized
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(12,38,26,0.92) 0%, rgba(19,58,40,0.82) 24%, rgba(19,58,40,0.12) 38%, rgba(19,58,40,0) 48%, rgba(19,58,40,0.15) 60%, rgba(12,38,26,0.88) 74%, #0c261a 92%)",
+              }}
+            />
+          </div>
+
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <span className="inline-flex items-center rounded-full bg-brand-accent px-4 py-1 text-xs font-semibold tracking-wide text-brand-ink-on-dark shadow-sm">
@@ -184,26 +205,8 @@ async function HomeContent() {
                 day hassle-free across Pakistan.
               </p>
 
-              {/* Mobile-only seamless edge-to-edge couple photo blended top & bottom */}
-              <div className="relative -mx-4 -mb-6 mt-2 h-72 overflow-hidden sm:-mx-6 sm:h-80 md:hidden">
-                <Image
-                  src="/images/hero-mobile.jpg"
-                  alt="Pakistani groom and bride signing Nikah Nama at a traditional ceremony"
-                  fill
-                  priority
-                  sizes="100vw"
-                  className="object-cover object-top"
-                />
-                {/* Seamless top & bottom emerald fade so the photo melts into the hero */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "linear-gradient(180deg, #0c261a 0%, rgba(19,58,40,0.65) 14%, rgba(19,58,40,0) 32%, rgba(19,58,40,0) 68%, rgba(19,58,40,0.75) 86%, #0c261a 100%)",
-                  }}
-                />
-              </div>
+              {/* Mobile spacer so the couple in the background photo appears clearly between text and search bar */}
+              <div className="h-56 sm:h-64 md:hidden" aria-hidden="true" />
 
               {/* Search Bar: City + Service + Search (No Date) */}
               <HeroSearchBar cities={allCities} />
