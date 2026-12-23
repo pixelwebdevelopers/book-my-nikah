@@ -168,7 +168,7 @@ async function HomeContent() {
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <div className="relative -mx-4 -mt-8 px-4 pt-8 sm:-mx-6 sm:-mt-14 sm:px-6 sm:pt-14 md:static md:mx-0 md:mt-0 md:px-0 md:pt-0">
-                <div className="absolute inset-x-0 bottom-0 top-60 block sm:top-64 md:hidden">
+                <div className="absolute inset-0 block md:hidden">
                   <Image
                     src="/images/hero-mobile.jpg"
                     alt="Pakistani groom and bride signing Nikah Nama at a traditional ceremony"
@@ -183,7 +183,7 @@ async function HomeContent() {
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(180deg, #0c261a 0%, rgba(12,38,26,0.25) 4%, rgba(12,38,26,0) 9%, rgba(12,38,26,0) 70%, rgba(12,38,26,0.55) 84%, rgba(12,38,26,0.92) 94%, #0c261a 100%)",
+                        "linear-gradient(180deg, rgba(12,38,26,0.92) 0%, rgba(12,38,26,0.82) 26%, rgba(12,38,26,0.35) 38%, rgba(12,38,26,0) 48%, rgba(12,38,26,0) 70%, rgba(12,38,26,0.55) 84%, rgba(12,38,26,0.92) 94%, #0c261a 100%)",
                     }}
                   />
                 </div>
