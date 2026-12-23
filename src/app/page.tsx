@@ -17,7 +17,7 @@ export default function HomePage() {
           className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3.5"
         >
           <Link href="/" aria-label={`${siteConfig.name} home`}>
-            <BrandLogo variant="full" size="md" />
+            <BrandLogo variant="full" surface="light" size="md" />
           </Link>
         </nav>
       </header>

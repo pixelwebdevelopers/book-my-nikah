@@ -43,7 +43,7 @@ export default function AdminLoginPage() {
     <main className="flex min-h-screen items-center justify-center bg-brand-bg px-4 py-12">
       <div className="w-full max-w-md rounded-2xl border border-brand-border bg-brand-surface p-8 shadow-sm">
         <div className="flex flex-col items-start gap-3">
-          <BrandLogo variant="full" size="md" />
+          <BrandLogo variant="full" surface="light" size="md" />
           <p className="text-sm text-brand-ink-secondary">
             Admin Console — Sign in to manage Nikah Khwans &amp; platform
             analytics

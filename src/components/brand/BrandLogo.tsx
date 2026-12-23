@@ -2,16 +2,20 @@ import Image from "next/image";
 import { siteConfig } from "@/config/site";
 
 interface BrandLogoProps {
-  variant?: "full" | "icon" | "lockup";
+  variant?: "full" | "icon";
   size?: "sm" | "md" | "lg";
-  tone?: "light" | "dark";
+  /**
+   * "light" = for light backgrounds (uses dark-green text logo `/brand/logo-dark.webp`)
+   * "dark"  = for dark backgrounds (uses white text logo `/brand/logo-light.webp`)
+   */
+  surface?: "light" | "dark";
   className?: string;
 }
 
 export function BrandLogo({
   variant = "full",
   size = "md",
-  tone = "light",
+  surface = "light",
   className = "",
 }: BrandLogoProps) {
   if (variant === "icon") {
@@ -28,46 +32,14 @@ export function BrandLogo({
     );
   }
 
-  if (variant === "lockup") {
-    const dim = size === "sm" ? 28 : size === "lg" ? 44 : 34;
-    return (
-      <span className={`inline-flex items-center gap-2.5 ${className}`}>
-        <Image
-          src="/brand/icon.webp"
-          alt=""
-          width={dim}
-          height={dim}
-          className="shrink-0 object-contain"
-          priority
-        />
-        <span className="leading-tight">
-          <span
-            className={`block text-sm font-semibold tracking-tight ${
-              tone === "dark" ? "text-brand-ink-on-dark" : "text-brand-primary"
-            }`}
-          >
-            {siteConfig.name}
-          </span>
-          <span
-            className={`block text-[10px] tracking-wide ${
-              tone === "dark"
-                ? "text-brand-ink-on-dark-muted"
-                : "text-brand-ink-secondary"
-            }`}
-          >
-            Find • Book • Celebrate
-          </span>
-        </span>
-      </span>
-    );
-  }
-
   const heightClass =
     size === "sm" ? "h-8" : size === "lg" ? "h-12" : "h-10";
+  const src =
+    surface === "dark" ? "/brand/logo-light.webp" : "/brand/logo-dark.webp";
 
   return (
     <Image
-      src="/brand/logo.webp"
+      src={src}
       alt={`${siteConfig.name} — Find, Book, Celebrate`}
       width={220}
       height={52}

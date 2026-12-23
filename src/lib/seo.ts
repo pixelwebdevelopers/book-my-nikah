@@ -87,7 +87,7 @@ export function buildOrganizationSchema() {
     "@type": "Organization",
     name: siteConfig.name,
     url: siteConfig.url,
-    logo: new URL("/brand/logo.webp", siteConfig.url).toString(),
+    logo: new URL("/brand/logo-dark.webp", siteConfig.url).toString(),
     email: siteConfig.contactEmail,
     sameAs: [],
   };
