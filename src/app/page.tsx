@@ -141,9 +141,9 @@ async function HomeContent() {
         {/* Curved Hero Section */}
         <section
           aria-labelledby="hero-heading"
-          className="relative overflow-hidden bg-brand-primary-deep pb-16 pt-10 sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-16"
+          className="relative overflow-hidden bg-gradient-to-b from-brand-primary-deep via-brand-primary to-brand-primary-deep pb-16 pt-8 sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-16"
         >
-          {/* Desktop Hero Image */}
+          {/* Desktop Hero Background Image */}
           <div className="absolute inset-0 hidden md:block">
             <Image
               src="/images/hero-desktop.webp"
@@ -154,7 +154,7 @@ async function HomeContent() {
               sizes="100vw"
               className="object-cover object-right"
             />
-            {/* Strong left-side readability overlay */}
+            {/* Left-side readability overlay */}
             <div
               className="absolute inset-0"
               style={{
@@ -162,19 +162,6 @@ async function HomeContent() {
                   "linear-gradient(90deg, rgba(12,38,26,0.94) 0%, rgba(19,58,40,0.85) 35%, rgba(19,58,40,0.50) 48%, rgba(19,58,40,0) 60%)",
               }}
             />
-          </div>
-
-          {/* Mobile Hero Image */}
-          <div className="absolute inset-0 block md:hidden">
-            <Image
-              src="/images/hero-mobile.jpg"
-              alt="Pakistani groom and bride signing Nikah Nama"
-              fill
-              priority
-              sizes="100vw"
-              className="object-cover object-top"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#0c261a]/85 via-[#133a28]/75 to-[#0c261a]/95" />
           </div>
 
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -196,6 +183,18 @@ async function HomeContent() {
                 Find trusted Nikah Khwans, book online, and make your special
                 day hassle-free across Pakistan.
               </p>
+
+              {/* Mobile-only unobstructed couple showcase between subtitle and search bar */}
+              <div className="relative mt-6 aspect-[4/3] w-full overflow-hidden rounded-2xl border border-brand-accent-light/35 shadow-xl md:hidden">
+                <Image
+                  src="/images/hero-mobile.jpg"
+                  alt="Pakistani groom and bride signing Nikah Nama at a traditional ceremony"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, 0px"
+                  className="object-cover object-top"
+                />
+              </div>
 
               {/* Search Bar: City + Service + Search (No Date) */}
               <HeroSearchBar cities={allCities} />
