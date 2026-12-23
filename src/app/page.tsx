@@ -168,7 +168,7 @@ async function HomeContent() {
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <div className="relative -mx-4 -mt-8 px-4 pt-8 sm:-mx-6 sm:-mt-14 sm:px-6 sm:pt-14 md:static md:mx-0 md:mt-0 md:px-0 md:pt-0">
-                <div className="absolute inset-x-0 bottom-0 top-52 block sm:top-56 md:hidden">
+                <div className="absolute inset-x-0 bottom-0 top-60 block sm:top-64 md:hidden">
                   <Image
                     src="/images/hero-mobile.jpg"
                     alt="Pakistani groom and bride signing Nikah Nama at a traditional ceremony"
@@ -208,7 +208,7 @@ async function HomeContent() {
                   </p>
 
                   {/* Mobile spacer revealing the full couple below the subtitle */}
-                  <div className="h-80 sm:h-96 md:hidden" aria-hidden="true" />
+                  <div className="h-[380px] sm:h-[440px] md:hidden" aria-hidden="true" />
                 </div>
               </div>
 
