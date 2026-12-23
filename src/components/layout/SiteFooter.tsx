@@ -24,20 +24,21 @@ export function SiteFooter() {
     <footer className="relative overflow-hidden bg-brand-primary-deep text-brand-ink-on-dark">
       {/* Custom Background Image */}
       <Image
-        src="/images/footer-bg.jpg"
+        src="/images/footer-courtyard.jpg"
         alt=""
         fill
+        unoptimized
         sizes="100vw"
         className="object-cover object-center"
       />
 
-      {/* Light Center Radial Gradient for Text Legibility while Keeping Image Visible */}
+      {/* Balanced Dark Emerald Gradient for Legibility */}
       <div
         aria-hidden="true"
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(12,38,26,0.48) 0%, rgba(19,58,40,0.24) 55%, rgba(12,38,26,0.06) 100%)",
+            "radial-gradient(ellipse at center, rgba(12,38,26,0.68) 0%, rgba(19,58,40,0.52) 55%, rgba(12,38,26,0.38) 100%)",
         }}
       />
 
