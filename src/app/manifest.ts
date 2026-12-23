@@ -13,9 +13,9 @@ export default function manifest(): MetadataRoute.Manifest {
     theme_color: THEME_COLORS.primary,
     icons: [
       {
-        src: "/brand/icon.webp",
-        sizes: "any",
-        type: "image/webp",
+        src: "/brand/icon.png",
+        sizes: "192x192",
+        type: "image/png",
       },
     ],
   };

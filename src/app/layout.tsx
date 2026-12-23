@@ -44,6 +44,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   ...constructMetadata(),
+  icons: {
+    icon: [
+      { url: "/brand/icon.png", type: "image/png", sizes: "192x192" },
+    ],
+    shortcut: "/brand/icon.png",
+    apple: "/brand/icon.png",
+  },
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   publisher: siteConfig.name,
