@@ -164,51 +164,55 @@ async function HomeContent() {
             />
           </div>
 
-          {/* Mobile Hero Background Image (full-section background with clear middle window for couple) */}
-          <div className="absolute inset-0 block md:hidden">
-            <Image
-              src="/images/hero-mobile.jpg"
-              alt="Pakistani groom and bride signing Nikah Nama at a traditional ceremony"
-              fill
-              priority
-              unoptimized
-              sizes="100vw"
-              className="object-cover object-center"
-            />
-            <div
-              aria-hidden="true"
-              className="absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(180deg, rgba(12,38,26,0.95) 0%, rgba(19,58,40,0.88) 28%, rgba(19,58,40,0.28) 40%, rgba(19,58,40,0) 48%, rgba(19,58,40,0.12) 64%, rgba(12,38,26,0.90) 78%, #0c261a 92%)",
-              }}
-            />
-          </div>
-
+          {/* Mobile-only: image wraps ONLY the upper headline + couple area and ends right before the search bar */}
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
-              <span className="inline-flex items-center rounded-full bg-brand-accent px-4 py-1 text-xs font-semibold tracking-wide text-brand-ink-on-dark shadow-sm">
-                Pakistan&apos;s Premier Nikah Services Platform
-              </span>
+              <div className="relative -mx-4 -mt-8 px-4 pt-8 sm:-mx-6 sm:-mt-14 sm:px-6 sm:pt-14 md:static md:mx-0 md:mt-0 md:px-0 md:pt-0">
+                <div className="absolute inset-0 block md:hidden">
+                  <Image
+                    src="/images/hero-mobile.jpg"
+                    alt="Pakistani groom and bride signing Nikah Nama at a traditional ceremony"
+                    fill
+                    priority
+                    unoptimized
+                    sizes="100vw"
+                    className="object-cover object-[center_20%]"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0"
+                    style={{
+                      background:
+                        "linear-gradient(180deg, rgba(12,38,26,0.95) 0%, rgba(19,58,40,0.88) 32%, rgba(19,58,40,0.25) 48%, rgba(19,58,40,0) 58%, rgba(19,58,40,0) 76%, rgba(12,38,26,0.75) 90%, #0c261a 100%)",
+                    }}
+                  />
+                </div>
 
-              <h1
-                id="hero-heading"
-                className="mt-4 font-serif text-4xl font-bold leading-[1.12] tracking-tight text-brand-ink-on-dark sm:text-5xl lg:text-[54px]"
-              >
-                Your Perfect Nikah,
-                <br />
-                Just a Click Away
-              </h1>
+                <div className="relative z-10">
+                  <span className="inline-flex items-center rounded-full bg-brand-accent px-4 py-1 text-xs font-semibold tracking-wide text-brand-ink-on-dark shadow-sm">
+                    Pakistan&apos;s Premier Nikah Services Platform
+                  </span>
 
-              <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-ink-on-dark-muted sm:text-lg">
-                Find trusted Nikah Khwans, book online, and make your special
-                day hassle-free across Pakistan.
-              </p>
+                  <h1
+                    id="hero-heading"
+                    className="mt-4 font-serif text-4xl font-bold leading-[1.12] tracking-tight text-brand-ink-on-dark sm:text-5xl lg:text-[54px]"
+                  >
+                    Your Perfect Nikah,
+                    <br />
+                    Just a Click Away
+                  </h1>
 
-              {/* Mobile spacer so the couple in the background photo appears clearly between text and search bar */}
-              <div className="h-72 sm:h-80 md:hidden" aria-hidden="true" />
+                  <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-ink-on-dark-muted sm:text-lg">
+                    Find trusted Nikah Khwans, book online, and make your
+                    special day hassle-free across Pakistan.
+                  </p>
 
-              {/* Search Bar: City + Service + Search (No Date) */}
+                  {/* Mobile spacer revealing the couple before the image ends */}
+                  <div className="h-60 sm:h-68 md:hidden" aria-hidden="true" />
+                </div>
+              </div>
+
+              {/* Search Bar: starts right below where the mobile hero image ends */}
               <HeroSearchBar cities={allCities} />
 
               {/* Trust Indicators */}
