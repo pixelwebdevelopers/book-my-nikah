@@ -1,48 +1,42 @@
 /* ==========================================================================
- * BookMyNikah Centralized Color Palette
+ * BookMyNikah Centralized Color Palette (Tailwind v4 @theme)
  * --------------------------------------------------------------------------
- * Edit the CSS variables below to re-theme the entire website (public pages,
+ * Edit the hex values below to re-theme the entire website (public pages,
  * admin console, cards, buttons, sidebars, borders, and charts) from one place.
  * ========================================================================== */
 
-:root {
+@theme {
   /* Page & Surface Backgrounds */
-  --bmn-bg: #fbf8f3;             /* Warm ivory page canvas */
-  --bmn-surface: #ffffff;        /* Pure card / input surface */
-  --bmn-surface-warm: #f4ece0;   /* Warm sand / champagne card surface */
-  --bmn-surface-subtle: #f7f3eb; /* Subtle table header / hover tint */
+  --color-brand-bg: #fbf8f3;             /* Warm ivory page canvas */
+  --color-brand-surface: #ffffff;        /* Pure card / input surface */
+  --color-brand-surface-warm: #f4ece0;   /* Warm sand / champagne card surface */
+  --color-brand-surface-subtle: #f7f3eb; /* Subtle table header / hover tint */
 
   /* Borders */
-  --bmn-border: #e5dec9;         /* Warm hairline border */
-  --bmn-border-strong: #d4c5a9;  /* Emphasized input / card border */
+  --color-brand-border: #e5dec9;         /* Warm hairline border */
+  --color-brand-border-strong: #d4c5a9;  /* Emphasized input / card border */
 
   /* Primary Brand — Deep Islamic Forest Emerald */
-  --bmn-primary: #133a28;        /* Primary forest green (dark banners, sidebar) */
-  --bmn-primary-hover: #1b4d36;  /* Hover / active forest green */
-  --bmn-primary-deep: #0c261a;   /* Deepest forest shadow */
-  --bmn-primary-soft: #e8f0ec;   /* Soft emerald tint for badges & active pills */
+  --color-brand-primary: #133a28;        /* Primary forest green (dark banners, sidebar) */
+  --color-brand-primary-hover: #1b4d36;  /* Hover / active forest green */
+  --color-brand-primary-deep: #0c261a;   /* Deepest forest shadow */
+  --color-brand-primary-soft: #e8f0ec;   /* Soft emerald tint for badges & active pills */
 
   /* Accent Brand — Antique Champagne Gold */
-  --bmn-accent: #b68d40;         /* Primary gold CTA (Search, Login, badges) */
-  --bmn-accent-hover: #9a7430;   /* Gold hover state */
-  --bmn-accent-light: #dfc48f;   /* Champagne gold button / highlight */
-  --bmn-accent-soft: #f6efe0;    /* Soft gold tint for icon boxes */
-  --bmn-accent-ink: #8c6a2b;     /* Accessible gold text on light surfaces */
+  --color-brand-accent: #b68d40;         /* Primary gold CTA (Search, Login, badges) */
+  --color-brand-accent-hover: #9a7430;   /* Gold hover state */
+  --color-brand-accent-light: #dfc48f;   /* Champagne gold button / highlight */
+  --color-brand-accent-soft: #f6efe0;    /* Soft gold tint for icon boxes */
+  --color-brand-accent-ink: #8c6a2b;     /* Accessible gold text on light surfaces */
 
   /* Typography / Ink */
-  --bmn-ink: #1a221e;            /* Primary charcoal-emerald ink */
-  --bmn-ink-secondary: #4a5550;  /* Secondary body & subtitle ink */
-  --bmn-ink-muted: #737d78;      /* Muted labels & placeholders */
-  --bmn-ink-on-dark: #ffffff;    /* Crisp white text on dark emerald */
-  --bmn-ink-on-dark-muted: #c9d6cf; /* Muted text on dark emerald */
+  --color-brand-ink: #1a221e;            /* Primary charcoal-emerald ink */
+  --color-brand-ink-secondary: #4a5550;  /* Secondary body & subtitle ink */
+  --color-brand-ink-muted: #737d78;      /* Muted labels & placeholders */
+  --color-brand-ink-on-dark: #ffffff;    /* Crisp white text on dark emerald */
+  --color-brand-ink-on-dark-muted: #c9d6cf; /* Muted text on dark emerald */
 
   /* Semantic & Channel Colors */
-  --bmn-whatsapp: #1f8a4d;       /* WhatsApp action & indicator */
-  --bmn-rating: #e6a82e;         /* Star rating gold */
-  --bmn-success: #15803d;
-  --bmn-success-soft: #dcfce7;
-  --bmn-warning: #b45309;
-  --bmn-warning-soft: #fef3c7;
-  --bmn-danger: #dc2626;
-  --bmn-danger-soft: #fee2e2;
+  --color-brand-whatsapp: #1f8a4d;       /* WhatsApp action & indicator */
+  --color-brand-rating: #e6a82e;         /* Star rating gold */
 }
