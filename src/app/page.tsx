@@ -153,7 +153,13 @@ async function HomeContent() {
               sizes="100vw"
               className="object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-[#0c261a]/95 via-[#133a28]/80 to-[#133a28]/20" />
+            <div
+              className="absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(12,38,26,0.92) 0%, rgba(19,58,40,0.75) 36%, rgba(19,58,40,0.18) 50%, rgba(19,58,40,0) 58%)",
+              }}
+            />
           </div>
 
           {/* Mobile Hero Image */}
@@ -224,29 +230,29 @@ async function HomeContent() {
               preserveAspectRatio="none"
               className="h-12 w-full sm:h-16 lg:h-24"
             >
-              {/* Subtle warm gold arc sweeping up on the bottom right */}
+              {/* Main warm ivory foreground curve */}
               <path
-                d="M920,95 C1120,62 1290,26 1440,6 L1440,110 L920,110 Z"
-                fill="var(--color-brand-accent-light)"
-                fillOpacity="0.9"
+                d="M0,62 C400,110 1040,110 1440,62 L1440,110 L0,110 Z"
+                fill="var(--color-brand-bg)"
               />
-              {/* Overlapping deep forest-emerald circular arc */}
+              {/* Bottom-right overlapping deep forest-emerald ribbon */}
               <path
-                d="M960,104 C1140,74 1300,42 1440,22 L1440,110 L960,110 Z"
+                d="M1140,104 C1260,72 1360,36 1440,16 L1440,94 C1350,98 1250,104 1140,104 Z"
                 fill="var(--color-brand-primary)"
               />
-              {/* Gold highlight rim along the emerald curve */}
+              {/* Gold highlight arcs on bottom-right */}
               <path
-                d="M0,56 C380,106 1020,104 1440,48"
+                d="M1140,104 C1260,72 1360,36 1440,16"
                 fill="none"
                 stroke="var(--color-brand-accent-light)"
                 strokeWidth="2.5"
-                strokeOpacity="0.75"
               />
-              {/* Main warm ivory foreground curve */}
               <path
-                d="M0,60 C380,110 1020,108 1440,52 L1440,110 L0,110 Z"
-                fill="var(--color-brand-bg)"
+                d="M1230,106 C1315,82 1385,60 1440,46"
+                fill="none"
+                stroke="var(--color-brand-accent-light)"
+                strokeWidth="2"
+                strokeOpacity="0.85"
               />
             </svg>
           </div>
