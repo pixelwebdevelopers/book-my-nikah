@@ -150,8 +150,9 @@ async function HomeContent() {
               alt="Pakistani groom and bride signing Nikah Nama at a traditional ceremony"
               fill
               priority
+              unoptimized
               sizes="100vw"
-              className="object-cover object-center"
+              className="object-cover object-right"
             />
           </div>
 
