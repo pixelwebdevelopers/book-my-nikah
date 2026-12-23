@@ -141,7 +141,7 @@ async function HomeContent() {
         {/* Curved Hero Section */}
         <section
           aria-labelledby="hero-heading"
-          className="relative overflow-hidden bg-gradient-to-b from-brand-primary-deep via-brand-primary to-brand-primary-deep pb-16 pt-8 sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-16"
+          className="relative overflow-hidden bg-brand-primary-deep pb-16 pt-8 sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-16"
         >
           {/* Desktop Hero Background Image */}
           <div className="absolute inset-0 hidden md:block">
@@ -176,14 +176,14 @@ async function HomeContent() {
                     priority
                     unoptimized
                     sizes="100vw"
-                    className="object-cover object-[center_20%]"
+                    className="object-cover object-bottom"
                   />
                   <div
                     aria-hidden="true"
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(180deg, rgba(12,38,26,0.95) 0%, rgba(19,58,40,0.88) 32%, rgba(19,58,40,0.25) 48%, rgba(19,58,40,0) 58%, rgba(19,58,40,0) 76%, rgba(12,38,26,0.75) 90%, #0c261a 100%)",
+                        "linear-gradient(180deg, #0c261a 0%, rgba(12,38,26,0.88) 28%, rgba(12,38,26,0.22) 44%, rgba(12,38,26,0) 56%, rgba(12,38,26,0) 68%, rgba(12,38,26,0.55) 82%, rgba(12,38,26,0.92) 94%, #0c261a 100%)",
                     }}
                   />
                 </div>
@@ -207,8 +207,8 @@ async function HomeContent() {
                     special day hassle-free across Pakistan.
                   </p>
 
-                  {/* Mobile spacer revealing the couple before the image ends */}
-                  <div className="h-60 sm:h-68 md:hidden" aria-hidden="true" />
+                  {/* Mobile spacer revealing the full couple before the image fades out */}
+                  <div className="h-72 sm:h-80 md:hidden" aria-hidden="true" />
                 </div>
               </div>
 
