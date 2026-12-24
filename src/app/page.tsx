@@ -645,15 +645,13 @@ async function HomeContent() {
                         {nk.name.slice(0, 2).toUpperCase()}
                       </div>
                     )}
-                    {nk.isVerified ? (
-                      <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-brand-surface/95 px-2 py-0.5 text-[10px] font-semibold text-brand-primary shadow-xs sm:right-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-[11px]">
-                        <CheckCircle2
-                          size={12}
-                          className="h-3 w-3 text-brand-whatsapp sm:h-3.5 sm:w-3.5"
-                        />
-                        <span>Verified</span>
-                      </span>
-                    ) : null}
+                    <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-brand-surface/95 px-2.5 py-0.5 text-[10px] font-semibold text-brand-primary shadow-xs sm:right-3 sm:top-3 sm:py-1 sm:text-[11px]">
+                      <MapPin
+                        size={12}
+                        className="h-3 w-3 text-brand-accent sm:h-3.5 sm:w-3.5"
+                      />
+                      <span>{nk.city}</span>
+                    </span>
                   </div>
 
                   {/* Card Body */}
@@ -664,13 +662,17 @@ async function HomeContent() {
                       </h3>
 
                       <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1 text-[11px] text-brand-ink-secondary sm:text-xs">
-                        <span className="inline-flex items-center gap-1 font-medium text-brand-ink">
-                          <MapPin
-                            size={12}
-                            className="h-3 w-3 shrink-0 text-brand-accent sm:h-3.5 sm:w-3.5"
-                          />
-                          <span>{nk.city}</span>
-                        </span>
+                        {nk.isVerified ? (
+                          <span className="inline-flex items-center gap-1 font-medium text-brand-primary">
+                            <CheckCircle2
+                              size={12}
+                              className="h-3 w-3 shrink-0 text-brand-whatsapp sm:h-3.5 sm:w-3.5"
+                            />
+                            <span>Verified</span>
+                          </span>
+                        ) : (
+                          <span />
+                        )}
                         <span className="tabular-nums">
                           {nk.experienceYears}+ yrs exp
                         </span>
