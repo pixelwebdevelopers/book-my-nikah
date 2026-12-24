@@ -116,7 +116,7 @@ const FAQS = [
   {
     question: "Which cities in Pakistan does BookMyNikah cover?",
     answer:
-      "BookMyNikah connects couples with verified Nikah Khwans across Lahore, Karachi, Islamabad, Faisalabad, Rawalpindi, Multan, and surrounding areas.",
+      "BookMyNikah connects couples with verified Nikah Khwans across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
   },
 ];
 
@@ -175,24 +175,20 @@ const SEO_CITIES = [
   "Lahore",
   "Karachi",
   "Islamabad",
-  "Faisalabad",
   "Rawalpindi",
+  "Faisalabad",
   "Multan",
-  "Gujranwala",
-  "Sialkot",
-  "Peshawar",
-  "Quetta",
 ];
 
 const SEO_AREAS = [
   { label: "DHA Lahore", city: "Lahore" },
   { label: "Gulberg Lahore", city: "Lahore" },
-  { label: "Bahria Town Lahore", city: "Lahore" },
   { label: "Clifton & DHA Karachi", city: "Karachi" },
   { label: "Gulshan-e-Iqbal Karachi", city: "Karachi" },
   { label: "F-7 & F-10 Islamabad", city: "Islamabad" },
-  { label: "G-11 & E-11 Islamabad", city: "Islamabad" },
+  { label: "Bahria Town Rawalpindi", city: "Rawalpindi" },
   { label: "Peoples Colony Faisalabad", city: "Faisalabad" },
+  { label: "Model Town Multan", city: "Multan" },
 ];
 
 async function getHomeData() {
@@ -227,14 +223,28 @@ async function getHomeData() {
       .map((row) => row.city.trim())
       .filter(Boolean);
 
-    const defaultCities = ["Lahore", "Karachi", "Islamabad", "Faisalabad"];
+    const defaultCities = [
+      "Lahore",
+      "Karachi",
+      "Islamabad",
+      "Rawalpindi",
+      "Faisalabad",
+      "Multan",
+    ];
     return {
       allCities: Array.from(new Set([...defaultCities, ...dbCities])),
       featuredKhwans,
     };
   } catch {
     return {
-      allCities: ["Lahore", "Karachi", "Islamabad", "Faisalabad"],
+      allCities: [
+        "Lahore",
+        "Karachi",
+        "Islamabad",
+        "Rawalpindi",
+        "Faisalabad",
+        "Multan",
+      ],
       featuredKhwans: [],
     };
   }
@@ -843,7 +853,7 @@ async function HomeContent() {
               </Link>
             </div>
 
-            <div className="mt-8 grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-5">
+            <div className="mt-8 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-6">
               {SEO_CITIES.map((city) => (
                 <Link
                   key={city}

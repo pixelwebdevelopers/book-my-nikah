@@ -239,7 +239,7 @@ export function buildHomeServicesAndFaqSchema() {
           name: "Which cities in Pakistan does BookMyNikah cover?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "BookMyNikah connects couples with verified Nikah Khwans across major cities in Pakistan including Lahore, Karachi, Islamabad, Faisalabad, Rawalpindi, and Multan.",
+            text: "BookMyNikah connects couples with verified Nikah Khwans across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
           },
         },
       ],

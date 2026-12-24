@@ -23,7 +23,9 @@ const DROPDOWN_MENUS = {
     { label: "Lahore", href: "/nikah-khwans?city=Lahore" },
     { label: "Karachi", href: "/nikah-khwans?city=Karachi" },
     { label: "Islamabad", href: "/nikah-khwans?city=Islamabad" },
+    { label: "Rawalpindi", href: "/nikah-khwans?city=Rawalpindi" },
     { label: "Faisalabad", href: "/nikah-khwans?city=Faisalabad" },
+    { label: "Multan", href: "/nikah-khwans?city=Multan" },
   ],
   services: [
     {

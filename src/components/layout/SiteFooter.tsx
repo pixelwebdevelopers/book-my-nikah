@@ -11,7 +11,14 @@ const SERVICE_LINKS = [
   { label: "Special Packages", href: "/#services" },
 ];
 
-const CITY_LINKS = ["Lahore", "Karachi", "Islamabad", "Faisalabad"];
+const CITY_LINKS = [
+  "Lahore",
+  "Karachi",
+  "Islamabad",
+  "Rawalpindi",
+  "Faisalabad",
+  "Multan",
+];
 
 const COMPANY_LINKS = [
   { label: "All Nikah Khwans", href: "/nikah-khwans" },
