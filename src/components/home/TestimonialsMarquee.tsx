@@ -179,29 +179,31 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
 
 export function TestimonialsMarquee() {
   return (
-    <div className="relative space-y-5 overflow-hidden">
-      {/* Soft Edge Fade Masks */}
+    <div className="relative overflow-hidden">
+      {/* Soft Edge Fade Masks spanning full height of both rows */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-brand-surface-warm to-transparent sm:w-24"
+        className="pointer-events-none absolute bottom-0 left-0 top-0 z-20 w-12 bg-gradient-to-r from-brand-surface-warm to-transparent sm:w-28"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-brand-surface-warm to-transparent sm:w-24"
+        className="pointer-events-none absolute bottom-0 right-0 top-0 z-20 w-12 bg-gradient-to-l from-brand-surface-warm to-transparent sm:w-28"
       />
 
-      {/* Row 1: Moving Right-to-Left */}
-      <div className="flex w-max gap-4 hover:[animation-play-state:paused] animate-marquee-left sm:gap-5">
-        {[...TESTIMONIALS_ROW_1, ...TESTIMONIALS_ROW_1].map((item, idx) => (
-          <TestimonialCard key={`r1-${item.id}-${idx}`} item={item} />
-        ))}
-      </div>
+      <div className="space-y-5">
+        {/* Row 1: Moving Right-to-Left */}
+        <div className="flex w-max gap-4 hover:[animation-play-state:paused] animate-marquee-left sm:gap-5">
+          {[...TESTIMONIALS_ROW_1, ...TESTIMONIALS_ROW_1].map((item, idx) => (
+            <TestimonialCard key={`r1-${item.id}-${idx}`} item={item} />
+          ))}
+        </div>
 
-      {/* Row 2: Moving Left-to-Right */}
-      <div className="flex w-max gap-4 hover:[animation-play-state:paused] animate-marquee-right sm:gap-5">
-        {[...TESTIMONIALS_ROW_2, ...TESTIMONIALS_ROW_2].map((item, idx) => (
-          <TestimonialCard key={`r2-${item.id}-${idx}`} item={item} />
-        ))}
+        {/* Row 2: Moving Left-to-Right */}
+        <div className="flex w-max gap-4 hover:[animation-play-state:paused] animate-marquee-right sm:gap-5">
+          {[...TESTIMONIALS_ROW_2, ...TESTIMONIALS_ROW_2].map((item, idx) => (
+            <TestimonialCard key={`r2-${item.id}-${idx}`} item={item} />
+          ))}
+        </div>
       </div>
     </div>
   );
