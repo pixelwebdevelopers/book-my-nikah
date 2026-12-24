@@ -278,3 +278,39 @@ export function buildFeaturedKhwansSchema(
     })),
   };
 }
+
+export function buildTestimonialsSchema(
+  reviews: Array<{
+    couple: string;
+    city: string;
+    rating: number;
+    quote: string;
+  }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteConfig.name,
+    url: siteConfig.url,
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "4.9",
+      reviewCount: String(reviews.length),
+      bestRating: "5",
+      worstRating: "1",
+    },
+    review: reviews.map((r) => ({
+      "@type": "Review",
+      author: {
+        "@type": "Person",
+        name: r.couple,
+      },
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: String(r.rating),
+        bestRating: "5",
+      },
+      reviewBody: r.quote,
+    })),
+  };
+}

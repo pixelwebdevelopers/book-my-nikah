@@ -22,6 +22,7 @@ import { SERVICE_TYPE_META, type ServiceTypeKey } from "@/lib/nikah-khwan";
 import {
   buildFeaturedKhwansSchema,
   buildHomeServicesAndFaqSchema,
+  buildTestimonialsSchema,
   constructMetadata,
 } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -30,6 +31,11 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { HeroSearchBar } from "@/components/home/HeroSearchBar";
 import { TrackedContactButtons } from "@/components/home/TrackedContactButtons";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
+import {
+  TESTIMONIALS_ROW_1,
+  TESTIMONIALS_ROW_2,
+  TestimonialsMarquee,
+} from "@/components/home/TestimonialsMarquee";
 
 export const metadata: Metadata = constructMetadata({
   title: "Find Trusted Nikah Khwans Across Pakistan",
@@ -924,6 +930,44 @@ export default function HomePage() {
                 ))}
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Dual-Row Couple Testimonials Marquee */}
+        <section
+          aria-labelledby="testimonials-heading"
+          className="border-t border-brand-border bg-brand-surface-warm py-14 lg:py-18"
+        >
+          <JsonLd
+            data={buildTestimonialsSchema([
+              ...TESTIMONIALS_ROW_1,
+              ...TESTIMONIALS_ROW_2,
+            ])}
+          />
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-2xl text-center">
+              <div className="flex items-center justify-center gap-4">
+                <span className="h-px w-12 bg-brand-border-strong" />
+                <span className="text-xs font-semibold uppercase tracking-widest text-brand-accent-ink">
+                  Trusted by Families
+                </span>
+                <span className="h-px w-12 bg-brand-border-strong" />
+              </div>
+              <h2
+                id="testimonials-heading"
+                className="mt-2 font-serif text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl"
+              >
+                Stories from Happy Couples
+              </h2>
+              <p className="mt-2 text-sm text-brand-ink-secondary sm:text-base">
+                Real experiences from families who booked Traditional Nikah,
+                Online Nikah, and Court Marriage across Pakistan
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-10">
+            <TestimonialsMarquee />
           </div>
         </section>
 

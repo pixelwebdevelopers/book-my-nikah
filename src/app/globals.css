@@ -17,3 +17,36 @@ body {
   background: var(--color-brand-accent-soft);
   color: var(--color-brand-primary-deep);
 }
+
+@keyframes bmn-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes bmn-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  animation: bmn-marquee-left 48s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: bmn-marquee-right 48s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}
