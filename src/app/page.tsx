@@ -608,74 +608,77 @@ async function HomeContent() {
               {featuredKhwans.map((nk) => (
                 <article
                   key={nk.id}
-                  className="flex flex-col justify-between rounded-2xl border border-brand-border bg-brand-surface p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-accent/60 hover:shadow-md"
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-brand-border bg-brand-surface shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-accent/70 hover:shadow-lg"
                 >
-                  <div>
-                    <div className="flex items-center gap-3.5">
-                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-brand-border-strong bg-brand-surface-warm">
-                        {nk.avatarUrl ? (
-                          <Image
-                            src={nk.avatarUrl}
-                            alt={`${nk.name} — Nikah Khwan in ${nk.city}`}
-                            fill
-                            unoptimized
-                            sizes="56px"
-                            className="object-cover"
-                          />
-                        ) : (
-                          <div className="flex h-full w-full items-center justify-center text-sm font-bold text-brand-primary">
-                            {nk.name.slice(0, 2).toUpperCase()}
-                          </div>
-                        )}
+                  {/* Prominent Portrait Header */}
+                  <div className="relative h-56 w-full overflow-hidden bg-brand-surface-warm">
+                    {nk.avatarUrl ? (
+                      <Image
+                        src={nk.avatarUrl}
+                        alt={`${nk.name} — Nikah Khwan in ${nk.city}`}
+                        fill
+                        unoptimized
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-2xl font-bold text-brand-primary">
+                        {nk.name.slice(0, 2).toUpperCase()}
                       </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5">
-                          <h3 className="truncate font-serif text-base font-bold text-brand-ink">
-                            {nk.name}
-                          </h3>
-                          {nk.isVerified ? (
-                            <CheckCircle2
-                              size={16}
-                              className="h-4 w-4 shrink-0 text-brand-whatsapp"
-                              aria-label="Verified Nikah Khwan"
-                            />
-                          ) : null}
-                        </div>
-                        <p className="mt-0.5 flex items-center gap-1 text-xs text-brand-ink-secondary">
+                    )}
+                    {nk.isVerified ? (
+                      <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-brand-surface/95 px-2.5 py-1 text-[11px] font-semibold text-brand-primary shadow-xs">
+                        <CheckCircle2
+                          size={13}
+                          className="h-3.5 w-3.5 text-brand-whatsapp"
+                        />
+                        <span>Verified</span>
+                      </span>
+                    ) : null}
+                  </div>
+
+                  {/* Card Body */}
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <h3 className="font-serif text-lg font-bold leading-snug text-brand-ink">
+                        {nk.name}
+                      </h3>
+
+                      <div className="mt-1.5 flex items-center justify-between text-xs text-brand-ink-secondary">
+                        <span className="inline-flex items-center gap-1 font-medium text-brand-ink">
                           <MapPin
                             size={13}
                             className="h-3.5 w-3.5 shrink-0 text-brand-accent"
                           />
-                          <span className="truncate">
-                            {nk.area}, {nk.city}
-                          </span>
+                          <span>{nk.city}</span>
+                        </span>
+                        <span className="tabular-nums">
+                          {nk.experienceYears}+ yrs experience
+                        </span>
+                      </div>
+
+                      {nk.languages ? (
+                        <p className="mt-2 text-xs text-brand-ink-muted">
+                          {nk.languages}
                         </p>
+                      ) : null}
+
+                      <div className="mt-3.5 flex flex-wrap gap-1.5">
+                        {nk.services.map((s) => (
+                          <span
+                            key={s.serviceType}
+                            className="rounded-full border border-brand-border bg-brand-bg px-2.5 py-0.5 text-[11px] font-medium text-brand-primary"
+                          >
+                            {SERVICE_TYPE_META[s.serviceType as ServiceTypeKey]
+                              ?.label || s.serviceType}
+                          </span>
+                        ))}
                       </div>
                     </div>
 
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {nk.services.map((s) => (
-                        <span
-                          key={s.serviceType}
-                          className="rounded-md bg-brand-primary-soft px-2.5 py-0.5 text-[11px] font-medium text-brand-primary"
-                        >
-                          {SERVICE_TYPE_META[s.serviceType as ServiceTypeKey]
-                            ?.label || s.serviceType}
-                        </span>
-                      ))}
+                    <div className="mt-5 border-t border-brand-border pt-4">
+                      <TrackedContactButtons nikahKhwanId={nk.id} />
                     </div>
-
-                    <p className="mt-3 text-xs leading-relaxed text-brand-ink-secondary">
-                      <span className="font-semibold text-brand-ink">
-                        {nk.experienceYears}+ years
-                      </span>{" "}
-                      experience
-                      {nk.languages ? ` · ${nk.languages}` : ""}
-                    </p>
-                  </div>
-
-                  <div className="mt-5 border-t border-brand-border pt-4">
-                    <TrackedContactButtons nikahKhwanId={nk.id} />
                   </div>
                 </article>
               ))}
