@@ -44,7 +44,7 @@ export function TrackedContactButtons({
         type="button"
         disabled={loadingChannel !== null}
         onClick={() => handleContact("CALL")}
-        className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-brand-primary bg-brand-surface px-2.5 py-2 text-[11px] font-semibold text-brand-primary transition-colors hover:bg-brand-primary hover:text-brand-ink-on-dark disabled:opacity-60 sm:px-3 sm:text-xs"
+        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-accent px-2.5 py-2 text-[11px] font-semibold text-brand-ink-on-dark transition-colors hover:bg-brand-accent-hover disabled:opacity-60 sm:px-3 sm:text-xs"
       >
         {loadingChannel === "CALL" ? (
           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -58,7 +58,7 @@ export function TrackedContactButtons({
         type="button"
         disabled={loadingChannel !== null}
         onClick={() => handleContact("WHATSAPP")}
-        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-whatsapp px-2.5 py-2 text-[11px] font-semibold text-brand-ink-on-dark transition-opacity hover:opacity-90 disabled:opacity-60 sm:px-3 sm:text-xs"
+        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-primary px-2.5 py-2 text-[11px] font-semibold text-brand-ink-on-dark transition-colors hover:bg-brand-primary-hover disabled:opacity-60 sm:px-3 sm:text-xs"
       >
         {loadingChannel === "WHATSAPP" ? (
           <Loader2 className="h-3.5 w-3.5 animate-spin" />
