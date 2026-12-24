@@ -22,6 +22,7 @@ const CITY_LINKS = [
 
 const COMPANY_LINKS = [
   { label: "All Nikah Khwans", href: "/nikah-khwans" },
+  { label: "Resources & Blogs", href: "/resources" },
   { label: "Reviews", href: "/#reviews" },
   { label: "FAQs", href: "/#faq" },
   { label: "Contact Support", href: "/contact-support" },

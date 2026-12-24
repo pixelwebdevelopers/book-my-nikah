@@ -243,6 +243,113 @@ async function main() {
   }
 
   console.log(`Sample Nikah Khwans ensured (${SAMPLE_NIKAH_KHWANS.length}).`);
+
+  const SAMPLE_BLOGS = [
+    {
+      slug: "complete-guide-to-online-nikah-in-pakistan",
+      title:
+        "Complete Guide to Online Nikah in Pakistan: Shariah, Witnesses & Legal Registration",
+      excerpt:
+        "How overseas and long-distance couples conduct a valid, Shariah-compliant Online Nikah in Pakistan with proper witnesses, Wakeel authorization, and Union Council registration.",
+      coverImage: "/images/blogs/blog-online-nikah.jpg",
+      category: "Online Nikah",
+      readTimeMinutes: 5,
+      authorName: "Book My Nikah Editorial",
+      publishedAt: new Date("2026-12-20T10:00:00Z"),
+      content: `Online Nikah has become a practical solution for Pakistani couples separated by visa timelines, work commitments, or international travel. When conducted properly through a licensed Nikah Registrar, it fulfills both Islamic Shariah principles and Pakistani family law.
+
+## Is Online Nikah Valid in Islam and Pakistani Law?
+
+Yes. Under Islamic jurisprudence and the Muslim Family Laws Ordinance (MFLO) 1961, a valid Nikah requires clear offer and acceptance (Ijab-o-Qubool), mutual consent, agreed Haq Mehr, and two adult sane Muslim witnesses. When one or both partners are abroad, Pakistani law recognizes the marriage through a formal proxy representative (Wakeel) alongside live video verification on platforms such as Google Meet or Zoom.
+
+## Step-by-Step Online Nikah Process
+
+1. **Choose a Licensed Nikah Khwan:** Select a verified Nikah Registrar in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, or Multan who offers Online Nikah services.
+2. **Prepare Identification & Witness Details:** Share clear copies of CNICs or NICOPs for the bride, groom, and two adult witnesses.
+3. **Appoint a Wakeel (Proxy) if Overseas:** If a partner is outside Pakistan, a Special Power of Attorney (Wakalat Nama) authorizes a trusted family member or representative in Pakistan to sign on their behalf.
+4. **Live Video Ceremony:** Both families join the scheduled video call where the Nikah Khwan recites the Khutbah, confirms consent and Haq Mehr, and completes Ijab-o-Qubool in front of the witnesses.
+5. **Union Council Registration & NADRA MRC:** The licensed registrar enters the signed Nikah Nama into the Union Council record so you can obtain your computerized NADRA Marriage Registration Certificate (MRC).
+
+## Tips for a Smooth Ceremony
+
+Confirm time zones, test audio and video clarity a day prior, and verify that both witnesses will be physically present with the Nikah Khwan at the time of signing.`,
+    },
+    {
+      slug: "how-to-verify-nikah-khwan-license-pakistan",
+      title:
+        "How to Verify a Registered Nikah Khwan & Nikah Nama in Pakistan",
+      excerpt:
+        "Avoid unregistered clerics and delayed paperwork. Learn what credentials, Union Council licenses, and Nikah Nama stamps to check before booking your Nikah Khwan.",
+      coverImage: "/images/blogs/blog-verify-nikah.jpg",
+      category: "Verification",
+      readTimeMinutes: 4,
+      authorName: "Book My Nikah Editorial",
+      publishedAt: new Date("2026-12-22T10:00:00Z"),
+      content: `Booking an experienced Nikah Khwan is about more than reciting the Khutbah—under Section 5 of the Muslim Family Laws Ordinance 1961, every marriage in Pakistan must be officially registered with the Union Council. Working with an unlicensed person can cause serious delays when applying for a NADRA Marriage Registration Certificate or spouse visa.
+
+## 4 Credentials Every Verified Nikah Khwan Should Have
+
+- **Valid CNIC:** Confirms the officiant's legal identity.
+- **Union Council Nikah Registrar License:** Official authorization issued by the local Union Council or Municipal Corporation (for example, in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, or Multan).
+- **Official Register & Serialized Nikah Nama:** Registered Nikah Khwans maintain numbered government Nikah registers (Form II) rather than unnumbered loose sheets.
+- **Islamic Seminary / Academic Qualification:** Formal training such as Dars-e-Nizami or Shahadat-ul-Alamiyah ensures the religious ceremony is conducted with accuracy and dignity.
+
+## How Book My Nikah Helps
+
+Every Nikah Khwan carrying a Verified badge on Book My Nikah has submitted their CNIC, Union Council license, and qualification certificates for administrative review. Before finalizing your date, always confirm the registrar's Union Council number and ask when the signed Nikah Nama will be submitted for computerized entry.`,
+    },
+    {
+      slug: "nadra-marriage-registration-certificate-mrc-guide",
+      title:
+        "NADRA Marriage Registration Certificate (MRC) & Court Marriage Documents Checklist",
+      excerpt:
+        "A clear checklist of documents required for Traditional Nikah, Court Marriage, and obtaining your NADRA computerized Marriage Registration Certificate in Pakistan.",
+      coverImage: "/images/blogs/blog-nadra-mrc.jpg",
+      category: "Legal & Docs",
+      readTimeMinutes: 5,
+      authorName: "Book My Nikah Editorial",
+      publishedAt: new Date("2026-12-24T10:00:00Z"),
+      content: `Whether you are planning a Traditional Nikah at home or a civil Court Marriage, having your documents ready beforehand prevents last-minute delays and ensures your NADRA Marriage Registration Certificate (MRC) is issued smoothly.
+
+## Essential Documents Checklist
+
+- **Bride & Groom Identity:** Original valid CNICs or NICOPs (minimum age 18 as per provincial laws) plus 2–4 passport-sized photographs.
+- **Two Adult Witnesses:** Original valid CNICs of at least two adult sane Muslim witnesses who will attend and sign the Nikah Nama.
+- **Prior Marital Status (If Applicable):** Official Union Council Divorce Certificate or former spouse's Death Certificate if either partner was previously married.
+- **Second Marriage Permission (If Applicable):** Written Arbitration Council permission under Section 6 of the MFLO 1961.
+
+## Traditional Nikah vs. Court Marriage Registration
+
+In a **Traditional Nikah**, the licensed Nikah Khwan completes the Nikah Nama at your home, masjid, or shadi hall and submits the record to the local Union Council. In a **Court Marriage**, the Nikah Registrar or family advocate records the marriage directly at their chambers or office on the same day.
+
+## Obtaining Your NADRA MRC
+
+Once the signed Nikah Nama is entered into the Union Council register, submit the original Urdu Nikah Nama along with copies of both spouses' CNICs to the Union Council secretary to receive your bilingual NADRA Marriage Registration Certificate—required for passport updates, banking, and embassy visa filings.`,
+    },
+  ];
+
+  for (const post of SAMPLE_BLOGS) {
+    await prisma.blogPost.upsert({
+      where: { slug: post.slug },
+      update: {
+        title: post.title,
+        excerpt: post.excerpt,
+        content: post.content,
+        coverImage: post.coverImage,
+        category: post.category,
+        readTimeMinutes: post.readTimeMinutes,
+        authorName: post.authorName,
+        isPublished: true,
+        publishedAt: post.publishedAt,
+      },
+      create: {
+        ...post,
+        isPublished: true,
+      },
+    });
+  }
+
+  console.log(`Sample blog posts ensured (${SAMPLE_BLOGS.length}).`);
   console.log("BookMyNikah database seeder completed.");
 }
 

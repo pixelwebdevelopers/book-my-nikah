@@ -37,6 +37,7 @@ import {
   TestimonialsMarquee,
 } from "@/components/home/TestimonialsMarquee";
 import { ServiceComparisonSection } from "@/components/home/ServiceComparisonSection";
+import { LatestBlogsContent } from "@/components/home/LatestBlogsSection";
 
 export const metadata: Metadata = constructMetadata({
   title: "Find Trusted Nikah Khwans Across Pakistan",
@@ -998,6 +999,52 @@ export default function HomePage() {
             <div className="mt-8">
               <FaqAccordion items={FAQS} />
             </div>
+          </div>
+        </section>
+
+        {/* Latest Blogs & Nikah Guides (Mobile Peek Slider + Desktop Grid) */}
+        <section
+          id="latest-blogs"
+          aria-labelledby="blogs-heading"
+          className="border-t border-brand-border bg-brand-bg py-14 lg:py-18"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2
+                  id="blogs-heading"
+                  className="font-serif text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl"
+                >
+                  Latest Nikah Guides &amp; Resources
+                </h2>
+                <p className="mt-1.5 text-sm text-brand-ink-secondary sm:text-base">
+                  Practical articles on Online Nikah, Court Marriage, and Nikah
+                  Nama verification
+                </p>
+              </div>
+              <Link
+                href="/resources"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent-ink hover:text-brand-primary"
+              >
+                <span>View All Articles</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <Suspense
+              fallback={
+                <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+                  {[0, 1, 2].map((i) => (
+                    <div
+                      key={i}
+                      className="h-80 animate-pulse rounded-2xl border border-brand-border bg-brand-surface"
+                    />
+                  ))}
+                </div>
+              }
+            >
+              <LatestBlogsContent />
+            </Suspense>
           </div>
         </section>
       </main>

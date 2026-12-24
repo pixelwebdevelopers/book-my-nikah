@@ -37,9 +37,19 @@ const DROPDOWN_MENUS = {
     { label: "Special Packages", href: "/#services" },
   ],
   resources: [
-    { label: "Nikah Checklist", href: "/#faq" },
-    { label: "Court Marriage Guide", href: "/#services" },
-    { label: "Online Nikah Process", href: "/#faq" },
+    { label: "All Articles & Guides", href: "/resources" },
+    {
+      label: "Online Nikah Guide",
+      href: "/resources/complete-guide-to-online-nikah-in-pakistan",
+    },
+    {
+      label: "Verify a Nikah Khwan",
+      href: "/resources/how-to-verify-nikah-khwan-license-pakistan",
+    },
+    {
+      label: "NADRA MRC Checklist",
+      href: "/resources/nadra-marriage-registration-certificate-mrc-guide",
+    },
   ],
 };
 

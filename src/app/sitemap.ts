@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { db } from "@/lib/db";
 import { siteConfig } from "@/config/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -10,6 +11,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 1,
+    },
+    {
+      url: `${siteConfig.url}/resources`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
+      url: `${siteConfig.url}/contact-support`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.6,
     },
     {
       url: `${siteConfig.url}/privacy-policy`,
@@ -35,14 +48,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: "yearly",
       priority: 0.3,
     },
-    {
-      url: `${siteConfig.url}/contact-support`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
   ];
 
-  // Dynamic routes from MySQL (via Prisma) can be appended here as models are added.
-  return staticRoutes;
+  try {
+    const posts = await db.blogPost.findMany({
+      where: { isPublished: true },
+      select: { slug: true, updatedAt: true },
+      orderBy: { publishedAt: "desc" },
+    });
+
+    const blogRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
+      url: `${siteConfig.url}/resources/${post.slug}`,
+      lastModified: post.updatedAt,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    }));
+
+    return [...staticRoutes, ...blogRoutes];
+  } catch {
+    return staticRoutes;
+  }
 }

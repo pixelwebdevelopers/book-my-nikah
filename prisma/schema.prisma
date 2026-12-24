@@ -150,3 +150,22 @@ model SiteSetting {
 
   @@map("site_settings")
 }
+
+model BlogPost {
+  id              Int       @id @default(autoincrement())
+  slug            String    @unique @db.VarChar(191)
+  title           String    @db.VarChar(255)
+  excerpt         String    @db.VarChar(500)
+  content         String    @db.LongText
+  coverImage      String?   @map("cover_image") @db.VarChar(500)
+  category        String    @default("Nikah Guide") @db.VarChar(100)
+  readTimeMinutes Int       @default(4) @map("read_time_minutes")
+  authorName      String    @default("BookMyNikah Editorial") @map("author_name") @db.VarChar(120)
+  isPublished     Boolean   @default(true) @map("is_published")
+  publishedAt     DateTime  @default(now()) @map("published_at") @db.Timestamp(0)
+  createdAt       DateTime  @default(now()) @map("created_at") @db.Timestamp(0)
+  updatedAt       DateTime  @updatedAt @map("updated_at") @db.Timestamp(0)
+
+  @@index([isPublished, publishedAt])
+  @@map("blog_posts")
+}
