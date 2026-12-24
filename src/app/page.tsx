@@ -604,21 +604,21 @@ async function HomeContent() {
               </Link>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
               {featuredKhwans.map((nk) => (
                 <article
                   key={nk.id}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-brand-border bg-brand-surface shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-accent/70 hover:shadow-lg"
                 >
                   {/* Prominent Portrait Header */}
-                  <div className="relative h-56 w-full overflow-hidden bg-brand-surface-warm">
+                  <div className="relative h-36 w-full overflow-hidden bg-brand-surface-warm sm:h-52">
                     {nk.avatarUrl ? (
                       <Image
                         src={nk.avatarUrl}
                         alt={`${nk.name} — Nikah Khwan in ${nk.city}`}
                         fill
                         unoptimized
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
                         className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
                       />
                     ) : (
@@ -627,10 +627,10 @@ async function HomeContent() {
                       </div>
                     )}
                     {nk.isVerified ? (
-                      <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-brand-surface/95 px-2.5 py-1 text-[11px] font-semibold text-brand-primary shadow-xs">
+                      <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-brand-surface/95 px-2 py-0.5 text-[10px] font-semibold text-brand-primary shadow-xs sm:right-3 sm:top-3 sm:px-2.5 sm:py-1 sm:text-[11px]">
                         <CheckCircle2
-                          size={13}
-                          className="h-3.5 w-3.5 text-brand-whatsapp"
+                          size={12}
+                          className="h-3 w-3 text-brand-whatsapp sm:h-3.5 sm:w-3.5"
                         />
                         <span>Verified</span>
                       </span>
@@ -638,36 +638,36 @@ async function HomeContent() {
                   </div>
 
                   {/* Card Body */}
-                  <div className="flex flex-1 flex-col justify-between p-5">
+                  <div className="flex flex-1 flex-col justify-between p-3 sm:p-5">
                     <div>
-                      <h3 className="font-serif text-lg font-bold leading-snug text-brand-ink">
+                      <h3 className="font-serif text-sm font-bold leading-snug text-brand-ink sm:text-lg">
                         {nk.name}
                       </h3>
 
-                      <div className="mt-1.5 flex items-center justify-between text-xs text-brand-ink-secondary">
+                      <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1 text-[11px] text-brand-ink-secondary sm:text-xs">
                         <span className="inline-flex items-center gap-1 font-medium text-brand-ink">
                           <MapPin
-                            size={13}
-                            className="h-3.5 w-3.5 shrink-0 text-brand-accent"
+                            size={12}
+                            className="h-3 w-3 shrink-0 text-brand-accent sm:h-3.5 sm:w-3.5"
                           />
                           <span>{nk.city}</span>
                         </span>
                         <span className="tabular-nums">
-                          {nk.experienceYears}+ yrs experience
+                          {nk.experienceYears}+ yrs exp
                         </span>
                       </div>
 
                       {nk.languages ? (
-                        <p className="mt-2 text-xs text-brand-ink-muted">
+                        <p className="mt-1.5 hidden text-xs text-brand-ink-muted sm:block">
                           {nk.languages}
                         </p>
                       ) : null}
 
-                      <div className="mt-3.5 flex flex-wrap gap-1.5">
+                      <div className="mt-2.5 flex flex-wrap gap-1 sm:mt-3.5 sm:gap-1.5">
                         {nk.services.map((s) => (
                           <span
                             key={s.serviceType}
-                            className="rounded-full border border-brand-border bg-brand-bg px-2.5 py-0.5 text-[11px] font-medium text-brand-primary"
+                            className="rounded-full border border-brand-border bg-brand-bg px-2 py-0.5 text-[10px] font-medium text-brand-primary sm:px-2.5 sm:text-[11px]"
                           >
                             {SERVICE_TYPE_META[s.serviceType as ServiceTypeKey]
                               ?.label || s.serviceType}
@@ -676,7 +676,7 @@ async function HomeContent() {
                       </div>
                     </div>
 
-                    <div className="mt-5 border-t border-brand-border pt-4">
+                    <div className="mt-3 border-t border-brand-border pt-3 sm:mt-5 sm:pt-4">
                       <TrackedContactButtons nikahKhwanId={nk.id} />
                     </div>
                   </div>
