@@ -743,9 +743,17 @@ async function HomeContent() {
         {/* Why Choose Verified Nikah Khwans (E-E-A-T & Legal Compliance) */}
         <section
           aria-labelledby="compliance-heading"
-          className="border-t border-brand-border bg-brand-surface-warm py-14 lg:py-20"
+          className="relative overflow-hidden border-t border-brand-border bg-brand-bg py-14 lg:py-20"
         >
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Image
+            src="/images/compliance-bg.webp"
+            alt=""
+            fill
+            unoptimized
+            sizes="100vw"
+            className="object-cover object-bottom"
+          />
+          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <h2
                 id="compliance-heading"
