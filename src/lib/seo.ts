@@ -173,6 +173,33 @@ export function buildHomeServicesAndFaqSchema() {
     },
     {
       "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: "How to Book a Verified Nikah Khwan on BookMyNikah",
+      description:
+        "Find and contact a verified Nikah Khwan for Traditional Nikah, Online Nikah, or Court Marriage in Pakistan.",
+      step: [
+        {
+          "@type": "HowToStep",
+          position: 1,
+          name: "Choose City and Service",
+          text: "Select your city and preferred service: Traditional Nikah, Online Nikah, or Court Marriage.",
+        },
+        {
+          "@type": "HowToStep",
+          position: 2,
+          name: "Review Verified Profiles",
+          text: "Compare experienced Nikah Khwans by area, languages, qualifications, and services offered.",
+        },
+        {
+          "@type": "HowToStep",
+          position: 3,
+          name: "Connect Directly via Call or WhatsApp",
+          text: "Click Call or WhatsApp on your chosen Nikah Khwan's profile to confirm your date and requirements.",
+        },
+      ],
+    },
+    {
+      "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: [
         {
@@ -189,6 +216,22 @@ export function buildHomeServicesAndFaqSchema() {
           acceptedAnswer: {
             "@type": "Answer",
             text: "Yes. Verified Nikah Khwans on BookMyNikah conduct online Nikah ceremonies following Islamic Shariah requirements with witnesses and proper Nikah Nama registration.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What documents are required for Traditional Nikah or Court Marriage in Pakistan?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Typically valid CNICs of the bride, groom, and witnesses, passport-sized photographs, and guardian details where applicable. Your chosen Nikah Khwan guides you step-by-step.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How does BookMyNikah verify Nikah Khwans?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Every verified Nikah Khwan submits their CNIC, official Union Council Nikah Registrar license, and Islamic qualification certificates for admin review before receiving a Verified badge.",
           },
         },
         {

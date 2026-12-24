@@ -4,14 +4,19 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  Award,
+  CheckCircle2,
+  FileCheck2,
   Headphones,
   MapPin,
+  Scale,
   ShieldCheck,
   Star,
   Users,
   Zap,
 } from "lucide-react";
 import { db } from "@/lib/db";
+import { SERVICE_TYPE_META, type ServiceTypeKey } from "@/lib/nikah-khwan";
 import {
   buildHomeServicesAndFaqSchema,
   constructMetadata,
@@ -20,6 +25,8 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { HeroSearchBar } from "@/components/home/HeroSearchBar";
+import { TrackedContactButtons } from "@/components/home/TrackedContactButtons";
+import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
   title: "BookMyNikah — Find Trusted Nikah Khwans Across Pakistan",
@@ -94,32 +101,142 @@ const FAQS = [
       "Yes. Verified Nikah Khwans conduct online Nikah ceremonies following Islamic Shariah requirements with witnesses and official Nikah Nama documentation.",
   },
   {
-    question: "What documents are required for Traditional or Court Marriage?",
+    question:
+      "What documents are required for Traditional Nikah or Court Marriage?",
     answer:
       "Typically valid CNICs of bride, groom, and witnesses, passport-sized photographs, and guardian details where applicable. Your chosen Nikah Khwan guides you step-by-step.",
   },
+  {
+    question: "How does BookMyNikah verify Nikah Khwans?",
+    answer:
+      "Every verified Nikah Khwan submits their CNIC, official Union Council Nikah Registrar license, and Islamic qualification certificates for review before receiving a Verified badge.",
+  },
+  {
+    question: "Which cities in Pakistan does BookMyNikah cover?",
+    answer:
+      "BookMyNikah connects couples with verified Nikah Khwans across Lahore, Karachi, Islamabad, Faisalabad, Rawalpindi, Multan, and surrounding areas.",
+  },
 ];
 
-async function getCityList() {
+const HOW_IT_WORKS = [
+  {
+    step: "01",
+    title: "Select City & Service",
+    description:
+      "Choose your city and whether you need a Traditional Nikah, Online Nikah, or Court Marriage.",
+  },
+  {
+    step: "02",
+    title: "Compare Verified Profiles",
+    description:
+      "Review experience, areas served, languages spoken, and verified credentials of each Nikah Khwan.",
+  },
+  {
+    step: "03",
+    title: "Call or WhatsApp Directly",
+    description:
+      "Connect directly with your chosen Nikah Khwan to confirm date, venue, and documentation.",
+  },
+];
+
+const COMPLIANCE_PILLARS = [
+  {
+    icon: FileCheck2,
+    title: "Union Council Registered",
+    description:
+      "Licensed Nikah Registrars authorized to issue official, NADRA-ready Nikah Nama documents.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Document-Verified Profiles",
+    description:
+      "CNIC, registrar license, and Islamic seminary certificates reviewed by our team.",
+  },
+  {
+    icon: Scale,
+    title: "Shariah & Legal Clarity",
+    description:
+      "Proper Ijab-o-Qubool, witness verification, and transparent legal guidance for court marriages.",
+  },
+  {
+    icon: Award,
+    title: "Experienced Scholars",
+    description:
+      "Bilingual Nikah Khwans fluent in Urdu, English, Arabic, and regional languages.",
+  },
+];
+
+const SEO_CITIES = [
+  "Lahore",
+  "Karachi",
+  "Islamabad",
+  "Faisalabad",
+  "Rawalpindi",
+  "Multan",
+  "Gujranwala",
+  "Sialkot",
+  "Peshawar",
+  "Quetta",
+];
+
+const SEO_AREAS = [
+  { label: "DHA Lahore", city: "Lahore" },
+  { label: "Gulberg Lahore", city: "Lahore" },
+  { label: "Bahria Town Lahore", city: "Lahore" },
+  { label: "Clifton & DHA Karachi", city: "Karachi" },
+  { label: "Gulshan-e-Iqbal Karachi", city: "Karachi" },
+  { label: "F-7 & F-10 Islamabad", city: "Islamabad" },
+  { label: "G-11 & E-11 Islamabad", city: "Islamabad" },
+  { label: "Peoples Colony Faisalabad", city: "Faisalabad" },
+];
+
+async function getHomeData() {
   try {
-    const grouped = await db.nikahKhwan.groupBy({
-      by: ["city"],
-      where: { isActive: true },
-    });
+    const [grouped, featuredKhwans] = await Promise.all([
+      db.nikahKhwan.groupBy({
+        by: ["city"],
+        where: { isActive: true },
+      }),
+      db.nikahKhwan.findMany({
+        where: { isActive: true },
+        select: {
+          id: true,
+          slug: true,
+          name: true,
+          avatarUrl: true,
+          city: true,
+          area: true,
+          experienceYears: true,
+          languages: true,
+          isVerified: true,
+          services: {
+            select: { serviceType: true },
+          },
+        },
+        orderBy: [{ isVerified: "desc" }, { experienceYears: "desc" }],
+        take: 4,
+      }),
+    ]);
 
     const dbCities = grouped
       .map((row) => row.city.trim())
       .filter(Boolean);
 
     const defaultCities = ["Lahore", "Karachi", "Islamabad", "Faisalabad"];
-    return Array.from(new Set([...defaultCities, ...dbCities]));
+    return {
+      allCities: Array.from(new Set([...defaultCities, ...dbCities])),
+      featuredKhwans,
+    };
   } catch {
-    return ["Lahore", "Karachi", "Islamabad", "Faisalabad"];
+    return {
+      allCities: ["Lahore", "Karachi", "Islamabad", "Faisalabad"],
+      featuredKhwans: [],
+    };
   }
 }
 
 async function HomeContent() {
-  const allCities = await getCityList();
+  const { allCities, featuredKhwans } = await getHomeData();
 
   return (
     <div className="flex min-h-screen flex-col bg-brand-bg text-brand-ink">
@@ -453,11 +570,265 @@ async function HomeContent() {
           </div>
         </section>
 
-        {/* SEO & AEO Frequently Asked Questions */}
+        {/* Featured Verified Nikah Khwans (Live from MySQL) */}
+        {featuredKhwans.length > 0 ? (
+          <section
+            id="featured-nikah-khwans"
+            aria-labelledby="featured-heading"
+            className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8 lg:pb-16"
+          >
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2
+                  id="featured-heading"
+                  className="font-serif text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl"
+                >
+                  Featured Verified Nikah Khwans
+                </h2>
+                <p className="mt-1.5 text-sm text-brand-ink-secondary">
+                  Experienced, document-verified Nikah Khwans available across
+                  Pakistan.
+                </p>
+              </div>
+              <Link
+                href="/nikah-khwans"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent-ink hover:text-brand-primary"
+              >
+                <span>View All Nikah Khwans</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {featuredKhwans.map((nk) => (
+                <article
+                  key={nk.id}
+                  className="flex flex-col justify-between rounded-2xl border border-brand-border bg-brand-surface p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-accent/60 hover:shadow-md"
+                >
+                  <div>
+                    <div className="flex items-center gap-3.5">
+                      <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full border border-brand-border bg-brand-surface-warm">
+                        {nk.avatarUrl ? (
+                          <Image
+                            src={nk.avatarUrl}
+                            alt={`${nk.name} — Nikah Khwan in ${nk.city}`}
+                            fill
+                            sizes="56px"
+                            className="object-cover"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full items-center justify-center text-sm font-bold text-brand-primary">
+                            {nk.name.slice(0, 2).toUpperCase()}
+                          </div>
+                        )}
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <h3 className="truncate font-serif text-base font-bold text-brand-ink">
+                            {nk.name}
+                          </h3>
+                          {nk.isVerified ? (
+                            <CheckCircle2
+                              className="h-4 w-4 shrink-0 text-brand-whatsapp"
+                              aria-label="Verified Nikah Khwan"
+                            />
+                          ) : null}
+                        </div>
+                        <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-brand-ink-secondary">
+                          <MapPin className="h-3 w-3 shrink-0 text-brand-accent" />
+                          <span>
+                            {nk.area}, {nk.city}
+                          </span>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {nk.services.map((s) => (
+                        <span
+                          key={s.serviceType}
+                          className="rounded-md bg-brand-primary-soft px-2 py-0.5 text-[11px] font-medium text-brand-primary"
+                        >
+                          {SERVICE_TYPE_META[s.serviceType as ServiceTypeKey]
+                            ?.label || s.serviceType}
+                        </span>
+                      ))}
+                    </div>
+
+                    <p className="mt-3 text-xs text-brand-ink-secondary">
+                      <span className="font-semibold text-brand-ink">
+                        {nk.experienceYears}+ years
+                      </span>{" "}
+                      experience
+                      {nk.languages ? ` · ${nk.languages}` : ""}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 border-t border-brand-border pt-4">
+                    <TrackedContactButtons nikahKhwanId={nk.id} />
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        {/* How BookMyNikah Works */}
+        <section
+          aria-labelledby="how-it-works-heading"
+          className="border-t border-brand-border bg-brand-surface py-12 lg:py-16"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center">
+              <h2
+                id="how-it-works-heading"
+                className="font-serif text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl"
+              >
+                How BookMyNikah Works
+              </h2>
+              <p className="mt-2 text-sm text-brand-ink-secondary sm:text-base">
+                Book a verified Nikah Khwan in three simple steps
+              </p>
+            </div>
+
+            <div className="mt-9 grid grid-cols-1 gap-5 md:grid-cols-3">
+              {HOW_IT_WORKS.map((item) => (
+                <article
+                  key={item.step}
+                  className="rounded-2xl border border-brand-border bg-brand-bg p-6"
+                >
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-brand-primary text-xs font-bold tabular-nums text-brand-accent-light">
+                    {item.step}
+                  </span>
+                  <h3 className="mt-4 font-serif text-lg font-bold text-brand-ink">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-brand-ink-secondary">
+                    {item.description}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Why Choose Verified Nikah Khwans (E-E-A-T & Legal Compliance) */}
+        <section
+          aria-labelledby="compliance-heading"
+          className="border-t border-brand-border bg-brand-surface-warm py-12 lg:py-16"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-5">
+                <h2
+                  id="compliance-heading"
+                  className="font-serif text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl"
+                >
+                  Verified Nikah Khwans &amp; Legal Nikah Nama Registration
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-brand-ink-secondary sm:text-base">
+                  Whether you are planning a traditional ceremony at home or
+                  masjid, an international online Nikah, or a legal court
+                  marriage, every verified registrar is checked for proper
+                  documentation and Shariah compliance.
+                </p>
+                <Link
+                  href="/nikah-khwans"
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-primary px-6 py-2.5 text-sm font-semibold text-brand-ink-on-dark transition-colors hover:bg-brand-primary-hover"
+                >
+                  <span>Find a Verified Nikah Khwan</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+                {COMPLIANCE_PILLARS.map((pillar) => {
+                  const Icon = pillar.icon;
+                  return (
+                    <article
+                      key={pillar.title}
+                      className="rounded-2xl border border-brand-border bg-brand-surface p-5"
+                    >
+                      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-accent-soft text-brand-accent-ink">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <h3 className="mt-3.5 font-serif text-base font-bold text-brand-ink">
+                        {pillar.title}
+                      </h3>
+                      <p className="mt-1.5 text-xs leading-relaxed text-brand-ink-secondary sm:text-sm">
+                        {pillar.description}
+                      </p>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Cities & Areas Covered (SEO Internal Link Directory) */}
+        <section
+          aria-labelledby="coverage-heading"
+          className="border-t border-brand-border bg-brand-bg py-12 lg:py-14"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2
+                  id="coverage-heading"
+                  className="font-serif text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl"
+                >
+                  Nikah Khwans Across Pakistan
+                </h2>
+                <p className="mt-1 text-sm text-brand-ink-secondary">
+                  Explore Nikah services by city and neighborhood
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <div className="rounded-2xl border border-brand-border bg-brand-surface p-5">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-brand-accent-ink">
+                  Popular Cities
+                </h3>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {SEO_CITIES.map((city) => (
+                    <Link
+                      key={city}
+                      href={`/nikah-khwans?city=${encodeURIComponent(city)}`}
+                      className="rounded-full border border-brand-border bg-brand-bg px-3.5 py-1.5 text-xs font-medium text-brand-ink transition-colors hover:border-brand-accent hover:bg-brand-accent-soft"
+                    >
+                      Nikah Khwan in {city}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-2xl border border-brand-border bg-brand-surface p-5">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-brand-accent-ink">
+                  Popular Areas
+                </h3>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {SEO_AREAS.map((area) => (
+                    <Link
+                      key={area.label}
+                      href={`/nikah-khwans?city=${encodeURIComponent(area.city)}`}
+                      className="rounded-full border border-brand-border bg-brand-bg px-3.5 py-1.5 text-xs font-medium text-brand-ink transition-colors hover:border-brand-accent hover:bg-brand-accent-soft"
+                    >
+                      {area.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SEO & AEO Interactive Accordion FAQ */}
         <section
           id="faq"
           aria-labelledby="faq-heading"
-          className="border-t border-brand-border bg-brand-surface py-12 lg:py-14"
+          className="border-t border-brand-border bg-brand-surface py-12 lg:py-16"
         >
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center">
@@ -473,20 +844,8 @@ async function HomeContent() {
               </p>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-              {FAQS.map((faq) => (
-                <article
-                  key={faq.question}
-                  className="rounded-2xl border border-brand-border bg-brand-bg p-5"
-                >
-                  <h3 className="font-serif text-base font-bold text-brand-ink">
-                    {faq.question}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-brand-ink-secondary">
-                    {faq.answer}
-                  </p>
-                </article>
-              ))}
+            <div className="mt-8">
+              <FaqAccordion items={FAQS} />
             </div>
           </div>
         </section>
