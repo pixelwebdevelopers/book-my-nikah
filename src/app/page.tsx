@@ -580,8 +580,17 @@ async function HomeContent() {
           <section
             id="featured-nikah-khwans"
             aria-labelledby="featured-heading"
-            className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8 lg:pb-16"
+            className="relative overflow-hidden border-t border-brand-border bg-brand-bg py-14 lg:py-18"
           >
+            <Image
+              src="/images/compliance-bg.webp"
+              alt=""
+              fill
+              unoptimized
+              sizes="100vw"
+              className="object-cover object-bottom"
+            />
+            <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <h2
@@ -683,6 +692,7 @@ async function HomeContent() {
                 </article>
               ))}
             </div>
+            </div>
           </section>
         ) : null}
 
@@ -743,17 +753,9 @@ async function HomeContent() {
         {/* Why Choose Verified Nikah Khwans (E-E-A-T & Legal Compliance) */}
         <section
           aria-labelledby="compliance-heading"
-          className="relative overflow-hidden border-t border-brand-border bg-brand-bg py-14 lg:py-20"
+          className="border-t border-brand-border bg-brand-surface-warm py-14 lg:py-20"
         >
-          <Image
-            src="/images/compliance-bg.webp"
-            alt=""
-            fill
-            unoptimized
-            sizes="100vw"
-            className="object-cover object-bottom"
-          />
-          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-2xl text-center">
               <h2
                 id="compliance-heading"
