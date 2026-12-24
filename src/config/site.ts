@@ -8,6 +8,8 @@ export const siteConfig = {
   language: "en",
   twitterHandle: "@bookmynikah",
   contactEmail: "support@bookmynikah.com",
+  supportWhatsapp: "+92 300 0000000",
+  supportWhatsappDigits: "923000000000",
   keywords: [
     "BookMyNikah",
     "Nikah booking",

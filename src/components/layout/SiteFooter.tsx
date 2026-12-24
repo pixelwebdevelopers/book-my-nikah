@@ -24,6 +24,7 @@ const COMPANY_LINKS = [
   { label: "All Nikah Khwans", href: "/nikah-khwans" },
   { label: "Reviews", href: "/#reviews" },
   { label: "FAQs", href: "/#faq" },
+  { label: "Contact Support", href: "/contact-support" },
 ];
 
 const LEGAL_LINKS = [
