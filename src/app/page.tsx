@@ -20,6 +20,7 @@ import {
 import { db } from "@/lib/db";
 import { SERVICE_TYPE_META, type ServiceTypeKey } from "@/lib/nikah-khwan";
 import {
+  buildFeaturedKhwansSchema,
   buildHomeServicesAndFaqSchema,
   constructMetadata,
 } from "@/lib/seo";
@@ -31,9 +32,9 @@ import { TrackedContactButtons } from "@/components/home/TrackedContactButtons";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "BookMyNikah — Find Trusted Nikah Khwans Across Pakistan",
+  title: "Find Trusted Nikah Khwans Across Pakistan",
   description:
-    "Find verified Nikah Khwans for Traditional Nikah, Online Nikah, and Court Marriage across Lahore, Karachi, Islamabad, Faisalabad, and all of Pakistan.",
+    "Find verified Nikah Khwans for Traditional Nikah, Online Nikah, and Court Marriage across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
   path: "/",
 });
 
@@ -191,67 +192,164 @@ const SEO_AREAS = [
   { label: "Model Town Multan", city: "Multan" },
 ];
 
-async function getHomeData() {
-  try {
-    const [grouped, featuredKhwans] = await Promise.all([
-      db.nikahKhwan.groupBy({
-        by: ["city"],
-        where: { isActive: true },
-      }),
-      db.nikahKhwan.findMany({
-        where: { isActive: true },
-        select: {
-          id: true,
-          slug: true,
-          name: true,
-          avatarUrl: true,
-          city: true,
-          area: true,
-          experienceYears: true,
-          languages: true,
-          isVerified: true,
-          services: {
-            select: { serviceType: true },
-          },
-        },
-        orderBy: [{ isVerified: "desc" }, { experienceYears: "desc" }],
-        take: 4,
-      }),
-    ]);
+const DEFAULT_CITIES = [
+  "Lahore",
+  "Karachi",
+  "Islamabad",
+  "Rawalpindi",
+  "Faisalabad",
+  "Multan",
+];
 
+async function getDynamicCities() {
+  try {
+    const grouped = await db.nikahKhwan.groupBy({
+      by: ["city"],
+      where: { isActive: true },
+    });
     const dbCities = grouped
       .map((row) => row.city.trim())
       .filter(Boolean);
-
-    const defaultCities = [
-      "Lahore",
-      "Karachi",
-      "Islamabad",
-      "Rawalpindi",
-      "Faisalabad",
-      "Multan",
-    ];
-    return {
-      allCities: Array.from(new Set([...defaultCities, ...dbCities])),
-      featuredKhwans,
-    };
+    return Array.from(new Set([...DEFAULT_CITIES, ...dbCities]));
   } catch {
-    return {
-      allCities: [
-        "Lahore",
-        "Karachi",
-        "Islamabad",
-        "Rawalpindi",
-        "Faisalabad",
-        "Multan",
-      ],
-      featuredKhwans: [],
-    };
+    return DEFAULT_CITIES;
   }
 }
 
-async function HomeContent() {
-  const { allCities, featuredKhwans } = await getHomeData();
+async function HeroSearchWithCities() {
+  const cities = await getDynamicCities();
+  return <HeroSearchBar cities={cities} />;
+}
+
+async function FeaturedNikahKhwansContent() {
+  let featuredKhwans: Array<{
+    id: number;
+    slug: string;
+    name: string;
+    avatarUrl: string | null;
+    city: string;
+    area: string;
+    experienceYears: number;
+    languages: string | null;
+    isVerified: boolean;
+    services: Array<{ serviceType: string }>;
+  }> = [];
+
+  try {
+    featuredKhwans = await db.nikahKhwan.findMany({
+      where: { isActive: true },
+      select: {
+        id: true,
+        slug: true,
+        name: true,
+        avatarUrl: true,
+        city: true,
+        area: true,
+        experienceYears: true,
+        languages: true,
+        isVerified: true,
+        services: {
+          select: { serviceType: true },
+        },
+      },
+      orderBy: [{ isVerified: "desc" }, { experienceYears: "desc" }],
+      take: 4,
+    });
+  } catch {
+    featuredKhwans = [];
+  }
+
+  if (featuredKhwans.length === 0) return null;
+
+  return (
+    <>
+      <JsonLd data={buildFeaturedKhwansSchema(featuredKhwans)} />
+      <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+        {featuredKhwans.map((nk) => (
+          <article
+            key={nk.id}
+            className="group flex flex-col overflow-hidden rounded-2xl border border-brand-border bg-brand-surface shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-accent/70 hover:shadow-lg"
+          >
+            {/* Prominent Portrait Header */}
+            <div className="relative h-36 w-full overflow-hidden bg-brand-surface-warm sm:h-52">
+              {nk.avatarUrl ? (
+                <Image
+                  src={nk.avatarUrl}
+                  alt={`${nk.name} — Nikah Khwan in ${nk.city}`}
+                  fill
+                  unoptimized
+                  sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
+                  className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                />
+              ) : (
+                <div className="flex h-full w-full items-center justify-center text-2xl font-bold text-brand-primary">
+                  {nk.name.slice(0, 2).toUpperCase()}
+                </div>
+              )}
+              <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-brand-surface/95 px-2.5 py-0.5 text-[10px] font-semibold text-brand-primary shadow-xs sm:right-3 sm:top-3 sm:py-1 sm:text-[11px]">
+                <MapPin
+                  size={12}
+                  className="h-3 w-3 text-brand-accent sm:h-3.5 sm:w-3.5"
+                />
+                <span>{nk.city}</span>
+              </span>
+            </div>
+
+            {/* Card Body */}
+            <div className="flex flex-1 flex-col justify-between p-3 sm:p-5">
+              <div>
+                <h3 className="font-serif text-sm font-bold leading-snug text-brand-ink sm:text-lg">
+                  {nk.name}
+                </h3>
+
+                <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1 text-[11px] text-brand-ink-secondary sm:text-xs">
+                  {nk.isVerified ? (
+                    <span className="inline-flex items-center gap-1 font-medium text-brand-primary">
+                      <CheckCircle2
+                        size={12}
+                        className="h-3 w-3 shrink-0 text-brand-whatsapp sm:h-3.5 sm:w-3.5"
+                      />
+                      <span>Verified</span>
+                    </span>
+                  ) : (
+                    <span />
+                  )}
+                  <span className="tabular-nums">
+                    {nk.experienceYears}+ yrs exp
+                  </span>
+                </div>
+
+                {nk.languages ? (
+                  <p className="mt-1.5 hidden text-xs text-brand-ink-muted sm:block">
+                    {nk.languages}
+                  </p>
+                ) : null}
+
+                <div className="mt-2.5 flex flex-wrap gap-1 sm:mt-3.5 sm:gap-1.5">
+                  {nk.services.map((s) => (
+                    <span
+                      key={s.serviceType}
+                      className="rounded-full border border-brand-border bg-brand-bg px-2 py-0.5 text-[10px] font-medium text-brand-primary sm:px-2.5 sm:text-[11px]"
+                    >
+                      {SERVICE_TYPE_META[s.serviceType as ServiceTypeKey]
+                        ?.label || s.serviceType}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-3 border-t border-brand-border pt-3 sm:mt-5 sm:pt-4">
+                <TrackedContactButtons nikahKhwanId={nk.id} />
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </>
+  );
+}
+
+export default function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col bg-brand-bg text-brand-ink">
@@ -334,7 +432,9 @@ async function HomeContent() {
               </div>
 
               {/* Search Bar: starts right below where the mobile hero image ends */}
-              <HeroSearchBar cities={allCities} />
+              <Suspense fallback={<HeroSearchBar cities={DEFAULT_CITIES} />}>
+                <HeroSearchWithCities />
+              </Suspense>
 
               {/* Trust Indicators */}
               <div className="mx-auto mt-7 grid w-fit grid-cols-2 justify-items-start gap-x-8 gap-y-4 sm:flex sm:w-auto sm:flex-wrap sm:items-center sm:justify-center sm:gap-8 md:mx-0 md:justify-start">
@@ -586,31 +686,30 @@ async function HomeContent() {
         </section>
 
         {/* Featured Verified Nikah Khwans (Live from MySQL) */}
-        {featuredKhwans.length > 0 ? (
-          <section
-            id="featured-nikah-khwans"
-            aria-labelledby="featured-heading"
-            className="relative overflow-hidden border-t border-brand-border bg-brand-bg py-14 lg:py-18"
-          >
-            {/* Desktop Background */}
-            <Image
-              src="/images/compliance-bg.webp"
-              alt=""
-              fill
-              unoptimized
-              sizes="100vw"
-              className="hidden object-cover object-bottom md:block"
-            />
-            {/* Mobile Bottom-Anchored Full-Width Background */}
-            <Image
-              src="/images/compliance-bg.webp"
-              alt=""
-              width={1440}
-              height={480}
-              unoptimized
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full md:hidden"
-            />
-            <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section
+          id="featured-nikah-khwans"
+          aria-labelledby="featured-heading"
+          className="relative overflow-hidden border-t border-brand-border bg-brand-bg py-14 lg:py-18"
+        >
+          {/* Desktop Background */}
+          <Image
+            src="/images/compliance-bg.webp"
+            alt=""
+            fill
+            unoptimized
+            sizes="100vw"
+            className="hidden object-cover object-bottom md:block"
+          />
+          {/* Mobile Bottom-Anchored Full-Width Background */}
+          <Image
+            src="/images/compliance-bg.webp"
+            alt=""
+            width={1440}
+            height={480}
+            unoptimized
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full md:hidden"
+          />
+          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <h2
@@ -633,90 +732,22 @@ async function HomeContent() {
               </Link>
             </div>
 
-            <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
-              {featuredKhwans.map((nk) => (
-                <article
-                  key={nk.id}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-brand-border bg-brand-surface shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-accent/70 hover:shadow-lg"
-                >
-                  {/* Prominent Portrait Header */}
-                  <div className="relative h-36 w-full overflow-hidden bg-brand-surface-warm sm:h-52">
-                    {nk.avatarUrl ? (
-                      <Image
-                        src={nk.avatarUrl}
-                        alt={`${nk.name} — Nikah Khwan in ${nk.city}`}
-                        fill
-                        unoptimized
-                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
-                        className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center text-2xl font-bold text-brand-primary">
-                        {nk.name.slice(0, 2).toUpperCase()}
-                      </div>
-                    )}
-                    <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-brand-surface/95 px-2.5 py-0.5 text-[10px] font-semibold text-brand-primary shadow-xs sm:right-3 sm:top-3 sm:py-1 sm:text-[11px]">
-                      <MapPin
-                        size={12}
-                        className="h-3 w-3 text-brand-accent sm:h-3.5 sm:w-3.5"
-                      />
-                      <span>{nk.city}</span>
-                    </span>
-                  </div>
-
-                  {/* Card Body */}
-                  <div className="flex flex-1 flex-col justify-between p-3 sm:p-5">
-                    <div>
-                      <h3 className="font-serif text-sm font-bold leading-snug text-brand-ink sm:text-lg">
-                        {nk.name}
-                      </h3>
-
-                      <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1 text-[11px] text-brand-ink-secondary sm:text-xs">
-                        {nk.isVerified ? (
-                          <span className="inline-flex items-center gap-1 font-medium text-brand-primary">
-                            <CheckCircle2
-                              size={12}
-                              className="h-3 w-3 shrink-0 text-brand-whatsapp sm:h-3.5 sm:w-3.5"
-                            />
-                            <span>Verified</span>
-                          </span>
-                        ) : (
-                          <span />
-                        )}
-                        <span className="tabular-nums">
-                          {nk.experienceYears}+ yrs exp
-                        </span>
-                      </div>
-
-                      {nk.languages ? (
-                        <p className="mt-1.5 hidden text-xs text-brand-ink-muted sm:block">
-                          {nk.languages}
-                        </p>
-                      ) : null}
-
-                      <div className="mt-2.5 flex flex-wrap gap-1 sm:mt-3.5 sm:gap-1.5">
-                        {nk.services.map((s) => (
-                          <span
-                            key={s.serviceType}
-                            className="rounded-full border border-brand-border bg-brand-bg px-2 py-0.5 text-[10px] font-medium text-brand-primary sm:px-2.5 sm:text-[11px]"
-                          >
-                            {SERVICE_TYPE_META[s.serviceType as ServiceTypeKey]
-                              ?.label || s.serviceType}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="mt-3 border-t border-brand-border pt-3 sm:mt-5 sm:pt-4">
-                      <TrackedContactButtons nikahKhwanId={nk.id} />
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-            </div>
-          </section>
-        ) : null}
+            <Suspense
+              fallback={
+                <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+                  {[0, 1, 2, 3].map((i) => (
+                    <div
+                      key={i}
+                      className="h-80 animate-pulse rounded-2xl border border-brand-border bg-brand-surface"
+                    />
+                  ))}
+                </div>
+              }
+            >
+              <FeaturedNikahKhwansContent />
+            </Suspense>
+          </div>
+        </section>
 
         {/* How Book My Nikah Works */}
         <section
@@ -925,15 +956,5 @@ async function HomeContent() {
 
       <SiteFooter />
     </div>
-  );
-}
-
-export default function HomePage() {
-  return (
-    <Suspense
-      fallback={<div className="min-h-screen bg-brand-bg" aria-busy="true" />}
-    >
-      <HomeContent />
-    </Suspense>
   );
 }

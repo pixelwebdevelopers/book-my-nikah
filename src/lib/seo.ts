@@ -246,3 +246,35 @@ export function buildHomeServicesAndFaqSchema() {
     },
   ];
 }
+
+export function buildFeaturedKhwansSchema(
+  khwans: Array<{
+    name: string;
+    slug: string;
+    city: string;
+    avatarUrl?: string | null;
+  }>
+) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Featured Verified Nikah Khwans in Pakistan",
+    itemListElement: khwans.map((nk, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "Person",
+        name: nk.name,
+        jobTitle: "Verified Nikah Khwan",
+        url: new URL(`/nikah-khwans/${nk.slug}`, siteConfig.url).toString(),
+        ...(nk.avatarUrl
+          ? { image: new URL(nk.avatarUrl, siteConfig.url).toString() }
+          : {}),
+        homeLocation: {
+          "@type": "City",
+          name: nk.city,
+        },
+      },
+    })),
+  };
+}
