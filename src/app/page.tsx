@@ -100,37 +100,26 @@ const FAQS = [
   },
 ];
 
-async function getCityData() {
+async function getCityList() {
   try {
     const grouped = await db.nikahKhwan.groupBy({
       by: ["city"],
       where: { isActive: true },
-      _count: { id: true },
     });
 
-    const countByCity = new Map<string, number>();
-    const dbCities: string[] = [];
-
-    for (const row of grouped) {
-      const normalized = row.city.trim();
-      countByCity.set(normalized.toLowerCase(), row._count.id);
-      if (normalized) dbCities.push(normalized);
-    }
+    const dbCities = grouped
+      .map((row) => row.city.trim())
+      .filter(Boolean);
 
     const defaultCities = ["Lahore", "Karachi", "Islamabad", "Faisalabad"];
-    const allCities = Array.from(new Set([...defaultCities, ...dbCities]));
-
-    return { countByCity, allCities };
+    return Array.from(new Set([...defaultCities, ...dbCities]));
   } catch {
-    return {
-      countByCity: new Map<string, number>(),
-      allCities: ["Lahore", "Karachi", "Islamabad", "Faisalabad"],
-    };
+    return ["Lahore", "Karachi", "Islamabad", "Faisalabad"];
   }
 }
 
 async function HomeContent() {
-  const { countByCity, allCities } = await getCityData();
+  const allCities = await getCityList();
 
   return (
     <div className="flex min-h-screen flex-col bg-brand-bg text-brand-ink">
@@ -397,36 +386,28 @@ async function HomeContent() {
                 </div>
 
                 <div className="grid flex-1 grid-cols-2 gap-3 sm:grid-cols-4">
-                  {FEATURED_CITIES.map((city) => {
-                    const count =
-                      countByCity.get(city.name.toLowerCase()) ?? 0;
-                    return (
-                      <Link
-                        key={city.name}
-                        href={`/nikah-khwans?city=${encodeURIComponent(city.name)}`}
-                        className="group relative aspect-[4/4.3] overflow-hidden rounded-2xl border border-brand-primary-hover bg-brand-primary-deep"
-                      >
-                        <Image
-                          src={city.image}
-                          alt={city.alt}
-                          fill
-                          sizes="(max-width: 640px) 45vw, (max-width: 1024px) 22vw, 180px"
-                          className="object-cover transition-transform duration-300 group-hover:scale-105"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#0c261a]/95 via-[#0c261a]/30 to-transparent" />
-                        <div className="absolute inset-x-0 bottom-0 p-3 text-center">
-                          <div className="inline-flex items-center justify-center gap-1 text-sm font-semibold text-brand-ink-on-dark">
-                            <MapPin className="h-3.5 w-3.5 text-brand-accent-light" />
-                            <span>{city.name}</span>
-                          </div>
-                          <p className="mt-0.5 text-[11px] tabular-nums text-brand-ink-on-dark-muted">
-                            ({count}{" "}
-                            {count === 1 ? "Nikah Khwan" : "Nikah Khwans"})
-                          </p>
+                  {FEATURED_CITIES.map((city) => (
+                    <Link
+                      key={city.name}
+                      href={`/nikah-khwans?city=${encodeURIComponent(city.name)}`}
+                      className="group relative aspect-[4/4.3] overflow-hidden rounded-2xl border border-brand-primary-hover bg-brand-primary-deep"
+                    >
+                      <Image
+                        src={city.image}
+                        alt={city.alt}
+                        fill
+                        sizes="(max-width: 640px) 45vw, (max-width: 1024px) 22vw, 180px"
+                        className="object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#0c261a]/95 via-[#0c261a]/30 to-transparent" />
+                      <div className="absolute inset-x-0 bottom-0 p-3 text-center">
+                        <div className="inline-flex items-center justify-center gap-1 text-sm font-semibold text-brand-ink-on-dark">
+                          <MapPin className="h-3.5 w-3.5 text-brand-accent-light" />
+                          <span>{city.name}</span>
                         </div>
-                      </Link>
-                    );
-                  })}
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               </div>
             </div>
