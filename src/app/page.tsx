@@ -582,13 +582,23 @@ async function HomeContent() {
             aria-labelledby="featured-heading"
             className="relative overflow-hidden border-t border-brand-border bg-brand-bg py-14 lg:py-18"
           >
+            {/* Desktop Background */}
             <Image
               src="/images/compliance-bg.webp"
               alt=""
               fill
               unoptimized
               sizes="100vw"
-              className="object-cover object-bottom"
+              className="hidden object-cover object-bottom md:block"
+            />
+            {/* Mobile Bottom-Anchored Full-Width Background */}
+            <Image
+              src="/images/compliance-bg.webp"
+              alt=""
+              width={1440}
+              height={480}
+              unoptimized
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full md:hidden"
             />
             <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
