@@ -150,15 +150,6 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
-              <li>
-                <a
-                  href={`mailto:${siteConfig.contactEmail}`}
-                  className="group inline-flex items-center gap-1.5 break-all transition-colors hover:text-brand-ink-on-dark"
-                >
-                  <ChevronRight className="h-3.5 w-3.5 shrink-0 text-brand-accent transition-transform group-hover:translate-x-0.5" />
-                  <span>{siteConfig.contactEmail}</span>
-                </a>
-              </li>
             </ul>
           </div>
 
