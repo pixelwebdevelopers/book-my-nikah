@@ -360,10 +360,10 @@ export default function HomePage() {
         {/* Curved Hero Section */}
         <section
           aria-labelledby="hero-heading"
-          className="relative overflow-hidden bg-brand-primary-deep pb-16 pt-8 sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-16"
+          className="relative z-30 bg-brand-primary-deep pb-16 pt-8 sm:pb-24 sm:pt-14 lg:pb-28 lg:pt-16"
         >
           {/* Desktop Hero Background Image */}
-          <div className="absolute inset-0 hidden md:block">
+          <div className="absolute inset-0 hidden overflow-hidden md:block">
             <Image
               src="/images/hero-desktop.webp"
               alt="Pakistani groom and bride signing Nikah Nama at a traditional ceremony"
@@ -387,7 +387,7 @@ export default function HomePage() {
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <div className="relative -mx-4 -mt-8 px-4 pt-8 sm:-mx-6 sm:-mt-14 sm:px-6 sm:pt-14 md:static md:mx-0 md:mt-0 md:px-0 md:pt-0">
-                <div className="absolute inset-0 block md:hidden">
+                <div className="absolute inset-0 block overflow-hidden md:hidden">
                   <Image
                     src="/images/hero-mobile.jpg"
                     alt="Pakistani groom and bride signing Nikah Nama at a traditional ceremony"

@@ -83,7 +83,7 @@ export function HeroSearchBar({ cities }: HeroSearchBarProps) {
           <ul
             role="listbox"
             aria-label="Cities"
-            className="absolute left-0 top-full z-50 mt-2 max-h-60 w-full min-w-[190px] overflow-y-auto rounded-2xl border border-brand-border bg-brand-surface p-1.5 shadow-xl"
+            className="absolute left-0 top-full z-50 mt-2 max-h-72 w-full min-w-[190px] overflow-y-auto rounded-2xl border border-brand-border bg-brand-surface p-1.5 shadow-xl"
           >
             <li>
               <button
