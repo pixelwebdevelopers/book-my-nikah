@@ -383,8 +383,8 @@ export default function HomePage() {
             />
           </div>
 
-          {/* Mobile-only: image wraps ONLY the upper headline + couple area and ends right before the search bar */}
-          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          {/* Content container sits above background (z-0) and bottom SVG curve (z-10) */}
+          <div className="relative z-30 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="max-w-2xl">
               <div className="relative -mx-4 -mt-8 px-4 pt-8 sm:-mx-6 sm:-mt-14 sm:px-6 sm:pt-14 md:static md:mx-0 md:mt-0 md:px-0 md:pt-0">
                 <div className="absolute inset-0 block overflow-hidden md:hidden">
