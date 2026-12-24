@@ -36,6 +36,7 @@ import {
   TESTIMONIALS_ROW_2,
   TestimonialsMarquee,
 } from "@/components/home/TestimonialsMarquee";
+import { ServiceComparisonSection } from "@/components/home/ServiceComparisonSection";
 
 export const metadata: Metadata = constructMetadata({
   title: "Find Trusted Nikah Khwans Across Pakistan",
@@ -932,6 +933,9 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* Traditional vs Online vs Court Marriage Comparison */}
+        <ServiceComparisonSection />
 
         {/* Dual-Row Couple Testimonials Marquee */}
         <section
