@@ -68,13 +68,6 @@ const SERVICES = [
     alt: "Judge gavel and legal marriage contract for Court Marriage registration",
     href: "/nikah-khwans?service=COURT_MARRIAGE",
   },
-  {
-    title: "Special Packages",
-    description: "Tailored Packages for Your Convenience",
-    image: "/images/service-packages.jpg",
-    alt: "Gold wedding rings representing tailored Nikah packages",
-    href: "/nikah-khwans",
-  },
 ];
 
 const FEATURED_CITIES = [
@@ -556,7 +549,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
             {SERVICES.map((service) => (
               <article
                 key={service.title}

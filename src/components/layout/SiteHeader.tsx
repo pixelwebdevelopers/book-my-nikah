@@ -34,7 +34,6 @@ const DROPDOWN_MENUS = {
     },
     { label: "Online Nikah", href: "/nikah-khwans?service=ONLINE_NIKAH" },
     { label: "Court Marriage", href: "/nikah-khwans?service=COURT_MARRIAGE" },
-    { label: "Special Packages", href: "/#services" },
   ],
   resources: [
     { label: "All Articles & Guides", href: "/resources" },

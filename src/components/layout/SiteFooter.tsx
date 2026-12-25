@@ -8,7 +8,6 @@ const SERVICE_LINKS = [
   { label: "Traditional Nikah", href: "/nikah-khwans?service=TRADITIONAL_NIKAH" },
   { label: "Online Nikah", href: "/nikah-khwans?service=ONLINE_NIKAH" },
   { label: "Court Marriage", href: "/nikah-khwans?service=COURT_MARRIAGE" },
-  { label: "Special Packages", href: "/#services" },
 ];
 
 const CITY_LINKS = [
