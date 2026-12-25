@@ -5,9 +5,9 @@ import { BrandLogo } from "@/components/brand/BrandLogo";
 import { siteConfig } from "@/config/site";
 
 const SERVICE_LINKS = [
-  { label: "Traditional Nikah", href: "/nikah-khwans?service=TRADITIONAL_NIKAH" },
-  { label: "Online Nikah", href: "/nikah-khwans?service=ONLINE_NIKAH" },
-  { label: "Court Marriage", href: "/nikah-khwans?service=COURT_MARRIAGE" },
+  { label: "Traditional Nikah", href: "/traditional-nikah" },
+  { label: "Online Nikah", href: "/online-nikah" },
+  { label: "Court Marriage", href: "/court-marriage" },
 ];
 
 const CITY_LINKS = [

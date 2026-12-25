@@ -39,24 +39,24 @@ const MOBILE_CARDS = [
     title: "Traditional Nikah",
     tag: "In-Person",
     icon: Building2,
-    href: "/nikah-khwans?service=TRADITIONAL_NIKAH",
-    cta: "Find Traditional Nikah Khwans",
+    href: "/traditional-nikah",
+    cta: "Explore Traditional Nikah",
     keyName: "traditional" as const,
   },
   {
     title: "Online Nikah",
     tag: "Remote Video",
     icon: Video,
-    href: "/nikah-khwans?service=ONLINE_NIKAH",
-    cta: "Find Online Nikah Khwans",
+    href: "/online-nikah",
+    cta: "Explore Online Nikah",
     keyName: "online" as const,
   },
   {
     title: "Court Marriage",
     tag: "Civil & Legal",
     icon: Scale,
-    href: "/nikah-khwans?service=COURT_MARRIAGE",
-    cta: "Find Court Marriage Experts",
+    href: "/court-marriage",
+    cta: "Explore Court Marriage",
     keyName: "court" as const,
   },
 ];
@@ -149,7 +149,7 @@ export function ServiceComparisonSection() {
                 <td className="px-6 py-4 text-brand-ink-muted">Explore</td>
                 <td className="px-6 py-4">
                   <Link
-                    href="/nikah-khwans?service=TRADITIONAL_NIKAH"
+                    href="/traditional-nikah"
                     className="inline-flex items-center gap-1 text-brand-accent-ink hover:text-brand-primary"
                   >
                     <span>Browse Traditional</span>
@@ -158,7 +158,7 @@ export function ServiceComparisonSection() {
                 </td>
                 <td className="px-6 py-4">
                   <Link
-                    href="/nikah-khwans?service=ONLINE_NIKAH"
+                    href="/online-nikah"
                     className="inline-flex items-center gap-1 text-brand-accent-ink hover:text-brand-primary"
                   >
                     <span>Browse Online</span>
@@ -167,7 +167,7 @@ export function ServiceComparisonSection() {
                 </td>
                 <td className="px-6 py-4">
                   <Link
-                    href="/nikah-khwans?service=COURT_MARRIAGE"
+                    href="/court-marriage"
                     className="inline-flex items-center gap-1 text-brand-accent-ink hover:text-brand-primary"
                   >
                     <span>Browse Court Marriage</span>

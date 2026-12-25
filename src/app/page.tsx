@@ -52,21 +52,21 @@ const SERVICES = [
     description: "In-Person Ceremony with Experienced Nikah Khwan",
     image: "/images/service-traditional.jpg",
     alt: "Grand Pakistani mosque courtyard for Traditional Nikah ceremony",
-    href: "/nikah-khwans?service=TRADITIONAL_NIKAH",
+    href: "/traditional-nikah",
   },
   {
     title: "Online Nikah",
     description: "Get Your Nikah Done Online, Securely & Legally",
     image: "/images/service-online.jpg",
     alt: "Laptop displaying secure Online Nikah ceremony with Islamic scholar",
-    href: "/nikah-khwans?service=ONLINE_NIKAH",
+    href: "/online-nikah",
   },
   {
     title: "Court Marriage",
     description: "Register Your Marriage through Court",
     image: "/images/service-court.jpg",
     alt: "Judge gavel and legal marriage contract for Court Marriage registration",
-    href: "/nikah-khwans?service=COURT_MARRIAGE",
+    href: "/court-marriage",
   },
 ];
 

@@ -1,0 +1,359 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  CheckCircle2,
+  Globe,
+  Plane,
+  ShieldCheck,
+  UserCheck,
+  Video,
+} from "lucide-react";
+import { siteConfig } from "@/config/site";
+import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { getProvidersByService } from "@/lib/services-data";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
+import { FaqAccordion } from "@/components/home/FaqAccordion";
+
+export const metadata: Metadata = constructMetadata({
+  title: "Online Nikah in Pakistan — Shariah-Compliant & Legally Registered",
+  description:
+    "Conduct a Shariah-compliant, legally registered Online Nikah in Pakistan via Google Meet or Zoom with a licensed Nikah Khwan, Wakeel proxy, and NADRA-ready Nikah Nama.",
+  path: "/online-nikah",
+  keywords: [
+    "Online Nikah Pakistan",
+    "Online Nikah for overseas Pakistanis",
+    "Zoom Nikah Khwan",
+    "Google Meet Nikah ceremony",
+    "Legal Online Nikah registration NADRA",
+  ],
+});
+
+const USE_CASES = [
+  {
+    icon: Globe,
+    title: "Overseas Pakistanis",
+    description:
+      "Ideal when one or both partners live in the UK, UAE, Saudi Arabia, USA, Canada, or Europe and cannot travel immediately.",
+  },
+  {
+    icon: Plane,
+    title: "Spouse Visa & Immigration",
+    description:
+      "Properly registered Urdu Nikah Nama and Union Council record ready for NADRA Marriage Registration Certificate (MRC) and embassy filing.",
+  },
+  {
+    icon: UserCheck,
+    title: "Inter-City Families",
+    description:
+      "Connect relatives across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan in one live video session.",
+  },
+];
+
+const ONLINE_FAQS = [
+  {
+    question: "Is an Online Nikah valid under Islam and Pakistani law?",
+    answer:
+      "Yes. Under Islamic Shariah and Pakistani law, an Online Nikah is valid when conducted with mutual consent, agreed Haq Mehr, two adult sane Muslim witnesses physically present with the licensed Nikah Khwan, and proper Wakeel (proxy) authorization for any remote partner.",
+  },
+  {
+    question: "How do witnesses work in an Online Nikah?",
+    answer:
+      "At least two adult Muslim witnesses must be physically present at the location where the licensed Nikah Khwan / Registrar sits in Pakistan so they can hear the proceedings and sign the official Nikah Nama.",
+  },
+  {
+    question: "What is a Wakeel / Wakalat Nama in Online Nikah?",
+    answer:
+      "When the bride or groom is abroad, they authorize a trusted representative (Wakeel) in Pakistan through a Special Power of Attorney (Wakalat Nama) to sign the Nikah register on their behalf during the live video ceremony.",
+  },
+  {
+    question: "Which video platforms can we use?",
+    answer:
+      "Our listed Nikah Khwans conduct ceremonies over Google Meet, Zoom, or WhatsApp Video depending on your family's preference and internet stability.",
+  },
+];
+
+async function OnlineProvidersSection() {
+  const providers = await getProvidersByService("ONLINE_NIKAH");
+  return (
+    <ServiceProvidersList providers={providers} serviceType="ONLINE_NIKAH" />
+  );
+}
+
+export default function OnlineNikahPage() {
+  const schemas = [
+    buildBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Online Nikah", path: "/online-nikah" },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Online Nikah Services in Pakistan",
+      serviceType: "Remote Video Online Nikah & Proxy Registration",
+      provider: {
+        "@type": "Organization",
+        name: siteConfig.name,
+        url: siteConfig.url,
+      },
+      areaServed: "Worldwide / Pakistan",
+      description:
+        "Shariah-compliant Online Nikah ceremonies conducted via Google Meet or Zoom by licensed Pakistani Nikah Registrars with Union Council & NADRA registration.",
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: ONLINE_FAQS.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    },
+  ];
+
+  return (
+    <div className="flex min-h-screen flex-col bg-brand-bg text-brand-ink">
+      <JsonLd data={schemas} />
+      <SiteHeader />
+
+      <main className="flex-1">
+        {/* Dark Emerald Global Hero */}
+        <section className="bg-brand-primary py-12 text-brand-ink-on-dark sm:py-16 lg:py-20">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <nav
+              aria-label="Breadcrumb"
+              className="text-xs text-brand-ink-on-dark-muted"
+            >
+              <Link href="/" className="hover:text-brand-ink-on-dark">
+                Home
+              </Link>
+              <span className="mx-2">/</span>
+              <span className="font-medium text-brand-accent-light">
+                Online Nikah
+              </span>
+            </nav>
+
+            <div className="mt-6 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+              <div className="lg:col-span-7">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-accent px-3.5 py-1 text-xs font-semibold text-brand-ink-on-dark">
+                  <Video className="h-3.5 w-3.5" />
+                  <span>Google Meet · Zoom · WhatsApp Video</span>
+                </span>
+
+                <h1 className="mt-4 font-serif text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
+                  Online Nikah in Pakistan — Secure, Shariah-Compliant &amp;
+                  Legal
+                </h1>
+
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-brand-ink-on-dark-muted sm:text-lg">
+                  Complete your Nikah from anywhere in the world with a
+                  licensed Pakistani Nikah Registrar, live video ceremony,
+                  Wakeel authorization, and official Union Council registration.
+                </p>
+
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <a
+                    href="#online-registrars"
+                    className="inline-flex items-center gap-2 rounded-full bg-brand-accent-light px-6 py-3 text-sm font-semibold text-brand-primary-deep transition-colors hover:bg-brand-accent hover:text-brand-ink-on-dark"
+                  >
+                    <span>Choose an Online Nikah Khwan</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+                  <a
+                    href="#wakeel-process"
+                    className="inline-flex items-center gap-2 rounded-full border border-brand-primary-hover bg-brand-primary-deep/60 px-6 py-3 text-sm font-semibold text-brand-ink-on-dark transition-colors hover:border-brand-accent-light"
+                  >
+                    <span>How Wakeel &amp; Witnesses Work</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-brand-accent-light/30 bg-brand-primary-deep shadow-xl">
+                  <Image
+                    src="/images/service-online.jpg"
+                    alt="Laptop showing an Online Nikah video ceremony with a Pakistani Nikah Khwan"
+                    fill
+                    priority
+                    unoptimized
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Built For Section */}
+        <section className="bg-brand-surface py-14 lg:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-2xl text-center">
+              <h2 className="font-serif text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl">
+                Who Online Nikah Is Built For
+              </h2>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {USE_CASES.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <article
+                    key={item.title}
+                    className="rounded-2xl border border-brand-border bg-brand-bg p-6"
+                  >
+                    <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-accent-soft text-brand-accent-ink">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="mt-4 font-serif text-lg font-bold text-brand-ink">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-brand-ink-secondary">
+                      {item.description}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Wakeel & Legal Verification Breakdown */}
+        <section
+          id="wakeel-process"
+          className="border-t border-brand-border bg-brand-surface-warm py-14 lg:py-18"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+              <div className="rounded-3xl border border-brand-border bg-brand-surface p-6 sm:p-8">
+                <h2 className="font-serif text-2xl font-bold text-brand-ink">
+                  How Remote Proxy (Wakeel) &amp; Witnesses Work
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-brand-ink-secondary">
+                  Under Pakistani family law, a marriage contracted remotely is
+                  recorded legally through a licensed Nikah Registrar sitting
+                  with two adult witnesses in Pakistan.
+                </p>
+                <ul className="mt-5 space-y-3 text-sm text-brand-ink-secondary">
+                  {[
+                    "Remote partner appoints a trusted Wakeel (proxy) via Special Power of Attorney / Wakalat Nama.",
+                    "Two adult Muslim witnesses attend physically at the Nikah Khwan's office or family home in Pakistan.",
+                    "Nikah Khwan verifies identities live on video, confirms Haq Mehr, and completes Ijab-o-Qubool.",
+                    "Official Nikah Nama is registered with the Union Council for NADRA MRC & embassy attestation.",
+                  ].map((pt) => (
+                    <li key={pt} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-3xl border border-brand-border bg-brand-surface p-6 sm:p-8">
+                <div className="flex items-center gap-2.5">
+                  <ShieldCheck className="h-5 w-5 text-brand-accent" />
+                  <h2 className="font-serif text-2xl font-bold text-brand-ink">
+                    Documents Needed Before Your Call
+                  </h2>
+                </div>
+                <ul className="mt-5 space-y-3 text-sm text-brand-ink-secondary">
+                  {[
+                    "Valid CNIC, NICOP, or Passport copies of both bride and groom.",
+                    "CNIC copies of the two adult witnesses present in Pakistan.",
+                    "Wakalat Nama (Special Power of Attorney) if either partner is outside Pakistan.",
+                    "Passport-sized photos and agreed Haq Mehr details.",
+                    "Divorce or Death Certificate if either partner was previously married.",
+                  ].map((doc) => (
+                    <li key={doc} className="flex items-start gap-2.5">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" />
+                      <span>{doc}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6 border-t border-brand-border pt-4">
+                  <Link
+                    href="/resources/complete-guide-to-online-nikah-in-pakistan"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent-ink hover:text-brand-primary"
+                  >
+                    <span>Read Full Online Nikah Guide</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Live Online Nikah Providers */}
+        <section
+          id="online-registrars"
+          className="border-t border-brand-border bg-brand-bg py-14 lg:py-18"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-8 max-w-2xl">
+              <h2 className="font-serif text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl">
+                Verified Online Nikah Khwans
+              </h2>
+              <p className="mt-2 text-sm text-brand-ink-secondary">
+                Select a city where your family or witnesses are located and
+                connect directly.
+              </p>
+            </div>
+
+            <Suspense
+              fallback={
+                <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                  {[0, 1, 2, 3].map((i) => (
+                    <div
+                      key={i}
+                      className="h-72 animate-pulse rounded-2xl border border-brand-border bg-brand-surface"
+                    />
+                  ))}
+                </div>
+              }
+            >
+              <OnlineProvidersSection />
+            </Suspense>
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="border-t border-brand-border bg-brand-surface py-14 lg:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="text-center">
+              <h2 className="font-serif text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl">
+                Online Nikah FAQs
+              </h2>
+            </div>
+            <div className="mt-8">
+              <FaqAccordion items={ONLINE_FAQS} />
+            </div>
+
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-4 text-sm font-semibold">
+              <Link
+                href="/traditional-nikah"
+                className="text-brand-accent-ink hover:text-brand-primary"
+              >
+                Explore Traditional Nikah &rarr;
+              </Link>
+              <span className="text-brand-border-strong">|</span>
+              <Link
+                href="/court-marriage"
+                className="text-brand-accent-ink hover:text-brand-primary"
+              >
+                Explore Court Marriage &rarr;
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
+    </div>
+  );
+}
