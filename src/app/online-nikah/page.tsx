@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -9,7 +8,6 @@ import {
   Plane,
   ShieldCheck,
   UserCheck,
-  Video,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
@@ -17,6 +15,7 @@ import { getProvidersByService } from "@/lib/services-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
@@ -122,73 +121,25 @@ export default function OnlineNikahPage() {
       <SiteHeader />
 
       <main className="flex-1">
-        {/* Dark Emerald Global Hero */}
-        <section className="bg-brand-primary py-12 text-brand-ink-on-dark sm:py-16 lg:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <nav
-              aria-label="Breadcrumb"
-              className="text-xs text-brand-ink-on-dark-muted"
-            >
-              <Link href="/" className="hover:text-brand-ink-on-dark">
-                Home
-              </Link>
-              <span className="mx-2">/</span>
-              <span className="font-medium text-brand-accent-light">
-                Online Nikah
-              </span>
-            </nav>
-
-            <div className="mt-6 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-accent px-3.5 py-1 text-xs font-semibold text-brand-ink-on-dark">
-                  <Video className="h-3.5 w-3.5" />
-                  <span>Google Meet · Zoom · WhatsApp Video</span>
-                </span>
-
-                <h1 className="mt-4 font-serif text-3xl font-bold leading-tight tracking-tight sm:text-5xl">
-                  Online Nikah in Pakistan — Secure, Shariah-Compliant &amp;
-                  Legal
-                </h1>
-
-                <p className="mt-4 max-w-2xl text-base leading-relaxed text-brand-ink-on-dark-muted sm:text-lg">
-                  Complete your Nikah from anywhere in the world with a
-                  licensed Pakistani Nikah Registrar, live video ceremony,
-                  Wakeel authorization, and official Union Council registration.
-                </p>
-
-                <div className="mt-7 flex flex-wrap gap-3">
-                  <a
-                    href="#online-registrars"
-                    className="inline-flex items-center gap-2 rounded-full bg-brand-accent-light px-6 py-3 text-sm font-semibold text-brand-primary-deep transition-colors hover:bg-brand-accent hover:text-brand-ink-on-dark"
-                  >
-                    <span>Choose an Online Nikah Khwan</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
-                  <a
-                    href="#wakeel-process"
-                    className="inline-flex items-center gap-2 rounded-full border border-brand-primary-hover bg-brand-primary-deep/60 px-6 py-3 text-sm font-semibold text-brand-ink-on-dark transition-colors hover:border-brand-accent-light"
-                  >
-                    <span>How Wakeel &amp; Witnesses Work</span>
-                  </a>
-                </div>
-              </div>
-
-              <div className="lg:col-span-5">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-brand-accent-light/30 bg-brand-primary-deep shadow-xl">
-                  <Image
-                    src="/images/service-online.jpg"
-                    alt="Laptop showing an Online Nikah video ceremony with a Pakistani Nikah Khwan"
-                    fill
-                    priority
-                    unoptimized
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "Online Nikah" },
+          ]}
+          badge="Google Meet · Zoom · WhatsApp Video"
+          title="Online Nikah in Pakistan — Secure, Shariah-Compliant & Legal"
+          description="Complete your Nikah from anywhere in the world with a licensed Pakistani Nikah Registrar, live video ceremony, Wakeel authorization, and official Union Council registration."
+          imageSrc="/images/service-online.jpg"
+          imageAlt="Laptop showing an Online Nikah video ceremony with a Pakistani Nikah Khwan"
+          primaryCta={{
+            label: "Choose an Online Nikah Khwan",
+            href: "#online-registrars",
+          }}
+          secondaryCta={{
+            label: "How Wakeel & Witnesses Work",
+            href: "#wakeel-process",
+          }}
+        />
 
         {/* Built For Section */}
         <section className="bg-brand-surface py-14 lg:py-16">

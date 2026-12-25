@@ -1,9 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight,
   CheckCircle2,
   Clock,
   FileText,
@@ -16,6 +14,7 @@ import { getProvidersByService } from "@/lib/services-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
@@ -134,68 +133,25 @@ export default function CourtMarriagePage() {
       <SiteHeader />
 
       <main className="flex-1">
-        {/* Warm Sand Authoritative Legal Hero */}
-        <section className="border-b border-brand-border bg-brand-surface-warm py-12 sm:py-16 lg:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" className="text-xs text-brand-ink-muted">
-              <Link href="/" className="hover:text-brand-primary">
-                Home
-              </Link>
-              <span className="mx-2">/</span>
-              <span className="font-medium text-brand-ink">Court Marriage</span>
-            </nav>
-
-            <div className="mt-6 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-primary px-3.5 py-1 text-xs font-semibold text-brand-accent-light">
-                  <Scale className="h-3.5 w-3.5" />
-                  <span>MFLO 1961 Compliant · Same-Day Registration</span>
-                </span>
-
-                <h1 className="mt-4 font-serif text-3xl font-bold leading-tight tracking-tight text-brand-ink sm:text-5xl">
-                  Court Marriage Services in Pakistan
-                </h1>
-
-                <p className="mt-4 max-w-2xl text-base leading-relaxed text-brand-ink-secondary sm:text-lg">
-                  Arrange a legally valid, private Court Marriage with a
-                  licensed Nikah Registrar in Lahore, Karachi, Islamabad,
-                  Rawalpindi, Faisalabad, or Multan—complete with official
-                  Nikah Nama registration.
-                </p>
-
-                <div className="mt-7 flex flex-wrap gap-3">
-                  <a
-                    href="#court-registrars"
-                    className="inline-flex items-center gap-2 rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold text-brand-ink-on-dark transition-colors hover:bg-brand-accent-hover"
-                  >
-                    <span>Find Court Marriage Registrars</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
-                  <a
-                    href="#court-documents"
-                    className="inline-flex items-center gap-2 rounded-full border border-brand-border-strong bg-brand-surface px-6 py-3 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-accent"
-                  >
-                    <span>Required Documents</span>
-                  </a>
-                </div>
-              </div>
-
-              <div className="lg:col-span-5">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-brand-border-strong bg-brand-surface shadow-md">
-                  <Image
-                    src="/images/service-court.jpg"
-                    alt="Judge gavel and marriage register representing legal Court Marriage in Pakistan"
-                    fill
-                    priority
-                    unoptimized
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "Court Marriage" },
+          ]}
+          badge="MFLO 1961 Compliant · Same-Day Registration"
+          title="Court Marriage Services in Pakistan"
+          description="Arrange a legally valid, private Court Marriage with a licensed Nikah Registrar in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, or Multan—complete with official Nikah Nama registration."
+          imageSrc="/images/service-court.jpg"
+          imageAlt="Judge gavel and marriage register representing legal Court Marriage in Pakistan"
+          primaryCta={{
+            label: "Find Court Marriage Registrars",
+            href: "#court-registrars",
+          }}
+          secondaryCta={{
+            label: "Required Documents",
+            href: "#court-documents",
+          }}
+        />
 
         {/* Legal Clarity Grid */}
         <section className="bg-brand-surface py-14 lg:py-16">

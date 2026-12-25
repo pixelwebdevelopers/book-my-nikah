@@ -1,15 +1,12 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight,
   Building2,
   CheckCircle2,
   FileCheck2,
   Home,
   Landmark,
-  ShieldCheck,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
@@ -17,6 +14,7 @@ import { getProvidersByService } from "@/lib/services-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
@@ -167,69 +165,25 @@ export default function TraditionalNikahPage() {
       <SiteHeader />
 
       <main className="flex-1">
-        {/* Editorial Split Hero */}
-        <section className="border-b border-brand-border bg-brand-bg py-12 sm:py-16 lg:py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Breadcrumb" className="text-xs text-brand-ink-muted">
-              <Link href="/" className="hover:text-brand-primary">
-                Home
-              </Link>
-              <span className="mx-2">/</span>
-              <span className="font-medium text-brand-ink">
-                Traditional Nikah
-              </span>
-            </nav>
-
-            <div className="mt-6 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-              <div className="lg:col-span-7">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-accent-soft px-3.5 py-1 text-xs font-semibold text-brand-accent-ink">
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  <span>In-Person Ceremony &amp; Union Council Registration</span>
-                </span>
-
-                <h1 className="mt-4 font-serif text-3xl font-bold leading-tight tracking-tight text-brand-ink sm:text-5xl">
-                  Traditional Nikah Services Across Pakistan
-                </h1>
-
-                <p className="mt-4 max-w-2xl text-base leading-relaxed text-brand-ink-secondary sm:text-lg">
-                  Book a verified, Union Council licensed Nikah Khwan for your
-                  home, masjid, or shadi hall ceremony in Lahore, Karachi,
-                  Islamabad, Rawalpindi, Faisalabad, and Multan.
-                </p>
-
-                <div className="mt-7 flex flex-wrap gap-3">
-                  <a
-                    href="#available-nikah-khwans"
-                    className="inline-flex items-center gap-2 rounded-full bg-brand-primary px-6 py-3 text-sm font-semibold text-brand-ink-on-dark transition-colors hover:bg-brand-primary-hover"
-                  >
-                    <span>Browse Traditional Nikah Khwans</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </a>
-                  <a
-                    href="#documents-checklist"
-                    className="inline-flex items-center gap-2 rounded-full border border-brand-border-strong bg-brand-surface px-6 py-3 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-accent"
-                  >
-                    <span>View Document Checklist</span>
-                  </a>
-                </div>
-              </div>
-
-              <div className="lg:col-span-5">
-                <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-brand-border-strong bg-brand-surface-warm shadow-md">
-                  <Image
-                    src="/images/service-traditional.jpg"
-                    alt="Traditional Pakistani mosque courtyard for in-person Nikah ceremony"
-                    fill
-                    priority
-                    unoptimized
-                    sizes="(max-width: 1024px) 100vw, 42vw"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        <PageHero
+          breadcrumbs={[
+            { label: "Home", href: "/" },
+            { label: "Traditional Nikah" },
+          ]}
+          badge="In-Person Ceremony & Union Council Registration"
+          title="Traditional Nikah Services Across Pakistan"
+          description="Book a verified, Union Council licensed Nikah Khwan for your home, masjid, or shadi hall ceremony in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan."
+          imageSrc="/images/service-traditional.jpg"
+          imageAlt="Traditional Pakistani mosque courtyard for in-person Nikah ceremony"
+          primaryCta={{
+            label: "Browse Traditional Nikah Khwans",
+            href: "#available-nikah-khwans",
+          }}
+          secondaryCta={{
+            label: "View Document Checklist",
+            href: "#documents-checklist",
+          }}
+        />
 
         {/* Venue Formats */}
         <section className="bg-brand-surface py-14 lg:py-16">
