@@ -64,6 +64,36 @@ const COURT_CITIES = [
       "Discreet chambers in F-8 Markaz, Blue Area, and G-10 with ICT registration and MoFA-ready documentation.",
     ctaLabel: "Explore Court Marriage in Islamabad",
   },
+  {
+    city: "Rawalpindi",
+    href: "/court-marriage/rawalpindi",
+    image: "/images/city-rawalpindi.jpg",
+    imageAlt: "Historic architecture in Rawalpindi representing Court Marriage in Rawalpindi",
+    tagline: "Court Marriage in Rawalpindi",
+    areas:
+      "Fast chambers near Katcheri Chowk, Saddar, Chaklala, and Bahria Town with RCB / MCR registration.",
+    ctaLabel: "Explore Court Marriage in Rawalpindi",
+  },
+  {
+    city: "Faisalabad",
+    href: "/court-marriage/faisalabad",
+    image: "/images/city-faisalabad.jpg",
+    imageAlt: "Clock Tower in Faisalabad representing Court Marriage in Faisalabad",
+    tagline: "Court Marriage in Faisalabad",
+    areas:
+      "Private legal offices near Civil Lines, District Courts, D Ground, and Madina Town with UC registration.",
+    ctaLabel: "Explore Court Marriage in Faisalabad",
+  },
+  {
+    city: "Multan",
+    href: "/court-marriage/multan",
+    image: "/images/city-multan.jpg",
+    imageAlt: "Tomb of Shah Rukn-e-Alam in Multan representing Court Marriage in Multan",
+    tagline: "Court Marriage in Multan",
+    areas:
+      "Discreet chambers near Katcheri Road, Multan Cantt, and Gulgasht with MCB / UC registration.",
+    ctaLabel: "Explore Court Marriage in Multan",
+  },
 ];
 
 const LEGAL_PILLARS = [
@@ -187,6 +217,15 @@ export default function CourtMarriagePage() {
           }}
         />
 
+        {/* City Selector Cards (Slider on Mobile, 3-Column Grid on Desktop) */}
+        <ServiceCityCards
+          headingId="court-cities-heading"
+          eyebrow="City-Specific Legal Chambers"
+          title="Court Marriage by City"
+          subtitle="Select your city for local registrar chamber locations, provincial age & documentation rules, and verified legal registrars."
+          cities={COURT_CITIES}
+        />
+
         {/* Legal Clarity Grid */}
         <section className="bg-brand-surface py-14 lg:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -300,15 +339,6 @@ export default function CourtMarriagePage() {
             </div>
           </div>
         </section>
-
-        {/* City Selector Cards (Slider on Mobile, 3-Column Grid on Desktop) */}
-        <ServiceCityCards
-          headingId="court-cities-heading"
-          eyebrow="City-Specific Legal Chambers"
-          title="Court Marriage by City"
-          subtitle="Select your city for local registrar chamber locations, provincial age & documentation rules, and verified legal registrars."
-          cities={COURT_CITIES}
-        />
 
         {/* FAQ */}
         <section className="border-t border-brand-border bg-brand-surface py-14 lg:py-16">

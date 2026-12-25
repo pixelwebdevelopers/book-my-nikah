@@ -80,8 +80,9 @@ export function ServiceProvidersList({
       {/* Providers Grid */}
       {filtered.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-brand-border bg-brand-surface p-8 text-center text-sm text-brand-ink-secondary">
-          No verified Nikah Khwans listed for {selectedCity} under this service
-          yet. Try selecting &ldquo;All Cities&rdquo; above.
+          {hideCityFilter
+            ? `No verified Nikah Khwans are currently listed for ${selectedCity} under this service.`
+            : `No verified Nikah Khwans listed for ${selectedCity} under this service yet. Try selecting "All Cities" above.`}
         </div>
       ) : (
         <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">

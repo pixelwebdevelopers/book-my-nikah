@@ -64,6 +64,36 @@ const TRADITIONAL_CITIES = [
       "Serving F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave with ICT & MoFA-ready paperwork.",
     ctaLabel: "Explore Islamabad Nikah Khwans",
   },
+  {
+    city: "Rawalpindi",
+    href: "/traditional-nikah/rawalpindi",
+    image: "/images/city-rawalpindi.jpg",
+    imageAlt: "Historic architecture in Rawalpindi representing Nikah Khwans in Rawalpindi",
+    tagline: "Nikah Khwan in Rawalpindi",
+    areas:
+      "Covering Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town with RCB & MCR registration.",
+    ctaLabel: "Explore Rawalpindi Nikah Khwans",
+  },
+  {
+    city: "Faisalabad",
+    href: "/traditional-nikah/faisalabad",
+    image: "/images/city-faisalabad.jpg",
+    imageAlt: "Clock Tower in Faisalabad representing Nikah Khwans in Faisalabad",
+    tagline: "Nikah Khwan in Faisalabad",
+    areas:
+      "Serving D Ground, Peoples Colony, Madina Town, Civil Lines, and Canal Road with Union Council registration.",
+    ctaLabel: "Explore Faisalabad Nikah Khwans",
+  },
+  {
+    city: "Multan",
+    href: "/traditional-nikah/multan",
+    image: "/images/city-multan.jpg",
+    imageAlt: "Tomb of Shah Rukn-e-Alam in Multan representing Nikah Khwans in Multan",
+    tagline: "Nikah Khwan in Multan",
+    areas:
+      "Covering Multan Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan with MCB & UC registration.",
+    ctaLabel: "Explore Multan Nikah Khwans",
+  },
 ];
 
 const VENUE_FORMATS = [
@@ -219,6 +249,15 @@ export default function TraditionalNikahPage() {
           }}
         />
 
+        {/* City Selector Cards (Slider on Mobile, 3-Column Grid on Desktop) */}
+        <ServiceCityCards
+          headingId="traditional-cities-heading"
+          eyebrow="City-Specific Services"
+          title="Book a Nikah Khwan by City"
+          subtitle="Select your city for local venue coverage, Union Council / Cantonment registration guidance, and verified Nikah Khwans near you."
+          cities={TRADITIONAL_CITIES}
+        />
+
         {/* Venue Formats */}
         <section className="bg-brand-surface py-14 lg:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -341,15 +380,6 @@ export default function TraditionalNikahPage() {
             </div>
           </div>
         </section>
-
-        {/* City Selector Cards (Slider on Mobile, 3-Column Grid on Desktop) */}
-        <ServiceCityCards
-          headingId="traditional-cities-heading"
-          eyebrow="City-Specific Services"
-          title="Book a Nikah Khwan by City"
-          subtitle="Select your city for local venue coverage, Union Council / Cantonment registration guidance, and verified Nikah Khwans near you."
-          cities={TRADITIONAL_CITIES}
-        />
 
         {/* FAQ */}
         <section className="border-t border-brand-border bg-brand-surface py-14 lg:py-16">
