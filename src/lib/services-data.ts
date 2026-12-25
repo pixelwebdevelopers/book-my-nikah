@@ -16,12 +16,14 @@ export interface PublicNikahKhwan {
 }
 
 export async function getProvidersByService(
-  serviceType: ServiceType
+  serviceType: ServiceType,
+  city?: string
 ): Promise<PublicNikahKhwan[]> {
   try {
     return await db.nikahKhwan.findMany({
       where: {
         isActive: true,
+        ...(city ? { city } : {}),
         services: {
           some: { serviceType },
         },

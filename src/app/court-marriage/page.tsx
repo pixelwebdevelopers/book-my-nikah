@@ -16,6 +16,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
+import { ServiceCityCards } from "@/components/services/ServiceCityCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -31,6 +32,39 @@ export const metadata: Metadata = constructMetadata({
     "Legal Nikah Registrar Pakistan",
   ],
 });
+
+const COURT_CITIES = [
+  {
+    city: "Lahore",
+    href: "/court-marriage/lahore",
+    image: "/images/city-lahore.jpg",
+    imageAlt: "Badshahi Mosque in Lahore representing Court Marriage in Lahore",
+    tagline: "Court Marriage in Lahore",
+    areas:
+      "Same-day legal chambers near Aiwan-e-Adl, Gulberg, Model Town, Cantt, and DHA with MCL / LCB registration.",
+    ctaLabel: "Explore Court Marriage in Lahore",
+  },
+  {
+    city: "Karachi",
+    href: "/court-marriage/karachi",
+    image: "/images/city-karachi.jpg",
+    imageAlt: "Mazar-e-Quaid in Karachi representing Court Marriage in Karachi",
+    tagline: "Court Marriage in Karachi",
+    areas:
+      "Private 18+ Sindh-compliant registration in Clifton, DHA, Saddar, and Shahrah-e-Faisal with TMC / CBC entry.",
+    ctaLabel: "Explore Court Marriage in Karachi",
+  },
+  {
+    city: "Islamabad",
+    href: "/court-marriage/islamabad",
+    image: "/images/city-islamabad.jpg",
+    imageAlt: "Faisal Mosque in Islamabad representing Court Marriage in Islamabad",
+    tagline: "Court Marriage in Islamabad",
+    areas:
+      "Discreet chambers in F-8 Markaz, Blue Area, and G-10 with ICT registration and MoFA-ready documentation.",
+    ctaLabel: "Explore Court Marriage in Islamabad",
+  },
+];
 
 const LEGAL_PILLARS = [
   {
@@ -266,6 +300,15 @@ export default function CourtMarriagePage() {
             </div>
           </div>
         </section>
+
+        {/* City Selector Cards (Slider on Mobile, 3-Column Grid on Desktop) */}
+        <ServiceCityCards
+          headingId="court-cities-heading"
+          eyebrow="City-Specific Legal Chambers"
+          title="Court Marriage by City"
+          subtitle="Select your city for local registrar chamber locations, provincial age & documentation rules, and verified legal registrars."
+          cities={COURT_CITIES}
+        />
 
         {/* FAQ */}
         <section className="border-t border-brand-border bg-brand-surface py-14 lg:py-16">

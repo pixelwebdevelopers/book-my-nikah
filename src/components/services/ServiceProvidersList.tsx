@@ -19,13 +19,17 @@ const TARGET_CITIES = [
 interface ServiceProvidersListProps {
   providers: PublicNikahKhwan[];
   serviceType: ServiceTypeKey;
+  initialCity?: string;
+  hideCityFilter?: boolean;
 }
 
 export function ServiceProvidersList({
   providers,
   serviceType,
+  initialCity = "ALL",
+  hideCityFilter = false,
 }: ServiceProvidersListProps) {
-  const [selectedCity, setSelectedCity] = useState("ALL");
+  const [selectedCity, setSelectedCity] = useState(initialCity);
 
   const filtered =
     selectedCity === "ALL"
@@ -37,39 +41,41 @@ export function ServiceProvidersList({
   return (
     <div>
       {/* City Filter Chips */}
-      <div className="flex flex-wrap items-center gap-2">
-        <button
-          type="button"
-          onClick={() => setSelectedCity("ALL")}
-          className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
-            selectedCity === "ALL"
-              ? "bg-brand-primary text-brand-ink-on-dark"
-              : "border border-brand-border bg-brand-surface text-brand-ink-secondary hover:border-brand-accent hover:text-brand-ink"
-          }`}
-        >
-          All Cities ({providers.length})
-        </button>
-        {TARGET_CITIES.map((city) => {
-          const count = providers.filter(
-            (p) => p.city.toLowerCase() === city.toLowerCase()
-          ).length;
-          return (
-            <button
-              key={city}
-              type="button"
-              onClick={() => setSelectedCity(city)}
-              className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
-                selectedCity === city
-                  ? "bg-brand-primary text-brand-ink-on-dark"
-                  : "border border-brand-border bg-brand-surface text-brand-ink-secondary hover:border-brand-accent hover:text-brand-ink"
-              }`}
-            >
-              {city}
-              {count > 0 ? ` (${count})` : ""}
-            </button>
-          );
-        })}
-      </div>
+      {!hideCityFilter ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setSelectedCity("ALL")}
+            className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+              selectedCity === "ALL"
+                ? "bg-brand-primary text-brand-ink-on-dark"
+                : "border border-brand-border bg-brand-surface text-brand-ink-secondary hover:border-brand-accent hover:text-brand-ink"
+            }`}
+          >
+            All Cities ({providers.length})
+          </button>
+          {TARGET_CITIES.map((city) => {
+            const count = providers.filter(
+              (p) => p.city.toLowerCase() === city.toLowerCase()
+            ).length;
+            return (
+              <button
+                key={city}
+                type="button"
+                onClick={() => setSelectedCity(city)}
+                className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors ${
+                  selectedCity === city
+                    ? "bg-brand-primary text-brand-ink-on-dark"
+                    : "border border-brand-border bg-brand-surface text-brand-ink-secondary hover:border-brand-accent hover:text-brand-ink"
+                }`}
+              >
+                {city}
+                {count > 0 ? ` (${count})` : ""}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
 
       {/* Providers Grid */}
       {filtered.length === 0 ? (

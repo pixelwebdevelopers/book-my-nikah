@@ -16,6 +16,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
+import { ServiceCityCards } from "@/components/services/ServiceCityCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -31,6 +32,39 @@ export const metadata: Metadata = constructMetadata({
     "Registered Nikah Registrar Lahore Karachi Islamabad",
   ],
 });
+
+const TRADITIONAL_CITIES = [
+  {
+    city: "Lahore",
+    href: "/traditional-nikah/lahore",
+    image: "/images/city-lahore.jpg",
+    imageAlt: "Badshahi Mosque in Lahore representing Nikah Khwans in Lahore",
+    tagline: "Nikah Khwan in Lahore",
+    areas:
+      "Serving DHA, Gulberg, Model Town, Johar Town, Cantt, and Bahria Town with MCL & LCB registration.",
+    ctaLabel: "Explore Lahore Nikah Khwans",
+  },
+  {
+    city: "Karachi",
+    href: "/traditional-nikah/karachi",
+    image: "/images/city-karachi.jpg",
+    imageAlt: "Mazar-e-Quaid in Karachi representing Nikah Khwans in Karachi",
+    tagline: "Nikah Khwan in Karachi",
+    areas:
+      "Covering DHA, Clifton, PECHS, Gulshan, and North Nazimabad with TMC & CBC registration.",
+    ctaLabel: "Explore Karachi Nikah Khwans",
+  },
+  {
+    city: "Islamabad",
+    href: "/traditional-nikah/islamabad",
+    image: "/images/city-islamabad.jpg",
+    imageAlt: "Faisal Mosque in Islamabad representing Nikah Khwans in Islamabad",
+    tagline: "Nikah Khwan in Islamabad",
+    areas:
+      "Serving F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave with ICT & MoFA-ready paperwork.",
+    ctaLabel: "Explore Islamabad Nikah Khwans",
+  },
+];
 
 const VENUE_FORMATS = [
   {
@@ -307,6 +341,15 @@ export default function TraditionalNikahPage() {
             </div>
           </div>
         </section>
+
+        {/* City Selector Cards (Slider on Mobile, 3-Column Grid on Desktop) */}
+        <ServiceCityCards
+          headingId="traditional-cities-heading"
+          eyebrow="City-Specific Services"
+          title="Book a Nikah Khwan by City"
+          subtitle="Select your city for local venue coverage, Union Council / Cantonment registration guidance, and verified Nikah Khwans near you."
+          cities={TRADITIONAL_CITIES}
+        />
 
         {/* FAQ */}
         <section className="border-t border-brand-border bg-brand-surface py-14 lg:py-16">
