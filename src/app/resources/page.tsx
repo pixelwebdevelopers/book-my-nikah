@@ -54,7 +54,7 @@ const PILLAR_GUIDES = [
     title: "Court Marriage Costs, Timeline & Free-Will Affidavit",
     description:
       "Transparent breakdown of same-day chamber execution, stamp-paper Affidavit of Free Will, and registration costs.",
-    image: "/images/court-lahore.webp",
+    image: "/images/resources/court-fees-guide.webp",
   },
 ];
 

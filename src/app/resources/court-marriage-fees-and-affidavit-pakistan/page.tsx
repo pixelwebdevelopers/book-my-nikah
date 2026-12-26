@@ -114,7 +114,7 @@ export default function CourtMarriageFeesGuidePage() {
           badge="Transparent Legal Guide"
           title="Court Marriage Costs, Timeline & Free-Will Affidavit"
           description="Understand every component of a legal Court Marriage in Pakistan—from same-day Nikah Registrar fees and stamp-paper affidavits to Union Council NADRA MRC registration."
-          imageSrc="/images/court-lahore.webp"
+          imageSrc="/images/resources/court-fees-guide.webp"
           imageAlt="Pakistani legal marriage registration desk with Nikah register and pen"
           primaryCta={{ label: "Cost Breakdown", href: "#cost-breakdown" }}
           secondaryCta={{
