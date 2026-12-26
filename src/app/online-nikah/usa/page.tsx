@@ -15,8 +15,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title:
-    "Online Nikah from the USA — USCIS Spouse Visa & Wakalat Nama Guide",
+  title: "Online Nikah from the USA — USCIS I-130 Guide",
   description:
     "Arrange a Shariah-compliant, legally registered Online Nikah in Pakistan from the USA (New York, Texas, California, Illinois)—with Wakalat Nama, NADRA MRC, and USCIS I-130 guidance.",
   path: "/online-nikah/usa",

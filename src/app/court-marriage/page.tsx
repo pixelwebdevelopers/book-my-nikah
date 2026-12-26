@@ -21,7 +21,7 @@ import { ProvincialRulesSection } from "@/components/services/ProvincialRulesSec
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Court Marriage in Pakistan — Same-Day Legal Registration & Nikah Nama",
+  title: "Court Marriage in Pakistan — Same-Day Nikah",
   description:
     "Connect with verified Nikah Registrars for fast, legal, private Court Marriage in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan under MFLO 1961.",
   path: "/court-marriage",

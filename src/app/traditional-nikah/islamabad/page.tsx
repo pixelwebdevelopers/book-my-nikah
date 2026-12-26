@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan in Islamabad — Book Verified Traditional Nikah Registrar",
+  title: "Nikah Khwan in Islamabad — Verified Registrars",
   description:
     "Book an ICT Union Council registered Nikah Khwan in Islamabad for home, Faisal Mosque vicinity, or marquee Nikah ceremonies across F-6, F-7, F-8, F-10, F-11, E-11, DHA, and Bahria Enclave.",
   path: "/traditional-nikah/islamabad",
@@ -272,7 +272,7 @@ export default function TraditionalNikahIslamabadPage() {
                 Capital Territory Coverage
               </span>
               <h2 className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-                Thoughtful Ceremonies Across Islamabad
+                Ceremonies Across F-6, F-7, F-8, E-11 &amp; DHA Islamabad
               </h2>
             </div>
 

@@ -11,7 +11,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Haq Mehr in Islam & Pakistani Law — Prompt vs. Deferred & Rights",
+  title: "Haq Mehr in Islam & Pakistani Law",
   description:
     "Understand Haq Mehr (Islamic dower) in Pakistan: Mu'ajjal (prompt) vs. Ghair-Mu'ajjal (deferred), gold or property in lieu, how to record it in Nikah Nama Columns 13–16, and legal enforceability.",
   path: "/resources/haq-mehr-types-and-legal-rights-pakistan",
@@ -230,6 +230,17 @@ export default function HaqMehrGuidePage() {
                   <span>Book a Traditional Nikah Khwan</span>
                   <ArrowRight className="h-4 w-4 text-brand-primary" />
                 </Link>
+                <div className="mt-2 flex flex-wrap gap-2 text-xs">
+                  {["Lahore", "Karachi", "Islamabad"].map((city) => (
+                    <Link
+                      key={city}
+                      href={`/traditional-nikah/${city.toLowerCase()}`}
+                      className="rounded-full border border-brand-border bg-brand-surface px-3 py-1 font-medium text-brand-primary hover:border-brand-accent"
+                    >
+                      {city}
+                    </Link>
+                  ))}
+                </div>
               </div>
             </div>
           </div>

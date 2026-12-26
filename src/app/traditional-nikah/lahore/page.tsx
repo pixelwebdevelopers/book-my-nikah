@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan in Lahore — Book Verified Traditional Nikah Registrar",
+  title: "Nikah Khwan in Lahore — Verified Registrars",
   description:
     "Book a licensed, Union Council & LCB registered Nikah Khwan in Lahore for your home, masjid, or marquee Nikah across DHA, Gulberg, Model Town, Johar Town, Cantt, and Bahria Town.",
   path: "/traditional-nikah/lahore",
@@ -266,7 +266,7 @@ export default function TraditionalNikahLahorePage() {
                 Across Greater Lahore
               </span>
               <h2 className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-                Ceremonies Tailored to Lahore Venues
+                Ceremonies Across DHA, Gulberg, Model Town &amp; Bahria Town
               </h2>
             </div>
 

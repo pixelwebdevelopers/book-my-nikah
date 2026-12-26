@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Court Marriage in Faisalabad — Same-Day Legal Nikah & Registration",
+  title: "Court Marriage in Faisalabad — Same-Day",
   description:
     "Connect with verified Nikah Registrars for fast, discreet Court Marriage in Faisalabad near District Courts, Civil Lines, D Ground, Peoples Colony, and Madina Town under MFLO 1961.",
   path: "/court-marriage/faisalabad",
@@ -212,7 +212,7 @@ export default function CourtMarriageFaisalabadPage() {
                 MFLO 1961 Compliance
               </span>
               <h2 className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-                Private, Legally Recognized Marriage in Faisalabad
+                Private Court Marriage: Civil Lines, D Ground &amp; Madina Town
               </h2>
             </div>
 

@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Court Marriage in Multan — Same-Day Legal Nikah & MCB/UC Registration",
+  title: "Court Marriage in Multan — Same-Day Nikah",
   description:
     "Arrange a fast, private Court Marriage in Multan with verified Nikah Registrars near District Courts, Multan Cantt, Gulgasht, Bosan Road, and DHA Multan under MFLO 1961.",
   path: "/court-marriage/multan",
@@ -209,7 +209,7 @@ export default function CourtMarriageMultanPage() {
                 MFLO 1961 Compliance
               </span>
               <h2 className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-                Private, Legally Recognized Marriage in Multan
+                Private Court Marriage: Katcheri Road, Multan Cantt &amp; Gulgasht
               </h2>
             </div>
 

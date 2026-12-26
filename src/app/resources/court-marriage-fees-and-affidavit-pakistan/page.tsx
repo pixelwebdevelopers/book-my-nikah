@@ -11,8 +11,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title:
-    "Court Marriage Fees, Timeline & Free-Will Affidavit Guide in Pakistan",
+  title: "Court Marriage Fees & Affidavit (Pakistan)",
   description:
     "Understand what drives Court Marriage costs in Pakistan, same-day chamber timelines, Affidavit of Free Will requirements, and city-wise rules for Lahore, Karachi, and Islamabad.",
   path: "/resources/court-marriage-fees-and-affidavit-pakistan",

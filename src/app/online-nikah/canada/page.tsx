@@ -15,8 +15,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title:
-    "Online Nikah from Canada (Toronto, Vancouver, Calgary) — IRCC & Legal Guide",
+  title: "Online Nikah from Canada — IRCC & Legal Guide",
   description:
     "Conduct a Shariah-compliant Online Nikah in Pakistan from Canada—with Wakalat Nama attestation at Pakistani Consulates, NADRA MRC, and IRCC spousal sponsorship notes.",
   path: "/online-nikah/canada",

@@ -40,7 +40,7 @@ import { ServiceComparisonSection } from "@/components/home/ServiceComparisonSec
 import { LatestBlogsContent } from "@/components/home/LatestBlogsSection";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Find Trusted Nikah Khwans Across Pakistan",
+  title: "Book Trusted Nikah Khwans Across Pakistan",
   description:
     "Find verified Nikah Khwans for Traditional Nikah, Online Nikah, and Court Marriage across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
   path: "/",
@@ -419,7 +419,7 @@ export default function HomePage() {
                   >
                     Your Perfect Nikah,
                     <br />
-                    Just a Click Away
+                    Verified Nikah Khwans
                   </h1>
 
                   <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-ink-on-dark-muted sm:text-lg">

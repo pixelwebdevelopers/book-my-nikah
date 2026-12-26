@@ -15,8 +15,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title:
-    "Online Nikah from the UK — Legal & Shariah Guide for British Pakistanis",
+  title: "Online Nikah from the UK — Legal & Visa Guide",
   description:
     "Conduct a Shariah-compliant, legally registered Online Nikah in Pakistan from London, Birmingham, Manchester, or Bradford—with Wakalat Nama attestation, NADRA MRC, and UK spouse visa guidance.",
   path: "/online-nikah/uk",

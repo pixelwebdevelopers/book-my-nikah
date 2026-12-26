@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Court Marriage in Islamabad — Same-Day Legal Nikah & ICT Registration",
+  title: "Court Marriage in Islamabad — Same-Day Nikah",
   description:
     "Book a verified Nikah Registrar for fast, private Court Marriage in Islamabad across F-8 Markaz, G-10, Blue Area, and DHA—with ICT Union Council & MoFA-ready Nikah Nama.",
   path: "/court-marriage/islamabad",
@@ -212,7 +212,7 @@ export default function CourtMarriageIslamabadPage() {
                 ICT & MoFA Ready
               </span>
               <h2 className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-                Official Marriage Registration in Islamabad
+                Official Court Marriage: F-8 Markaz, Blue Area &amp; G-10
               </h2>
             </div>
 

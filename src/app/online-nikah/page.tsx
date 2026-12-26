@@ -21,7 +21,7 @@ import { ProvincialRulesSection } from "@/components/services/ProvincialRulesSec
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Online Nikah in Pakistan — Shariah-Compliant & Legally Registered",
+  title: "Online Nikah in Pakistan — Legal & Shariah",
   description:
     "Conduct a Shariah-compliant, legally registered Online Nikah in Pakistan via Google Meet or Zoom with a licensed Nikah Khwan, Wakeel proxy, and NADRA-ready Nikah Nama.",
   path: "/online-nikah",

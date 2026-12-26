@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Court Marriage in Lahore — Same-Day Legal Nikah & Registration",
+  title: "Court Marriage in Lahore — Same-Day Nikah",
   description:
     "Connect with verified Nikah Registrars for fast, private, same-day Court Marriage in Lahore near Aiwan-e-Adl, Gulberg, Model Town, Cantt, and DHA under MFLO 1961.",
   path: "/court-marriage/lahore",
@@ -209,7 +209,7 @@ export default function CourtMarriageLahorePage() {
                 MFLO 1961 Compliance
               </span>
               <h2 className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-                Private, Legally Recognized Marriage in Lahore
+                Private Court Marriage: Aiwan-e-Adl, Gulberg, Model Town &amp; Cantt
               </h2>
             </div>
 

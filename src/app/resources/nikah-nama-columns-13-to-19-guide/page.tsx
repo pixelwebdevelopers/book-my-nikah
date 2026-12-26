@@ -18,8 +18,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title:
-    "Nikah Nama Columns 13 to 19 Explained — Complete 25-Column Guide (Pakistan)",
+  title: "Nikah Nama Columns 13–19 Explained (Pakistan)",
   description:
     "Understand every column of the Pakistani Urdu Nikah Nama under MFLO 1961, with a detailed breakdown of Columns 13–19 (Haq Mehr, Haq-e-Tafweez-e-Talaq, special conditions) and 4-copy distribution.",
   path: "/resources/nikah-nama-columns-13-to-19-guide",
@@ -416,6 +415,20 @@ export default function NikahNamaGuidePage() {
                 <span>MoFA &amp; Embassy Attestation</span>
                 <ArrowRight className="h-4 w-4 text-brand-primary" />
               </Link>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-2 text-xs text-brand-ink-secondary">
+              <span className="font-semibold text-brand-ink">Book by city:</span>
+              {["Lahore", "Karachi", "Islamabad", "Rawalpindi", "Faisalabad", "Multan"].map(
+                (city) => (
+                  <Link
+                    key={city}
+                    href={`/traditional-nikah/${city.toLowerCase()}`}
+                    className="rounded-full border border-brand-border bg-brand-bg px-3 py-1 font-medium text-brand-primary hover:border-brand-accent"
+                  >
+                    Nikah Khwan in {city}
+                  </Link>
+                )
+              )}
             </div>
           </div>
         </section>

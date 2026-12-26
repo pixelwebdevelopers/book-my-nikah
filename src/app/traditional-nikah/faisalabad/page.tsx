@@ -22,8 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title:
-    "Nikah Khwan in Faisalabad — Book Verified Traditional Nikah Registrar",
+  title: "Nikah Khwan in Faisalabad — Verified",
   description:
     "Hire a licensed, Union Council registered Nikah Khwan in Faisalabad for home, masjid, or marquee Nikah ceremonies across D Ground, Peoples Colony, Madina Town, Civil Lines, Canal Road, and Wapda City.",
   path: "/traditional-nikah/faisalabad",
@@ -276,7 +275,7 @@ export default function TraditionalNikahFaisalabadPage() {
                 Across Faisalabad
               </span>
               <h2 className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-                Ceremonies Tailored to Faisalabad Venues
+                Ceremonies Across D Ground, Peoples Colony &amp; Canal Road
               </h2>
             </div>
 

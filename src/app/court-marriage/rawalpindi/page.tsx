@@ -22,8 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title:
-    "Court Marriage in Rawalpindi — Same-Day Legal Nikah & RCB/MCR Registration",
+  title: "Court Marriage in Rawalpindi — Same-Day",
   description:
     "Arrange a fast, private Court Marriage in Rawalpindi with verified Nikah Registrars near District Courts, Saddar, Chaklala, Satellite Town, and Bahria Town under MFLO 1961.",
   path: "/court-marriage/rawalpindi",
@@ -210,7 +209,7 @@ export default function CourtMarriageRawalpindiPage() {
                 MFLO 1961 Compliance
               </span>
               <h2 className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-                Private, Legally Recognized Marriage in Rawalpindi
+                Private Court Marriage: Katcheri Chowk, Saddar &amp; Bahria Town
               </h2>
             </div>
 

@@ -15,8 +15,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title:
-    "Wakalat Nama for Online Nikah in Pakistan — Special Power of Attorney Guide",
+  title: "Wakalat Nama for Online Nikah in Pakistan",
   description:
     "Learn how a Wakalat Nama (Special Power of Attorney) works for Online Nikah in Pakistan: who can act as Wakeel, Pakistani Embassy attestation steps, and required clauses.",
   path: "/resources/wakalat-nama-online-nikah-pakistan",

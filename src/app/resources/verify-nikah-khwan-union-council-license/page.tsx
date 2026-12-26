@@ -20,8 +20,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title:
-    "How to Verify a Nikah Khwan's Union Council License Before Signing",
+  title: "How to Verify a Nikah Khwan's License",
   description:
     "Protect your marriage registration in Pakistan: learn the 4-point checklist to verify a Nikah Khwan's Union Council or Cantonment Board license, bound register, and ward stamp.",
   path: "/resources/verify-nikah-khwan-union-council-license",
@@ -231,6 +230,19 @@ export default function VerifyNikahKhwanLicensePage() {
                     <span>NADRA MRC Registration Guide</span>
                     <ArrowRight className="h-4 w-4 text-brand-primary" />
                   </Link>
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2 text-xs">
+                  {["Lahore", "Karachi", "Islamabad", "Rawalpindi", "Faisalabad", "Multan"].map(
+                    (city) => (
+                      <Link
+                        key={city}
+                        href={`/traditional-nikah/${city.toLowerCase()}`}
+                        className="rounded-full border border-brand-border bg-brand-surface px-3 py-1 font-medium text-brand-primary hover:border-brand-accent"
+                      >
+                        {city}
+                      </Link>
+                    )
+                  )}
                 </div>
               </div>
             </div>

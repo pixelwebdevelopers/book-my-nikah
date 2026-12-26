@@ -14,7 +14,7 @@ import {
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Couple Reviews & Ratings — BookMyNikah Verified Feedback",
+  title: "Couple Reviews & Ratings — Verified Feedback",
   description:
     "Read real reviews from couples and families across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan for Traditional Nikah, Online Nikah, and Court Marriage.",
   path: "/reviews",

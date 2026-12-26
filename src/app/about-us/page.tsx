@@ -22,7 +22,7 @@ import { ProvincialRulesSection } from "@/components/services/ProvincialRulesSec
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "About BookMyNikah — Verified Nikah Khwans & Legal Marriage Platform",
+  title: "About BookMyNikah — Verified Nikah Khwans",
   description:
     "Learn how BookMyNikah verifies Union Council & Cantonment Board licensed Nikah Khwans across Pakistan for Traditional Nikah, Online Nikah, and Court Marriage.",
   path: "/about-us",

@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Court Marriage in Karachi — Same-Day Legal Nikah & Registration",
+  title: "Court Marriage in Karachi — Same-Day Nikah",
   description:
     "Arrange a discreet, same-day Court Marriage in Karachi with verified Nikah Registrars in Clifton, DHA, Saddar, City Courts, and Gulshan under MFLO 1961 & Sindh law.",
   path: "/court-marriage/karachi",
@@ -209,7 +209,7 @@ export default function CourtMarriageKarachiPage() {
                 Sindh Law & MFLO 1961
               </span>
               <h2 className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-                Discreet Legal Marriage Registration in Karachi
+                Discreet Court Marriage: Clifton, DHA, Saddar &amp; PECHS
               </h2>
             </div>
 

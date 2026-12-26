@@ -11,8 +11,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title:
-    "Traditional Nikah vs. Court Marriage vs. Online Nikah in Pakistan (Comparison)",
+  title: "Traditional vs. Court vs. Online Nikah",
   description:
     "Compare Traditional Nikah, Court Marriage, and Online Nikah in Pakistan across legal validity, venue, witnesses, timeline, privacy, and NADRA MRC registration.",
   path: "/resources/traditional-nikah-vs-court-marriage-vs-online-nikah",

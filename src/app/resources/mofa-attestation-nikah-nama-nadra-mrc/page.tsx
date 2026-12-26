@@ -21,8 +21,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title:
-    "MoFA & Embassy Attestation Guide for Nikah Nama & NADRA MRC (Pakistan)",
+  title: "MoFA & Embassy Attestation Guide (Pakistan)",
   description:
     "Complete step-by-step guide to Ministry of Foreign Affairs (MoFA) and foreign embassy attestation for your Pakistani Urdu Nikah Nama, English translation, and NADRA MRC.",
   path: "/resources/mofa-attestation-nikah-nama-nadra-mrc",
@@ -274,6 +273,27 @@ export default function MofaAttestationGuidePage() {
               >
                 <span>Book an Online Nikah</span>
                 <ArrowRight className="h-4 w-4 text-brand-primary" />
+              </Link>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-2 text-xs text-brand-ink-secondary">
+              <span className="font-semibold text-brand-ink">MoFA city guides:</span>
+              <Link
+                href="/traditional-nikah/islamabad"
+                className="rounded-full border border-brand-border bg-brand-surface px-3 py-1 font-medium text-brand-primary hover:border-brand-accent"
+              >
+                Nikah Khwan in Islamabad (MoFA HQ)
+              </Link>
+              <Link
+                href="/traditional-nikah/lahore"
+                className="rounded-full border border-brand-border bg-brand-surface px-3 py-1 font-medium text-brand-primary hover:border-brand-accent"
+              >
+                Nikah Khwan in Lahore
+              </Link>
+              <Link
+                href="/traditional-nikah/karachi"
+                className="rounded-full border border-brand-border bg-brand-surface px-3 py-1 font-medium text-brand-primary hover:border-brand-accent"
+              >
+                Nikah Khwan in Karachi
               </Link>
             </div>
           </div>

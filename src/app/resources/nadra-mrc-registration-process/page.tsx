@@ -15,8 +15,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title:
-    "NADRA Marriage Registration Certificate (MRC) Guide — Process, Fees & Documents",
+  title: "NADRA Marriage Certificate (MRC) Guide",
   description:
     "Learn how to get your computerized NADRA Marriage Registration Certificate (MRC) in Pakistan via your Union Council or Cantonment Board, including documents, timeline, and error corrections.",
   path: "/resources/nadra-mrc-registration-process",
@@ -242,10 +241,13 @@ export default function NadraMrcGuidePage() {
                   {JURISDICTION_TABLE.map((row) => (
                     <tr key={row.city}>
                       <td className="px-5 py-4 font-semibold text-brand-primary">
-                        <span className="inline-flex items-center gap-1.5">
+                        <Link
+                          href={`/traditional-nikah/${row.city.toLowerCase()}`}
+                          className="inline-flex items-center gap-1.5 hover:text-brand-accent-ink hover:underline"
+                        >
                           <MapPin className="h-3.5 w-3.5 text-brand-accent-ink" />
                           {row.city}
-                        </span>
+                        </Link>
                       </td>
                       <td className="px-5 py-4 text-brand-ink-secondary">
                         {row.cityAuthority}

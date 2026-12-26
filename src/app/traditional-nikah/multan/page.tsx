@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan in Multan — Book Verified Traditional Nikah Registrar",
+  title: "Nikah Khwan in Multan — Verified Registrars",
   description:
     "Book a licensed, Union Council & Multan Cantonment Board registered Nikah Khwan in Multan for home, masjid, or marquee Nikah ceremonies across Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan.",
   path: "/traditional-nikah/multan",
@@ -269,7 +269,7 @@ export default function TraditionalNikahMultanPage() {
                 Across Multan
               </span>
               <h2 className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-                Ceremonies Tailored to Multan Venues
+                Ceremonies Across Multan Cantt, Gulgasht &amp; DHA Multan
               </h2>
             </div>
 

@@ -21,7 +21,7 @@ import { ProvincialRulesSection } from "@/components/services/ProvincialRulesSec
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Traditional Nikah Services & Licensed Nikah Khwans in Pakistan",
+  title: "Traditional Nikah & Nikah Khwans in Pakistan",
   description:
     "Book a verified, Union Council registered Nikah Khwan for an in-person Traditional Nikah at your home, masjid, or shadi hall across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
   path: "/traditional-nikah",

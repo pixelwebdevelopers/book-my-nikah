@@ -14,8 +14,7 @@ import { ServiceCityCards } from "@/components/services/ServiceCityCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title:
-    "Verified Nikah Khwans in Pakistan — Lahore, Karachi, Islamabad & More",
+  title: "Verified Nikah Khwans Directory in Pakistan",
   description:
     "Browse Union Council & Cantonment Board licensed Nikah Khwans across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan for Traditional Nikah, Online Nikah, and Court Marriage.",
   path: "/nikah-khwans",

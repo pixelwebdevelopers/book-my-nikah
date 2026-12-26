@@ -15,8 +15,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title:
-    "Foreign National Marrying in Pakistan — Passport, Visa & Embassy NOC Checklist",
+  title: "Foreign National Marrying in Pakistan Guide",
   description:
     "Complete legal checklist for foreign citizens or dual nationals marrying in Pakistan: valid passport & visa, Single Status / Embassy NOC, Nikah Nama registration, NADRA MRC, and MoFA attestation.",
   path: "/resources/foreign-national-marrying-in-pakistan-guide",

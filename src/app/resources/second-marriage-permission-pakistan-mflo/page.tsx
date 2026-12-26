@@ -15,8 +15,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title:
-    "Second Marriage Permission Under Section 6 of MFLO 1961 in Pakistan",
+  title: "Second Marriage Permission (MFLO Section 6)",
   description:
     "Complete legal guide to Section 6 of the Muslim Family Laws Ordinance (MFLO) 1961 in Pakistan: Arbitration Council permission, existing wife's consent, penalties, and Nikah Nama Column 21.",
   path: "/resources/second-marriage-permission-pakistan-mflo",
@@ -203,6 +202,20 @@ export default function SecondMarriageMfloPage() {
                 <span>Haq Mehr &amp; Legal Rights</span>
                 <ArrowRight className="h-4 w-4 text-brand-primary" />
               </Link>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-2 text-xs text-brand-ink-secondary">
+              <span className="font-semibold text-brand-ink">City registrars:</span>
+              {["Lahore", "Karachi", "Islamabad", "Rawalpindi", "Faisalabad", "Multan"].map(
+                (city) => (
+                  <Link
+                    key={city}
+                    href={`/court-marriage/${city.toLowerCase()}`}
+                    className="rounded-full border border-brand-border bg-brand-bg px-3 py-1 font-medium text-brand-primary hover:border-brand-accent"
+                  >
+                    Court Marriage in {city}
+                  </Link>
+                )
+              )}
             </div>
           </div>
         </section>

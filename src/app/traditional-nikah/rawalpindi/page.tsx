@@ -22,8 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title:
-    "Nikah Khwan in Rawalpindi — Book Verified Traditional Nikah Registrar",
+  title: "Nikah Khwan in Rawalpindi — Verified",
   description:
     "Book a verified, RCB, CCB & Union Council registered Nikah Khwan in Rawalpindi for home, masjid, or marquee Nikah ceremonies across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town.",
   path: "/traditional-nikah/rawalpindi",
@@ -274,7 +273,7 @@ export default function TraditionalNikahRawalpindiPage() {
                 Across Rawalpindi & Twin Cities
               </span>
               <h2 className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-                Ceremonies Tailored to Rawalpindi Venues
+                Ceremonies Across Bahria Town, DHA, Chaklala &amp; Saddar
               </h2>
             </div>
 

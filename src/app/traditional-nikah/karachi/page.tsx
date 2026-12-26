@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan in Karachi — Book Verified Traditional Nikah Registrar",
+  title: "Nikah Khwan in Karachi — Verified Registrars",
   description:
     "Hire a verified, TMC & Clifton Cantonment Board registered Nikah Khwan in Karachi for home, masjid, or marquee Nikah ceremonies across DHA, Clifton, Gulshan, PECHS, and North Nazimabad.",
   path: "/traditional-nikah/karachi",
@@ -266,7 +266,7 @@ export default function TraditionalNikahKarachiPage() {
                 Across Karachi
               </span>
               <h2 className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-                Flexible Nikah Ceremonies for Every Karachi Venue
+                Ceremonies Across DHA, Clifton, PECHS &amp; Gulshan Karachi
               </h2>
             </div>
 
