@@ -7,6 +7,14 @@
 - [Online Nikah in Pakistan](https://bookmynikah.com/online-nikah): Shariah-compliant remote video Nikah via Google Meet, Zoom, or WhatsApp Video with Wakeel (proxy) authorization and Union Council registration for overseas Pakistanis.
 - [Court Marriage in Pakistan](https://bookmynikah.com/court-marriage): Same-day, private legal marriage registration under the Muslim Family Laws Ordinance (MFLO) 1961 in licensed registrar chambers.
 
+## City Hub Pages
+- [Nikah Services in Lahore](https://bookmynikah.com/lahore)
+- [Nikah Services in Karachi](https://bookmynikah.com/karachi)
+- [Nikah Services in Islamabad](https://bookmynikah.com/islamabad)
+- [Nikah Services in Rawalpindi](https://bookmynikah.com/rawalpindi)
+- [Nikah Services in Faisalabad](https://bookmynikah.com/faisalabad)
+- [Nikah Services in Multan](https://bookmynikah.com/multan)
+
 ## Traditional Nikah by City
 - [Nikah Khwan in Lahore](https://bookmynikah.com/traditional-nikah/lahore): DHA, Gulberg, Model Town, Johar Town, Cantt, Bahria Town (MCL & LCB registration).
 - [Nikah Khwan in Karachi](https://bookmynikah.com/traditional-nikah/karachi): DHA, Clifton, PECHS, Gulshan, North Nazimabad (TMC & CBC registration; strictly 18+ under Sindh law).

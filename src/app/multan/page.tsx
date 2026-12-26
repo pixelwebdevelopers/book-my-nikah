@@ -1,0 +1,238 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Globe, Home, MapPin, Scale } from "lucide-react";
+import { siteConfig } from "@/config/site";
+import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { PageHero } from "@/components/layout/PageHero";
+import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
+import { CityServiceProvidersSection } from "@/components/cities/CityServiceProvidersSection";
+import { FaqAccordion } from "@/components/home/FaqAccordion";
+
+export const metadata: Metadata = constructMetadata({
+  title: "Nikah Khwan & Marriage Services in Multan",
+  description:
+    "Find verified Nikah Khwans in Multan for Traditional Nikah, Online Nikah, and Court Marriage across Multan Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan.",
+  path: "/multan",
+  keywords: [
+    "Nikah Khwan in Multan",
+    "Nikah services Multan",
+    "Court Marriage in Multan",
+    "Online Nikah Multan",
+    "Multan Cantt Gulgasht DHA Multan Nikah Khwan",
+  ],
+});
+
+const MULTAN_AREAS = [
+  "Multan Cantt & Abdali Road",
+  "Gulgasht Colony & Bosan Road",
+  "Model Town & New Multan",
+  "DHA Multan",
+  "Wapda Town & Buch Villas",
+  "Katcheri Road & District Courts",
+  "Shah Rukn-e-Alam Colony",
+  "Northern Bypass Marquees",
+];
+
+const MULTAN_FAQS = [
+  {
+    question: "What Nikah services are available in Multan on BookMyNikah?",
+    answer:
+      "Families in Multan can book licensed Nikah Khwans for Traditional Nikah (home, masjid, marquee), Online Nikah via Google Meet/Zoom, and same-day Court Marriage near Katcheri Road, Multan Cantt, and Gulgasht.",
+  },
+  {
+    question: "Which authorities register marriages in Multan?",
+    answer:
+      "Multan Cantt marriages register through Multan Cantonment Board (MCB), while city neighborhoods register through Metropolitan Corporation Multan (MCM) Union Councils for NADRA MRC issuance.",
+  },
+  {
+    question: "Do Multan Nikah Khwans serve DHA Multan and Buch Villas?",
+    answer:
+      "Yes. Listed Nikah Khwans travel across DHA Multan, Buch Villas, Wapda Town, Gulgasht, and Bosan Road.",
+  },
+];
+
+export default function MultanCityHubPage() {
+  const schemas = [
+    buildBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Multan", path: "/multan" },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Nikah Khwan, Online Nikah & Court Marriage in Multan",
+      areaServed: { "@type": "City", name: "Multan" },
+      provider: { "@type": "Organization", name: siteConfig.name },
+      url: `${siteConfig.url}/multan`,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: MULTAN_FAQS.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    },
+  ];
+
+  return (
+    <div className="flex min-h-screen flex-col bg-brand-bg text-brand-ink">
+      <JsonLd data={schemas} />
+      <SiteHeader />
+
+      <main className="flex-1">
+        <PageHero
+          breadcrumbs={[{ label: "Home", href: "/" }, { label: "Multan" }]}
+          badge="Multan · MCB & UC Registered"
+          title="Verified Nikah Khwans & Marriage Services in Multan"
+          description="Connect directly with licensed Nikah Khwans in Multan for Traditional Nikah, Online Nikah, and Court Marriage across Multan Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan."
+          imageSrc="/images/city-multan.webp"
+          imageAlt="Tomb of Shah Rukn-e-Alam in Multan representing verified Nikah services"
+          primaryCta={{ label: "Browse Multan Registrars", href: "#providers" }}
+          secondaryCta={{
+            label: "Explore Multan Services",
+            href: "#services",
+          }}
+        />
+
+        <AeoSummaryTable
+          headingId="multan-hub-summary"
+          eyebrow="Multan Overview"
+          title="Marriage Registration & Nikah Services in Multan"
+          directAnswer="BookMyNikah connects families in Multan with MCB and Metropolitan Corporation Multan licensed Nikah Khwans for Traditional Nikah ceremonies, discreet Court Marriage chambers near Katcheri Road and Cantt, and Online Nikah for overseas spouses—yielding a valid Punjab Nikah Nama and NADRA MRC."
+          rows={[
+            { label: "Services Available", value: "Traditional Nikah, Online Nikah & Court Marriage" },
+            { label: "Key Areas", value: "Multan Cantt, Gulgasht, Bosan Road, Model Town, DHA Multan" },
+            { label: "Registration Bodies", value: "Multan Cantonment Board (MCB) & Multan Union Councils" },
+            { label: "Minimum Age Standard", value: "18+ years with valid original CNIC / NICOP" },
+          ]}
+          regulationNote={{
+            lawName: "Punjab Marriage Law",
+            title: "Multan Regulations",
+            details: [
+              "Governed by MFLO 1961 and the Punjab Marriage Restraint (Amendment) Act 2015.",
+              "Multan Cantt ceremonies register via MCB while city venues register via MCM Union Councils.",
+            ],
+          }}
+        />
+
+        <Suspense
+          fallback={
+            <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+              <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="h-72 animate-pulse rounded-2xl border border-brand-border bg-brand-surface"
+                  />
+                ))}
+              </div>
+            </div>
+          }
+        >
+          <CityServiceProvidersSection city="Multan" />
+        </Suspense>
+
+        <section
+          id="services"
+          className="border-t border-brand-border bg-brand-surface py-12 sm:py-16"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
+              Nikah Pathways in Multan
+            </h2>
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+              <Link
+                href="/traditional-nikah/multan"
+                className="group rounded-2xl border border-brand-border bg-brand-bg p-6 transition-all hover:border-brand-accent"
+              >
+                <Home className="h-6 w-6 text-brand-primary" />
+                <h3 className="mt-4 font-serif text-lg font-bold text-brand-ink group-hover:text-brand-primary">
+                  Traditional Nikah in Multan
+                </h3>
+                <p className="mt-2 text-sm text-brand-ink-secondary">
+                  Home, masjid, and marquee ceremonies across Multan Cantt,
+                  Gulgasht, Bosan Road, and DHA Multan.
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-accent-ink">
+                  Explore Multan Traditional Nikah{" "}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+
+              <Link
+                href="/online-nikah"
+                className="group rounded-2xl border border-brand-border bg-brand-bg p-6 transition-all hover:border-brand-accent"
+              >
+                <Globe className="h-6 w-6 text-brand-primary" />
+                <h3 className="mt-4 font-serif text-lg font-bold text-brand-ink group-hover:text-brand-primary">
+                  Online Nikah (Multan &amp; Overseas)
+                </h3>
+                <p className="mt-2 text-sm text-brand-ink-secondary">
+                  Remote video Nikah via Google Meet or Zoom with Wakeel proxy
+                  and Multan registration.
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-accent-ink">
+                  Explore Online Nikah <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+
+              <Link
+                href="/court-marriage/multan"
+                className="group rounded-2xl border border-brand-border bg-brand-bg p-6 transition-all hover:border-brand-accent"
+              >
+                <Scale className="h-6 w-6 text-brand-primary" />
+                <h3 className="mt-4 font-serif text-lg font-bold text-brand-ink group-hover:text-brand-primary">
+                  Court Marriage in Multan
+                </h3>
+                <p className="mt-2 text-sm text-brand-ink-secondary">
+                  Same-day private legal marriage registration near Katcheri
+                  Road, Multan Cantt, and Gulgasht.
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-accent-ink">
+                  Explore Multan Court Marriage{" "}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+            </div>
+
+            <div className="mt-8 rounded-2xl border border-brand-border bg-brand-surface-warm p-5 sm:p-6">
+              <p className="text-xs font-semibold uppercase tracking-wider text-brand-accent-ink">
+                Multan Neighborhoods Covered
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {MULTAN_AREAS.map((area) => (
+                  <span
+                    key={area}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-brand-surface px-3 py-1.5 text-xs font-medium text-brand-ink"
+                  >
+                    <MapPin className="h-3 w-3 text-brand-accent-ink" />
+                    {area}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-brand-border bg-brand-bg py-12 sm:py-16">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <h2 className="text-center font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
+              Multan Nikah Services FAQs
+            </h2>
+            <div className="mt-8">
+              <FaqAccordion items={MULTAN_FAQS} />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
+    </div>
+  );
+}

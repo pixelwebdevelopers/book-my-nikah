@@ -32,6 +32,14 @@ const DROPDOWN_MENUS = {
     { label: "Online Nikah", href: "/online-nikah" },
     { label: "Court Marriage", href: "/court-marriage" },
   ],
+  cities: [
+    { label: "Lahore", href: "/lahore" },
+    { label: "Karachi", href: "/karachi" },
+    { label: "Islamabad", href: "/islamabad" },
+    { label: "Rawalpindi", href: "/rawalpindi" },
+    { label: "Faisalabad", href: "/faisalabad" },
+    { label: "Multan", href: "/multan" },
+  ],
   resources: [
     { label: "All Articles & Guides", href: "/resources" },
     {
@@ -52,7 +60,7 @@ const DROPDOWN_MENUS = {
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openSection, setOpenSection] = useState<
-    "nikahKhwans" | "services" | "resources" | null
+    "nikahKhwans" | "services" | "cities" | "resources" | null
   >("services");
 
   useEffect(() => {
@@ -132,6 +140,29 @@ export function SiteHeader() {
               <div className="invisible absolute left-0 top-full z-50 w-52 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
                 <div className="rounded-xl border border-brand-border bg-brand-surface p-2 shadow-lg">
                   {DROPDOWN_MENUS.services.map((item) => (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      className="block rounded-lg px-3 py-2 text-sm text-brand-ink-secondary transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="group relative">
+              <Link
+                href="/#cities"
+                className="inline-flex items-center gap-1 pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
+              >
+                <span>Cities</span>
+                <ChevronDown className="h-3.5 w-3.5" />
+              </Link>
+              <div className="invisible absolute left-0 top-full z-50 w-48 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
+                <div className="rounded-xl border border-brand-border bg-brand-surface p-2 shadow-lg">
+                  {DROPDOWN_MENUS.cities.map((item) => (
                     <Link
                       key={item.label}
                       href={item.href}
@@ -306,6 +337,41 @@ export function SiteHeader() {
                 {openSection === "services" ? (
                   <div className="space-y-0.5 pb-2 pl-10 pr-3">
                     {DROPDOWN_MENUS.services.map((item) => (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="block rounded-lg px-2.5 py-1.5 text-xs font-medium text-brand-ink-secondary hover:bg-brand-surface-subtle hover:text-brand-primary"
+                      >
+                        {item.label}
+                      </Link>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+
+              {/* Cities Accordion */}
+              <div className="rounded-xl border border-brand-border bg-brand-surface">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setOpenSection((p) => (p === "cities" ? null : "cities"))
+                  }
+                  className="flex w-full items-center justify-between px-3.5 py-2.5 text-sm font-medium text-brand-ink"
+                >
+                  <span className="flex items-center gap-3">
+                    <MapPin className="h-4 w-4 text-brand-accent" />
+                    <span>Cities</span>
+                  </span>
+                  <ChevronDown
+                    className={`h-4 w-4 text-brand-ink-muted transition-transform ${
+                      openSection === "cities" ? "rotate-180" : ""
+                    }`}
+                  />
+                </button>
+                {openSection === "cities" ? (
+                  <div className="space-y-0.5 pb-2 pl-10 pr-3">
+                    {DROPDOWN_MENUS.cities.map((item) => (
                       <Link
                         key={item.label}
                         href={item.href}

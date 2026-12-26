@@ -1,0 +1,241 @@
+import { Suspense } from "react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { ArrowRight, Globe, Home, MapPin, Scale } from "lucide-react";
+import { siteConfig } from "@/config/site";
+import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { PageHero } from "@/components/layout/PageHero";
+import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
+import { CityServiceProvidersSection } from "@/components/cities/CityServiceProvidersSection";
+import { FaqAccordion } from "@/components/home/FaqAccordion";
+
+export const metadata: Metadata = constructMetadata({
+  title: "Nikah Khwan & Marriage Services in Islamabad",
+  description:
+    "Find verified Nikah Khwans in Islamabad for Traditional Nikah, Online Nikah, and Court Marriage across F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave.",
+  path: "/islamabad",
+  keywords: [
+    "Nikah Khwan in Islamabad",
+    "Nikah services Islamabad",
+    "Court Marriage in Islamabad",
+    "Online Nikah Islamabad",
+    "ICT marriage registration MoFA Islamabad",
+  ],
+});
+
+const ISLAMABAD_SECTORS = [
+  "F-6, F-7 & F-8 Sectors",
+  "F-10, F-11 & G-11",
+  "E-7 & E-11",
+  "Blue Area & Diplomatic Enclave",
+  "DHA Islamabad",
+  "Bahria Enclave & Bahria Town",
+  "Chak Shahzad Farmhouses",
+  "Faisal Mosque Vicinity",
+];
+
+const ISLAMABAD_FAQS = [
+  {
+    question: "What Nikah services are available in Islamabad on BookMyNikah?",
+    answer:
+      "Families in Islamabad can book ICT-licensed Nikah Khwans for Traditional Nikah (home, masjid, marquee), Online Nikah via Google Meet/Zoom, and same-day Court Marriage chambers in F-8 Markaz, Blue Area, and G-10.",
+  },
+  {
+    question: "Are Islamabad marriage documents eligible for MoFA & Embassy attestation?",
+    answer:
+      "Yes. Marriages registered with Islamabad Capital Territory (ICT) Union Councils yield computerized NADRA MRCs eligible for Ministry of Foreign Affairs (MoFA) attestation in Islamabad.",
+  },
+  {
+    question: "Do Islamabad Nikah Khwans deliver bilingual English/Urdu Khutbahs?",
+    answer:
+      "Yes. Several verified scholars in Islamabad deliver bilingual Urdu and English Nikah sermons for local and international guests.",
+  },
+];
+
+export default function IslamabadCityHubPage() {
+  const schemas = [
+    buildBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Islamabad", path: "/islamabad" },
+    ]),
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Nikah Khwan, Online Nikah & Court Marriage in Islamabad",
+      areaServed: { "@type": "City", name: "Islamabad" },
+      provider: { "@type": "Organization", name: siteConfig.name },
+      url: `${siteConfig.url}/islamabad`,
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: ISLAMABAD_FAQS.map((f) => ({
+        "@type": "Question",
+        name: f.question,
+        acceptedAnswer: { "@type": "Answer", text: f.answer },
+      })),
+    },
+  ];
+
+  return (
+    <div className="flex min-h-screen flex-col bg-brand-bg text-brand-ink">
+      <JsonLd data={schemas} />
+      <SiteHeader />
+
+      <main className="flex-1">
+        <PageHero
+          breadcrumbs={[{ label: "Home", href: "/" }, { label: "Islamabad" }]}
+          badge="Islamabad · ICT & MoFA Ready"
+          title="Verified Nikah Khwans & Marriage Services in Islamabad"
+          description="Connect directly with ICT-licensed Nikah Khwans in Islamabad for Traditional Nikah, Online Nikah, and Court Marriage across F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave."
+          imageSrc="/images/city-islamabad.webp"
+          imageAlt="Shah Faisal Mosque in Islamabad representing verified Nikah services in Islamabad"
+          primaryCta={{
+            label: "Browse Islamabad Registrars",
+            href: "#providers",
+          }}
+          secondaryCta={{
+            label: "Explore Islamabad Services",
+            href: "#services",
+          }}
+        />
+
+        <AeoSummaryTable
+          headingId="islamabad-hub-summary"
+          eyebrow="Islamabad Overview"
+          title="Marriage Registration & Nikah Services in Islamabad"
+          directAnswer="BookMyNikah connects families in Islamabad with ICT Union Council licensed Nikah Khwans for Traditional Nikah ceremonies, discreet Court Marriage chambers in F-8 and Blue Area, and Online Nikah for overseas spouses—with NADRA MRC and MoFA attestation readiness."
+          rows={[
+            { label: "Services Available", value: "Traditional Nikah, Online Nikah & Court Marriage" },
+            { label: "Key Sectors", value: "F-6, F-7, F-8, F-10, E-11, DHA, Bahria Enclave" },
+            { label: "Registration Body", value: "Islamabad Capital Territory (ICT) Union Councils" },
+            { label: "Embassy / MoFA Ready", value: "Yes — NADRA MRC & MoFA HQ in Islamabad" },
+          ]}
+          regulationNote={{
+            lawName: "Federal / ICT Law",
+            title: "Islamabad (ICT) Regulations",
+            details: [
+              "Governed by MFLO 1961 within Islamabad Capital Territory (ICT) Union Council jurisdiction.",
+              "Foreign nationals and overseas Pakistanis should present valid passports and visa/NICOP verification.",
+            ],
+          }}
+        />
+
+        <Suspense
+          fallback={
+            <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+              <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <div
+                    key={i}
+                    className="h-72 animate-pulse rounded-2xl border border-brand-border bg-brand-surface"
+                  />
+                ))}
+              </div>
+            </div>
+          }
+        >
+          <CityServiceProvidersSection city="Islamabad" />
+        </Suspense>
+
+        <section
+          id="services"
+          className="border-t border-brand-border bg-brand-surface py-12 sm:py-16"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
+              Nikah Pathways in Islamabad
+            </h2>
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+              <Link
+                href="/traditional-nikah/islamabad"
+                className="group rounded-2xl border border-brand-border bg-brand-bg p-6 transition-all hover:border-brand-accent"
+              >
+                <Home className="h-6 w-6 text-brand-primary" />
+                <h3 className="mt-4 font-serif text-lg font-bold text-brand-ink group-hover:text-brand-primary">
+                  Traditional Nikah in Islamabad
+                </h3>
+                <p className="mt-2 text-sm text-brand-ink-secondary">
+                  Sector home, masjid, and farmhouse ceremonies across F-6,
+                  F-7, F-8, E-11, and DHA Islamabad.
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-accent-ink">
+                  Explore Islamabad Traditional Nikah{" "}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+
+              <Link
+                href="/online-nikah"
+                className="group rounded-2xl border border-brand-border bg-brand-bg p-6 transition-all hover:border-brand-accent"
+              >
+                <Globe className="h-6 w-6 text-brand-primary" />
+                <h3 className="mt-4 font-serif text-lg font-bold text-brand-ink group-hover:text-brand-primary">
+                  Online Nikah (Islamabad &amp; Overseas)
+                </h3>
+                <p className="mt-2 text-sm text-brand-ink-secondary">
+                  Remote video Nikah via Google Meet or Zoom with Wakeel proxy
+                  and ICT Union Council registration.
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-accent-ink">
+                  Explore Online Nikah <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+
+              <Link
+                href="/court-marriage/islamabad"
+                className="group rounded-2xl border border-brand-border bg-brand-bg p-6 transition-all hover:border-brand-accent"
+              >
+                <Scale className="h-6 w-6 text-brand-primary" />
+                <h3 className="mt-4 font-serif text-lg font-bold text-brand-ink group-hover:text-brand-primary">
+                  Court Marriage in Islamabad
+                </h3>
+                <p className="mt-2 text-sm text-brand-ink-secondary">
+                  Same-day private legal marriage registration in F-8 Markaz,
+                  Blue Area, and G-10.
+                </p>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-brand-accent-ink">
+                  Explore Islamabad Court Marriage{" "}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </span>
+              </Link>
+            </div>
+
+            <div className="mt-8 rounded-2xl border border-brand-border bg-brand-surface-warm p-5 sm:p-6">
+              <p className="text-xs font-semibold uppercase tracking-wider text-brand-accent-ink">
+                Islamabad Sectors Covered
+              </p>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {ISLAMABAD_SECTORS.map((area) => (
+                  <span
+                    key={area}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-brand-surface px-3 py-1.5 text-xs font-medium text-brand-ink"
+                  >
+                    <MapPin className="h-3 w-3 text-brand-accent-ink" />
+                    {area}
+                  </span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="border-t border-brand-border bg-brand-bg py-12 sm:py-16">
+          <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+            <h2 className="text-center font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
+              Islamabad Nikah Services FAQs
+            </h2>
+            <div className="mt-8">
+              <FaqAccordion items={ISLAMABAD_FAQS} />
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
+    </div>
+  );
+}
