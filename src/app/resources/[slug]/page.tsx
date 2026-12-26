@@ -100,7 +100,12 @@ function formatInline(text: string): string {
     .replace(/\*\*(.+?)\*\*/g, "<strong class='font-semibold text-brand-ink'>$1</strong>");
 }
 
-async function ArticleContent({ slug }: { slug: string }) {
+async function ArticleContent({
+  paramsPromise,
+}: {
+  paramsPromise: Promise<{ slug: string }>;
+}) {
+  const { slug } = await paramsPromise;
   const post = await db.blogPost.findUnique({
     where: { slug, isPublished: true },
   });
@@ -220,13 +225,11 @@ async function ArticleContent({ slug }: { slug: string }) {
   );
 }
 
-export default async function BlogPostPage({
+export default function BlogPostPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const { slug } = await params;
-
   return (
     <div className="flex min-h-screen flex-col bg-brand-bg text-brand-ink">
       <SiteHeader />
@@ -238,7 +241,7 @@ export default async function BlogPostPage({
             </div>
           }
         >
-          <ArticleContent slug={slug} />
+          <ArticleContent paramsPromise={params} />
         </Suspense>
       </main>
       <SiteFooter />
