@@ -15,6 +15,49 @@ export const metadata: Metadata = constructMetadata({
   path: "/resources",
 });
 
+const PILLAR_GUIDES = [
+  {
+    slug: "/resources/nikah-nama-columns-13-to-19-guide",
+    category: "Legal Contract",
+    title: "Nikah Nama Columns 13 to 19 Explained (25-Column Guide)",
+    description:
+      "Detailed breakdown of Haq Mehr, special conditions, delegated divorce rights (Col 18), and 4-copy distribution under MFLO 1961.",
+    image: "/images/resources/nikah-nama-guide.webp",
+  },
+  {
+    slug: "/resources/nadra-mrc-registration-process",
+    category: "NADRA & Union Council",
+    title: "NADRA Marriage Registration Certificate (MRC) Guide",
+    description:
+      "Step-by-step Union Council & Cantonment Board filing, documents checklist, timelines, and MRC spelling corrections.",
+    image: "/images/resources/nadra-mrc-guide.webp",
+  },
+  {
+    slug: "/resources/mofa-attestation-nikah-nama-nadra-mrc",
+    category: "Spouse Visas",
+    title: "MoFA & Embassy Attestation for Nikah Nama & NADRA MRC",
+    description:
+      "Prepare your marriage documents for UK, UAE, Saudi, US, Canadian, and Schengen spouse visas with MoFA & embassy stamps.",
+    image: "/images/resources/mofa-attestation-guide.webp",
+  },
+  {
+    slug: "/resources/haq-mehr-types-and-legal-rights-pakistan",
+    category: "Islamic & Legal Rights",
+    title: "Haq Mehr in Islam & Pakistani Law (Prompt vs. Deferred)",
+    description:
+      "Compare Mu'ajjal vs. Ghair-Mu'ajjal Haq Mehr, gold/property entries in Columns 13–16, and legal enforceability.",
+    image: "/images/resources/haq-mehr-guide.webp",
+  },
+  {
+    slug: "/resources/court-marriage-fees-and-affidavit-pakistan",
+    category: "Court Marriage",
+    title: "Court Marriage Costs, Timeline & Free-Will Affidavit",
+    description:
+      "Transparent breakdown of same-day chamber execution, stamp-paper Affidavit of Free Will, and registration costs.",
+    image: "/images/court-lahore.webp",
+  },
+];
+
 async function ResourcesGrid() {
   let posts: Array<{
     id: number;
@@ -150,6 +193,60 @@ export default function ResourcesPage() {
           </div>
 
           <div className="mt-10">
+            <h2 className="font-serif text-xl font-bold text-brand-ink sm:text-2xl">
+              Essential Legal &amp; Nikah Pillar Guides
+            </h2>
+            <div className="mt-5 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {PILLAR_GUIDES.map((guide) => (
+                <article
+                  key={guide.slug}
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-brand-border bg-brand-surface shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-accent/70 hover:shadow-md"
+                >
+                  <Link
+                    href={guide.slug}
+                    className="relative block aspect-[16/10] w-full overflow-hidden bg-brand-surface-warm"
+                  >
+                    <Image
+                      src={guide.image}
+                      alt={guide.title}
+                      fill
+                      unoptimized
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <span className="absolute left-3 top-3 rounded-full bg-brand-surface/95 px-3 py-1 text-[11px] font-semibold text-brand-primary shadow-xs">
+                      {guide.category}
+                    </span>
+                  </Link>
+                  <div className="flex flex-1 flex-col justify-between p-5">
+                    <div>
+                      <h3 className="font-serif text-lg font-bold leading-snug text-brand-ink group-hover:text-brand-primary">
+                        <Link href={guide.slug}>{guide.title}</Link>
+                      </h3>
+                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-brand-ink-secondary">
+                        {guide.description}
+                      </p>
+                    </div>
+                    <Link
+                      href={guide.slug}
+                      className="mt-5 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-accent-ink hover:text-brand-primary"
+                    >
+                      <span>Read Full Guide</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-14">
+            <h2 className="font-serif text-xl font-bold text-brand-ink sm:text-2xl">
+              Latest Articles
+            </h2>
+          </div>
+
+          <div className="mt-5">
             <Suspense
               fallback={
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
