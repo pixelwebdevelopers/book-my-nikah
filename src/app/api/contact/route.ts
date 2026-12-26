@@ -1,10 +1,16 @@
 import { NextResponse } from "next/server";
+import { db } from "@/lib/db";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
     const name = typeof body.name === "string" ? body.name.trim() : "";
     const email = typeof body.email === "string" ? body.email.trim() : "";
+    const phone = typeof body.phone === "string" ? body.phone.trim() : "";
+    const subject =
+      typeof body.subject === "string" && body.subject.trim()
+        ? body.subject.trim()
+        : "General Inquiry";
     const message = typeof body.message === "string" ? body.message.trim() : "";
 
     if (!name || !email || !message) {
@@ -21,16 +27,20 @@ export async function POST(request: Request) {
       );
     }
 
-    console.info("Contact Support submission:", {
-      name,
-      email,
-      phone: typeof body.phone === "string" ? body.phone.trim() : "",
-      subject: typeof body.subject === "string" ? body.subject.trim() : "",
-      receivedAt: new Date().toISOString(),
+    await db.supportInquiry.create({
+      data: {
+        name: name.slice(0, 150),
+        email: email.slice(0, 191),
+        phone: phone ? phone.slice(0, 50) : null,
+        subject: subject.slice(0, 191),
+        message,
+        status: "NEW",
+      },
     });
 
     return NextResponse.json({ ok: true });
-  } catch {
+  } catch (error) {
+    console.error("Contact Support submission error:", error);
     return NextResponse.json(
       { error: "Unable to send your message right now. Please try again." },
       { status: 500 }
