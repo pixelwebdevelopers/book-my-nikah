@@ -51,23 +51,23 @@ export function HomepageCitiesSlider({ cities }: HomepageCitiesSliderProps) {
         </button>
       </div>
 
-      {/* Horizontal Slider Track (4 visible on desktop, peeking on mobile) */}
+      {/* Mobile 2-Column Grid (3 rows of 2) + Desktop Horizontal Slider (4 visible) */}
       <div
         ref={trackRef}
-        className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="grid grid-cols-2 gap-3 sm:flex sm:snap-x sm:snap-mandatory sm:overflow-x-auto sm:pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {cities.map((city) => (
           <Link
             key={city.name}
             href={city.href}
-            className="group relative aspect-[4/4.3] w-[44%] shrink-0 snap-start overflow-hidden rounded-2xl border border-brand-primary-hover bg-brand-primary-deep sm:w-[23.5%]"
+            className="group relative aspect-[4/4.3] w-full overflow-hidden rounded-2xl border border-brand-primary-hover bg-brand-primary-deep sm:w-[23.5%] sm:shrink-0 sm:snap-start"
           >
             <Image
               src={city.image}
               alt={city.alt}
               fill
               unoptimized
-              sizes="(max-width: 640px) 44vw, (max-width: 1024px) 24vw, 180px"
+              sizes="(max-width: 640px) 46vw, (max-width: 1024px) 24vw, 180px"
               className="object-cover transition-transform duration-300 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0c261a]/95 via-[#0c261a]/30 to-transparent" />
