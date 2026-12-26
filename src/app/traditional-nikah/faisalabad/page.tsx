@@ -11,13 +11,14 @@ import {
   MapPin,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildHowToSchema, constructMetadata } from "@/lib/seo";
 import { getProvidersByService } from "@/lib/services-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
+import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -161,6 +162,12 @@ export default function TraditionalNikahFaisalabadPage() {
         acceptedAnswer: { "@type": "Answer", text: faq.answer },
       })),
     },
+    buildHowToSchema({
+      name: "How to Book a Nikah Khwan and Register a Nikah in Faisalabad",
+      description:
+        "Step-by-step process to book a verified Nikah Khwan in Faisalabad and register your Nikah Nama with the local Union Council.",
+      steps: FAISALABAD_STEPS.map((s) => ({ name: s.title, text: s.detail })),
+    }),
   ];
 
   return (
@@ -178,7 +185,7 @@ export default function TraditionalNikahFaisalabadPage() {
           badge="Faisalabad Traditional Nikah"
           title="Verified Nikah Khwan in Faisalabad for Your Ceremony"
           description="Book a Union Council registered Nikah Khwan in Faisalabad for home, masjid, or marquee ceremonies across D Ground, Peoples Colony, Madina Town, Civil Lines, and Canal Road."
-          imageSrc="/images/traditional-faisalabad.jpg"
+          imageSrc="/images/traditional-faisalabad.webp"
           imageAlt="Traditional Pakistani Nikah ceremony in a candlelit Faisalabad marquee"
           primaryCta={{
             label: "Browse Faisalabad Nikah Khwans",
@@ -187,6 +194,30 @@ export default function TraditionalNikahFaisalabadPage() {
           secondaryCta={{
             label: "Faisalabad Nikah Process",
             href: "#process",
+          }}
+        />
+
+        {/* AEO Quick Summary & Punjab Rules */}
+        <AeoSummaryTable
+          headingId="faisalabad-nikah-summary"
+          eyebrow="Faisalabad Nikah At a Glance"
+          title="Traditional Nikah & Registration Rules in Faisalabad"
+          directAnswer="A Traditional Nikah in Faisalabad is conducted by a Union Council licensed Nikah Khwan at your home, masjid, or marquee in D Ground, Peoples Colony, Madina Town, or Canal Road. Following the Khutbah and signing before two adult witnesses, your Punjab Nikah Nama is entered into the Faisalabad UC register."
+          rows={[
+            { label: "Venue Options", value: "Home, Masjid, Banquet Hall, or Canal Road Marquee" },
+            { label: "Registration Authority", value: "Municipal Corporation Faisalabad (MCF) Union Council" },
+            { label: "Minimum Age Standard", value: "18+ years with valid original CNIC / NICOP" },
+            { label: "Witnesses Required", value: "2 adult, sane Muslim witnesses with original CNICs" },
+            { label: "NADRA MRC Eligibility", value: "Yes — issued after Faisalabad Union Council entry" },
+          ]}
+          regulationNote={{
+            lawName: "Punjab Marriage Law",
+            title: "Faisalabad & Punjab Nikah Regulations",
+            details: [
+              "Governed by MFLO 1961 and the Punjab Marriage Restraint (Amendment) Act 2015.",
+              "All 25 columns of the Punjab Nikah Nama—especially Haq Mehr and Columns 13–19—must be filled clearly before witness signing.",
+              "Your Nikah Khwan enters the signed record in the relevant Faisalabad Union Council register for NADRA MRC.",
+            ],
           }}
         />
 

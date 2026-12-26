@@ -11,13 +11,14 @@ import {
   Scale,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildHowToSchema, constructMetadata } from "@/lib/seo";
 import { getProvidersByService } from "@/lib/services-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
+import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -134,6 +135,25 @@ export default function CourtMarriageFaisalabadPage() {
         acceptedAnswer: { "@type": "Answer", text: faq.answer },
       })),
     },
+    buildHowToSchema({
+      name: "How Court Marriage Works in Faisalabad",
+      description:
+        "Same-day legal Court Marriage registration steps in Faisalabad with Municipal Corporation Union Council filing.",
+      steps: [
+        {
+          name: "Verify CNICs & Witnesses",
+          text: "Present original 18+ CNICs for both partners and two adult Muslim witnesses.",
+        },
+        {
+          name: "Sign Affidavit & Nikah Nama",
+          text: "Complete the Affidavit of Free Will and four-part Punjab Nikah Nama in a private chamber near Civil Lines or D Ground.",
+        },
+        {
+          name: "Register with Faisalabad UC",
+          text: "Enter the signed Nikah Nama in the Municipal Corporation Faisalabad Union Council register for NADRA MRC.",
+        },
+      ],
+    }),
   ];
 
   return (
@@ -151,13 +171,37 @@ export default function CourtMarriageFaisalabadPage() {
           badge="Faisalabad Court Marriage"
           title="Same-Day Legal Court Marriage in Faisalabad"
           description="Connect with verified Nikah Registrars in Faisalabad for private, same-day legal marriage registration near Civil Lines, District Courts, D Ground, Peoples Colony, and Madina Town."
-          imageSrc="/images/court-lahore.jpg"
+          imageSrc="/images/court-lahore.webp"
           imageAlt="Official Nikah register and fountain pen on a Faisalabad legal chamber desk"
           primaryCta={{
             label: "View Faisalabad Registrars",
             href: "#providers",
           }}
           secondaryCta={{ label: "Required Documents", href: "#checklist" }}
+        />
+
+        {/* AEO Quick Summary & Punjab Court Marriage Rules */}
+        <AeoSummaryTable
+          headingId="faisalabad-court-summary"
+          eyebrow="Faisalabad Court Marriage At a Glance"
+          title="Court Marriage Requirements & Registration in Faisalabad"
+          directAnswer="A Court Marriage in Faisalabad is completed within 1 to 2 hours in a licensed Nikah Registrar's private office near Civil Lines, District Courts, D Ground, or Madina Town. Both partners (18+) sign an Affidavit of Free Will and the Punjab Nikah Nama before two witnesses, followed by Union Council registration."
+          rows={[
+            { label: "Location", value: "Private Registrar Chamber (Civil Lines, D Ground, Madina Town)" },
+            { label: "Completion Time", value: "1 to 2 hours (Same-day Nikah Nama)" },
+            { label: "Minimum Age", value: "18+ years with valid original CNIC" },
+            { label: "Witnesses Required", value: "2 adult, sane Muslim witnesses with original CNICs" },
+            { label: "Registration Authority", value: "Municipal Corporation Faisalabad (MCF) Union Council" },
+          ]}
+          regulationNote={{
+            lawName: "Punjab Marriage Law",
+            title: "Faisalabad & Punjab Court Marriage Rules",
+            details: [
+              "Governed by Section 5 of MFLO 1961 and the Punjab Marriage Restraint (Amendment) Act 2015.",
+              "Adult partners (18+) contract marriage with free consent; no Wali signature is legally required.",
+              "Union Council entry enables immediate application for a computerized NADRA Marriage Registration Certificate.",
+            ],
+          }}
         />
 
         {/* Legal Pillars */}

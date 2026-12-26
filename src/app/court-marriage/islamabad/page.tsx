@@ -11,13 +11,14 @@ import {
   Scale,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildHowToSchema, constructMetadata } from "@/lib/seo";
 import { getProvidersByService } from "@/lib/services-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
+import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -134,6 +135,25 @@ export default function CourtMarriageIslamabadPage() {
         acceptedAnswer: { "@type": "Answer", text: faq.answer },
       })),
     },
+    buildHowToSchema({
+      name: "How Court Marriage Works in Islamabad",
+      description:
+        "Same-day legal Court Marriage registration steps in Islamabad with ICT Union Council filing and MoFA attestation readiness.",
+      steps: [
+        {
+          name: "Verify CNICs / Passports & Witnesses",
+          text: "Present valid 18+ CNICs, NICOPs, or passports for both partners and two adult Muslim witnesses.",
+        },
+        {
+          name: "Complete Nikah Nama & Affidavit",
+          text: "Sign the Affidavit of Free Will and official Nikah Nama in a private F-8 Markaz, Blue Area, or G-10 chamber.",
+        },
+        {
+          name: "ICT Filing & NADRA MRC",
+          text: "Register with the Islamabad Capital Territory (ICT) Union Council for NADRA MRC and optional MoFA attestation.",
+        },
+      ],
+    }),
   ];
 
   return (
@@ -151,13 +171,37 @@ export default function CourtMarriageIslamabadPage() {
           badge="Islamabad Court Marriage"
           title="Same-Day Legal Court Marriage in Islamabad"
           description="Connect with verified Nikah Registrars in Islamabad for discreet, same-day legal marriage registration across F-8 Markaz, Blue Area, G-10, and DHA—with ICT Union Council & MoFA-ready paperwork."
-          imageSrc="/images/court-islamabad.jpg"
+          imageSrc="/images/court-islamabad.webp"
           imageAlt="Upscale Islamabad registrar office desk with emerald marriage certificate folder"
           primaryCta={{
             label: "View Islamabad Registrars",
             href: "#providers",
           }}
           secondaryCta={{ label: "Required Documents", href: "#checklist" }}
+        />
+
+        {/* AEO Quick Summary & ICT Court Marriage Rules */}
+        <AeoSummaryTable
+          headingId="islamabad-court-summary"
+          eyebrow="Islamabad Court Marriage At a Glance"
+          title="Court Marriage Requirements & Registration in Islamabad"
+          directAnswer="A Court Marriage in Islamabad is completed in 1 to 2 hours in a licensed Nikah Registrar's chamber in F-8 Markaz, Blue Area, or G-10. Both partners (18+) sign an Affidavit of Free Will and the official Nikah Nama before two witnesses, followed by ICT Union Council registration for NADRA MRC and MoFA attestation."
+          rows={[
+            { label: "Location", value: "Private Registrar Chamber (F-8 Markaz, Blue Area, G-10)" },
+            { label: "Completion Time", value: "1 to 2 hours (Same-day Nikah Nama)" },
+            { label: "Minimum Age", value: "18+ years with valid CNIC, NICOP, or Passport" },
+            { label: "Witnesses Required", value: "2 adult, sane Muslim witnesses with original CNICs" },
+            { label: "Embassy / MoFA Ready", value: "Yes — ICT Union Council & NADRA MRC eligible for MoFA" },
+          ]}
+          regulationNote={{
+            lawName: "Federal / ICT Law",
+            title: "Islamabad (ICT) Court Marriage Rules",
+            details: [
+              "Governed by MFLO 1961 within Islamabad Capital Territory (ICT) Union Council jurisdiction.",
+              "Overseas Pakistanis and foreign nationals must provide valid passports and visa/NICOP verification.",
+              "Once NADRA MRC is issued, both the Urdu Nikah Nama and MRC can be attested by MoFA in Islamabad for visa use.",
+            ],
+          }}
         />
 
         {/* Legal Pillars */}

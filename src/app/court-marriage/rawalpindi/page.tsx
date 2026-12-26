@@ -11,13 +11,14 @@ import {
   Scale,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildHowToSchema, constructMetadata } from "@/lib/seo";
 import { getProvidersByService } from "@/lib/services-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
+import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -135,6 +136,25 @@ export default function CourtMarriageRawalpindiPage() {
         acceptedAnswer: { "@type": "Answer", text: faq.answer },
       })),
     },
+    buildHowToSchema({
+      name: "How Court Marriage Works in Rawalpindi",
+      description:
+        "Same-day legal Court Marriage registration steps in Rawalpindi with RCB, CCB, or MCR Union Council filing.",
+      steps: [
+        {
+          name: "Verify CNICs & Witnesses",
+          text: "Present original 18+ CNICs for both partners and two adult Muslim witnesses.",
+        },
+        {
+          name: "Sign Affidavit & Nikah Nama",
+          text: "Complete the Affidavit of Free Will and four-part Punjab Nikah Nama in a private chamber near Katcheri Chowk or Saddar.",
+        },
+        {
+          name: "Register with RCB, CCB, or MCR",
+          text: "Record the marriage in the Rawalpindi Cantonment Board, Chaklala CB, or MCR Union Council register for NADRA MRC.",
+        },
+      ],
+    }),
   ];
 
   return (
@@ -152,10 +172,34 @@ export default function CourtMarriageRawalpindiPage() {
           badge="Rawalpindi Court Marriage"
           title="Same-Day Legal Court Marriage in Rawalpindi"
           description="Connect with verified Nikah Registrars in Rawalpindi for fast, confidential legal marriage registration near Katcheri Chowk, Saddar, Chaklala, Satellite Town, and Bahria Town."
-          imageSrc="/images/service-court.jpg"
+          imageSrc="/images/service-court.webp"
           imageAlt="Official legal marriage registration desk for Court Marriage in Rawalpindi"
           primaryCta={{ label: "View Rawalpindi Registrars", href: "#providers" }}
           secondaryCta={{ label: "Required Documents", href: "#checklist" }}
+        />
+
+        {/* AEO Quick Summary & Punjab/Cantt Court Marriage Rules */}
+        <AeoSummaryTable
+          headingId="rawalpindi-court-summary"
+          eyebrow="Rawalpindi Court Marriage At a Glance"
+          title="Court Marriage Requirements & Registration in Rawalpindi"
+          directAnswer="A Court Marriage in Rawalpindi takes 1 to 2 hours in a licensed Nikah Registrar's chamber near Katcheri Chowk, Saddar, Chaklala, or Satellite Town. Both partners (18+) sign an Affidavit of Free Will and the Punjab Nikah Nama before two witnesses, followed by RCB, CCB, or MCR Union Council registration."
+          rows={[
+            { label: "Location", value: "Private Registrar Chamber (Katcheri Chowk, Saddar, Chaklala, Bahria Town)" },
+            { label: "Completion Time", value: "1 to 2 hours (Same-day Nikah Nama)" },
+            { label: "Minimum Age", value: "18+ years with valid original CNIC" },
+            { label: "Witnesses Required", value: "2 adult, sane Muslim witnesses with original CNICs" },
+            { label: "Registration Authority", value: "RCB, Chaklala Cantonment Board (CCB), or MCR Union Council" },
+          ]}
+          regulationNote={{
+            lawName: "Punjab & Cantt Law",
+            title: "Rawalpindi & Punjab Court Marriage Rules",
+            details: [
+              "Protected under Section 5 of MFLO 1961 and Punjab Marriage Restraint (Amendment) Act 2015.",
+              "Cantonment jurisdictions register via RCB or CCB, while city wards register via Municipal Corporation Rawalpindi (MCR).",
+              "Prior Divorce or Death Certificate is mandatory if either partner was previously married.",
+            ],
+          }}
         />
 
         {/* Legal Pillars */}

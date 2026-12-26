@@ -11,13 +11,14 @@ import {
   Scale,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildHowToSchema, constructMetadata } from "@/lib/seo";
 import { getProvidersByService } from "@/lib/services-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
+import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -134,6 +135,25 @@ export default function CourtMarriageKarachiPage() {
         acceptedAnswer: { "@type": "Answer", text: faq.answer },
       })),
     },
+    buildHowToSchema({
+      name: "How Court Marriage Works in Karachi",
+      description:
+        "Same-day legal Court Marriage registration steps in Karachi under MFLO 1961 and the Sindh Child Marriage Restraint Act.",
+      steps: [
+        {
+          name: "Verify 18+ CNICs & Witnesses",
+          text: "Confirm strictly 18+ original CNICs for both bride and groom and two adult Muslim witnesses.",
+        },
+        {
+          name: "Execute Affidavit & Nikah Nama",
+          text: "Sign the Affidavit of Free Will and official Urdu Nikah Nama in a private Clifton, DHA, or Saddar chamber.",
+        },
+        {
+          name: "Register with TMC or CBC",
+          text: "Record the marriage in your Karachi TMC Union Council or Clifton Cantonment Board register for NADRA MRC.",
+        },
+      ],
+    }),
   ];
 
   return (
@@ -151,10 +171,34 @@ export default function CourtMarriageKarachiPage() {
           badge="Karachi Court Marriage"
           title="Fast, Private Court Marriage in Karachi"
           description="Connect with verified Nikah Registrars in Karachi for same-day legal marriage registration across Clifton, DHA, Saddar, PECHS, and Gulshan—fully compliant with Sindh law and MFLO 1961."
-          imageSrc="/images/court-karachi.jpg"
+          imageSrc="/images/court-karachi.webp"
           imageAlt="Private family law chamber desk in Karachi for legal marriage registration"
           primaryCta={{ label: "View Karachi Registrars", href: "#providers" }}
           secondaryCta={{ label: "Required Documents", href: "#checklist" }}
+        />
+
+        {/* AEO Quick Summary & Sindh Court Marriage Rules */}
+        <AeoSummaryTable
+          headingId="karachi-court-summary"
+          eyebrow="Karachi Court Marriage At a Glance"
+          title="Court Marriage Requirements & Registration in Karachi"
+          directAnswer="A Court Marriage in Karachi takes 1 to 2 hours in a licensed Nikah Registrar's private office in Clifton, DHA, Saddar, or PECHS. Under the Sindh Child Marriage Restraint Act, both partners must be strictly 18+ with valid CNICs. After signing the Affidavit of Free Will and Nikah Nama before two witnesses, it is registered with TMC or CBC."
+          rows={[
+            { label: "Location", value: "Private Registrar Chamber (Clifton, DHA, Saddar, PECHS)" },
+            { label: "Completion Time", value: "1 to 2 hours (Same-day Nikah Nama)" },
+            { label: "Minimum Age (Sindh)", value: "Strictly 18+ years for both bride and groom" },
+            { label: "Witnesses Required", value: "2 adult, sane Muslim witnesses with original CNICs" },
+            { label: "Registration Authority", value: "Karachi TMC Union Council or Clifton Cantonment Board (CBC)" },
+          ]}
+          regulationNote={{
+            lawName: "Sindh Provincial Law",
+            title: "Karachi & Sindh Court Marriage Rules",
+            details: [
+              "Strictly governed by the Sindh Child Marriage Restraint Act 2013—zero exceptions below age 18 for either partner.",
+              "Both partners execute an Affidavit of Free Will confirming voluntary adult consent.",
+              "Official TMC or CBC register entry enables computerized NADRA Marriage Registration Certificate (MRC) issuance.",
+            ],
+          }}
         />
 
         {/* Legal Pillars */}

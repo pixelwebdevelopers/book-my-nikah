@@ -50,21 +50,21 @@ const SERVICES = [
   {
     title: "Traditional Nikah",
     description: "In-Person Ceremony with Experienced Nikah Khwan",
-    image: "/images/service-traditional.jpg",
+    image: "/images/service-traditional.webp",
     alt: "Grand Pakistani mosque courtyard for Traditional Nikah ceremony",
     href: "/traditional-nikah",
   },
   {
     title: "Online Nikah",
     description: "Get Your Nikah Done Online, Securely & Legally",
-    image: "/images/service-online.jpg",
+    image: "/images/service-online.webp",
     alt: "Laptop displaying secure Online Nikah ceremony with Islamic scholar",
     href: "/online-nikah",
   },
   {
     title: "Court Marriage",
     description: "Register Your Marriage through Court",
-    image: "/images/service-court.jpg",
+    image: "/images/service-court.webp",
     alt: "Judge gavel and legal marriage contract for Court Marriage registration",
     href: "/court-marriage",
   },
@@ -73,22 +73,22 @@ const SERVICES = [
 const FEATURED_CITIES = [
   {
     name: "Lahore",
-    image: "/images/city-lahore.jpg",
+    image: "/images/city-lahore.webp",
     alt: "Badshahi Mosque in Lahore, Pakistan",
   },
   {
     name: "Karachi",
-    image: "/images/city-karachi.jpg",
+    image: "/images/city-karachi.webp",
     alt: "Mazar-e-Quaid in Karachi, Pakistan",
   },
   {
     name: "Islamabad",
-    image: "/images/city-islamabad.jpg",
+    image: "/images/city-islamabad.webp",
     alt: "Shah Faisal Mosque in Islamabad, Pakistan",
   },
   {
     name: "Faisalabad",
-    image: "/images/city-faisalabad.jpg",
+    image: "/images/city-faisalabad.webp",
     alt: "Ghanta Ghar Clock Tower in Faisalabad, Pakistan",
   },
 ];
@@ -390,7 +390,7 @@ export default function HomePage() {
               <div className="relative -mx-4 -mt-8 px-4 pt-8 sm:-mx-6 sm:-mt-14 sm:px-6 sm:pt-14 md:static md:mx-0 md:mt-0 md:px-0 md:pt-0">
                 <div className="absolute inset-0 block overflow-hidden md:hidden">
                   <Image
-                    src="/images/hero-mobile.jpg"
+                    src="/images/hero-mobile.webp"
                     alt="Pakistani groom and bride signing Nikah Nama at a traditional ceremony"
                     fill
                     priority

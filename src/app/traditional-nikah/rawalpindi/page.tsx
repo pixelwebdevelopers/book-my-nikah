@@ -11,13 +11,14 @@ import {
   MapPin,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildHowToSchema, constructMetadata } from "@/lib/seo";
 import { getProvidersByService } from "@/lib/services-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
+import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -162,6 +163,12 @@ export default function TraditionalNikahRawalpindiPage() {
         acceptedAnswer: { "@type": "Answer", text: faq.answer },
       })),
     },
+    buildHowToSchema({
+      name: "How to Book a Nikah Khwan and Register a Nikah in Rawalpindi",
+      description:
+        "Step-by-step process to book a verified Nikah Khwan in Rawalpindi and register your Nikah Nama with RCB, CCB, or MCR.",
+      steps: RAWALPINDI_STEPS.map((s) => ({ name: s.title, text: s.detail })),
+    }),
   ];
 
   return (
@@ -179,13 +186,37 @@ export default function TraditionalNikahRawalpindiPage() {
           badge="Rawalpindi Traditional Nikah"
           title="Trusted Nikah Khwan in Rawalpindi for Your Ceremony"
           description="Book an RCB, CCB, or Union Council registered Nikah Khwan in Rawalpindi for home, masjid, or marquee ceremonies across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town."
-          imageSrc="/images/service-traditional.jpg"
+          imageSrc="/images/service-traditional.webp"
           imageAlt="Traditional Pakistani Nikah ceremony in a sunlit Rawalpindi garden marquee"
           primaryCta={{
             label: "Browse Rawalpindi Nikah Khwans",
             href: "#providers",
           }}
           secondaryCta={{ label: "Rawalpindi Nikah Process", href: "#process" }}
+        />
+
+        {/* AEO Quick Summary & Punjab/Cantt Rules */}
+        <AeoSummaryTable
+          headingId="rawalpindi-nikah-summary"
+          eyebrow="Rawalpindi Nikah At a Glance"
+          title="Traditional Nikah & Registration Rules in Rawalpindi"
+          directAnswer="A Traditional Nikah in Rawalpindi is conducted by a licensed Nikah Khwan at your home, masjid, or marquee in Bahria Town, DHA, Chaklala, or Satellite Town. After Ijab-o-Qubool before two adult witnesses, the four-part Punjab Nikah Nama is entered into the RCB, CCB, or MCR register for your NADRA MRC."
+          rows={[
+            { label: "Venue Options", value: "Home, Masjid, Garrison Club, or Marquee" },
+            { label: "Registration Authority", value: "Rawalpindi Cantonment Board (RCB), Chaklala CB (CCB), or MCR Union Council" },
+            { label: "Minimum Age Standard", value: "18+ years with valid original CNIC / NICOP" },
+            { label: "Witnesses Required", value: "2 adult, sane Muslim witnesses with original CNICs" },
+            { label: "NADRA MRC Eligibility", value: "Yes — issued after RCB, CCB, or MCR register entry" },
+          ]}
+          regulationNote={{
+            lawName: "Punjab & Cantt Law",
+            title: "Rawalpindi & Punjab Nikah Regulations",
+            details: [
+              "Governed by MFLO 1961 and the Punjab Marriage Restraint (Amendment) Act 2015 across all Rawalpindi jurisdictions.",
+              "Cantonment areas (Saddar, Chaklala Scheme III) register via RCB/CCB, while city areas register via MCR Union Councils.",
+              "All 25 Nikah Nama columns—including Haq Mehr and Columns 13–19—must be accurately filled before signing.",
+            ],
+          }}
         />
 
         {/* Verified Rawalpindi Providers */}

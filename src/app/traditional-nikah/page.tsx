@@ -17,6 +17,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
 import { ServiceCityCards } from "@/components/services/ServiceCityCards";
+import { ProvincialRulesSection } from "@/components/services/ProvincialRulesSection";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -37,7 +38,7 @@ const TRADITIONAL_CITIES = [
   {
     city: "Lahore",
     href: "/traditional-nikah/lahore",
-    image: "/images/city-lahore.jpg",
+    image: "/images/city-lahore.webp",
     imageAlt: "Badshahi Mosque in Lahore representing Nikah Khwans in Lahore",
     tagline: "Nikah Khwan in Lahore",
     areas:
@@ -47,7 +48,7 @@ const TRADITIONAL_CITIES = [
   {
     city: "Karachi",
     href: "/traditional-nikah/karachi",
-    image: "/images/city-karachi.jpg",
+    image: "/images/city-karachi.webp",
     imageAlt: "Mazar-e-Quaid in Karachi representing Nikah Khwans in Karachi",
     tagline: "Nikah Khwan in Karachi",
     areas:
@@ -57,7 +58,7 @@ const TRADITIONAL_CITIES = [
   {
     city: "Islamabad",
     href: "/traditional-nikah/islamabad",
-    image: "/images/city-islamabad.jpg",
+    image: "/images/city-islamabad.webp",
     imageAlt: "Faisal Mosque in Islamabad representing Nikah Khwans in Islamabad",
     tagline: "Nikah Khwan in Islamabad",
     areas:
@@ -67,7 +68,7 @@ const TRADITIONAL_CITIES = [
   {
     city: "Rawalpindi",
     href: "/traditional-nikah/rawalpindi",
-    image: "/images/city-rawalpindi.jpg",
+    image: "/images/city-rawalpindi.webp",
     imageAlt: "Historic architecture in Rawalpindi representing Nikah Khwans in Rawalpindi",
     tagline: "Nikah Khwan in Rawalpindi",
     areas:
@@ -77,7 +78,7 @@ const TRADITIONAL_CITIES = [
   {
     city: "Faisalabad",
     href: "/traditional-nikah/faisalabad",
-    image: "/images/city-faisalabad.jpg",
+    image: "/images/city-faisalabad.webp",
     imageAlt: "Clock Tower in Faisalabad representing Nikah Khwans in Faisalabad",
     tagline: "Nikah Khwan in Faisalabad",
     areas:
@@ -87,7 +88,7 @@ const TRADITIONAL_CITIES = [
   {
     city: "Multan",
     href: "/traditional-nikah/multan",
-    image: "/images/city-multan.jpg",
+    image: "/images/city-multan.webp",
     imageAlt: "Tomb of Shah Rukn-e-Alam in Multan representing Nikah Khwans in Multan",
     tagline: "Nikah Khwan in Multan",
     areas:
@@ -237,7 +238,7 @@ export default function TraditionalNikahPage() {
           badge="In-Person Ceremony & Union Council Registration"
           title="Traditional Nikah Services Across Pakistan"
           description="Book a verified, Union Council licensed Nikah Khwan for your home, masjid, or shadi hall ceremony in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan."
-          imageSrc="/images/service-traditional.jpg"
+          imageSrc="/images/service-traditional.webp"
           imageAlt="Traditional Pakistani mosque courtyard for in-person Nikah ceremony"
           primaryCta={{
             label: "Browse Traditional Nikah Khwans",
@@ -380,6 +381,9 @@ export default function TraditionalNikahPage() {
             </div>
           </div>
         </section>
+
+        {/* Provincial Marriage Rules */}
+        <ProvincialRulesSection />
 
         {/* FAQ */}
         <section className="border-t border-brand-border bg-brand-surface py-14 lg:py-16">

@@ -1,0 +1,34 @@
+# BookMyNikah
+
+> BookMyNikah is Pakistan's platform for finding verified, Union Council and Cantonment Board licensed Nikah Khwans and Nikah Registrars for Traditional Nikah, Online Nikah, and Court Marriage across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.
+
+## Core Services
+- [Traditional Nikah in Pakistan](https://bookmynikah.com/traditional-nikah): In-person Nikah ceremonies at homes, masjids, and wedding marquees with official Nikah Nama registration.
+- [Online Nikah in Pakistan](https://bookmynikah.com/online-nikah): Shariah-compliant remote video Nikah via Google Meet, Zoom, or WhatsApp Video with Wakeel (proxy) authorization and Union Council registration for overseas Pakistanis.
+- [Court Marriage in Pakistan](https://bookmynikah.com/court-marriage): Same-day, private legal marriage registration under the Muslim Family Laws Ordinance (MFLO) 1961 in licensed registrar chambers.
+
+## Traditional Nikah by City
+- [Nikah Khwan in Lahore](https://bookmynikah.com/traditional-nikah/lahore): DHA, Gulberg, Model Town, Johar Town, Cantt, Bahria Town (MCL & LCB registration).
+- [Nikah Khwan in Karachi](https://bookmynikah.com/traditional-nikah/karachi): DHA, Clifton, PECHS, Gulshan, North Nazimabad (TMC & CBC registration; strictly 18+ under Sindh law).
+- [Nikah Khwan in Islamabad](https://bookmynikah.com/traditional-nikah/islamabad): F-6, F-7, F-8, F-10, E-11, DHA, Bahria Enclave (ICT Union Councils & MoFA-ready paperwork).
+- [Nikah Khwan in Rawalpindi](https://bookmynikah.com/traditional-nikah/rawalpindi): Bahria Town, DHA, Chaklala Scheme III, Saddar, Satellite Town (RCB, CCB & MCR registration).
+- [Nikah Khwan in Faisalabad](https://bookmynikah.com/traditional-nikah/faisalabad): D Ground, Peoples Colony, Madina Town, Civil Lines, Canal Road (Municipal Corporation Faisalabad).
+- [Nikah Khwan in Multan](https://bookmynikah.com/traditional-nikah/multan): Multan Cantt, Gulgasht, Bosan Road, Model Town, DHA Multan (MCB & Municipal Corporation Multan).
+
+## Court Marriage by City
+- [Court Marriage in Lahore](https://bookmynikah.com/court-marriage/lahore)
+- [Court Marriage in Karachi](https://bookmynikah.com/court-marriage/karachi)
+- [Court Marriage in Islamabad](https://bookmynikah.com/court-marriage/islamabad)
+- [Court Marriage in Rawalpindi](https://bookmynikah.com/court-marriage/rawalpindi)
+- [Court Marriage in Faisalabad](https://bookmynikah.com/court-marriage/faisalabad)
+- [Court Marriage in Multan](https://bookmynikah.com/court-marriage/multan)
+
+## Provincial Marriage Rules & Legal Framework in Pakistan
+- **Federal Framework (MFLO 1961)**: Under Section 5 of the Muslim Family Laws Ordinance 1961, every Muslim marriage in Pakistan must be registered with a licensed Nikah Registrar (Nikah Khwan) using the four-part Urdu Nikah Nama, followed by Union Council / Cantonment entry for a computerized NADRA Marriage Registration Certificate (MRC).
+- **Islamabad Capital Territory (ICT)**: Valid adult CNICs/passports (18+ standard for registration), two adult Muslim witnesses, ICT Union Council filing, and eligibility for Ministry of Foreign Affairs (MoFA) and embassy attestation.
+- **Punjab (Lahore, Rawalpindi, Faisalabad, Multan)**: Regulated under MFLO 1961 and the Punjab Marriage Restraint (Amendment) Act 2015, requiring accurate completion of all 25 Nikah Nama columns (especially Columns 13–19 covering Haq Mehr and delegated divorce rights) and registration with the local Municipal Corporation Union Council or Cantonment Board.
+- **Sindh (Karachi)**: Regulated under MFLO 1961 and the Sindh Child Marriage Restraint Act 2013, which strictly mandates a minimum age of **18 years for both bride and groom** with valid original CNICs/NICOPs, registered via Karachi Town Municipal Corporations (TMCs) or Clifton Cantonment Board (CBC).
+
+## Guides & Support
+- [Resources & Nikah Guides](https://bookmynikah.com/resources)
+- [Contact Support](https://bookmynikah.com/contact-support)

@@ -17,6 +17,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
+import { ProvincialRulesSection } from "@/components/services/ProvincialRulesSection";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -129,7 +130,7 @@ export default function OnlineNikahPage() {
           badge="Google Meet · Zoom · WhatsApp Video"
           title="Online Nikah in Pakistan — Secure, Shariah-Compliant & Legal"
           description="Complete your Nikah from anywhere in the world with a licensed Pakistani Nikah Registrar, live video ceremony, Wakeel authorization, and official Union Council registration."
-          imageSrc="/images/service-online.jpg"
+          imageSrc="/images/service-online.webp"
           imageAlt="Laptop showing an Online Nikah video ceremony with a Pakistani Nikah Khwan"
           primaryCta={{
             label: "Choose an Online Nikah Khwan",
@@ -239,6 +240,9 @@ export default function OnlineNikahPage() {
             </div>
           </div>
         </section>
+
+        {/* Provincial Marriage Rules */}
+        <ProvincialRulesSection />
 
         {/* Live Online Nikah Providers */}
         <section

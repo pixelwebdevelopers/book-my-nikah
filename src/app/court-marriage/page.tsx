@@ -17,6 +17,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
 import { ServiceCityCards } from "@/components/services/ServiceCityCards";
+import { ProvincialRulesSection } from "@/components/services/ProvincialRulesSection";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -37,7 +38,7 @@ const COURT_CITIES = [
   {
     city: "Lahore",
     href: "/court-marriage/lahore",
-    image: "/images/city-lahore.jpg",
+    image: "/images/city-lahore.webp",
     imageAlt: "Badshahi Mosque in Lahore representing Court Marriage in Lahore",
     tagline: "Court Marriage in Lahore",
     areas:
@@ -47,7 +48,7 @@ const COURT_CITIES = [
   {
     city: "Karachi",
     href: "/court-marriage/karachi",
-    image: "/images/city-karachi.jpg",
+    image: "/images/city-karachi.webp",
     imageAlt: "Mazar-e-Quaid in Karachi representing Court Marriage in Karachi",
     tagline: "Court Marriage in Karachi",
     areas:
@@ -57,7 +58,7 @@ const COURT_CITIES = [
   {
     city: "Islamabad",
     href: "/court-marriage/islamabad",
-    image: "/images/city-islamabad.jpg",
+    image: "/images/city-islamabad.webp",
     imageAlt: "Faisal Mosque in Islamabad representing Court Marriage in Islamabad",
     tagline: "Court Marriage in Islamabad",
     areas:
@@ -67,7 +68,7 @@ const COURT_CITIES = [
   {
     city: "Rawalpindi",
     href: "/court-marriage/rawalpindi",
-    image: "/images/city-rawalpindi.jpg",
+    image: "/images/city-rawalpindi.webp",
     imageAlt: "Historic architecture in Rawalpindi representing Court Marriage in Rawalpindi",
     tagline: "Court Marriage in Rawalpindi",
     areas:
@@ -77,7 +78,7 @@ const COURT_CITIES = [
   {
     city: "Faisalabad",
     href: "/court-marriage/faisalabad",
-    image: "/images/city-faisalabad.jpg",
+    image: "/images/city-faisalabad.webp",
     imageAlt: "Clock Tower in Faisalabad representing Court Marriage in Faisalabad",
     tagline: "Court Marriage in Faisalabad",
     areas:
@@ -87,7 +88,7 @@ const COURT_CITIES = [
   {
     city: "Multan",
     href: "/court-marriage/multan",
-    image: "/images/city-multan.jpg",
+    image: "/images/city-multan.webp",
     imageAlt: "Tomb of Shah Rukn-e-Alam in Multan representing Court Marriage in Multan",
     tagline: "Court Marriage in Multan",
     areas:
@@ -205,7 +206,7 @@ export default function CourtMarriagePage() {
           badge="MFLO 1961 Compliant · Same-Day Registration"
           title="Court Marriage Services in Pakistan"
           description="Arrange a legally valid, private Court Marriage with a licensed Nikah Registrar in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, or Multan—complete with official Nikah Nama registration."
-          imageSrc="/images/service-court.jpg"
+          imageSrc="/images/service-court.webp"
           imageAlt="Judge gavel and marriage register representing legal Court Marriage in Pakistan"
           primaryCta={{
             label: "Find Court Marriage Registrars",
@@ -339,6 +340,9 @@ export default function CourtMarriagePage() {
             </div>
           </div>
         </section>
+
+        {/* Provincial Marriage Rules */}
+        <ProvincialRulesSection />
 
         {/* FAQ */}
         <section className="border-t border-brand-border bg-brand-surface py-14 lg:py-16">

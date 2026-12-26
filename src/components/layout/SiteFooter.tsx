@@ -39,7 +39,7 @@ export function SiteFooter() {
     <footer className="relative overflow-hidden bg-brand-primary-deep text-brand-ink-on-dark">
       {/* Custom Background Image */}
       <Image
-        src="/images/footer-courtyard.jpg"
+        src="/images/footer-courtyard.webp"
         alt=""
         fill
         unoptimized

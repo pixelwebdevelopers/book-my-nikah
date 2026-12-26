@@ -11,13 +11,14 @@ import {
   MapPin,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildHowToSchema, constructMetadata } from "@/lib/seo";
 import { getProvidersByService } from "@/lib/services-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
+import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -160,6 +161,12 @@ export default function TraditionalNikahIslamabadPage() {
         acceptedAnswer: { "@type": "Answer", text: faq.answer },
       })),
     },
+    buildHowToSchema({
+      name: "How to Book a Nikah Khwan and Register a Nikah in Islamabad",
+      description:
+        "Step-by-step process to book a verified Nikah Khwan in Islamabad and register your Nikah Nama with the ICT Union Council.",
+      steps: ISLAMABAD_STEPS.map((s) => ({ name: s.title, text: s.detail })),
+    }),
   ];
 
   return (
@@ -177,13 +184,37 @@ export default function TraditionalNikahIslamabadPage() {
           badge="Islamabad Traditional Nikah"
           title="Licensed Nikah Khwan in Islamabad for Your Ceremony"
           description="Book an ICT Union Council registered Nikah Khwan in Islamabad for home, masjid, or marquee ceremonies across F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave."
-          imageSrc="/images/traditional-islamabad.jpg"
+          imageSrc="/images/traditional-islamabad.webp"
           imageAlt="Daytime Traditional Nikah ceremony in an Islamabad garden pavilion with Margalla Hills in the distance"
           primaryCta={{
             label: "Browse Islamabad Nikah Khwans",
             href: "#providers",
           }}
           secondaryCta={{ label: "Islamabad Nikah Process", href: "#process" }}
+        />
+
+        {/* AEO Quick Summary & ICT Rules */}
+        <AeoSummaryTable
+          headingId="islamabad-nikah-summary"
+          eyebrow="Islamabad Nikah At a Glance"
+          title="Traditional Nikah & Registration Rules in Islamabad"
+          directAnswer="A Traditional Nikah in Islamabad is conducted by an ICT-licensed Nikah Khwan at your sector residence, masjid, or farmhouse. After the Khutbah and signing before two adult witnesses, the Nikah Nama is entered into the Islamabad Capital Territory (ICT) Union Council register for NADRA MRC and MoFA attestation."
+          rows={[
+            { label: "Venue Options", value: "Sector Residence, Masjid, Farmhouse, or Marquee" },
+            { label: "Registration Authority", value: "Islamabad Capital Territory (ICT) Union Council / CDA" },
+            { label: "Minimum Age Standard", value: "18+ years with valid original CNIC, NICOP, or Passport" },
+            { label: "Witnesses Required", value: "2 adult, sane Muslim witnesses with original CNICs" },
+            { label: "Embassy / MoFA Ready", value: "Yes — eligible for NADRA MRC & MoFA attestation" },
+          ]}
+          regulationNote={{
+            lawName: "Federal / ICT Law",
+            title: "Islamabad (ICT) Nikah Regulations",
+            details: [
+              "Governed by the Muslim Family Laws Ordinance (MFLO) 1961 under Islamabad Capital Territory (ICT) jurisdiction.",
+              "Foreign nationals or overseas Pakistanis marrying in Islamabad should present valid passports and entry visas/NICOPs.",
+              "Once registered with the ICT Union Council and issued a NADRA MRC, documents can be attested by MoFA in Islamabad.",
+            ],
+          }}
         />
 
         {/* Verified Islamabad Providers */}

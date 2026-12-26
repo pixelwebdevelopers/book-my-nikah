@@ -11,13 +11,14 @@ import {
   Scale,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildHowToSchema, constructMetadata } from "@/lib/seo";
 import { getProvidersByService } from "@/lib/services-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
+import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -134,6 +135,25 @@ export default function CourtMarriageLahorePage() {
         acceptedAnswer: { "@type": "Answer", text: faq.answer },
       })),
     },
+    buildHowToSchema({
+      name: "How Court Marriage Works in Lahore",
+      description:
+        "Same-day legal Court Marriage registration steps in Lahore with a licensed Nikah Registrar under MFLO 1961.",
+      steps: [
+        {
+          name: "Verify CNICs & Two Witnesses",
+          text: "Confirm 18+ original CNICs for both partners and two adult Muslim witnesses.",
+        },
+        {
+          name: "Sign Affidavit of Free Will & Nikah Nama",
+          text: "Complete the Nikah Khutbah, Affidavit of Free Will, and four-part Punjab Nikah Nama in a private registrar chamber.",
+        },
+        {
+          name: "Register with MCL or LCB",
+          text: "Enter the signed Nikah Nama in the Lahore Union Council or LCB register to obtain your NADRA MRC.",
+        },
+      ],
+    }),
   ];
 
   return (
@@ -151,10 +171,34 @@ export default function CourtMarriageLahorePage() {
           badge="Lahore Court Marriage"
           title="Same-Day Legal Court Marriage in Lahore"
           description="Arrange a private, legally registered Court Marriage in Lahore with verified Nikah Registrars near Aiwan-e-Adl, Gulberg, Model Town, Cantt, and DHA—complete with official Nikah Nama and Union Council entry."
-          imageSrc="/images/court-lahore.jpg"
+          imageSrc="/images/court-lahore.webp"
           imageAlt="Official Nikah register and fountain pen on a Lahore advocate chamber desk"
           primaryCta={{ label: "View Lahore Registrars", href: "#providers" }}
           secondaryCta={{ label: "Required Documents", href: "#checklist" }}
+        />
+
+        {/* AEO Quick Summary & Punjab Court Marriage Rules */}
+        <AeoSummaryTable
+          headingId="lahore-court-summary"
+          eyebrow="Lahore Court Marriage At a Glance"
+          title="Court Marriage Requirements & Registration in Lahore"
+          directAnswer="A Court Marriage in Lahore is completed within 1 to 2 hours in a licensed Nikah Registrar's chamber near Aiwan-e-Adl, Gulberg, Model Town, or Cantt—not inside an open courtroom. Both partners (18+) sign an Affidavit of Free Will and the Punjab Nikah Nama before two adult witnesses, followed by MCL or LCB registration."
+          rows={[
+            { label: "Location", value: "Private Registrar Chamber (Gulberg, Model Town, Cantt, Aiwan-e-Adl)" },
+            { label: "Completion Time", value: "1 to 2 hours (Same-day Nikah Nama)" },
+            { label: "Minimum Age", value: "18+ years with valid original CNIC" },
+            { label: "Witnesses Required", value: "2 adult, sane Muslim witnesses with original CNICs" },
+            { label: "Registration Authority", value: "MCL Union Council or Lahore Cantonment Board (LCB)" },
+          ]}
+          regulationNote={{
+            lawName: "Punjab Marriage Law",
+            title: "Lahore & Punjab Court Marriage Rules",
+            details: [
+              "Protected under Section 5 of MFLO 1961 and adult free consent principles recognized by Pakistani courts.",
+              "A Wali's signature is not legally required for an adult Muslim woman (18+) contracting marriage with free consent.",
+              "Previously married applicants must attach an official Union Council Divorce Certificate or Death Certificate.",
+            ],
+          }}
         />
 
         {/* Legal Pillars */}

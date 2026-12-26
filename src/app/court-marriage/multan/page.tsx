@@ -11,13 +11,14 @@ import {
   Scale,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildHowToSchema, constructMetadata } from "@/lib/seo";
 import { getProvidersByService } from "@/lib/services-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
+import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -134,6 +135,25 @@ export default function CourtMarriageMultanPage() {
         acceptedAnswer: { "@type": "Answer", text: faq.answer },
       })),
     },
+    buildHowToSchema({
+      name: "How Court Marriage Works in Multan",
+      description:
+        "Same-day legal Court Marriage registration steps in Multan with MCB or Metropolitan Corporation Multan Union Council filing.",
+      steps: [
+        {
+          name: "Verify CNICs & Witnesses",
+          text: "Present original 18+ CNICs for both partners and two adult Muslim witnesses.",
+        },
+        {
+          name: "Sign Affidavit & Nikah Nama",
+          text: "Complete the Affidavit of Free Will and four-part Punjab Nikah Nama in a private chamber near Katcheri Road or Multan Cantt.",
+        },
+        {
+          name: "Register with MCB or Multan UC",
+          text: "Enter the signed Nikah Nama in the Multan Cantonment Board or Multan UC register for NADRA MRC.",
+        },
+      ],
+    }),
   ];
 
   return (
@@ -151,10 +171,34 @@ export default function CourtMarriageMultanPage() {
           badge="Multan Court Marriage"
           title="Same-Day Legal Court Marriage in Multan"
           description="Connect with verified Nikah Registrars in Multan for discreet, same-day legal marriage registration near Katcheri Road, Multan Cantt, Gulgasht, and DHA Multan."
-          imageSrc="/images/court-islamabad.jpg"
+          imageSrc="/images/court-islamabad.webp"
           imageAlt="Official registrar office desk for Court Marriage registration in Multan"
           primaryCta={{ label: "View Multan Registrars", href: "#providers" }}
           secondaryCta={{ label: "Required Documents", href: "#checklist" }}
+        />
+
+        {/* AEO Quick Summary & Punjab/MCB Court Marriage Rules */}
+        <AeoSummaryTable
+          headingId="multan-court-summary"
+          eyebrow="Multan Court Marriage At a Glance"
+          title="Court Marriage Requirements & Registration in Multan"
+          directAnswer="A Court Marriage in Multan takes 1 to 2 hours in a licensed Nikah Registrar's private office near Katcheri Road, Multan Cantt, or Gulgasht. Both partners (18+) sign an Affidavit of Free Will and the Punjab Nikah Nama before two witnesses, followed by MCB or Multan Union Council registration."
+          rows={[
+            { label: "Location", value: "Private Registrar Chamber (Katcheri Road, Multan Cantt, Gulgasht)" },
+            { label: "Completion Time", value: "1 to 2 hours (Same-day Nikah Nama)" },
+            { label: "Minimum Age", value: "18+ years with valid original CNIC" },
+            { label: "Witnesses Required", value: "2 adult, sane Muslim witnesses with original CNICs" },
+            { label: "Registration Authority", value: "Multan Cantonment Board (MCB) or Metropolitan Corporation Multan UC" },
+          ]}
+          regulationNote={{
+            lawName: "Punjab Marriage Law",
+            title: "Multan & Punjab Court Marriage Rules",
+            details: [
+              "Protected under Section 5 of MFLO 1961 and the Punjab Marriage Restraint (Amendment) Act 2015.",
+              "Multan Cantt registrations go through MCB while city wards register through Metropolitan Corporation Multan UCs.",
+              "Official Union Council Divorce or Death Certificate is required if either partner was previously married.",
+            ],
+          }}
         />
 
         {/* Legal Pillars */}

@@ -11,13 +11,14 @@ import {
   MapPin,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildHowToSchema, constructMetadata } from "@/lib/seo";
 import { getProvidersByService } from "@/lib/services-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
+import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -157,6 +158,12 @@ export default function TraditionalNikahLahorePage() {
         acceptedAnswer: { "@type": "Answer", text: faq.answer },
       })),
     },
+    buildHowToSchema({
+      name: "How to Book a Nikah Khwan and Register a Nikah in Lahore",
+      description:
+        "Step-by-step process to book a verified Nikah Khwan in Lahore and register your Nikah Nama with MCL or LCB for a NADRA MRC.",
+      steps: LAHORE_STEPS.map((s) => ({ name: s.title, text: s.detail })),
+    }),
   ];
 
   return (
@@ -174,10 +181,34 @@ export default function TraditionalNikahLahorePage() {
           badge="Lahore Traditional Nikah"
           title="Trusted Nikah Khwan in Lahore for Your Ceremony"
           description="Book a Union Council or Cantonment Board registered Nikah Khwan in Lahore for home, masjid, or marquee ceremonies across DHA, Gulberg, Model Town, Johar Town, and Bahria Town."
-          imageSrc="/images/traditional-lahore.jpg"
+          imageSrc="/images/traditional-lahore.webp"
           imageAlt="Traditional Pakistani Nikah ceremony in a sunlit Lahore garden courtyard"
           primaryCta={{ label: "Browse Lahore Nikah Khwans", href: "#providers" }}
           secondaryCta={{ label: "Lahore Nikah Process", href: "#process" }}
+        />
+
+        {/* AEO Quick Summary & Punjab Rules */}
+        <AeoSummaryTable
+          headingId="lahore-nikah-summary"
+          eyebrow="Lahore Nikah At a Glance"
+          title="Traditional Nikah & Registration Rules in Lahore"
+          directAnswer="A Traditional Nikah in Lahore is conducted by a Union Council or Cantonment Board licensed Nikah Khwan at your home, masjid, or marquee. After reciting the Khutbah and recording Ijab-o-Qubool with two adult witnesses, the four-part Punjab Nikah Nama is entered into the MCL or LCB register for your NADRA MRC."
+          rows={[
+            { label: "Venue Options", value: "Home, Masjid, Shadi Hall, or Farmhouse" },
+            { label: "Registration Authority", value: "Metropolitan Corporation Lahore (MCL) UC or Lahore Cantonment Board (LCB)" },
+            { label: "Minimum Age Standard", value: "18+ years with valid original CNIC / NICOP" },
+            { label: "Witnesses Required", value: "2 adult, sane Muslim witnesses with original CNICs" },
+            { label: "NADRA MRC Eligibility", value: "Yes — issued after Union Council / LCB register entry" },
+          ]}
+          regulationNote={{
+            lawName: "Punjab Marriage Law",
+            title: "Punjab & Lahore Nikah Regulations",
+            details: [
+              "Governed by the Muslim Family Laws Ordinance (MFLO) 1961 and the Punjab Marriage Restraint (Amendment) Act 2015.",
+              "All 25 columns of the Punjab Nikah Nama—including Haq Mehr and Columns 13–19—must be completed cleanly without blank cancellations.",
+              "Cantt areas (including Walton & Lahore Cantt) register via LCB, while city neighborhoods register via MCL Union Councils.",
+            ],
+          }}
         />
 
         {/* Verified Lahore Providers */}

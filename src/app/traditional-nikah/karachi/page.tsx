@@ -11,13 +11,14 @@ import {
   MapPin,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildHowToSchema, constructMetadata } from "@/lib/seo";
 import { getProvidersByService } from "@/lib/services-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
+import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -157,6 +158,12 @@ export default function TraditionalNikahKarachiPage() {
         acceptedAnswer: { "@type": "Answer", text: faq.answer },
       })),
     },
+    buildHowToSchema({
+      name: "How to Book a Nikah Khwan and Register a Nikah in Karachi",
+      description:
+        "Step-by-step process to book a verified Nikah Khwan in Karachi and register your Nikah Nama with TMC or CBC under Sindh law.",
+      steps: KARACHI_STEPS.map((s) => ({ name: s.title, text: s.detail })),
+    }),
   ];
 
   return (
@@ -174,10 +181,34 @@ export default function TraditionalNikahKarachiPage() {
           badge="Karachi Traditional Nikah"
           title="Verified Nikah Khwan in Karachi for Home, Masjid & Marquee"
           description="Connect with licensed, TMC & Cantonment Board registered Nikah Khwans in Karachi for dignified in-person ceremonies across DHA, Clifton, PECHS, Gulshan, and North Nazimabad."
-          imageSrc="/images/traditional-karachi.jpg"
+          imageSrc="/images/traditional-karachi.webp"
           imageAlt="Evening Traditional Nikah ceremony in a Karachi courtyard marquee"
           primaryCta={{ label: "Browse Karachi Nikah Khwans", href: "#providers" }}
           secondaryCta={{ label: "Karachi Nikah Process", href: "#process" }}
+        />
+
+        {/* AEO Quick Summary & Sindh Rules */}
+        <AeoSummaryTable
+          headingId="karachi-nikah-summary"
+          eyebrow="Karachi Nikah At a Glance"
+          title="Traditional Nikah & Registration Rules in Karachi"
+          directAnswer="A Traditional Nikah in Karachi is conducted by a licensed Nikah Khwan at your home, masjid, or marquee. Under Sindh law, both partners must be at least 18 years old with valid CNICs. Once signed before two adult witnesses, your Nikah Nama is entered into the TMC or Clifton Cantonment Board register."
+          rows={[
+            { label: "Venue Options", value: "Home, Masjid, Banquet Hall, or Lawn Marquee" },
+            { label: "Registration Authority", value: "Karachi Town Municipal Corporation (TMC) UC or Clifton Cantonment Board (CBC)" },
+            { label: "Minimum Age (Sindh)", value: "Strictly 18+ years for both bride and groom" },
+            { label: "Witnesses Required", value: "2 adult, sane Muslim witnesses with original CNICs" },
+            { label: "NADRA MRC Eligibility", value: "Yes — issued after TMC / CBC register entry" },
+          ]}
+          regulationNote={{
+            lawName: "Sindh Provincial Law",
+            title: "Sindh & Karachi Nikah Regulations",
+            details: [
+              "Strictly regulated by the Sindh Child Marriage Restraint Act 2013 and MFLO 1961—both bride and groom must be 18 or older.",
+              "Original valid CNICs or NICOPs are mandatory for age verification before the Nikah Khwan conducts the ceremony.",
+              "DHA and Clifton residents register under Clifton Cantonment Board (CBC) or their respective Karachi TMC Union Council.",
+            ],
+          }}
         />
 
         {/* Verified Karachi Providers */}
