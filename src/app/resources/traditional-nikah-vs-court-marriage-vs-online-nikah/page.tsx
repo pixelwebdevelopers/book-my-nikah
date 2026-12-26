@@ -115,6 +115,21 @@ const COMPARE_FAQS = [
     answer:
       "Court Marriage is typically the fastest in-person route (1–2 hours same-day in a registrar's chamber) when both partners and two witnesses have their original 18+ CNICs ready.",
   },
+  {
+    question: "Do all three options require two adult Muslim witnesses?",
+    answer:
+      "Yes. Traditional Nikah, Court Marriage, and Online Nikah all require two adult, sane Muslim witnesses with valid original CNICs physically present with the Nikah Khwan.",
+  },
+  {
+    question: "Does Court Marriage mention the word 'Court' on the NADRA MRC?",
+    answer:
+      "No. The computerized NADRA Marriage Registration Certificate (MRC) looks identical regardless of whether your Nikah took place at a home, masjid, marquee, registrar chamber, or online.",
+  },
+  {
+    question: "Can we hold a Traditional rukhsati later after doing a Court or Online Nikah?",
+    answer:
+      "Yes. Many families complete legal registration early via Court Marriage or Online Nikah for visa or planning reasons and host a traditional reception or walima later.",
+  },
 ];
 
 export default function CompareNikahTypesPage() {

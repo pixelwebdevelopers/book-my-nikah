@@ -66,6 +66,21 @@ const KSA_FAQS = [
     answer:
       "Pakistan (PKT) is 2 hours ahead of Saudi Arabia (AST), making weekend and evening family ceremonies easy to coordinate.",
   },
+  {
+    question: "Is an Arabic translation required for Saudi Iqama family visa?",
+    answer:
+      "Often yes—check with your local Saudi visa/Etimad center whether an Arabic-translated and MoFA-attested NADRA MRC is required alongside the English/Urdu originals.",
+  },
+  {
+    question: "Can a woman in Saudi Arabia appoint her father in Pakistan as Wakeel?",
+    answer:
+      "Yes. Appointing a father or brother in Pakistan as Wakeel via an Embassy-attested Wakalat Nama is a standard and widely accepted practice.",
+  },
+  {
+    question: "How long does Union Council registration take after a Saudi-to-Pakistan Online Nikah?",
+    answer:
+      "Once the Nikah Khwan completes the live ceremony and signs with your Wakeel and two witnesses, the computerized NADRA MRC is typically issued within 3 to 7 working days.",
+  },
 ];
 
 export default function OnlineNikahSaudiPage() {

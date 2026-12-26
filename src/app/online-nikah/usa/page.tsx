@@ -67,6 +67,21 @@ const USA_FAQS = [
     answer:
       "Pakistan (PKT) is 9–10 hours ahead of US Eastern Time and 12–13 hours ahead of US Pacific Time. Early morning US slots (8:00 AM–10:30 AM EST) work best for evening family gatherings in Pakistan.",
   },
+  {
+    question: "How do I satisfy the USCIS consummation requirement after an Online Nikah?",
+    answer:
+      "After your Online Nikah is legally registered in Pakistan, both spouses must meet in person (for example, in Pakistan, the US, or a third country) and retain travel stamps, boarding passes, and photos before filing Form I-130.",
+  },
+  {
+    question: "Can US citizens use their US Passport for the Pakistani Nikah Nama?",
+    answer:
+      "Yes. If you do not hold a Pakistani CNIC/NICOP, your valid US Passport number can be recorded in the Nikah Nama and NADRA MRC.",
+  },
+  {
+    question: "Do both spouses need separate Wakeels if both are in the USA?",
+    answer:
+      "Yes. When both bride and groom are in the US, each partner must execute a separate Consulate-attested Wakalat Nama appointing two different Wakeels in Pakistan.",
+  },
 ];
 
 export default function OnlineNikahUsaPage() {

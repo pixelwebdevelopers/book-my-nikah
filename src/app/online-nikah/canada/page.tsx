@@ -66,6 +66,21 @@ const CANADA_FAQS = [
     answer:
       "Yes. Once conducted with mutual consent, Haq Mehr, two physical witnesses in Pakistan, and a Wakalat Nama, it is fully valid under Islamic Shariah and Pakistani MFLO 1961.",
   },
+  {
+    question: "What is the time difference between Toronto/Vancouver and Pakistan?",
+    answer:
+      "Pakistan (PKT) is 9–10 hours ahead of Toronto (EST/EDT) and 12–13 hours ahead of Vancouver (PST/PDT), so Canadian morning slots (8:00 AM–11:00 AM) align well with evening ceremonies in Pakistan.",
+  },
+  {
+    question: "Can we get a NADRA MRC in Canada after an Online Nikah in Pakistan?",
+    answer:
+      "Yes. Your family or Wakeel in Pakistan collects the computerized bilingual NADRA MRC from the Union Council or Cantonment Board within 3 to 7 working days.",
+  },
+  {
+    question: "How can Canadian couples handle IRCC physical-presence rules?",
+    answer:
+      "Many couples complete an Online Nikah for immediate Islamic/family permissibility and later hold an in-person ceremony or meet in person per licensed Canadian immigration counsel before submitting IRCC sponsorship.",
+  },
 ];
 
 export default function OnlineNikahCanadaPage() {

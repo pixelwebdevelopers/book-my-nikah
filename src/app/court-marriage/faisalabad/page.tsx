@@ -92,6 +92,16 @@ const FAISALABAD_COURT_FAQS = [
     answer:
       "Yes. Your Nikah Registrar enters the marriage into the official Union Council register so you can collect your computerized NADRA Marriage Registration Certificate (MRC).",
   },
+  {
+    question: "Are two witnesses mandatory for Court Marriage in Faisalabad?",
+    answer:
+      "Yes. Two adult, sane Muslim witnesses with valid original CNICs must be physically present in the registrar's chamber to witness the marriage and sign the Nikah register.",
+  },
+  {
+    question: "Is Court Marriage in Faisalabad conducted privately?",
+    answer:
+      "Yes. The ceremony and Affidavit of Free Will signing take place discreetly inside a licensed Nikah Registrar or family advocate chamber near Civil Lines or D Ground.",
+  },
 ];
 
 async function FaisalabadCourtProvidersSection() {

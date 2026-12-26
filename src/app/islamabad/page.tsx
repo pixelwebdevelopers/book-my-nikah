@@ -81,6 +81,21 @@ const ISLAMABAD_FAQS = [
     answer:
       "Yes. Several verified scholars in Islamabad deliver bilingual Urdu and English Nikah sermons for local and international guests.",
   },
+  {
+    question: "Which sectors of Islamabad are covered by your Nikah Khwans?",
+    answer:
+      "Verified Nikah Khwans serve F-6, F-7, F-8, F-10, F-11, G-11, E-7, E-11, Chak Shahzad, Gulberg Greens, DHA Islamabad, and Bahria Enclave.",
+  },
+  {
+    question: "Can a foreign national marry a Pakistani citizen in Islamabad?",
+    answer:
+      "Yes. With a valid passport, valid Pakistani visa, Single Status / Embassy NOC (where required), and two adult Muslim witnesses, the marriage can be registered in Islamabad.",
+  },
+  {
+    question: "How long does Court Marriage take in F-8 Markaz or Blue Area Islamabad?",
+    answer:
+      "With valid 18+ CNICs or passports and two witnesses present, same-day Court Marriage registration in Islamabad chambers typically takes 1 to 2 hours.",
+  },
 ];
 
 export default function IslamabadCityHubPage() {

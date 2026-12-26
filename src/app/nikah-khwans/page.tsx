@@ -106,6 +106,21 @@ const DIRECTORY_FAQS = [
     answer:
       "No. Browsing profiles and contacting verified Nikah Khwans directly via Call or WhatsApp on BookMyNikah is completely free for families.",
   },
+  {
+    question: "Can I verify a Nikah Khwan's Union Council license before the ceremony?",
+    answer:
+      "Yes. You can ask any listed Nikah Khwan for their Union Council or Cantonment Board license number and ward name, and confirm they use a serially numbered bound Form II Nikah register.",
+  },
+  {
+    question: "What languages do Nikah Khwans on BookMyNikah speak?",
+    answer:
+      "Listed scholars speak Urdu, Arabic, English, Punjabi, Sindhi, Saraiki, and Pashto depending on the city—many offer bilingual Urdu and English Nikah sermons.",
+  },
+  {
+    question: "Can I book a Nikah Khwan for urgent same-day or next-day ceremonies?",
+    answer:
+      "Yes. Because you contact Nikah Khwans directly via Call or WhatsApp, urgent same-day Court Marriage or next-day Traditional Nikah bookings can be confirmed immediately based on availability.",
+  },
 ];
 
 async function DirectoryContent({

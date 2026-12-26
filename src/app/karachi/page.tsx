@@ -81,6 +81,21 @@ const KARACHI_FAQS = [
     answer:
       "Marriages are registered via Karachi Town Municipal Corporations (TMCs) or Clifton Cantonment Board (CBC) / Malir Cantonment Board for computerized NADRA MRC issuance.",
   },
+  {
+    question: "Can we book a Nikah Khwan in DHA or Clifton Karachi for a home ceremony?",
+    answer:
+      "Yes. Verified Nikah Khwans on BookMyNikah regularly conduct home, apartment, and marquee ceremonies across DHA Phases 1–8, Clifton, PECHS, Gulshan-e-Iqbal, and North Nazimabad.",
+  },
+  {
+    question: "How do overseas couples register an Online Nikah in Karachi?",
+    answer:
+      "An overseas spouse sends an Embassy-attested Wakalat Nama to a trusted Wakeel in Karachi, joins the live video Nikah with the Karachi Nikah Khwan and two physical witnesses, and receives a TMC or CBC registered Nikah Nama.",
+  },
+  {
+    question: "How fast is Court Marriage registration in Karachi?",
+    answer:
+      "Once 18+ CNICs and two adult witnesses are verified, a private Court Marriage in Clifton, DHA, or Saddar chambers is typically completed within 1 to 2 hours on the same day.",
+  },
 ];
 
 export default function KarachiCityHubPage() {

@@ -92,6 +92,16 @@ const RAWALPINDI_COURT_FAQS = [
     answer:
       "Yes. Couples residing in Bahria Town, DHA, or nearby Islamabad sectors can easily complete their Court Marriage in Rawalpindi chambers with valid CNICs and two adult witnesses.",
   },
+  {
+    question: "How long does Court Marriage registration take in Rawalpindi?",
+    answer:
+      "Once CNICs and witnesses are verified, the Nikah ceremony, Affidavit of Free Will, and signed Nikah Nama are typically completed within 1 to 2 hours on the same day.",
+  },
+  {
+    question: "Is Court Marriage in Rawalpindi valid for NADRA MRC and spouse visas?",
+    answer:
+      "Yes. Your signed Punjab Nikah Nama is entered in the RCB, CCB, or MCR Union Council register to obtain your computerized NADRA MRC for passport updates and visas.",
+  },
 ];
 
 async function RawalpindiCourtProvidersSection() {

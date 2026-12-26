@@ -116,6 +116,16 @@ const RAWALPINDI_FAQS = [
     answer:
       "Yes. Several verified scholars on Book My Nikah offer bilingual Urdu and English sermons upon request.",
   },
+  {
+    question: "What documents are required for a Traditional Nikah in Rawalpindi?",
+    answer:
+      "You need original valid CNICs of the bride and groom (18+), two adult Muslim witnesses with original CNICs, agreed Haq Mehr terms, and a Divorce or Death Certificate if previously married.",
+  },
+  {
+    question: "How do we collect our NADRA Marriage Certificate in Rawalpindi?",
+    answer:
+      "Submit your signed Urdu Nikah Nama and CNIC copies at the Rawalpindi Cantonment Board (RCB), Chaklala CB (CCB), or MCR Union Council where your Nikah Khwan registered the marriage.",
+  },
 ];
 
 async function RawalpindiProvidersSection() {

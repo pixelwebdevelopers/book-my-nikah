@@ -115,6 +115,16 @@ const LAHORE_FAQS = [
     answer:
       "During peak winter wedding months (November to February), we recommend booking at least 1–2 weeks in advance. Urgent same-day or next-day requests can also be coordinated directly via WhatsApp.",
   },
+  {
+    question: "How do I verify a Lahore Nikah Khwan's Union Council license?",
+    answer:
+      "Ask your Nikah Khwan for their MCL Union Council or LCB license number and ward name, and confirm they carry a serially numbered bound Form II Nikah register rather than loose printouts.",
+  },
+  {
+    question: "What documents are required for a Traditional Nikah in Lahore?",
+    answer:
+      "You need original valid CNICs of the bride and groom (18+), original CNICs of two adult Muslim witnesses, agreed Haq Mehr details, and an official Divorce or Death Certificate if either partner was previously married.",
+  },
 ];
 
 async function LahoreProvidersSection() {

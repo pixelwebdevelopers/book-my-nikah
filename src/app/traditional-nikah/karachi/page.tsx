@@ -115,6 +115,16 @@ const KARACHI_FAQS = [
     answer:
       "Yes. Karachi Nikah Khwans on our platform regularly conduct evening ceremonies at banquet halls and marquees, coordinating directly with your event timeline.",
   },
+  {
+    question: "Can we request a bilingual Urdu and English Nikah Khutbah in Karachi?",
+    answer:
+      "Yes. Many Karachi Nikah Khwans listed on BookMyNikah deliver the Nikah sermon and explain the marriage vows in both Urdu and English for local and overseas guests.",
+  },
+  {
+    question: "How do we get a NADRA MRC after a Traditional Nikah in Karachi?",
+    answer:
+      "Once your Nikah Khwan enters the signed Nikah Nama into the Karachi TMC Union Council or Clifton Cantonment Board (CBC) register, submit copies at that office to collect your computerized NADRA MRC.",
+  },
 ];
 
 async function KarachiProvidersSection() {

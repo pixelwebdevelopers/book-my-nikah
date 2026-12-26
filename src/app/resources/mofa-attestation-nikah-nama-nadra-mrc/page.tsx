@@ -95,6 +95,21 @@ const MOFA_FAQS = [
     answer:
       "Walk-in MoFA counter attestation is often completed the same day or next working day, while courier-submitted applications typically take 3 to 5 working days.",
   },
+  {
+    question: "Should I laminate my NADRA MRC or Urdu Nikah Nama before MoFA?",
+    answer:
+      "No. Never laminate your original NADRA MRC or Urdu Nikah Nama—MoFA and foreign embassies cannot affix official stamps or stickers onto laminated plastic.",
+  },
+  {
+    question: "Does Pakistan issue an Apostille for marriage certificates?",
+    answer:
+      "Yes. Pakistan is a member of the Hague Apostille Convention, and MoFA issues Apostille certification for countries that accept Apostille instead of traditional embassy legalization.",
+  },
+  {
+    question: "Can a family member submit documents to MoFA on my behalf?",
+    answer:
+      "Yes. Blood relatives or authorized courier services (such as TCS or Gerry's) can submit original marriage certificates for MoFA attestation with proper CNIC and authorization.",
+  },
 ];
 
 export default function MofaAttestationGuidePage() {

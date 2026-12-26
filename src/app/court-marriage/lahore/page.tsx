@@ -92,6 +92,16 @@ const LAHORE_COURT_FAQS = [
     answer:
       "Under Pakistani law, an adult, sound-minded Muslim woman and man (18+) can contract marriage with their own free consent without requiring a Wali's signature, provided two adult witnesses are present.",
   },
+  {
+    question: "What is the Affidavit of Free Will in Lahore Court Marriage?",
+    answer:
+      "It is a sworn statement on judicial stamp paper signed by the bride and groom before an Oath Commissioner confirming voluntary 18+ consent without coercion.",
+  },
+  {
+    question: "Can a Court Marriage in Lahore be used for a foreign spouse visa?",
+    answer:
+      "Yes. Your signed Punjab Nikah Nama is entered into the MCL or LCB Union Council register to issue a computerized NADRA MRC, which is valid for MoFA attestation and foreign embassies.",
+  },
 ];
 
 async function LahoreCourtProvidersSection() {

@@ -81,6 +81,21 @@ const RAWALPINDI_FAQS = [
     answer:
       "Yes. Listed Rawalpindi scholars regularly serve Bahria Town Phases 1–8, DHA Rawalpindi, Chaklala Scheme III, and Satellite Town.",
   },
+  {
+    question: "Where do Court Marriages take place in Rawalpindi?",
+    answer:
+      "Court Marriages in Rawalpindi are conducted privately in licensed Nikah Registrar or family advocate chambers near Katcheri Chowk, Saddar, Chaklala, and Satellite Town—never in an open courtroom.",
+  },
+  {
+    question: "How do I get a NADRA MRC in Rawalpindi Cantt vs. City?",
+    answer:
+      "After your Nikah Nama is entered in the Rawalpindi Cantonment Board (RCB), Chaklala CB (CCB), or MCR Union Council register, apply at that same office to collect your computerized NADRA MRC.",
+  },
+  {
+    question: "Can overseas Pakistanis from Rawalpindi arrange an Online Nikah?",
+    answer:
+      "Yes. With an Embassy-attested Wakalat Nama and two adult witnesses physically present in Rawalpindi, your Nikah can be conducted live over Google Meet or Zoom.",
+  },
 ];
 
 export default function RawalpindiCityHubPage() {

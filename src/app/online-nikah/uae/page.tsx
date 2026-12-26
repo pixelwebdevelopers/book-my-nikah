@@ -67,6 +67,21 @@ const UAE_FAQS = [
     answer:
       "Pakistan Standard Time (PKT) is just 1 hour ahead of UAE Gulf Standard Time (GST), making live family coordination effortless.",
   },
+  {
+    question: "Do I need both the Urdu Nikah Nama and NADRA MRC attested for UAE?",
+    answer:
+      "Yes. For UAE family residence visa sponsorship, you should get your computerized NADRA MRC (and Urdu Nikah Nama translation) attested by MoFA Pakistan, the UAE Embassy in Islamabad, and UAE MOFAIC.",
+  },
+  {
+    question: "Who can act as my Wakeel in Pakistan while I am in the UAE?",
+    answer:
+      "Any trusted adult relative or representative residing in Pakistan—such as a father, brother, or uncle—can act as your Wakeel using an Embassy-attested Wakalat Nama.",
+  },
+  {
+    question: "Can witnesses join from Dubai or must they be in Pakistan?",
+    answer:
+      "Two adult Muslim witnesses must be physically present at the Nikah Khwan's location in Pakistan to witness the live video ceremony and sign the official Nikah register.",
+  },
 ];
 
 export default function OnlineNikahUaePage() {

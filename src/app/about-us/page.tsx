@@ -104,6 +104,21 @@ const ABOUT_FAQS = [
     answer:
       "Union Council or Cantonment Board licensed Nikah Khwans can reach out through our Contact Support page to submit their registration details for verification.",
   },
+  {
+    question: "How does BookMyNikah ensure Nikah Nama and NADRA MRC accuracy?",
+    answer:
+      "We emphasize pre-verifying CNICs, Haq Mehr terms, and Columns 13–19 before the ceremony so Union Council filing and computerized NADRA MRC issuance happen without spelling or clerical delays.",
+  },
+  {
+    question: "Does BookMyNikah support overseas Pakistanis?",
+    answer:
+      "Yes. Families in the UK, UAE, Saudi Arabia, USA, Canada, and Europe use BookMyNikah to connect with licensed Pakistani registrars for Online Nikah ceremonies with Wakalat Nama guidance.",
+  },
+  {
+    question: "Are all listed Nikah Khwans compliant with Pakistani family law?",
+    answer:
+      "Yes. Listed registrars operate under Section 5 of the Muslim Family Laws Ordinance (MFLO) 1961 and applicable provincial statutes including Punjab and Sindh 18+ age laws.",
+  },
 ];
 
 export default function AboutUsPage() {

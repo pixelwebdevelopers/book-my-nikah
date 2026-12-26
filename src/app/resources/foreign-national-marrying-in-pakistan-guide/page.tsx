@@ -67,6 +67,21 @@ const FOREIGN_FAQS = [
     answer:
       "If a partner embraces Islam prior to an Islamic Nikah, they must do so voluntarily and may obtain a formal Shahadah/conversion certificate if requested for documentation clarity.",
   },
+  {
+    question: "Can a foreign national do an Online Nikah with a Pakistani citizen?",
+    answer:
+      "Yes, if the foreign partner is outside Pakistan, they can appoint a Wakeel in Pakistan via an Embassy-attested Wakalat Nama; however, check destination country immigration rules (e.g., US/Canada proxy rules) first.",
+  },
+  {
+    question: "How is a foreign national's passport recorded on the Urdu Nikah Nama?",
+    answer:
+      "In the Nikah Nama identity fields where CNIC numbers are written, the Nikah Khwan records the foreign spouse's full legal name as on their passport along with their valid passport number and nationality.",
+  },
+  {
+    question: "Do foreign nationals need MoFA attestation on the NADRA MRC?",
+    answer:
+      "Yes. Once the Union Council issues the computerized NADRA MRC, getting it attested by MoFA Pakistan and your home embassy in Islamabad is typically required to register the marriage abroad.",
+  },
 ];
 
 export default function ForeignNationalMarriageGuidePage() {

@@ -168,6 +168,16 @@ const NIKAH_NAMA_FAQS = [
     answer:
       "Usually no. Most embassies require the computerized bilingual NADRA Marriage Registration Certificate (MRC), an attested English translation of the Urdu Nikah Nama, and MoFA attestation.",
   },
+  {
+    question: "What does Column 17 of the Pakistani Nikah Nama allow?",
+    answer:
+      "Column 17 allows the bride and groom to write lawful, mutually agreed stipulations—such as monthly allowance, continuing education or work, or separate accommodation—which become legally binding once signed.",
+  },
+  {
+    question: "Who keeps the 4 copies of the Urdu Nikah Nama after signing?",
+    answer:
+      "Copy 1 stays in the Nikah Registrar's bound book, Copy 2 goes to the bride, Copy 3 goes to the groom, and Copy 4 is deposited with the Union Council or Cantonment Board for NADRA MRC issuance.",
+  },
 ];
 
 export default function NikahNamaGuidePage() {

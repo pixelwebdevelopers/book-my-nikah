@@ -145,6 +145,16 @@ const COURT_FAQS = [
     answer:
       "Yes. At least two adult, sane Muslim witnesses must be physically present with their original CNICs to witness the marriage and sign the Nikah register.",
   },
+  {
+    question: "Is parental consent or a Wali required for an adult woman's Court Marriage?",
+    answer:
+      "Under Pakistani law, an adult, sound-minded Muslim woman (18+) can contract a valid marriage with her own free consent without requiring a Wali's signature, supported by an Affidavit of Free Will and two adult witnesses.",
+  },
+  {
+    question: "Can Court Marriage documents be used for NADRA MRC and foreign spouse visas?",
+    answer:
+      "Yes. A Court Marriage produces the exact same official Form II Urdu Nikah Nama as a Traditional Nikah, which is registered in the Union Council for your computerized NADRA MRC and MoFA attestation.",
+  },
 ];
 
 async function CourtProvidersSection() {

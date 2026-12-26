@@ -184,6 +184,21 @@ const REVIEWS_FAQS = [
     answer:
       "Yes. Visit our Nikah Khwans directory or select your city page to view verified profiles and connect directly via Call or WhatsApp.",
   },
+  {
+    question: "Do these reviews cover Online Nikah and Court Marriage as well?",
+    answer:
+      "Yes. You can filter the reviews above by Traditional Nikah, Online Nikah, and Court Marriage across all six major cities in Pakistan.",
+  },
+  {
+    question: "How do couples rate the Nikah Nama and Union Council paperwork process?",
+    answer:
+      "Couples consistently rate paperwork accuracy at 5.0/5 because listed Nikah Khwans pre-verify CNIC spellings and Haq Mehr entries before the ceremony.",
+  },
+  {
+    question: "How can our family submit a review after our Nikah?",
+    answer:
+      "After your ceremony is completed, you can share your experience and feedback through our Contact Support page to help other families choose with confidence.",
+  },
 ];
 
 export default function ReviewsPage() {

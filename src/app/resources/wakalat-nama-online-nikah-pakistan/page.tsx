@@ -67,6 +67,21 @@ const WAKALAT_FAQS = [
     answer:
       "No. Under Islamic jurisprudence and Pakistani Nikah Nama procedure, if both the bride and groom are abroad, each partner should appoint their own separate Wakeel.",
   },
+  {
+    question: "How long does Embassy attestation of a Wakalat Nama take?",
+    answer:
+      "Most Pakistani Embassies and Consulates abroad attest a Special Power of Attorney on the same day or within 1 to 3 working days once you book an appointment with your original passport and NICOP.",
+  },
+  {
+    question: "Should I send the original Wakalat Nama or a scanned copy to Pakistan?",
+    answer:
+      "While your Nikah Khwan can review a scanned copy beforehand, the Wakeel should hold the original Embassy-attested Wakalat Nama on the Nikah day so it can be attached to the Union Council file.",
+  },
+  {
+    question: "What columns of the Nikah Nama record the Wakeel's details?",
+    answer:
+      "Columns 7 to 11 of the Pakistani Urdu Nikah Nama record the name, parentage, CNIC, and witnesses of the Wakeel representing the bride or groom.",
+  },
 ];
 
 export default function WakalatNamaGuidePage() {

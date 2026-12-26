@@ -106,6 +106,16 @@ const MRC_FAQS = [
     answer:
       "Yes. Foreign embassies (UK, USA, Canada, UAE, Saudi Arabia, Schengen) require the computerized bilingual NADRA MRC alongside the attested Urdu Nikah Nama.",
   },
+  {
+    question: "Can someone else apply for or collect the NADRA MRC on our behalf?",
+    answer:
+      "Yes. In most Union Councils and Cantonment Boards, a parent, sibling, or authorized Wakeel can submit the signed Nikah Nama and CNIC copies and collect the NADRA MRC with an authorization letter.",
+  },
+  {
+    question: "How do I verify if a NADRA Marriage Certificate is genuine?",
+    answer:
+      "Genuine computerized NADRA MRCs carry a printed Union Council / Cantonment Board reference number, QR code, and official Secretary/Chairman stamp that can be verified through the issuing Union Council.",
+  },
 ];
 
 export default function NadraMrcGuidePage() {

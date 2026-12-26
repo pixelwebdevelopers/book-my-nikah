@@ -67,6 +67,21 @@ const SECOND_MARRIAGE_FAQS = [
     answer:
       "No. Section 6 applies only when a man has an existing, undivorced wife. A divorced or widowed man only attaches his official Union Council Divorce Certificate or Death Certificate.",
   },
+  {
+    question: "Can a Union Council refuse permission for a second marriage?",
+    answer:
+      "Yes. Under Section 6(3) of MFLO 1961, the Arbitration Council only grants permission if it is satisfied that the proposed marriage is necessary and just, considering the existing wife's stance and circumstances.",
+  },
+  {
+    question: "Does the existing wife have the right to appeal or seek dissolution?",
+    answer:
+      "Yes. An existing wife can contest the application before the Arbitration Council, file a revision if aggrieved, or seek dissolution of marriage under the Dissolution of Muslim Marriages Act 1939 if her rights are violated.",
+  },
+  {
+    question: "Does Section 6 apply to overseas Pakistanis marrying in Pakistan?",
+    answer:
+      "Yes. Any Pakistani citizen governed by MFLO 1961 who has a living wife must obtain Arbitration Council permission before contracting a second marriage in Pakistan.",
+  },
 ];
 
 export default function SecondMarriageMfloPage() {

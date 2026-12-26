@@ -81,6 +81,21 @@ const LAHORE_FAQS = [
     answer:
       "Listed Nikah Khwans cover DHA Phases 1–8, Gulberg, Model Town, Johar Town, Wapda Town, Bahria Town, Cantt, Bedian Road farmhouses, and central Lahore.",
   },
+  {
+    question: "How long does it take to get a NADRA Marriage Certificate in Lahore?",
+    answer:
+      "Once your Nikah Khwan enters the signed Nikah Nama into the MCL Union Council or Lahore Cantonment Board (LCB) register, the computerized NADRA MRC is typically issued within 3 to 7 working days.",
+  },
+  {
+    question: "Can overseas Pakistanis book an Online Nikah with family in Lahore?",
+    answer:
+      "Yes. An overseas bride or groom can appoint a Wakeel in Lahore via an Embassy-attested Wakalat Nama, join live on Google Meet or Zoom, and have two physical witnesses sign with the Lahore Nikah Khwan.",
+  },
+  {
+    question: "Is same-day Court Marriage available in Lahore?",
+    answer:
+      "Yes. With original 18+ CNICs and two adult witnesses, a Court Marriage in Lahore is completed within 1 to 2 hours in a private registrar chamber near Aiwan-e-Adl, Gulberg, or Model Town.",
+  },
 ];
 
 export default function LahoreCityHubPage() {

@@ -109,6 +109,16 @@ const ONLINE_FAQS = [
     answer:
       "Our listed Nikah Khwans conduct ceremonies over Google Meet, Zoom, or WhatsApp Video depending on your family's preference and internet stability.",
   },
+  {
+    question: "How do we get the NADRA Marriage Certificate after an Online Nikah?",
+    answer:
+      "Once the Nikah Khwan completes the live ceremony and signs the Nikah Nama with the Wakeel and two witnesses in Pakistan, the record is entered into the Union Council register so your family can collect the computerized NADRA MRC.",
+  },
+  {
+    question: "Can both the bride and groom be abroad during an Online Nikah?",
+    answer:
+      "Yes. If both partners are outside Pakistan, each partner appoints their own separate Wakeel in Pakistan via an Embassy-attested Wakalat Nama while two adult Muslim witnesses sit physically with the Nikah Khwan.",
+  },
 ];
 
 async function OnlineProvidersSection() {

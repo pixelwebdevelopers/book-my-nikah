@@ -115,6 +115,16 @@ const FAISALABAD_FAQS = [
     answer:
       "We recommend booking 1–2 weeks ahead during peak wedding seasons, though urgent bookings can also be coordinated directly via Call or WhatsApp.",
   },
+  {
+    question: "What documents are needed for a Traditional Nikah in Faisalabad?",
+    answer:
+      "You need original valid CNICs of both bride and groom (18+), original CNICs of two adult Muslim witnesses, agreed Haq Mehr terms, and an official Divorce or Death Certificate if previously married.",
+  },
+  {
+    question: "Can we verify a Faisalabad Nikah Khwan's Union Council license?",
+    answer:
+      "Yes. Every listed Nikah Khwan can share their Municipal Corporation Faisalabad Union Council license number and bound Form II register details before your ceremony.",
+  },
 ];
 
 async function FaisalabadProvidersSection() {

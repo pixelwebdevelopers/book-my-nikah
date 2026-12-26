@@ -79,6 +79,21 @@ const VERIFY_FAQS = [
     answer:
       "BookMyNikah screens Nikah Khwans for active Union Council or Cantonment Board registration, CNIC identity, and local coverage across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
   },
+  {
+    question: "Can a Nikah Khwan licensed in one city register a Nikah in another city?",
+    answer:
+      "Under MFLO 1961, a Nikah Registrar is licensed for a specific Union Council or Cantonment ward. Always book a Nikah Khwan licensed for the city and jurisdiction where your ceremony takes place.",
+  },
+  {
+    question: "What should the Nikah Registrar's official stamp show?",
+    answer:
+      "The official stamp on your Nikah Nama should clearly state the Nikah Registrar's full name, license number, and the exact Union Council or Cantonment Board ward.",
+  },
+  {
+    question: "When should we receive our bride and groom copies of the Nikah Nama?",
+    answer:
+      "Copy 2 (Bride) and Copy 3 (Groom) should be handed over immediately after signatures at the ceremony, while Copy 4 is deposited with the Union Council for NADRA MRC.",
+  },
 ];
 
 export default function VerifyNikahKhwanLicensePage() {

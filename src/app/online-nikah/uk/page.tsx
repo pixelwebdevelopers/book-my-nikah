@@ -67,6 +67,21 @@ const UK_FAQS = [
     answer:
       "Pakistan (PKT) is 4 to 5 hours ahead of the UK depending on BST/GMT. Morning ceremonies in London (9:00 AM–1:00 PM UK time) align smoothly with afternoon slots in Pakistan (1:00 PM–6:00 PM PKT).",
   },
+  {
+    question: "Do both partners need to be in the UK or can one be in Pakistan?",
+    answer:
+      "Either arrangement works: if one partner is in the UK and the other is in Pakistan, only the UK-based partner needs a Wakalat Nama; if both are in the UK, each appoints a separate Wakeel in Pakistan.",
+  },
+  {
+    question: "Who can serve as witnesses for a UK-to-Pakistan Online Nikah?",
+    answer:
+      "Two adult, sane Muslim witnesses must be physically present in Pakistan with the licensed Nikah Khwan so they can hear the Ijab-o-Qubool and sign the official Urdu Nikah Nama.",
+  },
+  {
+    question: "Do I need MoFA attestation on my NADRA MRC for a UK Spouse Visa?",
+    answer:
+      "While UKVI primarily checks the computerized NADRA MRC and certified English translation of the Urdu Nikah Nama, getting MoFA attestation in Pakistan adds strong authenticity.",
+  },
 ];
 
 export default function OnlineNikahUkPage() {

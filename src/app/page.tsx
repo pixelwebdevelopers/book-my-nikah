@@ -137,6 +137,16 @@ const FAQS = [
     answer:
       "BookMyNikah connects couples with verified Nikah Khwans across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
   },
+  {
+    question: "How do I get a computerized NADRA Marriage Certificate after my Nikah?",
+    answer:
+      "After your licensed Nikah Khwan enters the signed Urdu Nikah Nama into the local Union Council or Cantonment Board register, submit your Nikah Nama and CNIC copies at that Union Council office to receive your bilingual NADRA Marriage Registration Certificate (MRC).",
+  },
+  {
+    question: "Is there any platform fee to contact a Nikah Khwan on BookMyNikah?",
+    answer:
+      "No. Browsing verified Nikah Khwan profiles and contacting them directly via Call or WhatsApp is completely free for families—you only agree on the ceremony or registration fee directly with your chosen registrar.",
+  },
 ];
 
 const HOW_IT_WORKS = [

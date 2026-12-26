@@ -174,6 +174,16 @@ const FAQS = [
     answer:
       "For Friday, Saturday, or Sunday ceremonies—especially during peak wedding months—we recommend booking at least 1 to 2 weeks in advance.",
   },
+  {
+    question: "Can the bride and groom review Nikah Nama Columns 13–19 before signing?",
+    answer:
+      "Yes. Both families should review Haq Mehr (Columns 13–16), special conditions (Column 17), and delegated divorce rights (Column 18) with the Nikah Khwan 24–48 hours before the ceremony.",
+  },
+  {
+    question: "What happens if a Traditional Nikah is held at a masjid or marquee outside our home ward?",
+    answer:
+      "Your Nikah Khwan registers the marriage in the Union Council or Cantonment Board ward where the ceremony takes place, or guides you on the exact ward office for your NADRA MRC.",
+  },
 ];
 
 async function TraditionalProvidersSection() {

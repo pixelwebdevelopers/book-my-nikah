@@ -81,6 +81,21 @@ const MULTAN_FAQS = [
     answer:
       "Yes. Listed Nikah Khwans travel across DHA Multan, Buch Villas, Wapda Town, Gulgasht, and Bosan Road.",
   },
+  {
+    question: "Can the Nikah Khutbah in Multan be delivered in Urdu, Saraiki, or English?",
+    answer:
+      "Yes. Listed scholars in Multan can conduct the ceremony in Urdu and Arabic while explaining the vows in English or Saraiki for family elders.",
+  },
+  {
+    question: "How fast is Court Marriage registration in Multan?",
+    answer:
+      "With original 18+ CNICs and two adult witnesses present, a private Court Marriage near Katcheri Road or Multan Cantt is completed within 1 to 2 hours on the same day.",
+  },
+  {
+    question: "How do Multan families get a NADRA Marriage Certificate after Nikah?",
+    answer:
+      "Submit your signed Urdu Nikah Nama and CNIC copies at the Multan Cantonment Board (MCB) or Metropolitan Corporation Multan Union Council where the Nikah was logged to receive your computerized NADRA MRC.",
+  },
 ];
 
 export default function MultanCityHubPage() {

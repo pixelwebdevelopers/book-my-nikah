@@ -115,6 +115,16 @@ const MULTAN_FAQS = [
     answer:
       "Yes, verified scholars on Book My Nikah travel across DHA Multan, Buch Villas, and Wapda Town for both daytime and evening ceremonies.",
   },
+  {
+    question: "What documents are required for a Traditional Nikah in Multan?",
+    answer:
+      "You need original valid CNICs of both bride and groom (18+), original CNICs of two adult Muslim witnesses, agreed Haq Mehr terms, and a Divorce or Death Certificate if previously married.",
+  },
+  {
+    question: "How long does NADRA MRC issuance take in Multan after Nikah?",
+    answer:
+      "Once your Nikah Nama is entered into the Multan Cantonment Board (MCB) or Metropolitan Corporation Multan Union Council register, the computerized NADRA MRC is typically ready within 3 to 7 working days.",
+  },
 ];
 
 async function MultanProvidersSection() {

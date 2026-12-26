@@ -115,6 +115,16 @@ const ISLAMABAD_FAQS = [
     answer:
       "Yes, most Islamabad-based Nikah Khwans also serve DHA Islamabad, Bahria Town, and nearby Rawalpindi venues upon confirmation.",
   },
+  {
+    question: "What documents are needed for a Traditional Nikah in Islamabad?",
+    answer:
+      "Both partners need original valid CNICs, NICOPs, or passports (18+), two adult Muslim witnesses with original CNICs, agreed Haq Mehr details, and a Divorce or Death Certificate if previously married.",
+  },
+  {
+    question: "How soon can we get a NADRA MRC in Islamabad after the Nikah?",
+    answer:
+      "After your Nikah Khwan deposits Copy 4 in the ICT Union Council register, the computerized NADRA Marriage Registration Certificate is typically issued within 3 to 7 working days.",
+  },
 ];
 
 async function IslamabadProvidersSection() {

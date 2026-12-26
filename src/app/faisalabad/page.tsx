@@ -81,6 +81,21 @@ const FAISALABAD_FAQS = [
     answer:
       "Verified scholars cover D Ground, Peoples Colony, Madina Town, Civil Lines, Kohinoor City, Canal Road, Wapda City, and major marquee corridors.",
   },
+  {
+    question: "Can we book a Nikah Khwan for a Canal Road marquee in Faisalabad?",
+    answer:
+      "Yes. Listed Nikah Khwans regularly conduct marquee and banquet ceremonies along Canal Road, Satiana Road, and Sargodha Road with punctual coordination.",
+  },
+  {
+    question: "How long does Court Marriage registration take in Faisalabad?",
+    answer:
+      "With original 18+ CNICs and two adult witnesses present, a private Court Marriage in Civil Lines or D Ground chambers is typically completed within 1 to 2 hours.",
+  },
+  {
+    question: "Can overseas families from Faisalabad do an Online Nikah?",
+    answer:
+      "Yes. Using an attested Wakalat Nama and two physical witnesses in Faisalabad, overseas partners can complete their Nikah via Google Meet or Zoom with full Union Council registration.",
+  },
 ];
 
 export default function FaisalabadCityHubPage() {

@@ -92,6 +92,16 @@ const ISLAMABAD_COURT_FAQS = [
     answer:
       "With pre-verified CNICs and two witnesses present, the Nikah ceremony and official paperwork typically take 1 to 2 hours on the same day.",
   },
+  {
+    question: "What documents are required for Court Marriage in Islamabad?",
+    answer:
+      "You need original 18+ CNICs (or passports/NICOPs), original CNICs of two adult Muslim witnesses, four passport-sized photos each, and a Divorce or Death Certificate if previously married.",
+  },
+  {
+    question: "Is a Wali's signature required for an adult woman's Court Marriage in Islamabad?",
+    answer:
+      "No. Under Pakistani family law, an adult, sound-minded Muslim woman (18+) can contract marriage with her own free consent, supported by an Affidavit of Free Will and two witnesses.",
+  },
 ];
 
 async function IslamabadCourtProvidersSection() {

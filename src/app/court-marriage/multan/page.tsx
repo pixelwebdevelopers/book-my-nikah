@@ -92,6 +92,16 @@ const MULTAN_COURT_FAQS = [
     answer:
       "Yes. Any two adult, sane Muslim witnesses with valid original CNICs can witness the Nikah and sign the official register.",
   },
+  {
+    question: "How long does Court Marriage take in Multan?",
+    answer:
+      "With valid 18+ CNICs and two adult witnesses present, the Nikah ceremony, Affidavit of Free Will, and Nikah Nama signing take around 1 to 2 hours on the same day.",
+  },
+  {
+    question: "Is a Court Marriage in Multan valid for overseas spouse visas?",
+    answer:
+      "Yes. The official Urdu Nikah Nama entered in the MCB or Multan Union Council register produces a computerized NADRA MRC eligible for MoFA and embassy attestation.",
+  },
 ];
 
 async function MultanCourtProvidersSection() {

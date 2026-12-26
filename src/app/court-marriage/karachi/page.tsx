@@ -92,6 +92,16 @@ const KARACHI_COURT_FAQS = [
     answer:
       "Yes. Any two adult, sane Muslim witnesses with valid original CNICs can witness the ceremony and sign the Nikah register.",
   },
+  {
+    question: "What documents are needed for Court Marriage in Karachi?",
+    answer:
+      "You need original 18+ CNICs of the bride and groom, original CNICs of two adult Muslim witnesses, four passport-sized photos each, and a Divorce or Death Certificate if previously married.",
+  },
+  {
+    question: "Is Court Marriage in Karachi private and confidential?",
+    answer:
+      "Yes. The Nikah, Affidavit of Free Will, and register signing take place privately inside a licensed registrar or family advocate chamber in Clifton, DHA, or Saddar.",
+  },
 ];
 
 async function KarachiCourtProvidersSection() {

@@ -64,6 +64,21 @@ const COURT_FEES_FAQS = [
     answer:
       "Yes. With valid original CNICs and two adult Muslim witnesses physically present, the Nikah ceremony, Affidavit of Free Will, and Nikah Nama signing typically take 1 to 2 hours.",
   },
+  {
+    question: "Does Court Marriage include the Union Council NADRA MRC fee?",
+    answer:
+      "Often the Nikah Registrar fee covers the Urdu Nikah Nama and Affidavit of Free Will, while Union Council NADRA MRC filing may carry a separate nominal government fee. Always confirm upfront.",
+  },
+  {
+    question: "Are two witnesses required to sign the Court Marriage documents?",
+    answer:
+      "Yes. Two adult, sane Muslim witnesses with valid original CNICs must be physically present in the registrar's chamber to witness the Nikah and sign the official register.",
+  },
+  {
+    question: "Is a Court Marriage certificate valid for passport and NADRA CNIC updates?",
+    answer:
+      "Yes. Once your Court Marriage Nikah Nama is entered in the Union Council register and you receive the computerized NADRA MRC, you can update marital status at any NADRA center.",
+  },
 ];
 
 export default function CourtMarriageFeesGuidePage() {

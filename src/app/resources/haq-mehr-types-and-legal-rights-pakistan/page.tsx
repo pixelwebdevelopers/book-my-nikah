@@ -64,6 +64,21 @@ const MEHR_FAQS = [
     answer:
       "Yes. Unpaid Haq Mehr—whether prompt or deferred—remains a binding legal and religious obligation on the husband until fulfilled or voluntarily forgiven by the wife.",
   },
+  {
+    question: "What happens if Haq Mehr is written without specifying Prompt or Deferred?",
+    answer:
+      "Under Section 10 of the Muslim Family Laws Ordinance 1961, if the Nikah Nama does not specify whether Haq Mehr is prompt (Mu'ajjal) or deferred (Ghair-Mu'ajjal), the entire amount is presumed payable on demand.",
+  },
+  {
+    question: "What is the difference between Jahez (dowry) and Haq Mehr?",
+    answer:
+      "Haq Mehr is a mandatory dower given by the groom to the bride as her exclusive property under Islamic law, whereas Jahez refers to gifts given by the bride's family—they are legally separate.",
+  },
+  {
+    question: "Can a wife forgive or waive her Haq Mehr after Nikah?",
+    answer:
+      "Yes, an adult wife may voluntarily waive or reduce her Haq Mehr out of her own free will after marriage, though she cannot be coerced into doing so.",
+  },
 ];
 
 export default function HaqMehrGuidePage() {
