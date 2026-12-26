@@ -49,3 +49,29 @@ export async function getProvidersByService(
     return [];
   }
 }
+
+export async function getAllActiveProviders(): Promise<PublicNikahKhwan[]> {
+  try {
+    return await db.nikahKhwan.findMany({
+      where: { isActive: true },
+      select: {
+        id: true,
+        slug: true,
+        name: true,
+        avatarUrl: true,
+        city: true,
+        area: true,
+        experienceYears: true,
+        qualification: true,
+        languages: true,
+        isVerified: true,
+        services: {
+          select: { serviceType: true, startingFee: true },
+        },
+      },
+      orderBy: [{ isVerified: "desc" }, { experienceYears: "desc" }],
+    });
+  } catch {
+    return [];
+  }
+}

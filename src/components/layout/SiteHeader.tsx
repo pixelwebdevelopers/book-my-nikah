@@ -145,7 +145,7 @@ export function SiteHeader() {
             </div>
 
             <Link
-              href="/#cities"
+              href="/about-us"
               className="pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
             >
               About Us
@@ -175,7 +175,7 @@ export function SiteHeader() {
             </div>
 
             <Link
-              href="/#reviews"
+              href="/reviews"
               className="pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
             >
               Reviews
@@ -320,7 +320,7 @@ export function SiteHeader() {
               </div>
 
               <Link
-                href="/#cities"
+                href="/about-us"
                 onClick={() => setMobileOpen(false)}
                 className="flex items-center gap-3 rounded-xl border border-brand-border bg-brand-surface px-3.5 py-2.5 text-sm font-medium text-brand-ink transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
               >
@@ -366,7 +366,7 @@ export function SiteHeader() {
               </div>
 
               <Link
-                href="/#reviews"
+                href="/reviews"
                 onClick={() => setMobileOpen(false)}
                 className="flex items-center gap-3 rounded-xl border border-brand-border bg-brand-surface px-3.5 py-2.5 text-sm font-medium text-brand-ink transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
               >
