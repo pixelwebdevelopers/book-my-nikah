@@ -31,11 +31,11 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { HeroSearchBar } from "@/components/home/HeroSearchBar";
 import { TrackedContactButtons } from "@/components/home/TrackedContactButtons";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
+import { TestimonialsMarquee } from "@/components/home/TestimonialsMarquee";
 import {
   TESTIMONIALS_ROW_1,
   TESTIMONIALS_ROW_2,
-  TestimonialsMarquee,
-} from "@/components/home/TestimonialsMarquee";
+} from "@/data/testimonials";
 import { ServiceComparisonSection } from "@/components/home/ServiceComparisonSection";
 import { LatestBlogsContent } from "@/components/home/LatestBlogsSection";
 import { HomepageCitiesSlider } from "@/components/home/HomepageCitiesSlider";
