@@ -94,69 +94,70 @@ export function ServiceProvidersList({
             (s) => s.serviceType === serviceType
           );
           return (
-            <article className="group mt-8 flex flex-col overflow-hidden rounded-2xl border border-brand-border bg-brand-surface shadow-xs transition-all hover:border-brand-accent/70 hover:shadow-lg md:flex-row">
-              <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-brand-surface-warm md:w-72">
+            <article className="group mt-8 flex flex-row overflow-hidden rounded-2xl border border-brand-border bg-brand-surface shadow-xs transition-all hover:border-brand-accent/70 hover:shadow-lg">
+              <div className="relative w-32 shrink-0 overflow-hidden bg-brand-surface-warm sm:w-48 md:aspect-square md:w-72">
                 {nk.avatarUrl ? (
                   <Image
                     src={nk.avatarUrl}
                     alt={`${nk.name} — Nikah Khwan in ${nk.city}`}
                     fill
                     unoptimized
-                    sizes="(max-width: 768px) 100vw, 288px"
+                    sizes="(max-width: 640px) 128px, (max-width: 768px) 192px, 288px"
                     className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
                   />
                 ) : (
-                  <div className="flex h-full w-full items-center justify-center text-3xl font-bold text-brand-primary">
+                  <div className="flex h-full w-full items-center justify-center text-2xl font-bold text-brand-primary md:text-3xl">
                     {nk.name.slice(0, 2).toUpperCase()}
                   </div>
                 )}
-                <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-brand-surface/95 px-3 py-1 text-xs font-semibold text-brand-primary shadow-xs">
-                  <MapPin size={12} className="h-3.5 w-3.5 text-brand-accent" />
+                <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-brand-surface/95 px-2 py-0.5 text-[10px] font-semibold text-brand-primary shadow-xs sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-xs">
+                  <MapPin size={12} className="h-3 w-3 text-brand-accent sm:h-3.5 sm:w-3.5" />
                   <span>{nk.city}</span>
                 </span>
               </div>
 
-              <div className="flex flex-1 flex-col justify-between p-5 sm:p-7">
+              <div className="flex min-w-0 flex-1 flex-col justify-between p-3.5 sm:p-5 md:p-7">
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <h3 className="font-serif text-xl font-bold text-brand-ink sm:text-2xl">
+                  <div className="flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
+                    <h3 className="font-serif text-base font-bold leading-snug text-brand-ink sm:text-xl md:text-2xl">
                       {nk.name}
                     </h3>
                     {nk.isVerified ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-surface-warm px-3 py-1 text-xs font-semibold text-brand-primary">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-brand-surface-warm px-2 py-0.5 text-[10px] font-semibold text-brand-primary sm:px-3 sm:py-1 sm:text-xs">
                         <CheckCircle2
-                          size={14}
-                          className="h-3.5 w-3.5 text-brand-whatsapp"
+                          size={12}
+                          className="h-3 w-3 text-brand-whatsapp sm:h-3.5 sm:w-3.5"
                         />
-                        <span>Verified Registrar</span>
+                        <span className="hidden sm:inline">Verified Registrar</span>
+                        <span className="sm:hidden">Verified</span>
                       </span>
                     ) : null}
                   </div>
 
-                  <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-brand-ink-secondary sm:text-sm">
+                  <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-brand-ink-secondary sm:mt-3 sm:gap-x-6 sm:text-sm">
                     <span className="font-medium tabular-nums">
-                      Experience: {nk.experienceYears}+ years
+                      {nk.experienceYears}+ yrs exp
                     </span>
-                    {nk.area ? <span>Area: {nk.area}</span> : null}
+                    {nk.area ? <span className="hidden sm:inline">Area: {nk.area}</span> : null}
                     {nk.languages ? (
-                      <span>Languages: {nk.languages}</span>
+                      <span className="truncate">{nk.languages}</span>
                     ) : null}
                   </div>
 
                   {nk.qualification ? (
-                    <p className="mt-2 text-xs text-brand-ink-muted sm:text-sm">
+                    <p className="mt-1.5 hidden text-xs text-brand-ink-muted sm:block sm:text-sm">
                       Qualification: {nk.qualification}
                     </p>
                   ) : null}
 
                   {matchedService?.startingFee ? (
-                    <p className="mt-3 text-sm font-semibold tabular-nums text-brand-accent-ink">
+                    <p className="mt-2 text-xs font-semibold tabular-nums text-brand-accent-ink sm:mt-3 sm:text-sm">
                       Starting PKR {matchedService.startingFee.toLocaleString()}
                     </p>
                   ) : null}
                 </div>
 
-                <div className="mt-5 border-t border-brand-border pt-4 md:max-w-sm">
+                <div className="mt-3 border-t border-brand-border pt-3 sm:mt-5 sm:pt-4 md:max-w-sm">
                   <TrackedContactButtons
                     nikahKhwanId={nk.id}
                     serviceType={serviceType}
