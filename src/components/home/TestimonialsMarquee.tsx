@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { Star } from "lucide-react";
 
 export interface TestimonialItem {
@@ -178,6 +181,19 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
 }
 
 export function TestimonialsMarquee() {
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const row1Items = mounted
+    ? [...TESTIMONIALS_ROW_1, ...TESTIMONIALS_ROW_1]
+    : TESTIMONIALS_ROW_1;
+  const row2Items = mounted
+    ? [...TESTIMONIALS_ROW_2, ...TESTIMONIALS_ROW_2]
+    : TESTIMONIALS_ROW_2;
+
   return (
     <div className="relative overflow-hidden">
       {/* Soft Edge Fade Masks spanning full height of both rows */}
@@ -193,14 +209,14 @@ export function TestimonialsMarquee() {
       <div className="space-y-5">
         {/* Row 1: Moving Right-to-Left */}
         <div className="flex w-max gap-4 hover:[animation-play-state:paused] animate-marquee-left sm:gap-5">
-          {[...TESTIMONIALS_ROW_1, ...TESTIMONIALS_ROW_1].map((item, idx) => (
+          {row1Items.map((item, idx) => (
             <TestimonialCard key={`r1-${item.id}-${idx}`} item={item} />
           ))}
         </div>
 
         {/* Row 2: Moving Left-to-Right */}
         <div className="flex w-max gap-4 hover:[animation-play-state:paused] animate-marquee-right sm:gap-5">
-          {[...TESTIMONIALS_ROW_2, ...TESTIMONIALS_ROW_2].map((item, idx) => (
+          {row2Items.map((item, idx) => (
             <TestimonialCard key={`r2-${item.id}-${idx}`} item={item} />
           ))}
         </div>

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { WebMcpTools } from "@/components/seo/WebMcpTools";
 import { GoogleAnalytics } from "@/components/analytics/GoogleAnalytics";
 import { VisitorTracker } from "@/components/analytics/VisitorTracker";
 import { siteConfig } from "@/config/site";
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col bg-brand-bg text-brand-ink">
         <JsonLd data={[buildOrganizationSchema(), buildWebsiteSchema()]} />
+        <WebMcpTools />
         <Suspense fallback={null}>
           <GoogleAnalytics />
           <VisitorTracker />

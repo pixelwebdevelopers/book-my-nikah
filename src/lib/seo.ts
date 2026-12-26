@@ -84,12 +84,35 @@ export function constructMetadata({
 export function buildOrganizationSchema() {
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "LocalBusiness"],
     name: siteConfig.name,
     url: siteConfig.url,
     logo: new URL("/brand/logo-dark.webp", siteConfig.url).toString(),
     email: siteConfig.contactEmail,
-    sameAs: [],
+    telephone: "+92-327-4428151",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Gulberg III",
+      addressLocality: "Lahore",
+      addressRegion: "Punjab",
+      postalCode: "54660",
+      addressCountry: "PK",
+    },
+    areaServed: [
+      "Lahore",
+      "Karachi",
+      "Islamabad",
+      "Rawalpindi",
+      "Faisalabad",
+      "Multan",
+    ],
+    sameAs: [
+      "https://www.facebook.com/bookmynikah",
+      "https://www.instagram.com/bookmynikah",
+      "https://www.youtube.com/@bookmynikah",
+      "https://www.linkedin.com/company/bookmynikah",
+      "https://x.com/bookmynikah",
+    ],
   };
 }
 
