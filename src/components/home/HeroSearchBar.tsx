@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Check, ChevronDown, MapPin, Search, Users } from "lucide-react";
 import { SERVICE_TYPE_META, type ServiceTypeKey } from "@/lib/nikah-khwan";
+import { fetchDetectedCity } from "@/lib/geo-city";
 
 interface HeroSearchBarProps {
   cities: string[];
@@ -16,6 +17,18 @@ export function HeroSearchBar({ cities }: HeroSearchBarProps) {
   const [city, setCity] = useState("");
   const [service, setService] = useState<ServiceTypeKey | "">("");
   const [openMenu, setOpenMenu] = useState<"city" | "service" | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetchDetectedCity().then((detected) => {
+      if (active && detected) {
+        setCity((prev) => prev || detected);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     function handleOutsideClick(e: MouseEvent) {

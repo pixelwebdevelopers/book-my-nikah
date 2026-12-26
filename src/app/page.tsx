@@ -39,6 +39,7 @@ import {
 import { ServiceComparisonSection } from "@/components/home/ServiceComparisonSection";
 import { LatestBlogsContent } from "@/components/home/LatestBlogsSection";
 import { HomepageCitiesSlider } from "@/components/home/HomepageCitiesSlider";
+import { DetectedCityPill } from "@/components/home/DetectedCityPill";
 
 export const metadata: Metadata = constructMetadata({
   title: "Book Trusted Nikah Khwans Across Pakistan",
@@ -1047,6 +1048,7 @@ export default function HomePage() {
       </main>
 
       <SiteFooter />
+      <DetectedCityPill />
     </div>
   );
 }
