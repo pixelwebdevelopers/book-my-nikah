@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Star } from "lucide-react";
 import {
   TESTIMONIALS_ROW_1,
   TESTIMONIALS_ROW_2,
@@ -13,15 +12,10 @@ function TestimonialCard({ item }: { item: TestimonialItem }) {
     <figure className="flex w-[290px] shrink-0 flex-col justify-between rounded-2xl border border-brand-border bg-brand-surface p-5 shadow-xs sm:w-[340px]">
       <div>
         <div
-          className="flex items-center gap-0.5"
+          className="flex items-center gap-0.5 text-[15px] leading-none tracking-[0.12em] text-brand-rating"
           aria-label={`${item.rating} out of 5 stars`}
         >
-          {Array.from({ length: item.rating }).map((_, idx) => (
-            <Star
-              key={idx}
-              className="h-3.5 w-3.5 fill-brand-rating text-brand-rating"
-            />
-          ))}
+          <span aria-hidden="true">{"★".repeat(item.rating)}</span>
         </div>
 
         <blockquote className="mt-3 text-sm leading-relaxed text-brand-ink-secondary">
