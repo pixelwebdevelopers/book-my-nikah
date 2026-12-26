@@ -40,9 +40,25 @@ export function HeroSearchBar({ cities }: HeroSearchBarProps) {
   function handleSearch(e: React.FormEvent) {
     e.preventDefault();
     setOpenMenu(null);
+    const citySlug = city.trim().toLowerCase();
+
+    if (service === "ONLINE_NIKAH") {
+      router.push("/online-nikah");
+      return;
+    }
+
+    if (service === "TRADITIONAL_NIKAH") {
+      router.push(citySlug ? `/traditional-nikah/${citySlug}` : "/traditional-nikah");
+      return;
+    }
+
+    if (service === "COURT_MARRIAGE") {
+      router.push(citySlug ? `/court-marriage/${citySlug}` : "/court-marriage");
+      return;
+    }
+
     const params = new URLSearchParams();
     if (city) params.set("city", city);
-    if (service) params.set("service", service);
     const qs = params.toString();
     router.push(qs ? `/nikah-khwans?${qs}` : "/nikah-khwans");
   }

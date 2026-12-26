@@ -119,7 +119,7 @@ export function SiteFooter() {
               {CITY_LINKS.map((city) => (
                 <li key={city}>
                   <Link
-                    href={`/nikah-khwans?city=${city}`}
+                    href={`/traditional-nikah/${city.toLowerCase()}`}
                     className="group inline-flex items-center gap-1.5 transition-colors hover:text-brand-ink-on-dark"
                   >
                     <ChevronRight className="h-3.5 w-3.5 shrink-0 text-brand-accent transition-transform group-hover:translate-x-0.5" />

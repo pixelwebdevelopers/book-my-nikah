@@ -20,12 +20,12 @@ import { siteConfig } from "@/config/site";
 const DROPDOWN_MENUS = {
   nikahKhwans: [
     { label: "All Nikah Khwans", href: "/nikah-khwans" },
-    { label: "Lahore", href: "/nikah-khwans?city=Lahore" },
-    { label: "Karachi", href: "/nikah-khwans?city=Karachi" },
-    { label: "Islamabad", href: "/nikah-khwans?city=Islamabad" },
-    { label: "Rawalpindi", href: "/nikah-khwans?city=Rawalpindi" },
-    { label: "Faisalabad", href: "/nikah-khwans?city=Faisalabad" },
-    { label: "Multan", href: "/nikah-khwans?city=Multan" },
+    { label: "Lahore", href: "/traditional-nikah/lahore" },
+    { label: "Karachi", href: "/traditional-nikah/karachi" },
+    { label: "Islamabad", href: "/traditional-nikah/islamabad" },
+    { label: "Rawalpindi", href: "/traditional-nikah/rawalpindi" },
+    { label: "Faisalabad", href: "/traditional-nikah/faisalabad" },
+    { label: "Multan", href: "/traditional-nikah/multan" },
   ],
   services: [
     { label: "Traditional Nikah", href: "/traditional-nikah" },
