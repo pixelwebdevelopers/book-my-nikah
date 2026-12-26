@@ -163,14 +163,99 @@ export function ServiceProvidersList({
             </article>
           );
         })()
+      ) : filtered.length === 2 ? (
+        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-2">
+          {filtered.map((nk) => {
+            const matchedService = nk.services.find(
+              (s) => s.serviceType === serviceType
+            );
+            return (
+              <article
+                key={nk.id}
+                className="group flex flex-col overflow-hidden rounded-2xl border border-brand-border bg-brand-surface shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-accent/70 hover:shadow-lg lg:flex-row"
+              >
+                <div className="relative h-36 w-full shrink-0 overflow-hidden bg-brand-surface-warm sm:h-48 lg:aspect-square lg:h-auto lg:w-56">
+                  {nk.avatarUrl ? (
+                    <Image
+                      src={nk.avatarUrl}
+                      alt={`${nk.name} — Nikah Khwan in ${nk.city}`}
+                      fill
+                      unoptimized
+                      sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 224px"
+                      className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center text-2xl font-bold text-brand-primary">
+                      {nk.name.slice(0, 2).toUpperCase()}
+                    </div>
+                  )}
+                  <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-brand-surface/95 px-2.5 py-0.5 text-[10px] font-semibold text-brand-primary shadow-xs sm:right-3 sm:top-3 sm:py-1 sm:text-[11px]">
+                    <MapPin
+                      size={12}
+                      className="h-3 w-3 text-brand-accent sm:h-3.5 sm:w-3.5"
+                    />
+                    <span>{nk.city}</span>
+                  </span>
+                </div>
+
+                <div className="flex flex-1 flex-col justify-between p-3 sm:p-5">
+                  <div>
+                    <h3 className="font-serif text-sm font-bold leading-snug text-brand-ink sm:text-lg">
+                      {nk.name}
+                    </h3>
+
+                    <div className="mt-1.5 flex flex-wrap items-center justify-between gap-1 text-[11px] text-brand-ink-secondary sm:text-xs">
+                      {nk.isVerified ? (
+                        <span className="inline-flex items-center gap-1 font-medium text-brand-primary">
+                          <CheckCircle2
+                            size={12}
+                            className="h-3 w-3 shrink-0 text-brand-whatsapp sm:h-3.5 sm:w-3.5"
+                          />
+                          <span>Verified</span>
+                        </span>
+                      ) : (
+                        <span />
+                      )}
+                      <span className="tabular-nums">
+                        {nk.experienceYears}+ yrs exp
+                      </span>
+                    </div>
+
+                    {nk.area ? (
+                      <p className="mt-1.5 hidden text-xs text-brand-ink-secondary lg:block">
+                        Area: {nk.area}
+                      </p>
+                    ) : null}
+
+                    {nk.languages ? (
+                      <p className="mt-1 hidden text-xs text-brand-ink-muted sm:block">
+                        {nk.languages}
+                      </p>
+                    ) : null}
+
+                    {matchedService?.startingFee ? (
+                      <p className="mt-2 text-[11px] font-semibold tabular-nums text-brand-accent-ink sm:text-xs">
+                        Starting PKR{" "}
+                        {matchedService.startingFee.toLocaleString()}
+                      </p>
+                    ) : null}
+                  </div>
+
+                  <div className="mt-3 border-t border-brand-border pt-3 sm:mt-4 sm:pt-3.5">
+                    <TrackedContactButtons
+                      nikahKhwanId={nk.id}
+                      serviceType={serviceType}
+                    />
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       ) : (
         <div
           className={`mt-8 grid grid-cols-2 gap-3 sm:gap-5 ${
-            filtered.length === 2
-              ? "lg:grid-cols-2"
-              : filtered.length === 3
-                ? "lg:grid-cols-3"
-                : "lg:grid-cols-4"
+            filtered.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"
           }`}
         >
           {filtered.map((nk) => {
