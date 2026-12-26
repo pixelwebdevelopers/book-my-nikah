@@ -56,6 +56,14 @@ const PILLAR_GUIDES = [
       "Transparent breakdown of same-day chamber execution, stamp-paper Affidavit of Free Will, and registration costs.",
     image: "/images/resources/court-fees-guide.webp",
   },
+  {
+    slug: "/resources/wakalat-nama-online-nikah-pakistan",
+    category: "Online Nikah",
+    title: "Wakalat Nama (Special Power of Attorney) for Online Nikah",
+    description:
+      "How overseas brides and grooms appoint a Wakeel in Pakistan and attest their Wakalat Nama at Embassies abroad.",
+    image: "/images/resources/wakalat-nama-guide.webp",
+  },
 ];
 
 async function ResourcesGrid() {

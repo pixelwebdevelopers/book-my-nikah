@@ -34,6 +34,39 @@ export const metadata: Metadata = constructMetadata({
   ],
 });
 
+const OVERSEAS_GUIDES = [
+  {
+    region: "United Kingdom",
+    href: "/online-nikah/uk",
+    detail: "London, Birmingham, Manchester · UKVI & Pakistan High Commission Wakalat Nama",
+  },
+  {
+    region: "UAE (Dubai & Abu Dhabi)",
+    href: "/online-nikah/uae",
+    detail: "1-hr time gap · MoFA Pakistan, UAE Embassy & MOFAIC family visa flow",
+  },
+  {
+    region: "Saudi Arabia",
+    href: "/online-nikah/saudi-arabia",
+    detail: "Riyadh, Jeddah, Dammam · Iqama visa attestation & Embassy Wakalat Nama",
+  },
+  {
+    region: "United States",
+    href: "/online-nikah/usa",
+    detail: "USCIS Form I-130 · Post-Nikah meeting rule & US Consulate attestation",
+  },
+  {
+    region: "Canada",
+    href: "/online-nikah/canada",
+    detail: "Toronto, Vancouver, Calgary · IRCC sponsorship & Consulate Wakalat Nama",
+  },
+  {
+    region: "Wakalat Nama (Proxy) Guide",
+    href: "/resources/wakalat-nama-online-nikah-pakistan",
+    detail: "How overseas brides & grooms appoint a trusted Wakeel in Pakistan",
+  },
+];
+
 const USE_CASES = [
   {
     icon: Globe,
@@ -237,6 +270,53 @@ export default function OnlineNikahPage() {
                   </Link>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Overseas Country Guides (Tier 3 Interlinking) */}
+        <section
+          aria-labelledby="overseas-guides-heading"
+          className="border-t border-brand-border bg-brand-bg py-12 sm:py-16"
+        >
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl">
+              <span className="text-xs font-semibold uppercase tracking-widest text-brand-accent-ink">
+                Overseas Pakistani Guides
+              </span>
+              <h2
+                id="overseas-guides-heading"
+                className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl"
+              >
+                Online Nikah by Country &amp; Wakalat Nama
+              </h2>
+              <p className="mt-2 text-sm text-brand-ink-secondary sm:text-base">
+                Explore country-specific timezone coordination, Embassy Wakalat
+                Nama attestation, and spouse visa guidance.
+              </p>
+            </div>
+
+            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {OVERSEAS_GUIDES.map((guide) => (
+                <Link
+                  key={guide.href}
+                  href={guide.href}
+                  className="group flex flex-col justify-between rounded-2xl border border-brand-border bg-brand-surface p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-accent/70 hover:shadow-md"
+                >
+                  <div>
+                    <h3 className="font-serif text-lg font-bold text-brand-ink group-hover:text-brand-primary">
+                      {guide.region}
+                    </h3>
+                    <p className="mt-2 text-xs leading-relaxed text-brand-ink-secondary sm:text-sm">
+                      {guide.detail}
+                    </p>
+                  </div>
+                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-accent-ink group-hover:text-brand-primary">
+                    <span>Read Country Guide</span>
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </Link>
+              ))}
             </div>
           </div>
         </section>
