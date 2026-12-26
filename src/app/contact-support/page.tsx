@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, Mail, MapPin, MessageCircle } from "lucide-react";
+import { ArrowLeft, Mail, MapPin, MessageCircle, PhoneCall } from "lucide-react";
 import { constructMetadata } from "@/lib/seo";
 import { siteConfig } from "@/config/site";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -81,6 +81,23 @@ export default function ContactSupportPage() {
                         href={`https://wa.me/${siteConfig.supportWhatsappDigits}`}
                         target="_blank"
                         rel="noopener noreferrer"
+                        className="mt-1 block text-sm font-medium tabular-nums text-brand-ink-on-dark hover:underline"
+                      >
+                        {siteConfig.supportWhatsapp}
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3.5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-primary-hover text-brand-accent-light">
+                      <PhoneCall className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-brand-accent-light">
+                        Phone Support
+                      </p>
+                      <a
+                        href={`tel:+${siteConfig.supportWhatsappDigits}`}
                         className="mt-1 block text-sm font-medium tabular-nums text-brand-ink-on-dark hover:underline"
                       >
                         {siteConfig.supportWhatsapp}

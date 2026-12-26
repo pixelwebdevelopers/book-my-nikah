@@ -7,9 +7,9 @@ export const siteConfig = {
   locale: "en_US",
   language: "en",
   twitterHandle: "@bookmynikah",
-  contactEmail: "support@bookmynikah.com",
-  supportWhatsapp: "+92 300 0000000",
-  supportWhatsappDigits: "923000000000",
+  contactEmail: "info@bookmynikkah.com",
+  supportWhatsapp: "+92 327 4428151",
+  supportWhatsappDigits: "923274428151",
   keywords: [
     "BookMyNikah",
     "Nikah booking",
