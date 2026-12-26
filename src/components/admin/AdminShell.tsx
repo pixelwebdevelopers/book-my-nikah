@@ -9,6 +9,7 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
+  Search,
   Settings,
   UserPlus,
   Users,
@@ -27,6 +28,7 @@ const NAV_ITEMS = [
   { href: "/admin/nikah-khwans", label: "Nikah Khwans", icon: Users },
   { href: "/admin/nikah-khwans/new", label: "Add Nikah Khwan", icon: UserPlus },
   { href: "/admin/analytics", label: "Visitor & Lead Stats", icon: BarChart3 },
+  { href: "/admin/seo-insights", label: "SEO & Search Console", icon: Search },
   { href: "/admin/settings", label: "Settings & GA4", icon: Settings },
 ];
 
