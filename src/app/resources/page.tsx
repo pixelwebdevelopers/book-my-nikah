@@ -64,6 +64,38 @@ const PILLAR_GUIDES = [
       "How overseas brides and grooms appoint a Wakeel in Pakistan and attest their Wakalat Nama at Embassies abroad.",
     image: "/images/resources/wakalat-nama-guide.webp",
   },
+  {
+    slug: "/resources/traditional-nikah-vs-court-marriage-vs-online-nikah",
+    category: "Comparison Guide",
+    title: "Traditional Nikah vs. Court Marriage vs. Online Nikah",
+    description:
+      "Side-by-side comparison of venue, witnesses, timing, privacy, and NADRA MRC eligibility under MFLO 1961.",
+    image: "/images/service-traditional.webp",
+  },
+  {
+    slug: "/resources/foreign-national-marrying-in-pakistan-guide",
+    category: "International",
+    title: "Foreign National Marrying in Pakistan: Complete Checklist",
+    description:
+      "Passport, visa, Single Status / Embassy NOC, Nikah Nama, NADRA MRC, and MoFA attestation steps for international couples.",
+    image: "/images/resources/mofa-attestation-guide.webp",
+  },
+  {
+    slug: "/resources/second-marriage-permission-pakistan-mflo",
+    category: "MFLO Section 6",
+    title: "Second Marriage Permission Under Section 6 of MFLO 1961",
+    description:
+      "Arbitration Council written permission, Nikah Nama Column 21, and statutory penalties explained.",
+    image: "/images/service-court.webp",
+  },
+  {
+    slug: "/resources/verify-nikah-khwan-union-council-license",
+    category: "Verification",
+    title: "How to Verify a Nikah Khwan's Union Council License",
+    description:
+      "4-point verification checklist and red flags to protect your marriage registration before signing.",
+    image: "/images/nikah-khwans-hero.webp",
+  },
 ];
 
 async function ResourcesGrid() {
