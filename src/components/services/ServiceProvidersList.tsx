@@ -77,15 +77,102 @@ export function ServiceProvidersList({
         </div>
       ) : null}
 
-      {/* Providers Grid */}
+      {/* Providers Grid (Responsive to count: 1 = Spotlight, 2 = 2-col, 3 = 3-col, 4+ = 4-col) */}
       {filtered.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-brand-border bg-brand-surface p-8 text-center text-sm text-brand-ink-secondary">
           {hideCityFilter
             ? `No verified Nikah Khwans are currently listed for ${selectedCity} under this service.`
             : `No verified Nikah Khwans listed for ${selectedCity} under this service yet. Try selecting "All Cities" above.`}
         </div>
+      ) : filtered.length === 1 ? (
+        (() => {
+          const nk = filtered[0];
+          const matchedService = nk.services.find(
+            (s) => s.serviceType === serviceType
+          );
+          return (
+            <article className="group mt-8 flex flex-col overflow-hidden rounded-2xl border border-brand-border bg-brand-surface shadow-xs transition-all hover:border-brand-accent/70 hover:shadow-lg md:flex-row">
+              <div className="relative h-56 w-full shrink-0 overflow-hidden bg-brand-surface-warm md:h-auto md:w-72">
+                {nk.avatarUrl ? (
+                  <Image
+                    src={nk.avatarUrl}
+                    alt={`${nk.name} — Nikah Khwan in ${nk.city}`}
+                    fill
+                    unoptimized
+                    sizes="(max-width: 768px) 100vw, 288px"
+                    className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                  />
+                ) : (
+                  <div className="flex h-full w-full items-center justify-center text-3xl font-bold text-brand-primary">
+                    {nk.name.slice(0, 2).toUpperCase()}
+                  </div>
+                )}
+                <span className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-brand-surface/95 px-3 py-1 text-xs font-semibold text-brand-primary shadow-xs">
+                  <MapPin size={12} className="h-3.5 w-3.5 text-brand-accent" />
+                  <span>{nk.city}</span>
+                </span>
+              </div>
+
+              <div className="flex flex-1 flex-col justify-between p-5 sm:p-7">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <h3 className="font-serif text-xl font-bold text-brand-ink sm:text-2xl">
+                      {nk.name}
+                    </h3>
+                    {nk.isVerified ? (
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-surface-warm px-3 py-1 text-xs font-semibold text-brand-primary">
+                        <CheckCircle2
+                          size={14}
+                          className="h-3.5 w-3.5 text-brand-whatsapp"
+                        />
+                        <span>Verified Registrar</span>
+                      </span>
+                    ) : null}
+                  </div>
+
+                  <div className="mt-3 flex flex-wrap gap-x-6 gap-y-1.5 text-xs text-brand-ink-secondary sm:text-sm">
+                    <span className="font-medium tabular-nums">
+                      Experience: {nk.experienceYears}+ years
+                    </span>
+                    {nk.area ? <span>Area: {nk.area}</span> : null}
+                    {nk.languages ? (
+                      <span>Languages: {nk.languages}</span>
+                    ) : null}
+                  </div>
+
+                  {nk.qualification ? (
+                    <p className="mt-2 text-xs text-brand-ink-muted sm:text-sm">
+                      Qualification: {nk.qualification}
+                    </p>
+                  ) : null}
+
+                  {matchedService?.startingFee ? (
+                    <p className="mt-3 text-sm font-semibold tabular-nums text-brand-accent-ink">
+                      Starting PKR {matchedService.startingFee.toLocaleString()}
+                    </p>
+                  ) : null}
+                </div>
+
+                <div className="mt-5 border-t border-brand-border pt-4 md:max-w-sm">
+                  <TrackedContactButtons
+                    nikahKhwanId={nk.id}
+                    serviceType={serviceType}
+                  />
+                </div>
+              </div>
+            </article>
+          );
+        })()
       ) : (
-        <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+        <div
+          className={`mt-8 grid grid-cols-2 gap-3 sm:gap-5 ${
+            filtered.length === 2
+              ? "lg:grid-cols-2"
+              : filtered.length === 3
+                ? "lg:grid-cols-3"
+                : "lg:grid-cols-4"
+          }`}
+        >
           {filtered.map((nk) => {
             const matchedService = nk.services.find(
               (s) => s.serviceType === serviceType

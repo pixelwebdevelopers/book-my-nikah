@@ -3,13 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Globe, Home, MapPin, Scale } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildHowToSchema, constructMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { CityServiceProvidersSection } from "@/components/cities/CityServiceProvidersSection";
+import { CitySeoDeepDive } from "@/components/cities/CitySeoDeepDive";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -35,6 +36,33 @@ const KARACHI_AREAS = [
   "Malir Cantt & Shahrah-e-Faisal",
   "Saddar & City Courts",
   "Bahria Town Karachi",
+];
+
+const KARACHI_PROCESS = [
+  {
+    step: "01",
+    title: "Select Service & Karachi Locality",
+    detail:
+      "Choose Traditional Nikah, Online Nikah, or Court Marriage and connect with a verified Karachi registrar serving DHA, Clifton, PECHS, or Gulshan.",
+  },
+  {
+    step: "02",
+    title: "Verify Strictly 18+ CNICs (Sindh Law)",
+    detail:
+      "Under the Sindh Child Marriage Restraint Act, both partners must be 18+. Share CNIC copies beforehand to prepare the Nikah Nama.",
+  },
+  {
+    step: "03",
+    title: "Conduct Ceremony & Witness Signing",
+    detail:
+      "Complete the Khutbah and Ijab-o-Qubool at your Karachi venue or private chamber before two adult Muslim witnesses.",
+  },
+  {
+    step: "04",
+    title: "TMC or CBC Register Entry",
+    detail:
+      "Your Nikah Nama is entered into the Karachi Town Municipal Corporation (TMC) or Clifton Cantonment Board (CBC) register for NADRA MRC.",
+  },
 ];
 
 const KARACHI_FAQS = [
@@ -78,6 +106,12 @@ export default function KarachiCityHubPage() {
         acceptedAnswer: { "@type": "Answer", text: f.answer },
       })),
     },
+    buildHowToSchema({
+      name: "How to Book a Nikah Khwan & Register a Marriage in Karachi",
+      description:
+        "Four steps to book a verified Nikah Khwan and register an 18+ Nikah in Karachi under Sindh law.",
+      steps: KARACHI_PROCESS.map((s) => ({ name: s.title, text: s.detail })),
+    }),
   ];
 
   return (
@@ -219,6 +253,54 @@ export default function KarachiCityHubPage() {
             </div>
           </div>
         </section>
+
+        <CitySeoDeepDive
+          city="Karachi"
+          processTitle="How Nikah Booking & Registration Works in Karachi"
+          processSteps={KARACHI_PROCESS}
+          venueTitle="Karachi Ceremony Settings & Registration Authorities"
+          venueRows={[
+            {
+              venueType: "Home & Apartment Nikah",
+              popularLocations: "Clifton, DHA Phases 1–8, PECHS, North Nazimabad",
+              authority: "Clifton Cantonment Board (CBC) or Karachi TMC UC",
+            },
+            {
+              venueType: "Masjid Nikah",
+              popularLocations: "Masjid-e-Tooba, Sultan Masjid, Local Jamia Masajid",
+              authority: "Concerned CBC / Karachi TMC Union Council",
+            },
+            {
+              venueType: "Evening Marquee & Lawn",
+              popularLocations: "Shahrah-e-Faisal, Karsaz, Sea View, Bahria Karachi",
+              authority: "Karachi TMC UC / Malir Cantonment Board",
+            },
+            {
+              venueType: "Court Marriage Chamber",
+              popularLocations: "Clifton, DHA, Saddar, City Courts Vicinity",
+              authority: "Licensed Nikah Registrar + TMC / CBC",
+            },
+          ]}
+          documentsStandard={[
+            "Original valid CNICs of both bride and groom (strictly 18+ in Sindh).",
+            "Original CNICs of two adult, sane Muslim witnesses attending in Karachi.",
+            "Agreed Haq Mehr terms and clarity on Nikah Nama Columns 13–19.",
+            "4 passport-sized photographs each (for Affidavit & UC filing).",
+          ]}
+          documentsSpecial={[
+            "Divorced applicants: Official Union Council Talaq-nama / Divorce Certificate.",
+            "Widowed applicants: Official Death Certificate of former spouse.",
+            "Overseas partners (Online Nikah): Attested Wakalat Nama & valid NICOP/Passport.",
+            "Foreign nationals: Valid passport, Pakistani visa, and Embassy NOC.",
+          ]}
+          nearbyCities={[
+            { name: "Lahore", href: "/lahore" },
+            { name: "Islamabad", href: "/islamabad" },
+            { name: "Rawalpindi", href: "/rawalpindi" },
+            { name: "Faisalabad", href: "/faisalabad" },
+            { name: "Multan", href: "/multan" },
+          ]}
+        />
 
         <section className="border-t border-brand-border bg-brand-bg py-12 sm:py-16">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">

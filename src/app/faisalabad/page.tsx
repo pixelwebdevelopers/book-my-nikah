@@ -3,13 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Globe, Home, MapPin, Scale } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildHowToSchema, constructMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { CityServiceProvidersSection } from "@/components/cities/CityServiceProvidersSection";
+import { CitySeoDeepDive } from "@/components/cities/CitySeoDeepDive";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -35,6 +36,33 @@ const FAISALABAD_AREAS = [
   "Samanabad & Gulberg",
   "Sargodha Road Marquees",
   "Satiana Road & Jaranwala Road",
+];
+
+const FAISALABAD_PROCESS = [
+  {
+    step: "01",
+    title: "Select Service & Faisalabad Area",
+    detail:
+      "Choose Traditional Nikah, Online Nikah, or Court Marriage and contact a verified registrar serving D Ground, Peoples Colony, Madina Town, or Canal Road.",
+  },
+  {
+    step: "02",
+    title: "Pre-Verify CNICs & Haq Mehr",
+    detail:
+      "Share CNICs of the couple and two adult witnesses beforehand so the Punjab Nikah Nama columns are prepared accurately.",
+  },
+  {
+    step: "03",
+    title: "Conduct Nikah & Sign Register",
+    detail:
+      "Complete the Khutbah and Ijab-o-Qubool at your Faisalabad home, marquee, or chamber and receive your signed Nikah Nama.",
+  },
+  {
+    step: "04",
+    title: "Faisalabad UC Registration",
+    detail:
+      "The signed record is entered in the Municipal Corporation Faisalabad (MCF) Union Council register for NADRA MRC.",
+  },
 ];
 
 const FAISALABAD_FAQS = [
@@ -78,6 +106,12 @@ export default function FaisalabadCityHubPage() {
         acceptedAnswer: { "@type": "Answer", text: f.answer },
       })),
     },
+    buildHowToSchema({
+      name: "How to Book a Nikah Khwan & Register a Marriage in Faisalabad",
+      description:
+        "Four steps to book a verified Nikah Khwan and register a marriage in Faisalabad.",
+      steps: FAISALABAD_PROCESS.map((s) => ({ name: s.title, text: s.detail })),
+    }),
   ];
 
   return (
@@ -222,6 +256,54 @@ export default function FaisalabadCityHubPage() {
             </div>
           </div>
         </section>
+
+        <CitySeoDeepDive
+          city="Faisalabad"
+          processTitle="How Nikah Booking & Registration Works in Faisalabad"
+          processSteps={FAISALABAD_PROCESS}
+          venueTitle="Faisalabad Ceremony Settings & Registration Authorities"
+          venueRows={[
+            {
+              venueType: "Home & Lawn Nikah",
+              popularLocations: "D Ground, Peoples Colony, Madina Town, Civil Lines",
+              authority: "Municipal Corporation Faisalabad (MCF) UC",
+            },
+            {
+              venueType: "Masjid Nikah",
+              popularLocations: "Neighborhood & Jamia Masajid across Faisalabad",
+              authority: "Concerned MCF Union Council",
+            },
+            {
+              venueType: "Marquee & Banquet",
+              popularLocations: "Canal Road, Satiana Road, Sargodha Road",
+              authority: "MCF Union Council based on venue ward",
+            },
+            {
+              venueType: "Court Marriage Chamber",
+              popularLocations: "Civil Lines, District Courts, D Ground",
+              authority: "Licensed Nikah Registrar + MCF UC",
+            },
+          ]}
+          documentsStandard={[
+            "Original valid CNICs of both bride and groom (18+ years).",
+            "Original CNICs of two adult, sane Muslim witnesses attending in Faisalabad.",
+            "Agreed Haq Mehr terms and clarity on Nikah Nama Columns 13–19.",
+            "4 passport-sized photographs each (for Affidavit & UC filing).",
+          ]}
+          documentsSpecial={[
+            "Divorced applicants: Official Union Council Talaq-nama / Divorce Certificate.",
+            "Widowed applicants: Official Death Certificate of former spouse.",
+            "Overseas partners (Online Nikah): Attested Wakalat Nama & valid NICOP/Passport.",
+            "Foreign nationals: Valid passport, Pakistani visa, and Embassy NOC.",
+          ]}
+          nearbyCities={[
+            { name: "Lahore", href: "/lahore" },
+            { name: "Multan", href: "/multan" },
+            { name: "Islamabad", href: "/islamabad" },
+            { name: "Rawalpindi", href: "/rawalpindi" },
+            { name: "Karachi", href: "/karachi" },
+          ]}
+        />
 
         <section className="border-t border-brand-border bg-brand-bg py-12 sm:py-16">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">

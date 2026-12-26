@@ -3,13 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Globe, Home, MapPin, Scale } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildHowToSchema, constructMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { CityServiceProvidersSection } from "@/components/cities/CityServiceProvidersSection";
+import { CitySeoDeepDive } from "@/components/cities/CitySeoDeepDive";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -35,6 +36,33 @@ const MULTAN_AREAS = [
   "Katcheri Road & District Courts",
   "Shah Rukn-e-Alam Colony",
   "Northern Bypass Marquees",
+];
+
+const MULTAN_PROCESS = [
+  {
+    step: "01",
+    title: "Select Service & Multan Area",
+    detail:
+      "Choose Traditional Nikah, Online Nikah, or Court Marriage and contact a verified registrar serving Multan Cantt, Gulgasht, Bosan Road, or DHA Multan.",
+  },
+  {
+    step: "02",
+    title: "Pre-Verify CNICs & Haq Mehr",
+    detail:
+      "Share CNICs of the couple and two adult witnesses beforehand so the Punjab Nikah Nama columns are prepared accurately.",
+  },
+  {
+    step: "03",
+    title: "Conduct Nikah & Sign Register",
+    detail:
+      "Complete the Khutbah and Ijab-o-Qubool at your Multan venue or private chamber and receive your signed Nikah Nama.",
+  },
+  {
+    step: "04",
+    title: "MCB or Multan UC Registration",
+    detail:
+      "The signed record is entered in the Multan Cantonment Board (MCB) or Metropolitan Corporation Multan UC register for NADRA MRC.",
+  },
 ];
 
 const MULTAN_FAQS = [
@@ -78,6 +106,12 @@ export default function MultanCityHubPage() {
         acceptedAnswer: { "@type": "Answer", text: f.answer },
       })),
     },
+    buildHowToSchema({
+      name: "How to Book a Nikah Khwan & Register a Marriage in Multan",
+      description:
+        "Four steps to book a verified Nikah Khwan and register a marriage in Multan.",
+      steps: MULTAN_PROCESS.map((s) => ({ name: s.title, text: s.detail })),
+    }),
   ];
 
   return (
@@ -219,6 +253,54 @@ export default function MultanCityHubPage() {
             </div>
           </div>
         </section>
+
+        <CitySeoDeepDive
+          city="Multan"
+          processTitle="How Nikah Booking & Registration Works in Multan"
+          processSteps={MULTAN_PROCESS}
+          venueTitle="Multan Ceremony Settings & Registration Authorities"
+          venueRows={[
+            {
+              venueType: "Home & Courtyard Nikah",
+              popularLocations: "Multan Cantt, Gulgasht Colony, Model Town, Buch Villas",
+              authority: "Multan Cantonment Board (MCB) or MCM UC",
+            },
+            {
+              venueType: "Masjid Nikah",
+              popularLocations: "Sector & Jamia Masajid across Multan",
+              authority: "Concerned MCB / MCM Union Council",
+            },
+            {
+              venueType: "Marquee & Banquet",
+              popularLocations: "Bosan Road, Northern Bypass, DHA Multan",
+              authority: "MCM Union Council / MCB based on venue ward",
+            },
+            {
+              venueType: "Court Marriage Chamber",
+              popularLocations: "Katcheri Road, District Courts, Multan Cantt",
+              authority: "Licensed Nikah Registrar + MCB / MCM UC",
+            },
+          ]}
+          documentsStandard={[
+            "Original valid CNICs of both bride and groom (18+ years).",
+            "Original CNICs of two adult, sane Muslim witnesses attending in Multan.",
+            "Agreed Haq Mehr terms and clarity on Nikah Nama Columns 13–19.",
+            "4 passport-sized photographs each (for Affidavit & UC filing).",
+          ]}
+          documentsSpecial={[
+            "Divorced applicants: Official Union Council Talaq-nama / Divorce Certificate.",
+            "Widowed applicants: Official Death Certificate of former spouse.",
+            "Overseas partners (Online Nikah): Attested Wakalat Nama & valid NICOP/Passport.",
+            "Foreign nationals: Valid passport, Pakistani visa, and Embassy NOC.",
+          ]}
+          nearbyCities={[
+            { name: "Lahore", href: "/lahore" },
+            { name: "Faisalabad", href: "/faisalabad" },
+            { name: "Islamabad", href: "/islamabad" },
+            { name: "Rawalpindi", href: "/rawalpindi" },
+            { name: "Karachi", href: "/karachi" },
+          ]}
+        />
 
         <section className="border-t border-brand-border bg-brand-bg py-12 sm:py-16">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">

@@ -3,13 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Globe, Home, MapPin, Scale } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildHowToSchema, constructMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { CityServiceProvidersSection } from "@/components/cities/CityServiceProvidersSection";
+import { CitySeoDeepDive } from "@/components/cities/CitySeoDeepDive";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -35,6 +36,33 @@ const RAWALPINDI_AREAS = [
   "Katcheri Chowk & District Courts",
   "Askari Sectors & Gulraiz",
   "Peshawar Road & GT Road",
+];
+
+const RAWALPINDI_PROCESS = [
+  {
+    step: "01",
+    title: "Select Service & Rawalpindi Area",
+    detail:
+      "Choose Traditional Nikah, Online Nikah, or Court Marriage and contact a verified registrar serving Bahria Town, DHA, Chaklala, or Saddar.",
+  },
+  {
+    step: "02",
+    title: "Pre-Verify CNICs & Haq Mehr",
+    detail:
+      "Share CNICs of the couple and two adult witnesses beforehand so Columns 13–19 and Haq Mehr are drafted cleanly.",
+  },
+  {
+    step: "03",
+    title: "Conduct Nikah & Sign Register",
+    detail:
+      "Complete the Khutbah and Ijab-o-Qubool at your Rawalpindi venue or private chamber and receive your signed Nikah Nama.",
+  },
+  {
+    step: "04",
+    title: "RCB, CCB or MCR Registration",
+    detail:
+      "The signed record is entered in the Rawalpindi CB (RCB), Chaklala CB (CCB), or MCR Union Council register for NADRA MRC.",
+  },
 ];
 
 const RAWALPINDI_FAQS = [
@@ -78,6 +106,12 @@ export default function RawalpindiCityHubPage() {
         acceptedAnswer: { "@type": "Answer", text: f.answer },
       })),
     },
+    buildHowToSchema({
+      name: "How to Book a Nikah Khwan & Register a Marriage in Rawalpindi",
+      description:
+        "Four steps to book a verified Nikah Khwan and register a marriage in Rawalpindi.",
+      steps: RAWALPINDI_PROCESS.map((s) => ({ name: s.title, text: s.detail })),
+    }),
   ];
 
   return (
@@ -222,6 +256,54 @@ export default function RawalpindiCityHubPage() {
             </div>
           </div>
         </section>
+
+        <CitySeoDeepDive
+          city="Rawalpindi"
+          processTitle="How Nikah Booking & Registration Works in Rawalpindi"
+          processSteps={RAWALPINDI_PROCESS}
+          venueTitle="Rawalpindi Ceremony Settings & Registration Authorities"
+          venueRows={[
+            {
+              venueType: "Home & Lawn Nikah",
+              popularLocations: "Bahria Town Phases 1–8, DHA, Satellite Town",
+              authority: "RCB, CCB, or MCR Union Council",
+            },
+            {
+              venueType: "Masjid Nikah",
+              popularLocations: "Saddar, Chaklala Scheme III, Sector Masajid",
+              authority: "Rawalpindi CB (RCB) / Chaklala CB (CCB)",
+            },
+            {
+              venueType: "Marquee & Club Venue",
+              popularLocations: "GT Road, Murree Road, Garrison Venues",
+              authority: "RCB / CCB / MCR based on venue ward",
+            },
+            {
+              venueType: "Court Marriage Chamber",
+              popularLocations: "Katcheri Chowk, Saddar, Chaklala",
+              authority: "Licensed Nikah Registrar + RCB / MCR",
+            },
+          ]}
+          documentsStandard={[
+            "Original valid CNICs of both bride and groom (18+ years).",
+            "Original CNICs of two adult, sane Muslim witnesses attending in Rawalpindi.",
+            "Agreed Haq Mehr terms and clarity on Nikah Nama Columns 13–19.",
+            "4 passport-sized photographs each (for Affidavit & UC filing).",
+          ]}
+          documentsSpecial={[
+            "Divorced applicants: Official Union Council Talaq-nama / Divorce Certificate.",
+            "Widowed applicants: Official Death Certificate of former spouse.",
+            "Overseas partners (Online Nikah): Attested Wakalat Nama & valid NICOP/Passport.",
+            "Foreign nationals: Valid passport, Pakistani visa, and Embassy NOC.",
+          ]}
+          nearbyCities={[
+            { name: "Islamabad", href: "/islamabad" },
+            { name: "Lahore", href: "/lahore" },
+            { name: "Faisalabad", href: "/faisalabad" },
+            { name: "Multan", href: "/multan" },
+            { name: "Karachi", href: "/karachi" },
+          ]}
+        />
 
         <section className="border-t border-brand-border bg-brand-bg py-12 sm:py-16">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">

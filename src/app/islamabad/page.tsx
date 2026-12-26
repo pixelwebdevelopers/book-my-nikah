@@ -3,13 +3,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Globe, Home, MapPin, Scale } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
+import { buildBreadcrumbSchema, buildHowToSchema, constructMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { CityServiceProvidersSection } from "@/components/cities/CityServiceProvidersSection";
+import { CitySeoDeepDive } from "@/components/cities/CitySeoDeepDive";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -35,6 +36,33 @@ const ISLAMABAD_SECTORS = [
   "Bahria Enclave & Bahria Town",
   "Chak Shahzad Farmhouses",
   "Faisal Mosque Vicinity",
+];
+
+const ISLAMABAD_PROCESS = [
+  {
+    step: "01",
+    title: "Select Service & Islamabad Sector",
+    detail:
+      "Choose Traditional Nikah, Online Nikah, or Court Marriage and connect with an ICT-licensed registrar serving F-6, F-7, F-8, E-11, or DHA.",
+  },
+  {
+    step: "02",
+    title: "Pre-Verify CNICs / Passports",
+    detail:
+      "Share CNICs or passports of the couple and two adult witnesses beforehand—ensuring exact spelling for future MoFA & embassy attestation.",
+  },
+  {
+    step: "03",
+    title: "Bilingual Khutbah & Signing",
+    detail:
+      "Your Nikah Khwan conducts the ceremony in Urdu, Arabic, or English and completes all four copies of the official Nikah Nama.",
+  },
+  {
+    step: "04",
+    title: "ICT Union Council & MoFA Ready",
+    detail:
+      "The signed Nikah Nama is entered into the Islamabad Capital Territory (ICT) register for NADRA MRC and optional MoFA attestation.",
+  },
 ];
 
 const ISLAMABAD_FAQS = [
@@ -78,6 +106,12 @@ export default function IslamabadCityHubPage() {
         acceptedAnswer: { "@type": "Answer", text: f.answer },
       })),
     },
+    buildHowToSchema({
+      name: "How to Book a Nikah Khwan & Register a Marriage in Islamabad",
+      description:
+        "Four steps to book an ICT-licensed Nikah Khwan and register a marriage in Islamabad.",
+      steps: ISLAMABAD_PROCESS.map((s) => ({ name: s.title, text: s.detail })),
+    }),
   ];
 
   return (
@@ -222,6 +256,54 @@ export default function IslamabadCityHubPage() {
             </div>
           </div>
         </section>
+
+        <CitySeoDeepDive
+          city="Islamabad"
+          processTitle="How Nikah Booking & Registration Works in Islamabad"
+          processSteps={ISLAMABAD_PROCESS}
+          venueTitle="Islamabad Ceremony Settings & Registration Authorities"
+          venueRows={[
+            {
+              venueType: "Sector Home & Lawn",
+              popularLocations: "F-6, F-7, F-8, E-7, F-10, F-11, E-11",
+              authority: "Islamabad Capital Territory (ICT) Union Council",
+            },
+            {
+              venueType: "Masjid Nikah",
+              popularLocations: "Faisal Mosque vicinity, Sector Jamia Masajid",
+              authority: "ICT Union Council / CDA Sector Office",
+            },
+            {
+              venueType: "Farmhouse & Marquee",
+              popularLocations: "Chak Shahzad, Gulberg Greens, DHA, Bahria Enclave",
+              authority: "ICT Union Council based on venue zone",
+            },
+            {
+              venueType: "Court Marriage Chamber",
+              popularLocations: "F-8 Markaz, Blue Area, G-10 Markaz",
+              authority: "Licensed Nikah Registrar + ICT UC (MoFA ready)",
+            },
+          ]}
+          documentsStandard={[
+            "Original valid CNICs, NICOPs, or passports of bride and groom (18+).",
+            "Original CNICs of two adult, sane Muslim witnesses attending in Islamabad.",
+            "Agreed Haq Mehr terms and clarity on Nikah Nama Columns 13–19.",
+            "4 passport-sized photographs each (for Affidavit & ICT UC filing).",
+          ]}
+          documentsSpecial={[
+            "Divorced applicants: Official Union Council Talaq-nama / Divorce Certificate.",
+            "Widowed applicants: Official Death Certificate of former spouse.",
+            "Overseas partners (Online Nikah): Attested Wakalat Nama & valid NICOP/Passport.",
+            "Foreign nationals: Valid passport, Pakistani visa, and Embassy NOC.",
+          ]}
+          nearbyCities={[
+            { name: "Rawalpindi", href: "/rawalpindi" },
+            { name: "Lahore", href: "/lahore" },
+            { name: "Karachi", href: "/karachi" },
+            { name: "Faisalabad", href: "/faisalabad" },
+            { name: "Multan", href: "/multan" },
+          ]}
+        />
 
         <section className="border-t border-brand-border bg-brand-bg py-12 sm:py-16">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
