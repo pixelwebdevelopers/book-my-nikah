@@ -92,7 +92,7 @@ export function ServiceProvidersList({
           );
           return (
             <article className="group mt-8 flex flex-col overflow-hidden rounded-2xl border border-brand-border bg-brand-surface shadow-xs transition-all hover:border-brand-accent/70 hover:shadow-lg md:flex-row">
-              <div className="relative h-56 w-full shrink-0 overflow-hidden bg-brand-surface-warm md:h-auto md:w-72">
+              <div className="relative aspect-square w-full shrink-0 overflow-hidden bg-brand-surface-warm md:w-72">
                 {nk.avatarUrl ? (
                   <Image
                     src={nk.avatarUrl}
