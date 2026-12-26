@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { CheckCircle2, MapPin } from "lucide-react";
 import { TrackedContactButtons } from "@/components/home/TrackedContactButtons";
+import { SingleProviderFloatingPill } from "@/components/services/SingleProviderFloatingPill";
 import type { PublicNikahKhwan } from "@/lib/services-data";
 import type { ServiceTypeKey } from "@/lib/nikah-khwan";
 
@@ -21,6 +22,7 @@ interface ServiceProvidersListProps {
   serviceType: ServiceTypeKey;
   initialCity?: string;
   hideCityFilter?: boolean;
+  enableFloatingPill?: boolean;
 }
 
 export function ServiceProvidersList({
@@ -28,6 +30,7 @@ export function ServiceProvidersList({
   serviceType,
   initialCity = "ALL",
   hideCityFilter = false,
+  enableFloatingPill = true,
 }: ServiceProvidersListProps) {
   const [selectedCity, setSelectedCity] = useState(initialCity);
 
@@ -340,6 +343,13 @@ export function ServiceProvidersList({
           })}
         </div>
       )}
+
+      {enableFloatingPill && filtered.length === 1 ? (
+        <SingleProviderFloatingPill
+          provider={filtered[0]}
+          serviceType={serviceType}
+        />
+      ) : null}
     </div>
   );
 }

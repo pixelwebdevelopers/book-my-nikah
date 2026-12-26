@@ -27,6 +27,22 @@ export async function CityServiceProvidersSection({
     return null;
   }
 
+  const uniqueProviderIds = new Set([
+    ...traditionalProviders.map((p) => p.id),
+    ...onlineProviders.map((p) => p.id),
+    ...courtProviders.map((p) => p.id),
+  ]);
+  const hasSinglePageProvider = uniqueProviderIds.size === 1;
+  const pillOnTraditional =
+    hasSinglePageProvider && traditionalProviders.length === 1;
+  const pillOnOnline =
+    hasSinglePageProvider && !pillOnTraditional && onlineProviders.length === 1;
+  const pillOnCourt =
+    hasSinglePageProvider &&
+    !pillOnTraditional &&
+    !pillOnOnline &&
+    courtProviders.length === 1;
+
   return (
     <div id="providers" className="divide-y divide-brand-border">
       {/* Traditional Nikah in City (Hidden if 0 providers) */}
@@ -63,6 +79,7 @@ export async function CityServiceProvidersSection({
                 serviceType="TRADITIONAL_NIKAH"
                 initialCity={city}
                 hideCityFilter
+                enableFloatingPill={pillOnTraditional}
               />
             </div>
           </div>
@@ -103,6 +120,7 @@ export async function CityServiceProvidersSection({
                 serviceType="ONLINE_NIKAH"
                 initialCity={city}
                 hideCityFilter
+                enableFloatingPill={pillOnOnline}
               />
             </div>
           </div>
@@ -143,6 +161,7 @@ export async function CityServiceProvidersSection({
                 serviceType="COURT_MARRIAGE"
                 initialCity={city}
                 hideCityFilter
+                enableFloatingPill={pillOnCourt}
               />
             </div>
           </div>
