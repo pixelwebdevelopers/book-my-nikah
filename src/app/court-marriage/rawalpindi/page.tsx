@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Court Marriage in Rawalpindi — Same-Day",
+  title: "Court Marriage in Rawalpindi — Procedure, Fees & Registration",
   description:
     "Arrange a fast, private Court Marriage in Rawalpindi with verified Nikah Registrars near District Courts, Saddar, Chaklala, Satellite Town, and Bahria Town under MFLO 1961.",
   path: "/court-marriage/rawalpindi",
@@ -179,7 +179,7 @@ export default function CourtMarriageRawalpindiPage() {
             { label: "Rawalpindi" },
           ]}
           badge="Rawalpindi Court Marriage"
-          title="Same-Day Legal Court Marriage in Rawalpindi"
+          title="Court Marriage in Rawalpindi"
           description="Connect with verified Nikah Registrars in Rawalpindi for fast, confidential legal marriage registration near Katcheri Chowk, Saddar, Chaklala, Satellite Town, and Bahria Town."
           imageSrc="/images/service-court.webp"
           imageAlt="Official legal marriage registration desk for Court Marriage in Rawalpindi"

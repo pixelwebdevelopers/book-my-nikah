@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Court Marriage in Islamabad — Same-Day Nikah",
+  title: "Court Marriage in Islamabad — Procedure, Fees & Registration",
   description:
     "Book a verified Nikah Registrar for fast, private Court Marriage in Islamabad across F-8 Markaz, G-10, Blue Area, and DHA—with ICT Union Council & MoFA-ready Nikah Nama.",
   path: "/court-marriage/islamabad",
@@ -179,7 +179,7 @@ export default function CourtMarriageIslamabadPage() {
             { label: "Islamabad" },
           ]}
           badge="Islamabad Court Marriage"
-          title="Same-Day Legal Court Marriage in Islamabad"
+          title="Court Marriage in Islamabad"
           description="Connect with verified Nikah Registrars in Islamabad for discreet, same-day legal marriage registration across F-8 Markaz, Blue Area, G-10, and DHA—with ICT Union Council & MoFA-ready paperwork."
           imageSrc="/images/court-islamabad.webp"
           imageAlt="Upscale Islamabad registrar office desk with emerald marriage certificate folder"

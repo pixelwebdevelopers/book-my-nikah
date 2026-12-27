@@ -16,7 +16,7 @@ import { OnlineNikahProvidersSection } from "@/components/services/OnlineNikahPr
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Online Nikah from UAE — Dubai & Abu Dhabi",
+  title: "Online Nikah in Pakistan from UAE — Dubai & Abu Dhabi",
   description:
     "Arrange a Shariah-compliant, legally registered Online Nikah in Pakistan from Dubai, Abu Dhabi, or Sharjah—with Wakalat Nama attestation, NADRA MRC, MoFA, and UAE Embassy stamps.",
   path: "/online-nikah/uae",

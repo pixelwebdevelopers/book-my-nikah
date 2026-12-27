@@ -21,7 +21,7 @@ import { ProvincialRulesSection } from "@/components/services/ProvincialRulesSec
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Online Nikah in Pakistan — Legal & Shariah",
+  title: "Online Nikah in Pakistan — Video Nikah & NADRA Registration",
   description:
     "Conduct a Shariah-compliant, legally registered Online Nikah in Pakistan via Google Meet or Zoom with a licensed Nikah Khwan, Wakeel proxy, and NADRA-ready Nikah Nama.",
   path: "/online-nikah",
@@ -176,7 +176,7 @@ export default function OnlineNikahPage() {
             { label: "Online Nikah" },
           ]}
           badge="Google Meet · Zoom · WhatsApp Video"
-          title="Online Nikah in Pakistan — Secure, Shariah-Compliant & Legal"
+          title="Online Nikah in Pakistan"
           description="Complete your Nikah from anywhere in the world with a licensed Pakistani Nikah Registrar, live video ceremony, Wakeel authorization, and official Union Council registration."
           imageSrc="/images/service-online.webp"
           imageAlt="Laptop showing an Online Nikah video ceremony with a Pakistani Nikah Khwan"

@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan in Multan — Verified Registrars",
+  title: "Nikah Khwan in Multan — Registered Nikah Khwan Service",
   description:
     "Book a licensed, Union Council & Multan Cantonment Board registered Nikah Khwan in Multan for home, masjid, or marquee Nikah ceremonies across Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan.",
   path: "/traditional-nikah/multan",
@@ -189,7 +189,7 @@ export default function TraditionalNikahMultanPage() {
             { label: "Multan" },
           ]}
           badge="Multan Traditional Nikah"
-          title="Trusted Nikah Khwan in Multan for Your Ceremony"
+          title="Nikah Khwan in Multan"
           description="Book a Union Council or Cantonment Board registered Nikah Khwan in Multan for home, masjid, or marquee ceremonies across Multan Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan."
           imageSrc="/images/traditional-lahore.webp"
           imageAlt="Traditional Pakistani Nikah ceremony in a heritage-inspired Multan courtyard"

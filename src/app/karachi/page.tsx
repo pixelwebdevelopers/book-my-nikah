@@ -14,7 +14,7 @@ import { CitySeoDeepDive } from "@/components/cities/CitySeoDeepDive";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan & Marriage Services in Karachi",
+  title: "Nikah Khwan Service in Karachi — Traditional, Online & Court Marriage",
   description:
     "Find verified Nikah Khwans in Karachi for Traditional Nikah, Online Nikah, and 18+ Court Marriage across DHA, Clifton, PECHS, Gulshan, and North Nazimabad.",
   path: "/karachi",
@@ -138,7 +138,7 @@ export default function KarachiCityHubPage() {
         <PageHero
           breadcrumbs={[{ label: "Home", href: "/" }, { label: "Karachi" }]}
           badge="Karachi · TMC & CBC Registered"
-          title="Verified Nikah Khwans & Marriage Services in Karachi"
+          title="Nikah Khwan Service in Karachi"
           description="Connect directly with licensed Nikah Khwans in Karachi for Traditional Nikah, Online Nikah, and 18+ Court Marriage across DHA, Clifton, PECHS, Gulshan, and North Nazimabad."
           imageSrc="/images/city-karachi.webp"
           imageAlt="Mazar-e-Quaid in Karachi representing verified Nikah services in Karachi"

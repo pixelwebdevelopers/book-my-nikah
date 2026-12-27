@@ -1,8 +1,8 @@
 export const siteConfig = {
   name: "BookMyNikah",
-  title: "BookMyNikah — Seamless Nikah Booking & Islamic Marriage Services",
+  title: "BookMyNikah — Nikah Khwan, Online Nikah & Court Marriage Services in Pakistan",
   description:
-    "Plan and book your Nikah ceremony with trusted officiants, venues, and Islamic marriage services on BookMyNikah.",
+    "Registered Nikah Khwan, Online Nikah, and Court Marriage services across Pakistan with official Union Council and NADRA registration.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://bookmynikah.com",
   locale: "en_US",
   language: "en",

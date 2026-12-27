@@ -16,7 +16,7 @@ import { OnlineNikahProvidersSection } from "@/components/services/OnlineNikahPr
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Online Nikah from the USA — USCIS I-130 Guide",
+  title: "Online Nikah in Pakistan from USA — USCIS I-130 Guide",
   description:
     "Arrange a Shariah-compliant, legally registered Online Nikah in Pakistan from the USA (New York, Texas, California, Illinois)—with Wakalat Nama, NADRA MRC, and USCIS I-130 guidance.",
   path: "/online-nikah/usa",

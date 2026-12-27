@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Court Marriage in Multan — Same-Day Nikah",
+  title: "Court Marriage in Multan — Procedure, Fees & Registration",
   description:
     "Arrange a fast, private Court Marriage in Multan with verified Nikah Registrars near District Courts, Multan Cantt, Gulgasht, Bosan Road, and DHA Multan under MFLO 1961.",
   path: "/court-marriage/multan",
@@ -179,7 +179,7 @@ export default function CourtMarriageMultanPage() {
             { label: "Multan" },
           ]}
           badge="Multan Court Marriage"
-          title="Same-Day Legal Court Marriage in Multan"
+          title="Court Marriage in Multan"
           description="Connect with verified Nikah Registrars in Multan for discreet, same-day legal marriage registration near Katcheri Road, Multan Cantt, Gulgasht, and DHA Multan."
           imageSrc="/images/court-islamabad.webp"
           imageAlt="Official registrar office desk for Court Marriage registration in Multan"

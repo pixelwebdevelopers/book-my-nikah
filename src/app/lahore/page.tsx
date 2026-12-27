@@ -14,7 +14,7 @@ import { CitySeoDeepDive } from "@/components/cities/CitySeoDeepDive";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan & Marriage Services in Lahore",
+  title: "Nikah Khwan Service in Lahore — Traditional, Online & Court Marriage",
   description:
     "Find verified Nikah Khwans in Lahore for Traditional Nikah, Online Nikah, and Court Marriage across DHA, Gulberg, Model Town, Johar Town, Cantt, and Bahria Town.",
   path: "/lahore",
@@ -138,7 +138,7 @@ export default function LahoreCityHubPage() {
         <PageHero
           breadcrumbs={[{ label: "Home", href: "/" }, { label: "Lahore" }]}
           badge="Lahore · MCL & LCB Registered"
-          title="Verified Nikah Khwans & Marriage Services in Lahore"
+          title="Nikah Khwan Service in Lahore"
           description="Connect directly with licensed Nikah Khwans in Lahore for Traditional Nikah, Online Nikah, and Court Marriage across DHA, Gulberg, Model Town, Johar Town, Cantt, and Bahria Town."
           imageSrc="/images/city-lahore.webp"
           imageAlt="Badshahi Mosque in Lahore representing verified Nikah services in Lahore"

@@ -38,9 +38,9 @@ import { HomeInfoSections } from "@/components/home/HomeInfoSections";
 import { DetectedCityPill } from "@/components/home/DetectedCityPill";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Book Trusted Nikah Khwans Across Pakistan",
+  title: "Nikah Khwan Service in Pakistan — Traditional, Online & Court Marriage",
   description:
-    "Find verified Nikah Khwans for Traditional Nikah, Online Nikah, and Court Marriage across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
+    "Book registered Nikah Khwan, Online Nikah, and Court Marriage services in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan with official Nikah Nama registration.",
   path: "/",
 });
 
@@ -363,21 +363,22 @@ export default function HomePage() {
 
                 <div className="relative z-10">
                   <span className="inline-flex items-center rounded-full bg-brand-accent px-4 py-1 text-xs font-semibold tracking-wide text-brand-ink-on-dark shadow-sm">
-                    Pakistan&apos;s Premier Nikah Services Platform
+                    Registered Nikah &amp; Marriage Services
                   </span>
 
                   <h1
                     id="hero-heading"
                     className="mt-4 font-serif text-4xl font-bold leading-[1.12] tracking-tight text-brand-ink-on-dark sm:text-5xl lg:text-[54px]"
                   >
-                    Your Perfect Nikah,
+                    Nikah Khwan Service
                     <br />
-                    Verified Nikah Khwans
+                    Across Pakistan
                   </h1>
 
                   <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-ink-on-dark-muted sm:text-lg">
-                    Find trusted Nikah Khwans, book online, and make your
-                    special day hassle-free across Pakistan.
+                    Book our registered Nikah Khwans for Traditional Nikah,
+                    Online Nikah, and legal Court Marriage with complete Nikah
+                    Nama registration.
                   </p>
 
                   {/* Mobile spacer revealing the full couple below the subtitle */}
@@ -554,19 +555,18 @@ export default function HomePage() {
                     id="cities-heading"
                     className="font-serif text-2xl font-bold leading-tight sm:text-3xl"
                   >
-                    Find Trusted
+                    Nikah Khwan Services
                     <br />
-                    Nikah Khwans Near You
+                    Across Major Cities
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-brand-ink-on-dark-muted">
-                    Explore verified professionals in major cities across
-                    Pakistan.
+                    Our registered Nikah Khwans serve families across Pakistan.
                   </p>
                   <Link
                     href="/nikah-khwans"
                     className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand-accent-light px-5 py-2.5 text-xs font-semibold text-brand-primary-deep transition-colors hover:bg-brand-accent hover:text-brand-ink-on-dark sm:text-sm"
                   >
-                    <span>Browse All Nikah Khwans</span>
+                    <span>View All Nikah Khwans</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
@@ -647,11 +647,11 @@ export default function HomePage() {
                   id="featured-heading"
                   className="font-serif text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl"
                 >
-                  Featured Verified Nikah Khwans
+                  Our Registered Nikah Khwans
                 </h2>
                 <p className="mt-1.5 text-sm text-brand-ink-secondary">
-                  Experienced, document-verified Nikah Khwans available across
-                  Pakistan.
+                  Experienced, Union Council registered Nikah Khwans serving
+                  families across Pakistan.
                 </p>
               </div>
               <Link

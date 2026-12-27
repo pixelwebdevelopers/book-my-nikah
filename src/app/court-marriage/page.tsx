@@ -21,7 +21,7 @@ import { ProvincialRulesSection } from "@/components/services/ProvincialRulesSec
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Court Marriage in Pakistan — Same-Day Nikah",
+  title: "Court Marriage in Pakistan — Procedure, Fees & Nikah",
   description:
     "Connect with verified Nikah Registrars for fast, legal, private Court Marriage in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan under MFLO 1961.",
   path: "/court-marriage",
@@ -214,7 +214,7 @@ export default function CourtMarriagePage() {
             { label: "Court Marriage" },
           ]}
           badge="MFLO 1961 Compliant · Same-Day Registration"
-          title="Court Marriage Services in Pakistan"
+          title="Court Marriage in Pakistan"
           description="Arrange a legally valid, private Court Marriage with a licensed Nikah Registrar in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, or Multan—complete with official Nikah Nama registration."
           imageSrc="/images/service-court.webp"
           imageAlt="Judge gavel and marriage register representing legal Court Marriage in Pakistan"

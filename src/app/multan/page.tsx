@@ -14,7 +14,7 @@ import { CitySeoDeepDive } from "@/components/cities/CitySeoDeepDive";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan & Marriage Services in Multan",
+  title: "Nikah Khwan Service in Multan — Traditional, Online & Court Marriage",
   description:
     "Find verified Nikah Khwans in Multan for Traditional Nikah, Online Nikah, and Court Marriage across Multan Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan.",
   path: "/multan",
@@ -138,7 +138,7 @@ export default function MultanCityHubPage() {
         <PageHero
           breadcrumbs={[{ label: "Home", href: "/" }, { label: "Multan" }]}
           badge="Multan · MCB & UC Registered"
-          title="Verified Nikah Khwans & Marriage Services in Multan"
+          title="Nikah Khwan Service in Multan"
           description="Connect directly with licensed Nikah Khwans in Multan for Traditional Nikah, Online Nikah, and Court Marriage across Multan Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan."
           imageSrc="/images/city-multan.webp"
           imageAlt="Tomb of Shah Rukn-e-Alam in Multan representing verified Nikah services"

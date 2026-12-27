@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan in Islamabad — Verified Registrars",
+  title: "Nikah Khwan in Islamabad — Registered Nikah Khwan Service",
   description:
     "Book an ICT Union Council registered Nikah Khwan in Islamabad for home, Faisal Mosque vicinity, or marquee Nikah ceremonies across F-6, F-7, F-8, F-10, F-11, E-11, DHA, and Bahria Enclave.",
   path: "/traditional-nikah/islamabad",
@@ -192,7 +192,7 @@ export default function TraditionalNikahIslamabadPage() {
             { label: "Islamabad" },
           ]}
           badge="Islamabad Traditional Nikah"
-          title="Licensed Nikah Khwan in Islamabad for Your Ceremony"
+          title="Nikah Khwan in Islamabad"
           description="Book an ICT Union Council registered Nikah Khwan in Islamabad for home, masjid, or marquee ceremonies across F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave."
           imageSrc="/images/traditional-islamabad.webp"
           imageAlt="Daytime Traditional Nikah ceremony in an Islamabad garden pavilion with Margalla Hills in the distance"

@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Court Marriage in Karachi — Same-Day Nikah",
+  title: "Court Marriage in Karachi — Procedure, Fees & Registration",
   description:
     "Arrange a discreet, same-day Court Marriage in Karachi with verified Nikah Registrars in Clifton, DHA, Saddar, City Courts, and Gulshan under MFLO 1961 & Sindh law.",
   path: "/court-marriage/karachi",
@@ -179,7 +179,7 @@ export default function CourtMarriageKarachiPage() {
             { label: "Karachi" },
           ]}
           badge="Karachi Court Marriage"
-          title="Fast, Private Court Marriage in Karachi"
+          title="Court Marriage in Karachi"
           description="Connect with verified Nikah Registrars in Karachi for same-day legal marriage registration across Clifton, DHA, Saddar, PECHS, and Gulshan—fully compliant with Sindh law and MFLO 1961."
           imageSrc="/images/court-karachi.webp"
           imageAlt="Private family law chamber desk in Karachi for legal marriage registration"

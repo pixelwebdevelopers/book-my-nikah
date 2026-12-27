@@ -21,9 +21,9 @@ import { ProvincialRulesSection } from "@/components/services/ProvincialRulesSec
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Traditional Nikah & Nikah Khwans in Pakistan",
+  title: "Traditional Nikah Khwan Service in Pakistan",
   description:
-    "Book a verified, Union Council registered Nikah Khwan for an in-person Traditional Nikah at your home, masjid, or shadi hall across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
+    "Book our registered Nikah Khwan service for an in-person Traditional Nikah at your home, masjid, or shadi hall across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
   path: "/traditional-nikah",
   keywords: [
     "Traditional Nikah Pakistan",
@@ -246,7 +246,7 @@ export default function TraditionalNikahPage() {
             { label: "Traditional Nikah" },
           ]}
           badge="In-Person Ceremony & Union Council Registration"
-          title="Traditional Nikah Services Across Pakistan"
+          title="Traditional Nikah Khwan Service in Pakistan"
           description="Book a verified, Union Council licensed Nikah Khwan for your home, masjid, or shadi hall ceremony in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan."
           imageSrc="/images/service-traditional.webp"
           imageAlt="Traditional Pakistani mosque courtyard for in-person Nikah ceremony"
@@ -265,7 +265,7 @@ export default function TraditionalNikahPage() {
           headingId="traditional-cities-heading"
           eyebrow="City-Specific Services"
           title="Book a Nikah Khwan by City"
-          subtitle="Select your city for local venue coverage, Union Council / Cantonment registration guidance, and verified Nikah Khwans near you."
+          subtitle="Select your city for local venue coverage, Union Council / Cantonment registration guidance, and registered Nikah Khwan services."
           cities={TRADITIONAL_CITIES}
         />
 

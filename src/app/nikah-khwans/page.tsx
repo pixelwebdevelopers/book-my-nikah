@@ -14,14 +14,14 @@ import { ServiceCityCards } from "@/components/services/ServiceCityCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Verified Nikah Khwans Directory in Pakistan",
+  title: "Nikah Khwans in Pakistan — Traditional, Online & Court Marriage",
   description:
-    "Browse Union Council & Cantonment Board licensed Nikah Khwans across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan for Traditional Nikah, Online Nikah, and Court Marriage.",
+    "Book Union Council and Cantonment Board registered Nikah Khwans in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan for Traditional Nikah, Online Nikah, and Court Marriage.",
   path: "/nikah-khwans",
   keywords: [
     "Nikah Khwan Pakistan",
-    "Verified Nikah Khwan directory",
-    "Nikah Registrar Lahore Karachi Islamabad",
+    "Nikah Khwan service in Pakistan",
+    "Registered Nikah Khwan Lahore Karachi Islamabad",
     "Book Nikah Khwan online",
     "Nikah Khwan Rawalpindi Faisalabad Multan",
   ],
@@ -181,12 +181,12 @@ export default function NikahKhwansPage({
             { label: "Home", href: "/" },
             { label: "Nikah Khwans" },
           ]}
-          badge="Verified Directory · 6 Major Cities"
-          title="Find Verified Nikah Khwans Across Pakistan"
-          description="Filter licensed Nikah Registrars by city and service—Traditional Nikah, Online Nikah, or Court Marriage—and connect directly via Call or WhatsApp."
+          badge="Registered Nikah Khwans · 6 Major Cities"
+          title="Nikah Khwans in Pakistan"
+          description="Book our registered Nikah Khwans for Traditional Nikah, Online Nikah, or Court Marriage across Pakistan—and connect directly via Call or WhatsApp."
           imageSrc="/images/nikah-khwans-hero.webp"
-          imageAlt="Licensed Pakistani Nikah Registrar reviewing an official Nikah Nama register"
-          primaryCta={{ label: "Browse Directory", href: "#directory" }}
+          imageAlt="Registered Pakistani Nikah Khwan reviewing an official Nikah Nama register"
+          primaryCta={{ label: "Book a Nikah Khwan", href: "#directory" }}
           secondaryCta={{ label: "Online Nikah Guide", href: "/online-nikah" }}
         />
 
@@ -195,7 +195,7 @@ export default function NikahKhwansPage({
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
               <span className="text-xs font-semibold uppercase tracking-widest text-brand-accent-ink">
-                Live Registrar Directory
+                Our Registered Team
               </span>
               <h2 className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
                 Browse Licensed Nikah Khwans

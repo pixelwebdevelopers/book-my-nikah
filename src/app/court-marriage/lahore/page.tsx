@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Court Marriage in Lahore — Same-Day Nikah",
+  title: "Court Marriage in Lahore — Procedure, Fees & Registration",
   description:
     "Connect with verified Nikah Registrars for fast, private, same-day Court Marriage in Lahore near Aiwan-e-Adl, Gulberg, Model Town, Cantt, and DHA under MFLO 1961.",
   path: "/court-marriage/lahore",
@@ -179,7 +179,7 @@ export default function CourtMarriageLahorePage() {
             { label: "Lahore" },
           ]}
           badge="Lahore Court Marriage"
-          title="Same-Day Legal Court Marriage in Lahore"
+          title="Court Marriage in Lahore"
           description="Arrange a private, legally registered Court Marriage in Lahore with verified Nikah Registrars near Aiwan-e-Adl, Gulberg, Model Town, Cantt, and DHA—complete with official Nikah Nama and Union Council entry."
           imageSrc="/images/court-lahore.webp"
           imageAlt="Official Nikah register and fountain pen on a Lahore advocate chamber desk"

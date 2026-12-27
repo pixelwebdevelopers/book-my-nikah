@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan in Faisalabad — Verified",
+  title: "Nikah Khwan in Faisalabad — Registered Nikah Khwan Service",
   description:
     "Hire a licensed, Union Council registered Nikah Khwan in Faisalabad for home, masjid, or marquee Nikah ceremonies across D Ground, Peoples Colony, Madina Town, Civil Lines, Canal Road, and Wapda City.",
   path: "/traditional-nikah/faisalabad",
@@ -192,7 +192,7 @@ export default function TraditionalNikahFaisalabadPage() {
             { label: "Faisalabad" },
           ]}
           badge="Faisalabad Traditional Nikah"
-          title="Verified Nikah Khwan in Faisalabad for Your Ceremony"
+          title="Nikah Khwan in Faisalabad"
           description="Book a Union Council registered Nikah Khwan in Faisalabad for home, masjid, or marquee ceremonies across D Ground, Peoples Colony, Madina Town, Civil Lines, and Canal Road."
           imageSrc="/images/traditional-faisalabad.webp"
           imageAlt="Traditional Pakistani Nikah ceremony in a candlelit Faisalabad marquee"

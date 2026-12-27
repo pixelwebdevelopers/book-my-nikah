@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Court Marriage in Faisalabad — Same-Day",
+  title: "Court Marriage in Faisalabad — Procedure, Fees & Registration",
   description:
     "Connect with verified Nikah Registrars for fast, discreet Court Marriage in Faisalabad near District Courts, Civil Lines, D Ground, Peoples Colony, and Madina Town under MFLO 1961.",
   path: "/court-marriage/faisalabad",
@@ -179,7 +179,7 @@ export default function CourtMarriageFaisalabadPage() {
             { label: "Faisalabad" },
           ]}
           badge="Faisalabad Court Marriage"
-          title="Same-Day Legal Court Marriage in Faisalabad"
+          title="Court Marriage in Faisalabad"
           description="Connect with verified Nikah Registrars in Faisalabad for private, same-day legal marriage registration near Civil Lines, District Courts, D Ground, Peoples Colony, and Madina Town."
           imageSrc="/images/court-lahore.webp"
           imageAlt="Official Nikah register and fountain pen on a Faisalabad legal chamber desk"

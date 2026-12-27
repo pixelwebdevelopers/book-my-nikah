@@ -16,7 +16,7 @@ import { OnlineNikahProvidersSection } from "@/components/services/OnlineNikahPr
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Online Nikah from the UK — Legal & Visa Guide",
+  title: "Online Nikah in Pakistan from UK — Legal & Visa Guide",
   description:
     "Conduct a Shariah-compliant, legally registered Online Nikah in Pakistan from London, Birmingham, Manchester, or Bradford—with Wakalat Nama attestation, NADRA MRC, and UK spouse visa guidance.",
   path: "/online-nikah/uk",

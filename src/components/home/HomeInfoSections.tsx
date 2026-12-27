@@ -23,16 +23,16 @@ const HOW_IT_WORKS = [
   {
     step: "02",
     icon: ShieldCheck,
-    title: "Compare Verified Profiles",
+    title: "Confirm Time & Documents",
     description:
-      "Review experience, areas served, languages spoken, and verified credentials of each Nikah Khwan.",
+      "Share CNIC details, witness information, and your preferred date and venue for the ceremony.",
   },
   {
     step: "03",
     icon: PhoneCall,
-    title: "Call or WhatsApp Directly",
+    title: "Ceremony & Nikah Nama",
     description:
-      "Connect directly with your chosen Nikah Khwan to confirm date, venue, and documentation.",
+      "Our registered Nikah Khwan conducts the ceremony and completes your official Nikah Nama registration.",
   },
 ];
 
@@ -45,9 +45,9 @@ const COMPLIANCE_PILLARS = [
   },
   {
     icon: ShieldCheck,
-    title: "Document-Verified Profiles",
+    title: "Official Registration & Records",
     description:
-      "CNIC, registrar license, and Islamic seminary certificates reviewed by our team.",
+      "Every ceremony is properly recorded with valid Union Council licensing and complete documentation.",
   },
   {
     icon: Scale,
@@ -106,7 +106,7 @@ export function HomeInfoSections() {
               How Book My Nikah Works
             </h2>
             <p className="mt-2.5 text-sm text-brand-ink-secondary sm:text-base">
-              Book a verified Nikah Khwan in three simple steps
+              Book your Nikah Khwan in three simple steps
             </p>
           </div>
 
@@ -150,12 +150,12 @@ export function HomeInfoSections() {
               id="compliance-heading"
               className="font-serif text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl"
             >
-              Verified Nikah Khwans &amp; Legal Nikah Nama Registration
+              Registered Nikah Khwans &amp; Legal Nikah Nama Registration
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-brand-ink-secondary sm:text-base">
-              Every verified registrar is reviewed for Union Council licensing,
-              proper documentation, and Shariah compliance across Traditional,
-              Online, and Court Marriage ceremonies.
+              Our registered registrars handle Union Council licensing, proper
+              documentation, and Shariah compliance across Traditional, Online,
+              and Court Marriage ceremonies.
             </p>
           </div>
 
@@ -186,7 +186,7 @@ export function HomeInfoSections() {
               href="/nikah-khwans"
               className="inline-flex items-center gap-2 rounded-full bg-brand-primary px-7 py-3 text-sm font-semibold text-brand-ink-on-dark shadow-sm transition-colors hover:bg-brand-primary-hover"
             >
-              <span>Find a Verified Nikah Khwan</span>
+              <span>Book a Nikah Khwan</span>
               <ArrowRight size={16} className="h-4 w-4" />
             </Link>
           </div>
@@ -208,14 +208,14 @@ export function HomeInfoSections() {
                 Nikah Khwans Across Pakistan
               </h2>
               <p className="mt-1.5 text-sm text-brand-ink-secondary sm:text-base">
-                Browse verified Nikah registrars by city and neighborhood
+                Book registered Nikah Khwan services by city and neighborhood
               </p>
             </div>
             <Link
               href="/nikah-khwans"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent-ink hover:text-brand-primary"
             >
-              <span>Explore Full Directory</span>
+              <span>View All Nikah Khwans</span>
               <ArrowRight size={16} className="h-4 w-4" />
             </Link>
           </div>

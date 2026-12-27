@@ -16,7 +16,7 @@ import { OnlineNikahProvidersSection } from "@/components/services/OnlineNikahPr
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Online Nikah from Saudi Arabia — Legal Guide",
+  title: "Online Nikah in Pakistan from Saudi Arabia — Legal Guide",
   description:
     "Arrange a Shariah-compliant, legally registered Online Nikah in Pakistan from Saudi Arabia—with Wakalat Nama attestation, NADRA MRC, MoFA, and Saudi Embassy Iqama visa guidance.",
   path: "/online-nikah/saudi-arabia",
