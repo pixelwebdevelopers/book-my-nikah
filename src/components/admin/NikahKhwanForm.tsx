@@ -16,6 +16,9 @@ import {
   type DocumentTypeKey,
   type ServiceTypeKey,
 } from "@/lib/nikah-khwan";
+import { CITY_IMAGE_MAP, matchTargetCity } from "@/lib/geo-city";
+
+const LISTED_CITIES = Object.keys(CITY_IMAGE_MAP);
 
 export interface DocumentDraft {
   title: string;
@@ -62,7 +65,9 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
 
   const [name, setName] = useState(initial?.name || "");
   const [avatarUrl, setAvatarUrl] = useState(initial?.avatarUrl || "");
-  const [city, setCity] = useState(initial?.city || "");
+  const [city, setCity] = useState(
+    () => matchTargetCity(initial?.city) || initial?.city || ""
+  );
   const [area, setArea] = useState(initial?.area || "");
   const [experienceYears, setExperienceYears] = useState(
     String(initial?.experienceYears ?? 0)
@@ -317,17 +322,31 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-brand-ink">
+                <label
+                  htmlFor="nikah-khwan-city"
+                  className="block text-sm font-medium text-brand-ink"
+                >
                   City *
                 </label>
-                <input
-                  type="text"
+                <select
+                  id="nikah-khwan-city"
                   required
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
-                  placeholder="e.g. Lahore"
-                  className="mt-1.5 w-full rounded-lg border border-brand-border-strong px-3 py-2 text-sm focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
-                />
+                  className="mt-1.5 w-full rounded-lg border border-brand-border-strong bg-white px-3 py-2 text-sm text-brand-ink focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
+                >
+                  <option value="" disabled>
+                    Select a city
+                  </option>
+                  {LISTED_CITIES.map((listedCity) => (
+                    <option key={listedCity} value={listedCity}>
+                      {listedCity}
+                    </option>
+                  ))}
+                  {city && !LISTED_CITIES.includes(city) ? (
+                    <option value={city}>{city}</option>
+                  ) : null}
+                </select>
               </div>
 
               <div>
