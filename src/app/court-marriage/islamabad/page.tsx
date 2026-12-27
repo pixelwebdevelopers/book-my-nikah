@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildBreadcrumbSchema, buildHowToSchema, constructMetadata } from "@/lib/seo";
-import { getProvidersByService } from "@/lib/services-data";
+import { getCourtMarriageProvidersWithCityFallback } from "@/lib/services-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -105,7 +105,7 @@ const ISLAMABAD_COURT_FAQS = [
 ];
 
 async function IslamabadCourtProvidersSection() {
-  const providers = await getProvidersByService("COURT_MARRIAGE", "Islamabad");
+  const providers = await getCourtMarriageProvidersWithCityFallback("Islamabad");
   return (
     <ServiceProvidersList
       providers={providers}

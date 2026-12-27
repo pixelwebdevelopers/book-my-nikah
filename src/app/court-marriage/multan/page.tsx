@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildBreadcrumbSchema, buildHowToSchema, constructMetadata } from "@/lib/seo";
-import { getProvidersByService } from "@/lib/services-data";
+import { getCourtMarriageProvidersWithCityFallback } from "@/lib/services-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -105,7 +105,7 @@ const MULTAN_COURT_FAQS = [
 ];
 
 async function MultanCourtProvidersSection() {
-  const providers = await getProvidersByService("COURT_MARRIAGE", "Multan");
+  const providers = await getCourtMarriageProvidersWithCityFallback("Multan");
   return (
     <ServiceProvidersList
       providers={providers}

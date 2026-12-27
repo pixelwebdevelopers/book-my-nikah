@@ -15,6 +15,22 @@ export interface PublicNikahKhwan {
   services: Array<{ serviceType: ServiceType; startingFee: number | null }>;
 }
 
+const PUBLIC_PROVIDER_SELECT = {
+  id: true,
+  slug: true,
+  name: true,
+  avatarUrl: true,
+  city: true,
+  area: true,
+  experienceYears: true,
+  qualification: true,
+  languages: true,
+  isVerified: true,
+  services: {
+    select: { serviceType: true, startingFee: true },
+  },
+} as const;
+
 export async function getProvidersByService(
   serviceType: ServiceType,
   city?: string
@@ -28,21 +44,29 @@ export async function getProvidersByService(
           some: { serviceType },
         },
       },
-      select: {
-        id: true,
-        slug: true,
-        name: true,
-        avatarUrl: true,
-        city: true,
-        area: true,
-        experienceYears: true,
-        qualification: true,
-        languages: true,
-        isVerified: true,
-        services: {
-          select: { serviceType: true, startingFee: true },
-        },
+      select: PUBLIC_PROVIDER_SELECT,
+      orderBy: [{ isVerified: "desc" }, { experienceYears: "desc" }],
+    });
+  } catch {
+    return [];
+  }
+}
+
+export async function getCourtMarriageProvidersWithCityFallback(
+  city: string
+): Promise<PublicNikahKhwan[]> {
+  const courtProviders = await getProvidersByService("COURT_MARRIAGE", city);
+  if (courtProviders.length > 0) {
+    return courtProviders;
+  }
+
+  try {
+    return await db.nikahKhwan.findMany({
+      where: {
+        isActive: true,
+        city,
       },
+      select: PUBLIC_PROVIDER_SELECT,
       orderBy: [{ isVerified: "desc" }, { experienceYears: "desc" }],
     });
   } catch {
@@ -54,21 +78,7 @@ export async function getAllActiveProviders(): Promise<PublicNikahKhwan[]> {
   try {
     return await db.nikahKhwan.findMany({
       where: { isActive: true },
-      select: {
-        id: true,
-        slug: true,
-        name: true,
-        avatarUrl: true,
-        city: true,
-        area: true,
-        experienceYears: true,
-        qualification: true,
-        languages: true,
-        isVerified: true,
-        services: {
-          select: { serviceType: true, startingFee: true },
-        },
-      },
+      select: PUBLIC_PROVIDER_SELECT,
       orderBy: [{ isVerified: "desc" }, { experienceYears: "desc" }],
     });
   } catch {
