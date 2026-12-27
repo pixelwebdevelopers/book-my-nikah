@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan in Rawalpindi — Registered Nikah Khwan Service",
+  title: "Nikah Khwan in Rawalpindi — Qazi for Home & Masjid Nikah",
   description:
     "Book a verified, RCB, CCB & Union Council registered Nikah Khwan in Rawalpindi for home, masjid, or marquee Nikah ceremonies across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town.",
   path: "/traditional-nikah/rawalpindi",
@@ -193,7 +193,7 @@ export default function TraditionalNikahRawalpindiPage() {
             { label: "Rawalpindi" },
           ]}
           badge="Rawalpindi Traditional Nikah"
-          title="Nikah Khwan in Rawalpindi"
+          title="Nikah Khwan & Qazi in Rawalpindi"
           description="Book an RCB, CCB, or Union Council registered Nikah Khwan in Rawalpindi for home, masjid, or marquee ceremonies across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town."
           imageSrc="/images/service-traditional.webp"
           imageAlt="Traditional Pakistani Nikah ceremony in a sunlit Rawalpindi garden marquee"

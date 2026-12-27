@@ -14,7 +14,7 @@ import { CitySeoDeepDive } from "@/components/cities/CitySeoDeepDive";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan Service in Islamabad — Traditional, Online & Court Marriage",
+  title: "Nikah Registration & Nikah Khwan in Islamabad — Online & Court Marriage",
   description:
     "Book registered Nikah Khwan services in Islamabad for Traditional Nikah, Online Nikah, and Court Marriage across F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave.",
   path: "/islamabad",
@@ -138,7 +138,7 @@ export default function IslamabadCityHubPage() {
         <PageHero
           breadcrumbs={[{ label: "Home", href: "/" }, { label: "Islamabad" }]}
           badge="Islamabad · ICT & MoFA Ready"
-          title="Nikah Khwan Service in Islamabad"
+          title="Nikah Khwan & Nikah Registration in Islamabad"
           description="Connect directly with ICT-licensed Nikah Khwans in Islamabad for Traditional Nikah, Online Nikah, and Court Marriage across F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave."
           imageSrc="/images/city-islamabad.webp"
           imageAlt="Shah Faisal Mosque in Islamabad representing verified Nikah services in Islamabad"

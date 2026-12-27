@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan in Karachi — Registered Nikah Khwan Service",
+  title: "Nikah Khwan in Karachi — Qazi for Home & Masjid Nikah",
   description:
     "Hire a verified, TMC & Clifton Cantonment Board registered Nikah Khwan in Karachi for home, masjid, or marquee Nikah ceremonies across DHA, Clifton, Gulshan, PECHS, and North Nazimabad.",
   path: "/traditional-nikah/karachi",
@@ -189,7 +189,7 @@ export default function TraditionalNikahKarachiPage() {
             { label: "Karachi" },
           ]}
           badge="Karachi Traditional Nikah"
-          title="Nikah Khwan in Karachi"
+          title="Nikah Khwan & Qazi in Karachi"
           description="Connect with licensed, TMC & Cantonment Board registered Nikah Khwans in Karachi for dignified in-person ceremonies across DHA, Clifton, PECHS, Gulshan, and North Nazimabad."
           imageSrc="/images/traditional-karachi.webp"
           imageAlt="Evening Traditional Nikah ceremony in a Karachi courtyard marquee"

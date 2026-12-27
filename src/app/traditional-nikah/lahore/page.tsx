@@ -22,7 +22,7 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan in Lahore — Registered Nikah Khwan Service",
+  title: "Nikah Khwan in Lahore — Qazi for Home & Masjid Nikah",
   description:
     "Book a licensed, Union Council & LCB registered Nikah Khwan in Lahore for your home, masjid, or marquee Nikah across DHA, Gulberg, Model Town, Johar Town, Cantt, and Bahria Town.",
   path: "/traditional-nikah/lahore",
@@ -189,7 +189,7 @@ export default function TraditionalNikahLahorePage() {
             { label: "Lahore" },
           ]}
           badge="Lahore Traditional Nikah"
-          title="Nikah Khwan in Lahore"
+          title="Nikah Khwan & Qazi in Lahore"
           description="Book a Union Council or Cantonment Board registered Nikah Khwan in Lahore for home, masjid, or marquee ceremonies across DHA, Gulberg, Model Town, Johar Town, and Bahria Town."
           imageSrc="/images/traditional-lahore.webp"
           imageAlt="Traditional Pakistani Nikah ceremony in a sunlit Lahore garden courtyard"

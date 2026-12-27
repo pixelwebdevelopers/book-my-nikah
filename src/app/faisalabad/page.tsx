@@ -14,7 +14,7 @@ import { CitySeoDeepDive } from "@/components/cities/CitySeoDeepDive";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan Service in Faisalabad — Traditional, Online & Court Marriage",
+  title: "Nikah Registration & Nikah Khwan in Faisalabad — Online & Court Marriage",
   description:
     "Book registered Nikah Khwan services in Faisalabad for Traditional Nikah, Online Nikah, and Court Marriage across D Ground, Peoples Colony, Madina Town, Civil Lines, and Canal Road.",
   path: "/faisalabad",
@@ -138,7 +138,7 @@ export default function FaisalabadCityHubPage() {
         <PageHero
           breadcrumbs={[{ label: "Home", href: "/" }, { label: "Faisalabad" }]}
           badge="Faisalabad · Union Council Registered"
-          title="Nikah Khwan Service in Faisalabad"
+          title="Nikah Khwan & Nikah Registration in Faisalabad"
           description="Connect directly with licensed Nikah Khwans in Faisalabad for Traditional Nikah, Online Nikah, and Court Marriage across D Ground, Peoples Colony, Madina Town, Civil Lines, and Canal Road."
           imageSrc="/images/city-faisalabad.webp"
           imageAlt="Ghanta Ghar Clock Tower in Faisalabad representing verified Nikah services"

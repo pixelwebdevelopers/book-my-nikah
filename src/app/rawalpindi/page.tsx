@@ -14,7 +14,7 @@ import { CitySeoDeepDive } from "@/components/cities/CitySeoDeepDive";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan Service in Rawalpindi — Traditional, Online & Court Marriage",
+  title: "Nikah Registration & Nikah Khwan in Rawalpindi — Online & Court Marriage",
   description:
     "Book registered Nikah Khwan services in Rawalpindi for Traditional Nikah, Online Nikah, and Court Marriage across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town.",
   path: "/rawalpindi",
@@ -138,7 +138,7 @@ export default function RawalpindiCityHubPage() {
         <PageHero
           breadcrumbs={[{ label: "Home", href: "/" }, { label: "Rawalpindi" }]}
           badge="Rawalpindi · RCB, CCB & MCR"
-          title="Nikah Khwan Service in Rawalpindi"
+          title="Nikah Khwan & Nikah Registration in Rawalpindi"
           description="Connect directly with licensed Nikah Khwans in Rawalpindi for Traditional Nikah, Online Nikah, and Court Marriage across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town."
           imageSrc="/images/city-rawalpindi.webp"
           imageAlt="Historic architecture in Rawalpindi representing verified Nikah services"
