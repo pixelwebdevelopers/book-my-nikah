@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
-import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminSupportView } from "@/components/admin/AdminSupportView";
 
 async function AdminSupportContent() {
@@ -10,17 +9,20 @@ async function AdminSupportContent() {
     redirect("/admin/login");
   }
 
-  return (
-    <AdminShell adminName={session.name} adminEmail={session.email}>
-      <AdminSupportView />
-    </AdminShell>
-  );
+  return <AdminSupportView />;
 }
 
 export default function AdminSupportPage() {
   return (
     <Suspense
-      fallback={<div className="min-h-screen bg-brand-bg" aria-busy="true" />}
+      fallback={
+        <div
+          className="flex min-h-[50vh] items-center justify-center"
+          aria-busy="true"
+        >
+          <div className="h-7 w-7 animate-spin rounded-full border-2 border-brand-border border-t-brand-primary" />
+        </div>
+      }
     >
       <AdminSupportContent />
     </Suspense>

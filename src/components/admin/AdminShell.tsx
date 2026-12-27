@@ -49,8 +49,10 @@ export function AdminShell({
     adminName ? { name: adminName, email: adminEmail || "" } : null
   );
 
+  const isLoginPage = pathname?.startsWith("/admin/login");
+
   useEffect(() => {
-    if (adminName) return;
+    if (adminName || isLoginPage) return;
     let active = true;
     fetch("/api/admin/me")
       .then((res) => (res.ok ? res.json() : null))
@@ -65,7 +67,11 @@ export function AdminShell({
     return () => {
       active = false;
     };
-  }, [adminName]);
+  }, [adminName, isLoginPage]);
+
+  if (isLoginPage) {
+    return <>{children}</>;
+  }
 
   const displayName = resolvedUser?.name || "Admin";
   const displayEmail = resolvedUser?.email || "";

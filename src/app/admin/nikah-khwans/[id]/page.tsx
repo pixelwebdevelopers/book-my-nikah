@@ -10,7 +10,6 @@ import {
   MessageCircle,
   PhoneCall,
 } from "lucide-react";
-import { AdminShell } from "@/components/admin/AdminShell";
 import {
   NikahKhwanForm,
   type NikahKhwanFormInitial,
@@ -96,7 +95,6 @@ function NikahKhwanDetailContent() {
   }, [id, period, buildDetailUrl]);
 
   return (
-    <AdminShell>
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -308,14 +306,20 @@ function NikahKhwanDetailContent() {
           </div>
         )}
       </div>
-    </AdminShell>
   );
 }
 
 export default function NikahKhwanDetailPage() {
   return (
     <Suspense
-      fallback={<div className="min-h-screen bg-brand-surface-subtle" aria-busy="true" />}
+      fallback={
+        <div
+          className="flex min-h-[50vh] items-center justify-center"
+          aria-busy="true"
+        >
+          <div className="h-7 w-7 animate-spin rounded-full border-2 border-brand-border border-t-brand-primary" />
+        </div>
+      }
     >
       <NikahKhwanDetailContent />
     </Suspense>

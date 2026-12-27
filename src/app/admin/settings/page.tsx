@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { CheckCircle2, Loader2, Save } from "lucide-react";
-import { AdminShell } from "@/components/admin/AdminShell";
 
 export default function AdminSettingsPage() {
   const [gaMeasurementId, setGaMeasurementId] = useState("");
@@ -45,7 +44,6 @@ export default function AdminSettingsPage() {
   }
 
   return (
-    <AdminShell>
       <div className="max-w-2xl space-y-6">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-brand-ink">
@@ -111,6 +109,5 @@ export default function AdminSettingsPage() {
           </button>
         </form>
       </div>
-    </AdminShell>
   );
 }

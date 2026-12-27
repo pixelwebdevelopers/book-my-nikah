@@ -11,7 +11,6 @@ import {
   Trash2,
   UserPlus,
 } from "lucide-react";
-import { AdminShell } from "@/components/admin/AdminShell";
 import { SERVICE_TYPE_META, type ServiceTypeKey } from "@/lib/nikah-khwan";
 
 interface NikahKhwanRow {
@@ -94,7 +93,6 @@ export default function NikahKhwansListPage() {
   }
 
   return (
-    <AdminShell>
       <div className="space-y-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
@@ -365,6 +363,6 @@ export default function NikahKhwansListPage() {
           </div>
         </div>
       ) : null}
-    </AdminShell>
+    </div>
   );
 }

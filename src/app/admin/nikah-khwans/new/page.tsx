@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getAdminSession } from "@/lib/auth";
-import { AdminShell } from "@/components/admin/AdminShell";
 import { NikahKhwanForm } from "@/components/admin/NikahKhwanForm";
 
 async function NewNikahKhwanContent() {
@@ -11,28 +10,33 @@ async function NewNikahKhwanContent() {
   }
 
   return (
-    <AdminShell adminName={session.name} adminEmail={session.email}>
-      <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-brand-ink">
-            Add Nikah Khwan
-          </h1>
-          <p className="mt-1 text-sm text-brand-ink-secondary">
-            Create a new Nikah Khwan profile with services, private tracked
-            contact numbers, and verification documents.
-          </p>
-        </div>
-
-        <NikahKhwanForm mode="create" />
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight text-brand-ink">
+          Add Nikah Khwan
+        </h1>
+        <p className="mt-1 text-sm text-brand-ink-secondary">
+          Create a new Nikah Khwan profile with services, private tracked
+          contact numbers, and verification documents.
+        </p>
       </div>
-    </AdminShell>
+
+      <NikahKhwanForm mode="create" />
+    </div>
   );
 }
 
 export default function NewNikahKhwanPage() {
   return (
     <Suspense
-      fallback={<div className="min-h-screen bg-brand-bg" aria-busy="true" />}
+      fallback={
+        <div
+          className="flex min-h-[50vh] items-center justify-center"
+          aria-busy="true"
+        >
+          <div className="h-7 w-7 animate-spin rounded-full border-2 border-brand-border border-t-brand-primary" />
+        </div>
+      }
     >
       <NewNikahKhwanContent />
     </Suspense>

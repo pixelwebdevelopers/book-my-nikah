@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { constructMetadata } from "@/lib/seo";
+import { AdminShell } from "@/components/admin/AdminShell";
 
 export const metadata: Metadata = constructMetadata({
   title: "Admin Console",
@@ -12,5 +13,5 @@ export default function AdminRootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return children;
+  return <AdminShell>{children}</AdminShell>;
 }
