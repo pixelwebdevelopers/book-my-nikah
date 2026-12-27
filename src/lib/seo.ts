@@ -169,7 +169,7 @@ export function buildHomeServicesAndFaqSchema() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      serviceType: "Nikah & Islamic Marriage Services",
+      serviceType: "Nikah & Nikah Registration Services",
       provider: {
         "@type": "Organization",
         name: siteConfig.name,

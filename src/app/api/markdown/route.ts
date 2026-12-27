@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site";
 export async function GET(request: NextRequest) {
   const pathParam = request.nextUrl.searchParams.get("path") || "/";
 
-  const markdown = `# ${siteConfig.name} — Registered Nikah Khwan & Marriage Services in Pakistan
+  const markdown = `# ${siteConfig.name} — Registered Nikah Khwan & Nikah Registration Services in Pakistan
 
 > ${siteConfig.description}
 

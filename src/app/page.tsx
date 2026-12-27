@@ -363,7 +363,7 @@ export default function HomePage() {
 
                 <div className="relative z-10">
                   <span className="inline-flex items-center rounded-full bg-brand-accent px-4 py-1 text-xs font-semibold tracking-wide text-brand-ink-on-dark shadow-sm">
-                    Registered Nikah &amp; Marriage Services
+                    Registered Nikah Registration Services
                   </span>
 
                   <h1

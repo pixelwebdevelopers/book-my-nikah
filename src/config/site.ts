@@ -16,7 +16,7 @@ export const siteConfig = {
     "Islamic marriage",
     "Nikah officiant",
     "Nikah ceremony",
-    "Muslim wedding services",
+    "Nikah registration services",
   ],
 } as const;
 
