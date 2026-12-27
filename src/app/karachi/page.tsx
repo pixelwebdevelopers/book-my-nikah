@@ -16,7 +16,7 @@ import { FaqAccordion } from "@/components/home/FaqAccordion";
 export const metadata: Metadata = constructMetadata({
   title: "Nikah Khwan Service in Karachi — Traditional, Online & Court Marriage",
   description:
-    "Find verified Nikah Khwans in Karachi for Traditional Nikah, Online Nikah, and 18+ Court Marriage across DHA, Clifton, PECHS, Gulshan, and North Nazimabad.",
+    "Book registered Nikah Khwan services in Karachi for Traditional Nikah, Online Nikah, and 18+ Court Marriage across DHA, Clifton, PECHS, Gulshan, and North Nazimabad.",
   path: "/karachi",
   keywords: [
     "Nikah Khwan in Karachi",
@@ -142,7 +142,7 @@ export default function KarachiCityHubPage() {
           description="Connect directly with licensed Nikah Khwans in Karachi for Traditional Nikah, Online Nikah, and 18+ Court Marriage across DHA, Clifton, PECHS, Gulshan, and North Nazimabad."
           imageSrc="/images/city-karachi.webp"
           imageAlt="Mazar-e-Quaid in Karachi representing verified Nikah services in Karachi"
-          primaryCta={{ label: "Browse Karachi Registrars", href: "#providers" }}
+          primaryCta={{ label: "Book Karachi Nikah Khwan", href: "#providers" }}
           secondaryCta={{
             label: "Explore Karachi Services",
             href: "#services",

@@ -109,30 +109,30 @@ const FEATURED_CITIES = [
 
 const FAQS = [
   {
-    question: "How do I book a verified Nikah Khwan on BookMyNikah?",
+    question: "How do I book a Nikah Khwan on BookMyNikah?",
     answer:
-      "Select your city and preferred service (Traditional Nikah, Online Nikah, or Court Marriage) above, compare verified profiles, and connect directly via Call or WhatsApp.",
+      "Select your city and preferred service (Traditional Nikah, Online Nikah, or Court Marriage) above, review our registered Nikah Khwans, and contact us directly via Call or WhatsApp.",
   },
   {
     question: "Are Online Nikah ceremonies Shariah-compliant and legally valid?",
     answer:
-      "Yes. Verified Nikah Khwans conduct online Nikah ceremonies following Islamic Shariah requirements with witnesses and official Nikah Nama documentation.",
+      "Yes. Our registered Nikah Khwans conduct online Nikah ceremonies following Islamic Shariah requirements with witnesses and official Nikah Nama documentation.",
   },
   {
     question:
       "What documents are required for Traditional Nikah or Court Marriage?",
     answer:
-      "Typically valid CNICs of bride, groom, and witnesses, passport-sized photographs, and guardian details where applicable. Your chosen Nikah Khwan guides you step-by-step.",
+      "Typically valid CNICs of bride, groom, and witnesses, passport-sized photographs, and guardian details where applicable. Your assigned Nikah Khwan guides you step-by-step.",
   },
   {
-    question: "How does BookMyNikah verify Nikah Khwans?",
+    question: "Are your Nikah Khwans Union Council registered?",
     answer:
-      "Every verified Nikah Khwan submits their CNIC, official Union Council Nikah Registrar license, and Islamic qualification certificates for review before receiving a Verified badge.",
+      "Yes. Every Nikah Khwan on BookMyNikah holds an official Union Council or Cantonment Board Nikah Registrar license and Islamic qualification certificates.",
   },
   {
     question: "Which cities in Pakistan does BookMyNikah cover?",
     answer:
-      "BookMyNikah connects couples with verified Nikah Khwans across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
+      "BookMyNikah provides registered Nikah Khwan services across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
   },
   {
     question: "How do I get a computerized NADRA Marriage Certificate after my Nikah?",
@@ -140,9 +140,9 @@ const FAQS = [
       "After your licensed Nikah Khwan enters the signed Urdu Nikah Nama into the local Union Council or Cantonment Board register, submit your Nikah Nama and CNIC copies at that Union Council office to receive your bilingual NADRA Marriage Registration Certificate (MRC).",
   },
   {
-    question: "Is there any platform fee to contact a Nikah Khwan on BookMyNikah?",
+    question: "Are there any hidden consultation charges when contacting BookMyNikah?",
     answer:
-      "No. Browsing verified Nikah Khwan profiles and contacting them directly via Call or WhatsApp is completely free for families—you only agree on the ceremony or registration fee directly with your chosen registrar.",
+      "No. Contacting us via Call or WhatsApp to discuss your ceremony date, venue, and requirements is completely free—all ceremony and registration charges are communicated upfront.",
   },
 ];
 
@@ -263,7 +263,7 @@ async function FeaturedNikahKhwansContent() {
                         size={12}
                         className="h-3 w-3 shrink-0 text-brand-whatsapp sm:h-3.5 sm:w-3.5"
                       />
-                      <span>Verified</span>
+                      <span>Registered</span>
                     </span>
                   ) : (
                     <span />
@@ -740,7 +740,7 @@ export default function HomePage() {
                 Frequently Asked Questions
               </h2>
               <p className="mt-2 text-sm text-brand-ink-secondary">
-                Everything you need to know about booking a verified Nikah Khwan
+                Everything you need to know about booking our Nikah Khwan services
                 in Pakistan
               </p>
             </div>

@@ -16,7 +16,7 @@ import { FaqAccordion } from "@/components/home/FaqAccordion";
 export const metadata: Metadata = constructMetadata({
   title: "Nikah Khwan Service in Islamabad — Traditional, Online & Court Marriage",
   description:
-    "Find verified Nikah Khwans in Islamabad for Traditional Nikah, Online Nikah, and Court Marriage across F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave.",
+    "Book registered Nikah Khwan services in Islamabad for Traditional Nikah, Online Nikah, and Court Marriage across F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave.",
   path: "/islamabad",
   keywords: [
     "Nikah Khwan in Islamabad",
@@ -143,7 +143,7 @@ export default function IslamabadCityHubPage() {
           imageSrc="/images/city-islamabad.webp"
           imageAlt="Shah Faisal Mosque in Islamabad representing verified Nikah services in Islamabad"
           primaryCta={{
-            label: "Browse Islamabad Registrars",
+            label: "Book Islamabad Nikah Khwan",
             href: "#providers",
           }}
           secondaryCta={{

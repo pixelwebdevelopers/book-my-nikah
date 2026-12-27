@@ -7,7 +7,7 @@ export async function GET() {
       name: siteConfig.name,
       version: "1.0.0",
       description:
-        "BookMyNikah — Platform for finding verified, Union Council licensed Nikah Khwans and Family Law Advocates in Pakistan for Traditional Nikah, Online Nikah, and Court Marriage.",
+        "BookMyNikah — Registered Nikah Khwan, Online Nikah, and Court Marriage services in Pakistan with Union Council and NADRA registration.",
       url: siteConfig.url,
       endpoint: `${siteConfig.url}/api/markdown`,
       capabilities: {

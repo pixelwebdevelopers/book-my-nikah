@@ -1,6 +1,6 @@
 # BookMyNikah
 
-> BookMyNikah is Pakistan's platform for finding verified, Union Council and Cantonment Board licensed Nikah Khwans and Nikah Registrars for Traditional Nikah, Online Nikah, and Court Marriage across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.
+> BookMyNikah provides Union Council and Cantonment Board registered Nikah Khwan services for Traditional Nikah, Online Nikah, and Court Marriage across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.
 
 ## Core Services
 - [Traditional Nikah in Pakistan](https://bookmynikah.com/traditional-nikah): In-person Nikah ceremonies at homes, masjids, and wedding marquees with official Nikah Nama registration.

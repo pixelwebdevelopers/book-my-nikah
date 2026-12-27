@@ -22,14 +22,14 @@ import { ProvincialRulesSection } from "@/components/services/ProvincialRulesSec
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "About BookMyNikah — Verified Nikah Khwans",
+  title: "About BookMyNikah — Registered Nikah Khwan & Marriage Services",
   description:
-    "Learn how BookMyNikah verifies Union Council & Cantonment Board licensed Nikah Khwans across Pakistan for Traditional Nikah, Online Nikah, and Court Marriage.",
+    "Learn how BookMyNikah provides Union Council and Cantonment Board registered Nikah Khwan services across Pakistan for Traditional Nikah, Online Nikah, and Court Marriage.",
   path: "/about-us",
   keywords: [
     "About BookMyNikah",
-    "Verified Nikah Khwan Pakistan",
-    "Licensed Nikah Registrar platform",
+    "Registered Nikah Khwan Pakistan",
+    "Nikah Khwan service Pakistan",
     "Shariah compliant Nikah service Pakistan",
   ],
 });
@@ -90,9 +90,9 @@ const CORE_VALUES = [
 
 const ABOUT_FAQS = [
   {
-    question: "Does BookMyNikah conduct the Nikah itself, or connect families with registrars?",
+    question: "Does BookMyNikah provide Nikah Khwan and registration services directly?",
     answer:
-      "BookMyNikah is a verification and discovery platform that connects families directly with independent, licensed Nikah Khwans and Nikah Registrars across Pakistan.",
+      "Yes. BookMyNikah provides Traditional Nikah, Online Nikah, and Court Marriage services across Pakistan through our Union Council and Cantonment Board registered Nikah Khwans and legal team.",
   },
   {
     question: "Which cities does BookMyNikah currently cover?",
@@ -319,7 +319,7 @@ export default function AboutUsPage() {
                     <span>Serving Families Across Pakistan &amp; Abroad</span>
                   </div>
                   <h2 className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-                    Ready to Connect with a Verified Nikah Khwan?
+                    Ready to Book a Registered Nikah Khwan?
                   </h2>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {[
@@ -347,7 +347,7 @@ export default function AboutUsPage() {
                     href="/nikah-khwans"
                     className="inline-flex items-center gap-2 rounded-full bg-brand-primary px-6 py-3 text-sm font-semibold text-brand-ink-on-dark transition-colors hover:bg-brand-primary-hover"
                   >
-                    <span>Browse Directory</span>
+                    <span>View Nikah Khwans</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link

@@ -16,7 +16,7 @@ import { FaqAccordion } from "@/components/home/FaqAccordion";
 export const metadata: Metadata = constructMetadata({
   title: "Nikah Khwan Service in Faisalabad — Traditional, Online & Court Marriage",
   description:
-    "Find verified Nikah Khwans in Faisalabad for Traditional Nikah, Online Nikah, and Court Marriage across D Ground, Peoples Colony, Madina Town, Civil Lines, and Canal Road.",
+    "Book registered Nikah Khwan services in Faisalabad for Traditional Nikah, Online Nikah, and Court Marriage across D Ground, Peoples Colony, Madina Town, Civil Lines, and Canal Road.",
   path: "/faisalabad",
   keywords: [
     "Nikah Khwan in Faisalabad",
@@ -143,7 +143,7 @@ export default function FaisalabadCityHubPage() {
           imageSrc="/images/city-faisalabad.webp"
           imageAlt="Ghanta Ghar Clock Tower in Faisalabad representing verified Nikah services"
           primaryCta={{
-            label: "Browse Faisalabad Registrars",
+            label: "Book Faisalabad Nikah Khwan",
             href: "#providers",
           }}
           secondaryCta={{

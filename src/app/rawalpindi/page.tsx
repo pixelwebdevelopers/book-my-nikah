@@ -16,7 +16,7 @@ import { FaqAccordion } from "@/components/home/FaqAccordion";
 export const metadata: Metadata = constructMetadata({
   title: "Nikah Khwan Service in Rawalpindi — Traditional, Online & Court Marriage",
   description:
-    "Find verified Nikah Khwans in Rawalpindi for Traditional Nikah, Online Nikah, and Court Marriage across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town.",
+    "Book registered Nikah Khwan services in Rawalpindi for Traditional Nikah, Online Nikah, and Court Marriage across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town.",
   path: "/rawalpindi",
   keywords: [
     "Nikah Khwan in Rawalpindi",
@@ -143,7 +143,7 @@ export default function RawalpindiCityHubPage() {
           imageSrc="/images/city-rawalpindi.webp"
           imageAlt="Historic architecture in Rawalpindi representing verified Nikah services"
           primaryCta={{
-            label: "Browse Rawalpindi Registrars",
+            label: "Book Rawalpindi Nikah Khwan",
             href: "#providers",
           }}
           secondaryCta={{

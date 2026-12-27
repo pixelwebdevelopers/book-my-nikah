@@ -101,8 +101,8 @@ export function ServiceProvidersList({
       {filtered.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-brand-border bg-brand-surface p-8 text-center text-sm text-brand-ink-secondary">
           {hideCityFilter
-            ? `No verified Nikah Khwans are currently listed for ${selectedCity} under this service.`
-            : `No verified Nikah Khwans listed for ${selectedCity} under this service yet. Try selecting "All Cities" above.`}
+            ? `No registered Nikah Khwans are currently available for ${selectedCity} under this service.`
+            : `No registered Nikah Khwans available for ${selectedCity} under this service yet. Try selecting "All Cities" above.`}
         </div>
       ) : filtered.length === 1 ? (
         (() => {
@@ -145,8 +145,8 @@ export function ServiceProvidersList({
                           size={12}
                           className="h-3 w-3 text-brand-whatsapp sm:h-3.5 sm:w-3.5"
                         />
-                        <span className="hidden sm:inline">Verified Registrar</span>
-                        <span className="sm:hidden">Verified</span>
+                        <span className="hidden sm:inline">Registered Registrar</span>
+                        <span className="sm:hidden">Registered</span>
                       </span>
                     ) : null}
                   </div>
@@ -234,7 +234,7 @@ export function ServiceProvidersList({
                             size={12}
                             className="h-3 w-3 shrink-0 text-brand-whatsapp sm:h-3.5 sm:w-3.5"
                           />
-                          <span>Verified</span>
+                          <span>Registered</span>
                         </span>
                       ) : (
                         <span />
@@ -327,7 +327,7 @@ export function ServiceProvidersList({
                             size={12}
                             className="h-3 w-3 shrink-0 text-brand-whatsapp sm:h-3.5 sm:w-3.5"
                           />
-                          <span>Verified</span>
+                          <span>Registered</span>
                         </span>
                       ) : (
                         <span />

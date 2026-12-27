@@ -16,7 +16,7 @@ import { FaqAccordion } from "@/components/home/FaqAccordion";
 export const metadata: Metadata = constructMetadata({
   title: "Nikah Khwan Service in Multan — Traditional, Online & Court Marriage",
   description:
-    "Find verified Nikah Khwans in Multan for Traditional Nikah, Online Nikah, and Court Marriage across Multan Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan.",
+    "Book registered Nikah Khwan services in Multan for Traditional Nikah, Online Nikah, and Court Marriage across Multan Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan.",
   path: "/multan",
   keywords: [
     "Nikah Khwan in Multan",
@@ -142,7 +142,7 @@ export default function MultanCityHubPage() {
           description="Connect directly with licensed Nikah Khwans in Multan for Traditional Nikah, Online Nikah, and Court Marriage across Multan Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan."
           imageSrc="/images/city-multan.webp"
           imageAlt="Tomb of Shah Rukn-e-Alam in Multan representing verified Nikah services"
-          primaryCta={{ label: "Browse Multan Registrars", href: "#providers" }}
+          primaryCta={{ label: "Book Multan Nikah Khwan", href: "#providers" }}
           secondaryCta={{
             label: "Explore Multan Services",
             href: "#services",

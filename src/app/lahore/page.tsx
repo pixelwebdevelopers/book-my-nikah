@@ -16,7 +16,7 @@ import { FaqAccordion } from "@/components/home/FaqAccordion";
 export const metadata: Metadata = constructMetadata({
   title: "Nikah Khwan Service in Lahore — Traditional, Online & Court Marriage",
   description:
-    "Find verified Nikah Khwans in Lahore for Traditional Nikah, Online Nikah, and Court Marriage across DHA, Gulberg, Model Town, Johar Town, Cantt, and Bahria Town.",
+    "Book registered Nikah Khwan services in Lahore for Traditional Nikah, Online Nikah, and Court Marriage across DHA, Gulberg, Model Town, Johar Town, Cantt, and Bahria Town.",
   path: "/lahore",
   keywords: [
     "Nikah Khwan in Lahore",
@@ -142,7 +142,7 @@ export default function LahoreCityHubPage() {
           description="Connect directly with licensed Nikah Khwans in Lahore for Traditional Nikah, Online Nikah, and Court Marriage across DHA, Gulberg, Model Town, Johar Town, Cantt, and Bahria Town."
           imageSrc="/images/city-lahore.webp"
           imageAlt="Badshahi Mosque in Lahore representing verified Nikah services in Lahore"
-          primaryCta={{ label: "Browse Lahore Registrars", href: "#providers" }}
+          primaryCta={{ label: "Book Lahore Nikah Khwan", href: "#providers" }}
           secondaryCta={{ label: "Explore Lahore Services", href: "#services" }}
         />
 

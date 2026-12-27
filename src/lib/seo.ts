@@ -246,10 +246,10 @@ export function buildHomeServicesAndFaqSchema() {
       mainEntity: [
         {
           "@type": "Question",
-          name: "How do I book a verified Nikah Khwan on BookMyNikah?",
+          name: "How do I book a Nikah Khwan on BookMyNikah?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Select your city and preferred service (Traditional Nikah, Online Nikah, or Court Marriage) in the search bar to browse verified Nikah Khwans and connect directly via Call or WhatsApp.",
+            text: "Select your city and preferred service (Traditional Nikah, Online Nikah, or Court Marriage) in the search bar and contact our registered Nikah Khwan directly via Call or WhatsApp.",
           },
         },
         {
@@ -257,7 +257,7 @@ export function buildHomeServicesAndFaqSchema() {
           name: "Are Online Nikah ceremonies Shariah-compliant and legally valid?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. Verified Nikah Khwans on BookMyNikah conduct online Nikah ceremonies following Islamic Shariah requirements with witnesses and proper Nikah Nama registration.",
+            text: "Yes. Our registered Nikah Khwans conduct online Nikah ceremonies following Islamic Shariah requirements with witnesses and proper Nikah Nama registration.",
           },
         },
         {
@@ -265,15 +265,15 @@ export function buildHomeServicesAndFaqSchema() {
           name: "What documents are required for Traditional Nikah or Court Marriage in Pakistan?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Typically valid CNICs of the bride, groom, and witnesses, passport-sized photographs, and guardian details where applicable. Your chosen Nikah Khwan guides you step-by-step.",
+            text: "Typically valid CNICs of the bride, groom, and witnesses, passport-sized photographs, and guardian details where applicable. Your assigned Nikah Khwan guides you step-by-step.",
           },
         },
         {
           "@type": "Question",
-          name: "How does BookMyNikah verify Nikah Khwans?",
+          name: "Are your Nikah Khwans Union Council registered?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Every verified Nikah Khwan submits their CNIC, official Union Council Nikah Registrar license, and Islamic qualification certificates for admin review before receiving a Verified badge.",
+            text: "Yes. Every Nikah Khwan on BookMyNikah holds an official Union Council or Cantonment Board Nikah Registrar license and Islamic qualification certificates.",
           },
         },
         {
@@ -281,7 +281,7 @@ export function buildHomeServicesAndFaqSchema() {
           name: "Which cities in Pakistan does BookMyNikah cover?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "BookMyNikah connects couples with verified Nikah Khwans across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
+            text: "BookMyNikah provides registered Nikah Khwan services across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
           },
         },
       ],
@@ -300,7 +300,7 @@ export function buildFeaturedKhwansSchema(
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Featured Verified Nikah Khwans in Pakistan",
+    name: "Registered Nikah Khwans in Pakistan",
     itemListElement: khwans.map((nk, index) => ({
       "@type": "ListItem",
       position: index + 1,
