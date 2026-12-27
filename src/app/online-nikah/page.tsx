@@ -124,7 +124,12 @@ const ONLINE_FAQS = [
 async function OnlineProvidersSection() {
   const providers = await getProvidersByService("ONLINE_NIKAH");
   return (
-    <ServiceProvidersList providers={providers} serviceType="ONLINE_NIKAH" />
+    <ServiceProvidersList
+      providers={providers}
+      serviceType="ONLINE_NIKAH"
+      hideCityFilter
+      locationOverride="Online"
+    />
   );
 }
 
@@ -345,8 +350,8 @@ export default function OnlineNikahPage() {
                 Verified Online Nikah Khwans
               </h2>
               <p className="mt-2 text-sm text-brand-ink-secondary">
-                Select a city where your family or witnesses are located and
-                connect directly.
+                Connect directly with a verified Online Nikah Khwan for your
+                live video ceremony and legal registration.
               </p>
             </div>
 

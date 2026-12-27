@@ -12,6 +12,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
+import { OnlineNikahProvidersSection } from "@/components/services/OnlineNikahProvidersSection";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -136,13 +137,15 @@ export default function OnlineNikahUaePage() {
           imageAlt="Evening Online Nikah video call setup for UAE and GCC residents"
           primaryCta={{
             label: "Book Online Nikah Khwan",
-            href: "/online-nikah#online-registrars",
+            href: "#online-registrars",
           }}
           secondaryCta={{
             label: "Main Online Nikah Page",
             href: "/online-nikah",
           }}
         />
+
+        <OnlineNikahProvidersSection />
 
         <AeoSummaryTable
           headingId="uae-nikah-summary"

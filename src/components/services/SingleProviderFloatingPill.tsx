@@ -9,11 +9,13 @@ import type { ServiceTypeKey } from "@/lib/nikah-khwan";
 interface SingleProviderFloatingPillProps {
   provider: PublicNikahKhwan;
   serviceType: ServiceTypeKey;
+  locationOverride?: string;
 }
 
 export function SingleProviderFloatingPill({
   provider,
   serviceType,
+  locationOverride,
 }: SingleProviderFloatingPillProps) {
   const [dismissed, setDismissed] = useState(false);
   const [loadingChannel, setLoadingChannel] = useState<
@@ -74,7 +76,7 @@ export function SingleProviderFloatingPill({
             {provider.name}
           </p>
           <p className="truncate text-[10px] text-brand-ink-muted">
-            {provider.city}
+            {locationOverride || provider.city}
           </p>
         </div>
 

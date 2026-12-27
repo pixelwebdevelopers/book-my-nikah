@@ -23,6 +23,7 @@ interface ServiceProvidersListProps {
   initialCity?: string;
   hideCityFilter?: boolean;
   enableFloatingPill?: boolean;
+  locationOverride?: string;
 }
 
 export function ServiceProvidersList({
@@ -31,6 +32,7 @@ export function ServiceProvidersList({
   initialCity = "ALL",
   hideCityFilter = false,
   enableFloatingPill = true,
+  locationOverride,
 }: ServiceProvidersListProps) {
   const [selectedCity, setSelectedCity] = useState(initialCity);
 
@@ -112,7 +114,7 @@ export function ServiceProvidersList({
                 )}
                 <span className="absolute left-2 top-2 inline-flex items-center gap-1 rounded-full bg-brand-surface/95 px-2 py-0.5 text-[10px] font-semibold text-brand-primary shadow-xs sm:left-3 sm:top-3 sm:px-3 sm:py-1 sm:text-xs">
                   <MapPin size={12} className="h-3 w-3 text-brand-accent sm:h-3.5 sm:w-3.5" />
-                  <span>{nk.city}</span>
+                  <span>{locationOverride || nk.city}</span>
                 </span>
               </div>
 
@@ -138,7 +140,9 @@ export function ServiceProvidersList({
                     <span className="font-medium tabular-nums">
                       {nk.experienceYears}+ yrs exp
                     </span>
-                    {nk.area ? <span className="hidden sm:inline">Area: {nk.area}</span> : null}
+                    {!locationOverride && nk.area ? (
+                      <span className="hidden sm:inline">Area: {nk.area}</span>
+                    ) : null}
                     {nk.languages ? (
                       <span className="truncate">{nk.languages}</span>
                     ) : null}
@@ -198,7 +202,7 @@ export function ServiceProvidersList({
                       size={12}
                       className="h-3 w-3 text-brand-accent sm:h-3.5 sm:w-3.5"
                     />
-                    <span>{nk.city}</span>
+                    <span>{locationOverride || nk.city}</span>
                   </span>
                 </div>
 
@@ -225,7 +229,7 @@ export function ServiceProvidersList({
                       </span>
                     </div>
 
-                    {nk.area ? (
+                    {!locationOverride && nk.area ? (
                       <p className="mt-1.5 hidden text-xs text-brand-ink-secondary lg:block">
                         Area: {nk.area}
                       </p>
@@ -291,7 +295,7 @@ export function ServiceProvidersList({
                       size={12}
                       className="h-3 w-3 text-brand-accent sm:h-3.5 sm:w-3.5"
                     />
-                    <span>{nk.city}</span>
+                    <span>{locationOverride || nk.city}</span>
                   </span>
                 </div>
 
@@ -349,6 +353,7 @@ export function ServiceProvidersList({
         <SingleProviderFloatingPill
           provider={filtered[0]}
           serviceType={serviceType}
+          locationOverride={locationOverride}
         />
       ) : null}
     </div>

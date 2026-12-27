@@ -12,6 +12,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
+import { OnlineNikahProvidersSection } from "@/components/services/OnlineNikahProvidersSection";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -135,13 +136,15 @@ export default function OnlineNikahCanadaPage() {
           imageAlt="Overseas Pakistani video Nikah call setup for Canada residents"
           primaryCta={{
             label: "Book Online Nikah Khwan",
-            href: "/online-nikah#online-registrars",
+            href: "#online-registrars",
           }}
           secondaryCta={{
             label: "Main Online Nikah Page",
             href: "/online-nikah",
           }}
         />
+
+        <OnlineNikahProvidersSection />
 
         <AeoSummaryTable
           headingId="canada-nikah-summary"
