@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
-import { getProvidersByService } from "@/lib/services-data";
+import { getCourtMarriageProvidersWithCityFallback } from "@/lib/services-data";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -158,7 +158,7 @@ const COURT_FAQS = [
 ];
 
 async function CourtProvidersSection() {
-  const providers = await getProvidersByService("COURT_MARRIAGE");
+  const providers = await getCourtMarriageProvidersWithCityFallback();
   return (
     <ServiceProvidersList providers={providers} serviceType="COURT_MARRIAGE" />
   );

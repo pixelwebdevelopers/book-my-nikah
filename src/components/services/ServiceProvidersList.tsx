@@ -6,7 +6,10 @@ import { CheckCircle2, MapPin } from "lucide-react";
 import { TrackedContactButtons } from "@/components/home/TrackedContactButtons";
 import { SingleProviderFloatingPill } from "@/components/services/SingleProviderFloatingPill";
 import type { PublicNikahKhwan } from "@/lib/services-data";
-import type { ServiceTypeKey } from "@/lib/nikah-khwan";
+import {
+  matchesSecondaryCity,
+  type ServiceTypeKey,
+} from "@/lib/nikah-khwan";
 
 const TARGET_CITIES = [
   "Lahore",
@@ -39,9 +42,21 @@ export function ServiceProvidersList({
   const filtered =
     selectedCity === "ALL"
       ? providers
-      : providers.filter(
-          (p) => p.city.toLowerCase() === selectedCity.toLowerCase()
-        );
+      : (() => {
+          const primary = providers.filter(
+            (p) => p.city.toLowerCase() === selectedCity.toLowerCase()
+          );
+          if (primary.length > 0) return primary;
+          return providers
+            .filter((p) =>
+              matchesSecondaryCity(p.secondaryCities, selectedCity)
+            )
+            .map((p) => ({
+              ...p,
+              city: selectedCity,
+              area: "",
+            }));
+        })();
 
   return (
     <div>

@@ -88,11 +88,15 @@ export async function getProvidersByService(
 }
 
 export async function getCourtMarriageProvidersWithCityFallback(
-  city: string
+  city?: string
 ): Promise<PublicNikahKhwan[]> {
   const courtProviders = await getProvidersByService("COURT_MARRIAGE", city);
   if (courtProviders.length > 0) {
     return courtProviders;
+  }
+
+  if (!city) {
+    return getAllActiveProviders();
   }
 
   try {
