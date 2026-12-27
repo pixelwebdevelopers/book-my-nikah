@@ -50,6 +50,7 @@ model NikahKhwan {
   name            String               @db.VarChar(150)
   avatarUrl       String?              @map("avatar_url") @db.VarChar(500)
   city            String               @db.VarChar(100)
+  secondaryCities String?              @map("secondary_cities") @db.VarChar(500)
   area            String               @db.VarChar(150)
   experienceYears Int                  @default(0) @map("experience_years")
   qualification   String?              @db.VarChar(255)

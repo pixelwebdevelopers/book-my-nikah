@@ -13,6 +13,7 @@ import {
 import {
   DOCUMENT_TYPE_META,
   SERVICE_TYPE_META,
+  parseSecondaryCities,
   type DocumentTypeKey,
   type ServiceTypeKey,
 } from "@/lib/nikah-khwan";
@@ -40,6 +41,7 @@ export interface NikahKhwanFormInitial {
   name: string;
   avatarUrl?: string | null;
   city: string;
+  secondaryCities?: string | string[] | null;
   area: string;
   experienceYears: number;
   qualification?: string | null;
@@ -63,11 +65,20 @@ interface NikahKhwanFormProps {
 export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
   const router = useRouter();
 
+  const initialCity = matchTargetCity(initial?.city) || initial?.city || "";
+  const initialSecondary = parseSecondaryCities(
+    initial?.secondaryCities,
+    initialCity
+  );
+
   const [name, setName] = useState(initial?.name || "");
   const [avatarUrl, setAvatarUrl] = useState(initial?.avatarUrl || "");
-  const [city, setCity] = useState(
-    () => matchTargetCity(initial?.city) || initial?.city || ""
+  const [city, setCity] = useState(initialCity);
+  const [enableSecondaryCities, setEnableSecondaryCities] = useState(
+    initialSecondary.length > 0
   );
+  const [secondaryCities, setSecondaryCities] =
+    useState<string[]>(initialSecondary);
   const [area, setArea] = useState(initial?.area || "");
   const [experienceYears, setExperienceYears] = useState(
     String(initial?.experienceYears ?? 0)
@@ -219,6 +230,7 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
           name,
           avatarUrl: avatarUrl || null,
           city,
+          secondaryCities: enableSecondaryCities ? secondaryCities : [],
           area,
           experienceYears: Number(experienceYears) || 0,
           qualification,
@@ -332,7 +344,15 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                   id="nikah-khwan-city"
                   required
                   value={city}
-                  onChange={(e) => setCity(e.target.value)}
+                  onChange={(e) => {
+                    const nextCity = e.target.value;
+                    setCity(nextCity);
+                    setSecondaryCities((prev) =>
+                      prev.filter(
+                        (c) => c.toLowerCase() !== nextCity.toLowerCase()
+                      )
+                    );
+                  }}
                   className="mt-1.5 w-full rounded-lg border border-brand-border-strong bg-white px-3 py-2 text-sm text-brand-ink focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                 >
                   <option value="" disabled>
@@ -361,6 +381,56 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                   placeholder="e.g. DHA Phase 5 / Gulberg"
                   className="mt-1.5 w-full rounded-lg border border-brand-border-strong px-3 py-2 text-sm focus:border-brand-accent focus:outline-none focus:ring-2 focus:ring-brand-accent/20"
                 />
+              </div>
+
+              <div className="sm:col-span-2 rounded-lg border border-brand-border bg-brand-surface-subtle p-3.5">
+                <label className="flex cursor-pointer items-center gap-2.5 text-sm font-medium text-brand-ink">
+                  <input
+                    type="checkbox"
+                    checked={enableSecondaryCities}
+                    onChange={(e) => {
+                      const checked = e.target.checked;
+                      setEnableSecondaryCities(checked);
+                      if (!checked) setSecondaryCities([]);
+                    }}
+                    className="h-4 w-4 rounded border-brand-border-strong text-brand-primary focus:ring-brand-accent"
+                  />
+                  <span>Enable for Secondary Cities (Optional)</span>
+                </label>
+                <p className="mt-1 pl-6 text-xs text-brand-ink-secondary">
+                  Shown as a fallback when a selected secondary city has no
+                  primary Nikah Khwan listed.
+                </p>
+
+                {enableSecondaryCities ? (
+                  <div className="mt-3 flex flex-wrap gap-2 pl-6">
+                    {LISTED_CITIES.filter(
+                      (c) => c.toLowerCase() !== city.toLowerCase()
+                    ).map((secCity) => {
+                      const selected = secondaryCities.includes(secCity);
+                      return (
+                        <button
+                          key={secCity}
+                          type="button"
+                          onClick={() =>
+                            setSecondaryCities((prev) =>
+                              selected
+                                ? prev.filter((item) => item !== secCity)
+                                : [...prev, secCity]
+                            )
+                          }
+                          className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                            selected
+                              ? "bg-brand-primary text-brand-ink-on-dark"
+                              : "border border-brand-border-strong bg-white text-brand-ink-secondary hover:border-brand-accent hover:text-brand-ink"
+                          }`}
+                        >
+                          {secCity}
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : null}
               </div>
 
               <div>

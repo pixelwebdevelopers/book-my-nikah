@@ -3,6 +3,7 @@ import { unlink } from "fs/promises";
 import path from "path";
 import { db } from "@/lib/db";
 import { getAdminSession } from "@/lib/auth";
+import { serializeSecondaryCities } from "@/lib/nikah-khwan";
 import type { ServiceType, DocumentType } from "@prisma/client";
 
 function parseDateFilter(searchParams: URLSearchParams) {
@@ -208,6 +209,18 @@ export async function PATCH(
         }>
       | undefined = Array.isArray(body.documents) ? body.documents : undefined;
 
+    const existingRecord =
+      body.secondaryCities !== undefined
+        ? await db.nikahKhwan.findUnique({
+            where: { id: nikahKhwanId },
+            select: { city: true },
+          })
+        : null;
+    const effectiveCity =
+      typeof body.city === "string"
+        ? body.city.trim()
+        : existingRecord?.city;
+
     const updated = await db.$transaction(async (tx) => {
       if (servicesInput) {
         await tx.nikahKhwanService.deleteMany({ where: { nikahKhwanId } });
@@ -224,6 +237,14 @@ export async function PATCH(
             ? { avatarUrl: body.avatarUrl || null }
             : {}),
           ...(typeof body.city === "string" ? { city: body.city.trim() } : {}),
+          ...(body.secondaryCities !== undefined
+            ? {
+                secondaryCities: serializeSecondaryCities(
+                  body.secondaryCities,
+                  effectiveCity
+                ),
+              }
+            : {}),
           ...(typeof body.area === "string" ? { area: body.area.trim() } : {}),
           ...(body.experienceYears !== undefined
             ? { experienceYears: Number(body.experienceYears) || 0 }

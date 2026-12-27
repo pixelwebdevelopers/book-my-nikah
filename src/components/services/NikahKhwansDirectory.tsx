@@ -6,7 +6,11 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, MapPin } from "lucide-react";
 import { TrackedContactButtons } from "@/components/home/TrackedContactButtons";
 import type { PublicNikahKhwan } from "@/lib/services-data";
-import { SERVICE_TYPE_META, type ServiceTypeKey } from "@/lib/nikah-khwan";
+import {
+  SERVICE_TYPE_META,
+  matchesSecondaryCity,
+  type ServiceTypeKey,
+} from "@/lib/nikah-khwan";
 
 const TARGET_CITIES = [
   "Lahore",
@@ -63,15 +67,30 @@ export function NikahKhwansDirectory({
     "ALL" | ServiceTypeKey
   >(() => normalizeService(initialService));
 
-  const filtered = providers.filter((p) => {
-    const cityOk =
-      selectedCity === "ALL" ||
-      p.city.toLowerCase() === selectedCity.toLowerCase();
-    const serviceOk =
+  const serviceFiltered = providers.filter(
+    (p) =>
       selectedService === "ALL" ||
-      p.services.some((s) => s.serviceType === selectedService);
-    return cityOk && serviceOk;
-  });
+      p.services.some((s) => s.serviceType === selectedService)
+  );
+
+  const filtered =
+    selectedCity === "ALL"
+      ? serviceFiltered
+      : (() => {
+          const primary = serviceFiltered.filter(
+            (p) => p.city.toLowerCase() === selectedCity.toLowerCase()
+          );
+          if (primary.length > 0) return primary;
+          return serviceFiltered
+            .filter((p) =>
+              matchesSecondaryCity(p.secondaryCities, selectedCity)
+            )
+            .map((p) => ({
+              ...p,
+              city: selectedCity,
+              area: "",
+            }));
+        })();
 
   const citySlug = selectedCity !== "ALL" ? selectedCity.toLowerCase() : null;
 

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getAdminSession } from "@/lib/auth";
-import { slugifyName } from "@/lib/nikah-khwan";
+import { serializeSecondaryCities, slugifyName } from "@/lib/nikah-khwan";
 import type { ServiceType, DocumentType } from "@prisma/client";
 
 function parseDateRange(searchParams: URLSearchParams) {
@@ -194,6 +194,7 @@ export async function POST(request: Request) {
             ? body.avatarUrl.trim()
             : null,
         city,
+        secondaryCities: serializeSecondaryCities(body.secondaryCities, city),
         area,
         experienceYears: Number(body.experienceYears) || 0,
         qualification:
