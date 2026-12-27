@@ -317,7 +317,6 @@ export default function NikahKhwansListPage() {
             </table>
           </div>
         </div>
-      </div>
 
       {/* Confirmation Dialog */}
       {confirmTarget ? (

@@ -1,12 +1,29 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { db } from "@/lib/db";
 import { buildTelUrl, buildWhatsAppUrl } from "@/lib/nikah-khwan";
-import type { ContactChannel, ServiceType } from "@prisma/client";
+import type { ContactChannel, Prisma, ServiceType } from "@prisma/client";
 
-const DEDUPE_WINDOW_MS = 60 * 1000; // 60 seconds
+const DEDUPE_WINDOW_DAYS = 15;
+const DEDUPE_WINDOW_SECONDS = DEDUPE_WINDOW_DAYS * 24 * 60 * 60;
+const DEDUPE_WINDOW_MS = DEDUPE_WINDOW_SECONDS * 1000;
+const VISITOR_COOKIE_NAME = "bmn_vid";
+const VISITOR_ID_REGEX = /^[a-f0-9]{32}$/;
 
-export async function POST(request: Request) {
+function extractClientIp(headers: Headers): string {
+  const cfIp = headers.get("cf-connecting-ip")?.trim();
+  if (cfIp) return cfIp;
+
+  const forwarded = headers.get("x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded.split(",")[0]?.trim();
+    if (first) return first;
+  }
+
+  return headers.get("x-real-ip")?.trim() || "";
+}
+
+export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const nikahKhwanId = Number(body.nikahKhwanId);
@@ -40,11 +57,18 @@ export async function POST(request: Request) {
       );
     }
 
-    const forwarded = request.headers.get("x-forwarded-for") || "";
-    const ip = forwarded.split(",")[0]?.trim() || "";
+    const ip = extractClientIp(request.headers);
     const visitorIpHash = ip
       ? crypto.createHash("sha256").update(ip).digest("hex")
       : null;
+
+    const existingCookieId = request.cookies.get(VISITOR_COOKIE_NAME)?.value;
+    const hasValidCookie =
+      typeof existingCookieId === "string" &&
+      VISITOR_ID_REGEX.test(existingCookieId);
+    const visitorId = hasValidCookie
+      ? existingCookieId
+      : crypto.randomBytes(16).toString("hex");
 
     const validServices = new Set([
       "TRADITIONAL_NIKAH",
@@ -56,19 +80,27 @@ export async function POST(request: Request) {
         ? (body.serviceType as ServiceType)
         : null;
 
-    // Prevent accidental double-click / rapid spam from inflating billable leads
-    let isDuplicate = false;
+    // Count only the first contact (Call or WhatsApp) per visitor across the platform for 15 days
+    const identityFilters: Prisma.ContactEventWhereInput[] = [];
+    if (hasValidCookie) {
+      identityFilters.push({ visitorId });
+    }
     if (visitorIpHash) {
-      const recent = await db.contactEvent.findFirst({
+      identityFilters.push({ visitorIpHash });
+    }
+
+    let isDuplicate = false;
+    if (identityFilters.length > 0) {
+      const cutoff = new Date(Date.now() - DEDUPE_WINDOW_MS);
+      const existingLead = await db.contactEvent.findFirst({
         where: {
-          nikahKhwanId: nk.id,
-          channel,
-          visitorIpHash,
-          createdAt: { gte: new Date(Date.now() - DEDUPE_WINDOW_MS) },
+          createdAt: { gte: cutoff },
+          OR: identityFilters,
         },
+        orderBy: { createdAt: "asc" },
         select: { id: true },
       });
-      if (recent) {
+      if (existingLead) {
         isDuplicate = true;
       }
     }
@@ -80,6 +112,7 @@ export async function POST(request: Request) {
           channel,
           serviceType,
           city: nk.city,
+          visitorId,
           visitorIpHash,
           userAgent: request.headers.get("user-agent")?.slice(0, 500) || null,
           referrer: request.headers.get("referer")?.slice(0, 500) || null,
@@ -92,7 +125,22 @@ export async function POST(request: Request) {
         ? buildTelUrl(nk.phoneNumber)
         : buildWhatsAppUrl(nk.whatsappNumber, nk.name);
 
-    return NextResponse.json({ redirectUrl, deduplicated: isDuplicate });
+    const response = NextResponse.json({
+      redirectUrl,
+      deduplicated: isDuplicate,
+    });
+
+    if (!hasValidCookie) {
+      response.cookies.set(VISITOR_COOKIE_NAME, visitorId, {
+        httpOnly: true,
+        sameSite: "lax",
+        path: "/",
+        maxAge: DEDUPE_WINDOW_SECONDS,
+        secure: process.env.NODE_ENV === "production",
+      });
+    }
+
+    return response;
   } catch (error) {
     console.error("POST /api/track/contact error:", error);
     return NextResponse.json(

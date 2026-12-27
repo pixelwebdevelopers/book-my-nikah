@@ -112,6 +112,7 @@ model ContactEvent {
   channel       ContactChannel
   serviceType   ServiceType?   @map("service_type")
   city          String?        @db.VarChar(100)
+  visitorId     String?        @map("visitor_id") @db.VarChar(64)
   visitorIpHash String?        @map("visitor_ip_hash") @db.VarChar(64)
   userAgent     String?        @map("user_agent") @db.VarChar(500)
   referrer      String?        @db.VarChar(500)
@@ -121,6 +122,8 @@ model ContactEvent {
 
   @@index([nikahKhwanId, createdAt])
   @@index([channel, createdAt])
+  @@index([visitorId, createdAt])
+  @@index([visitorIpHash, createdAt])
   @@index([createdAt])
   @@map("contact_events")
 }
