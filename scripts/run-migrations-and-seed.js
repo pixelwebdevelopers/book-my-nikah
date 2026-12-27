@@ -87,24 +87,10 @@ async function main() {
     }
 
     console.log("Database schema migration/push completed successfully.");
-
-    // Run idempotent seeder if present
-    const seedScript = path.join(prismaDir, "seed.js");
-    if (fs.existsSync(seedScript)) {
-      console.log("Seeder script detected. Running node prisma/seed.js...");
-      execSync("node prisma/seed.js", {
-        stdio: "inherit",
-        cwd: rootDir,
-      });
-      console.log("Database seeding completed successfully.");
-    } else {
-      console.warn("No seeder script found at prisma/seed.js. Skipping.");
-    }
-
-    console.log("--- Database Migration & Seeding Hook Finished Successfully ---");
+    console.log("--- Database Migration Hook Finished Successfully ---");
   } catch (error) {
     console.warn(
-      "Warning: Database migration and seeding did not complete:",
+      "Warning: Database migration did not complete:",
       error.message
     );
     console.warn("Proceeding anyway...");
