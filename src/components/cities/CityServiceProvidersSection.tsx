@@ -27,6 +27,11 @@ export async function CityServiceProvidersSection({
     return null;
   }
 
+  const combineTraditionalAndOnline =
+    traditionalProviders.length === 1 &&
+    onlineProviders.length === 1 &&
+    traditionalProviders[0].id === onlineProviders[0].id;
+
   const uniqueProviderIds = new Set([
     ...traditionalProviders.map((p) => p.id),
     ...onlineProviders.map((p) => p.id),
@@ -36,7 +41,10 @@ export async function CityServiceProvidersSection({
   const pillOnTraditional =
     hasSinglePageProvider && traditionalProviders.length === 1;
   const pillOnOnline =
-    hasSinglePageProvider && !pillOnTraditional && onlineProviders.length === 1;
+    hasSinglePageProvider &&
+    !combineTraditionalAndOnline &&
+    !pillOnTraditional &&
+    onlineProviders.length === 1;
   const pillOnCourt =
     hasSinglePageProvider &&
     !pillOnTraditional &&
@@ -45,7 +53,7 @@ export async function CityServiceProvidersSection({
 
   return (
     <div id="providers" className="divide-y divide-brand-border">
-      {/* Traditional Nikah in City (Hidden if 0 providers) */}
+      {/* Traditional (or combined Traditional & Online) Nikah in City (Hidden if 0 providers) */}
       {traditionalProviders.length > 0 ? (
         <section
           aria-labelledby={`traditional-${citySlug}-heading`}
@@ -55,22 +63,37 @@ export async function CityServiceProvidersSection({
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-widest text-brand-accent-ink">
-                  In-Person Home, Masjid &amp; Marquee
+                  {combineTraditionalAndOnline
+                    ? "In-Person Home, Masjid, Marquee & Remote Video"
+                    : "In-Person Home, Masjid & Marquee"}
                 </span>
                 <h2
                   id={`traditional-${citySlug}-heading`}
                   className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl"
                 >
-                  Traditional Nikah Khwans in {city}
+                  {combineTraditionalAndOnline
+                    ? `Traditional & Online Nikah Khwan in ${city}`
+                    : `Traditional Nikah Khwans in ${city}`}
                 </h2>
               </div>
-              <Link
-                href={`/traditional-nikah/${citySlug}`}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary hover:text-brand-accent-ink"
-              >
-                <span>Full {city} Traditional Nikah Guide</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link
+                  href={`/traditional-nikah/${citySlug}`}
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary hover:text-brand-accent-ink"
+                >
+                  <span>Full {city} Traditional Nikah Guide</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                {combineTraditionalAndOnline ? (
+                  <Link
+                    href="/online-nikah"
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary hover:text-brand-accent-ink"
+                  >
+                    <span>Online Nikah Guide</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                ) : null}
+              </div>
             </div>
 
             <div className="mt-8">
@@ -86,8 +109,8 @@ export async function CityServiceProvidersSection({
         </section>
       ) : null}
 
-      {/* Online Nikah in City (Hidden if 0 providers) */}
-      {onlineProviders.length > 0 ? (
+      {/* Online Nikah in City (Hidden if 0 providers or combined with Traditional above) */}
+      {!combineTraditionalAndOnline && onlineProviders.length > 0 ? (
         <section
           aria-labelledby={`online-${citySlug}-heading`}
           className="bg-brand-surface py-12 sm:py-16"
