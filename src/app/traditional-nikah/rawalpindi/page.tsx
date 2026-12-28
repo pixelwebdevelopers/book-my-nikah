@@ -19,6 +19,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
 import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
+import { TraditionalVenueCards } from "@/components/services/TraditionalVenueCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -198,11 +199,13 @@ export default function TraditionalNikahRawalpindiPage() {
           imageSrc="/images/service-traditional.webp"
           imageAlt="Traditional Pakistani Nikah ceremony in a sunlit Rawalpindi garden marquee"
           primaryCta={{
-            label: "Browse Rawalpindi Nikah Khwans",
+            label: "Book Rawalpindi Nikah Khwan",
             href: "#providers",
           }}
           secondaryCta={{ label: "Rawalpindi Nikah Process", href: "#process" }}
         />
+
+        <TraditionalVenueCards city="Rawalpindi" />
 
         {/* AEO Quick Summary & Punjab/Cantt Rules */}
         <AeoSummaryTable
