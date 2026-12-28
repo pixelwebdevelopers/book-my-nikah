@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Loader2, MessageCircle, PhoneCall, X } from "lucide-react";
+import { Loader2, MessageCircle, X } from "lucide-react";
 import type { PublicNikahKhwan } from "@/lib/services-data";
 import type { ServiceTypeKey } from "@/lib/nikah-khwan";
 
@@ -80,29 +80,14 @@ export function SingleProviderFloatingPill({
           </p>
         </div>
 
-        {/* Tracked Call & WhatsApp Pill Buttons */}
-        <div className="flex shrink-0 items-center gap-1.5">
-          <button
-            type="button"
-            disabled={loadingChannel !== null}
-            onClick={() => handleContact("CALL")}
-            aria-label={`Call ${provider.name}`}
-            className="inline-flex items-center gap-1 rounded-full bg-brand-accent px-3 py-1.5 text-[11px] font-semibold text-brand-ink-on-dark transition-colors hover:bg-brand-accent-hover disabled:opacity-60 sm:px-3.5 sm:text-xs"
-          >
-            {loadingChannel === "CALL" ? (
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-            ) : (
-              <PhoneCall className="h-3.5 w-3.5" />
-            )}
-            <span>Call</span>
-          </button>
-
+        {/* Tracked WhatsApp Pill Button */}
+        <div className="flex shrink-0 items-center">
           <button
             type="button"
             disabled={loadingChannel !== null}
             onClick={() => handleContact("WHATSAPP")}
             aria-label={`WhatsApp ${provider.name}`}
-            className="inline-flex items-center gap-1 rounded-full bg-brand-primary px-3 py-1.5 text-[11px] font-semibold text-brand-ink-on-dark transition-colors hover:bg-brand-primary-hover disabled:opacity-60 sm:px-3.5 sm:text-xs"
+            className="inline-flex items-center gap-1 rounded-full bg-brand-primary px-3.5 py-1.5 text-[11px] font-semibold text-brand-ink-on-dark transition-colors hover:bg-brand-primary-hover disabled:opacity-60 sm:px-4 sm:text-xs"
           >
             {loadingChannel === "WHATSAPP" ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />

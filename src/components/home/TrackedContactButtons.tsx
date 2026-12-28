@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Loader2, MessageCircle, PhoneCall } from "lucide-react";
+import { Loader2, MessageCircle } from "lucide-react";
 import type { ServiceTypeKey } from "@/lib/nikah-khwan";
 
 interface TrackedContactButtonsProps {
@@ -39,34 +39,18 @@ export function TrackedContactButtons({
   }
 
   return (
-    <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 sm:gap-2">
-      <button
-        type="button"
-        disabled={loadingChannel !== null}
-        onClick={() => handleContact("CALL")}
-        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-accent px-2.5 py-2 text-[11px] font-semibold text-brand-ink-on-dark transition-colors hover:bg-brand-accent-hover disabled:opacity-60 sm:px-3 sm:text-xs"
-      >
-        {loadingChannel === "CALL" ? (
-          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-        ) : (
-          <PhoneCall className="h-3.5 w-3.5" />
-        )}
-        <span>Call</span>
-      </button>
-
-      <button
-        type="button"
-        disabled={loadingChannel !== null}
-        onClick={() => handleContact("WHATSAPP")}
-        className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-brand-primary px-2.5 py-2 text-[11px] font-semibold text-brand-ink-on-dark transition-colors hover:bg-brand-primary-hover disabled:opacity-60 sm:px-3 sm:text-xs"
-      >
-        {loadingChannel === "WHATSAPP" ? (
-          <Loader2 className="h-3.5 w-3.5 animate-spin" />
-        ) : (
-          <MessageCircle className="h-3.5 w-3.5" />
-        )}
-        <span>WhatsApp</span>
-      </button>
-    </div>
+    <button
+      type="button"
+      disabled={loadingChannel !== null}
+      onClick={() => handleContact("WHATSAPP")}
+      className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-primary px-3 py-2 text-xs font-semibold text-brand-ink-on-dark transition-colors hover:bg-brand-primary-hover disabled:opacity-60"
+    >
+      {loadingChannel === "WHATSAPP" ? (
+        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+      ) : (
+        <MessageCircle className="h-3.5 w-3.5" />
+      )}
+      <span>WhatsApp</span>
+    </button>
   );
 }
