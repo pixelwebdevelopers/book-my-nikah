@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { readFile, stat } from "fs/promises";
 import path from "path";
+import { db } from "@/lib/db";
 import { getAdminSession } from "@/lib/auth";
 
 const MIME_BY_EXT: Record<string, string> = {
@@ -33,10 +34,37 @@ export async function GET(
     }
   }
 
+  const cacheHeader =
+    folder === "avatars"
+      ? "public, max-age=31536000, immutable"
+      : "private, no-store";
+
+  const storageKey = `${folder}/${segments.slice(1).join("/")}`;
+
+  try {
+    const stored = await db.uploadedFile.findUnique({
+      where: { storageKey },
+      select: { data: true, mimeType: true, size: true },
+    });
+
+    if (stored) {
+      return new NextResponse(new Uint8Array(stored.data), {
+        status: 200,
+        headers: {
+          "Content-Type": stored.mimeType,
+          "Content-Length": String(stored.size),
+          "Cache-Control": cacheHeader,
+        },
+      });
+    }
+  } catch {
+    // Fall through to disk check
+  }
+
+  // Fallback for any legacy files on local disk
   const baseDir = path.resolve(process.cwd(), "storage", "uploads", folder);
   const filePath = path.resolve(baseDir, ...segments.slice(1));
 
-  // Prevent path traversal
   if (!filePath.startsWith(baseDir + path.sep)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
   }
@@ -56,10 +84,7 @@ export async function GET(
       headers: {
         "Content-Type": contentType,
         "Content-Length": String(info.size),
-        "Cache-Control":
-          folder === "avatars"
-            ? "public, max-age=86400"
-            : "private, no-store",
+        "Cache-Control": cacheHeader,
       },
     });
   } catch {

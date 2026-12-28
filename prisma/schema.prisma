@@ -189,3 +189,14 @@ model SupportInquiry {
   @@index([createdAt])
   @@map("support_inquiries")
 }
+
+model UploadedFile {
+  id         Int      @id @default(autoincrement())
+  storageKey String   @unique @map("storage_key") @db.VarChar(255)
+  mimeType   String   @map("mime_type") @db.VarChar(120)
+  size       Int
+  data       Bytes    @db.LongBlob
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamp(0)
+
+  @@map("uploaded_files")
+}

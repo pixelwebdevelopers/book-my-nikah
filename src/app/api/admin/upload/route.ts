@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { mkdir, writeFile } from "fs/promises";
 import path from "path";
 import crypto from "crypto";
+import { db } from "@/lib/db";
 import { getAdminSession } from "@/lib/auth";
 
 const ALLOWED_IMAGE_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -51,9 +51,6 @@ export async function POST(request: Request) {
     }
 
     const folder = kind === "avatar" ? "avatars" : "documents";
-    const uploadDir = path.join(process.cwd(), "storage", "uploads", folder);
-    await mkdir(uploadDir, { recursive: true });
-
     const ext =
       path.extname(file.name) ||
       (file.type === "application/pdf" ? ".pdf" : ".png");
@@ -63,13 +60,22 @@ export async function POST(request: Request) {
       .replace(/[^a-z0-9-_]/g, "-")
       .slice(0, 40);
     const uniqueName = `${safeBase || "file"}-${crypto.randomBytes(6).toString("hex")}${ext}`;
+    const storageKey = `${folder}/${uniqueName}`;
 
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
-    await writeFile(path.join(uploadDir, uniqueName), buffer);
+
+    await db.uploadedFile.create({
+      data: {
+        storageKey,
+        mimeType: file.type,
+        size: file.size,
+        data: buffer,
+      },
+    });
 
     return NextResponse.json({
-      fileUrl: `/api/uploads/${folder}/${uniqueName}`,
+      fileUrl: `/api/uploads/${storageKey}`,
       fileName: file.name,
       fileSize: file.size,
       mimeType: file.type,

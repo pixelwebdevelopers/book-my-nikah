@@ -35,6 +35,9 @@ function parseDateFilter(searchParams: URLSearchParams) {
 async function removeLocalUpload(fileUrl: string | null | undefined) {
   if (!fileUrl || !fileUrl.startsWith("/api/uploads/")) return;
   const relative = fileUrl.replace("/api/uploads/", "");
+  await db.uploadedFile
+    .deleteMany({ where: { storageKey: relative } })
+    .catch(() => {});
   const baseDir = path.resolve(process.cwd(), "storage", "uploads");
   const target = path.resolve(baseDir, relative);
   if (!target.startsWith(baseDir + path.sep)) return;
