@@ -19,6 +19,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
 import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
+import { TraditionalVenueCards } from "@/components/services/TraditionalVenueCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -197,11 +198,13 @@ export default function TraditionalNikahIslamabadPage() {
           imageSrc="/images/traditional-islamabad.webp"
           imageAlt="Daytime Traditional Nikah ceremony in an Islamabad garden pavilion with Margalla Hills in the distance"
           primaryCta={{
-            label: "Browse Islamabad Nikah Khwans",
+            label: "Book Islamabad Nikah Khwan",
             href: "#providers",
           }}
           secondaryCta={{ label: "Islamabad Nikah Process", href: "#process" }}
         />
+
+        <TraditionalVenueCards city="Islamabad" />
 
         {/* AEO Quick Summary & ICT Rules */}
         <AeoSummaryTable
