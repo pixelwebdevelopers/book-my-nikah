@@ -3,10 +3,10 @@ import Link from "next/link";
 import { ArrowRight, Building2, FileSignature, Home, Landmark } from "lucide-react";
 
 export const VENUE_IMAGES = {
-  mosque: "/images/venues/nikah-mosque.webp",
-  "shadi-hall": "/images/venues/nikah-shadi-hall.webp",
+  mosque: "/images/service-traditional.webp",
+  "shadi-hall": "/images/traditional-karachi.webp",
   home: "/images/venues/nikah-home.webp",
-  "registrar-office": "/images/venues/nikah-registrar-office.webp",
+  "registrar-office": "/images/nikah-khwans-hero.webp",
 } as const;
 
 export type TraditionalVenueSlug = keyof typeof VENUE_IMAGES;
