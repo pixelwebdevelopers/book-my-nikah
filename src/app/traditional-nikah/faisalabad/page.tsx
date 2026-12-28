@@ -19,6 +19,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
 import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
+import { TraditionalVenueCards } from "@/components/services/TraditionalVenueCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -197,7 +198,7 @@ export default function TraditionalNikahFaisalabadPage() {
           imageSrc="/images/traditional-faisalabad.webp"
           imageAlt="Traditional Pakistani Nikah ceremony in a candlelit Faisalabad marquee"
           primaryCta={{
-            label: "Browse Faisalabad Nikah Khwans",
+            label: "Book Faisalabad Nikah Khwan",
             href: "#providers",
           }}
           secondaryCta={{
@@ -205,6 +206,8 @@ export default function TraditionalNikahFaisalabadPage() {
             href: "#process",
           }}
         />
+
+        <TraditionalVenueCards city="Faisalabad" />
 
         {/* AEO Quick Summary & Punjab Rules */}
         <AeoSummaryTable
