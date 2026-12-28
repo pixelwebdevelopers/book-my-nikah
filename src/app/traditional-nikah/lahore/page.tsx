@@ -19,6 +19,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
 import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
+import { TraditionalVenueCards } from "@/components/services/TraditionalVenueCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -196,6 +197,8 @@ export default function TraditionalNikahLahorePage() {
           primaryCta={{ label: "Book Lahore Nikah Khwan", href: "#providers" }}
           secondaryCta={{ label: "Lahore Nikah Process", href: "#process" }}
         />
+
+        <TraditionalVenueCards city="Lahore" />
 
         {/* AEO Quick Summary & Punjab Rules */}
         <AeoSummaryTable
