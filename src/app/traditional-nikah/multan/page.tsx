@@ -19,6 +19,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
 import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
+import { TraditionalVenueCards } from "@/components/services/TraditionalVenueCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
@@ -194,11 +195,13 @@ export default function TraditionalNikahMultanPage() {
           imageSrc="/images/traditional-lahore.webp"
           imageAlt="Traditional Pakistani Nikah ceremony in a heritage-inspired Multan courtyard"
           primaryCta={{
-            label: "Browse Multan Nikah Khwans",
+            label: "Book Multan Nikah Khwan",
             href: "#providers",
           }}
           secondaryCta={{ label: "Multan Nikah Process", href: "#process" }}
         />
+
+        <TraditionalVenueCards city="Multan" />
 
         {/* AEO Quick Summary & Punjab/MCB Rules */}
         <AeoSummaryTable
