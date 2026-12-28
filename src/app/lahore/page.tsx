@@ -10,6 +10,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { PageHero } from "@/components/layout/PageHero";
 import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { CityServiceProvidersSection } from "@/components/cities/CityServiceProvidersSection";
+import { TraditionalVenueCards } from "@/components/services/TraditionalVenueCards";
 import { CitySeoDeepDive } from "@/components/cities/CitySeoDeepDive";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
@@ -166,6 +167,8 @@ export default function LahoreCityHubPage() {
             ],
           }}
         />
+
+        <TraditionalVenueCards city="Lahore" />
 
         {/* Conditional Service Provider Sections (Hidden automatically if 0 providers) */}
         <Suspense
