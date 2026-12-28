@@ -21,6 +21,7 @@ export const metadata: Metadata = constructMetadata({
   path: "/traditional-nikah/rawalpindi/registrar-office",
   keywords: [
     "Nikah Registrar Office in Rawalpindi",
+    "Nikah Qazi Office in Rawalpindi",
     "RCB CCB Nikah Registrar Office",
     "Union Council Nikah Office Rawalpindi",
     "Nikah in Registrar Chamber Rawalpindi",
@@ -206,7 +207,7 @@ export default function RawalpindiRegistrarOfficeNikahPage() {
           ]}
           badge="Rawalpindi · Same-Day RCB, CCB & MCR Chamber"
           title="Nikah at Registrar Office in Rawalpindi"
-          description="Book a private, same-day Nikah at a licensed Nikah Registrar Office in Rawalpindi—covering RCB Saddar, CCB Chaklala Scheme III, and MCR Satellite Town with immediate Nikah Nama issuance."
+          description="Book a private, same-day Nikah at a licensed Nikah Registrar &amp; Qazi Office in Rawalpindi—covering RCB Saddar, CCB Chaklala Scheme III, and MCR Satellite Town with immediate Nikah Nama issuance."
           imageSrc={VENUE_IMAGES["registrar-office"]}
           imageAlt="Official Nikah Registrar desk and marriage register in Rawalpindi"
           primaryCta={{ label: "Book Office Appointment", href: "#providers" }}

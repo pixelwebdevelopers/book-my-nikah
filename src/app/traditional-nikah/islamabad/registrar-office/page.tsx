@@ -21,6 +21,7 @@ export const metadata: Metadata = constructMetadata({
   path: "/traditional-nikah/islamabad/registrar-office",
   keywords: [
     "Nikah Registrar Office in Islamabad",
+    "Nikah Qazi Office in Islamabad",
     "ICT Union Council Nikah Office Islamabad",
     "Nikah in Registrar Chamber Islamabad",
     "MoFA Ready Nikah Islamabad",
@@ -206,7 +207,7 @@ export default function IslamabadRegistrarOfficeNikahPage() {
           ]}
           badge="Islamabad · Same-Day ICT Chamber"
           title="Nikah at Registrar Office in Islamabad"
-          description="Book a private, same-day Nikah at an ICT-licensed Nikah Registrar Office in Islamabad—with immediate Nikah Nama issuance, NADRA MRC registration, and MoFA attestation readiness."
+          description="Book a private, same-day Nikah at an ICT-licensed Nikah Registrar &amp; Qazi Office in Islamabad—with immediate Nikah Nama issuance, NADRA MRC registration, and MoFA attestation readiness."
           imageSrc={VENUE_IMAGES["registrar-office"]}
           imageAlt="Official Nikah Registrar desk and ICT marriage register in Islamabad"
           primaryCta={{ label: "Book Office Appointment", href: "#providers" }}

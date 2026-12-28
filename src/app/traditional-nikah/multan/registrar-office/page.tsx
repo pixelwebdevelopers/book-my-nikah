@@ -21,6 +21,7 @@ export const metadata: Metadata = constructMetadata({
   path: "/traditional-nikah/multan/registrar-office",
   keywords: [
     "Nikah Registrar Office in Multan",
+    "Nikah Qazi Office in Multan",
     "MCB Nikah Registrar Office Multan",
     "Union Council Nikah Office Multan",
     "Nikah in Registrar Chamber Multan",
@@ -206,7 +207,7 @@ export default function MultanRegistrarOfficeNikahPage() {
           ]}
           badge="Multan · Same-Day MCB & MCM Chamber"
           title="Nikah at Registrar Office in Multan"
-          description="Book a private, same-day Nikah at a licensed Nikah Registrar Office in Multan—covering MCB Multan Cantt, Gulgasht, Model Town, and Bosan Road with immediate Nikah Nama issuance."
+          description="Book a private, same-day Nikah at a licensed Nikah Registrar &amp; Qazi Office in Multan—covering MCB Multan Cantt, Gulgasht, Model Town, and Bosan Road with immediate Nikah Nama issuance."
           imageSrc={VENUE_IMAGES["registrar-office"]}
           imageAlt="Official Nikah Registrar desk and marriage register in Multan"
           primaryCta={{ label: "Book Office Appointment", href: "#providers" }}

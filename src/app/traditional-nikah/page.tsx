@@ -27,6 +27,7 @@ export const metadata: Metadata = constructMetadata({
   path: "/traditional-nikah",
   keywords: [
     "Traditional Nikah Pakistan",
+    "Nikah Khwan & Qazi in Pakistan",
     "Nikah Khwan for home Nikah",
     "Mosque Nikah service",
     "Shadi hall Nikah Khwan",
@@ -246,7 +247,7 @@ export default function TraditionalNikahPage() {
             { label: "Traditional Nikah" },
           ]}
           badge="In-Person Ceremony & Union Council Registration"
-          title="Traditional Nikah Khwan Service in Pakistan"
+          title="Nikah Khwan &amp; Qazi Service in Pakistan"
           description="Book a verified, Union Council licensed Nikah Khwan for your home, masjid, or shadi hall ceremony in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan."
           imageSrc="/images/service-traditional.webp"
           imageAlt="Traditional Pakistani mosque courtyard for in-person Nikah ceremony"

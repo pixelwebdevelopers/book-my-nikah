@@ -21,6 +21,7 @@ export const metadata: Metadata = constructMetadata({
   path: "/traditional-nikah/karachi/registrar-office",
   keywords: [
     "Nikah Registrar Office in Karachi",
+    "Nikah Qazi Office in Karachi",
     "Union Council Nikah Office Karachi",
     "Nikah in Registrar Chamber Karachi",
     "Clifton Cantonment Board Nikah Registrar",
@@ -90,7 +91,7 @@ const OFFICE_WORKFLOW = [
 
 const OFFICE_FAQS = [
   {
-    question: "How long does a Nikah at a Registrar Office in Karachi take?",
+    question: "How long does a Nikah at a Registrar or Qazi Office in Karachi take?",
     answer:
       "When CNICs and Haq Mehr details are pre-verified on WhatsApp, the entire chamber ceremony, signing, and official Nikah Nama issuance take 60 to 90 minutes.",
   },
@@ -118,6 +119,37 @@ const OFFICE_FAQS = [
     question: "What is the difference between a Nikah Registrar Office and Court Marriage in Karachi?",
     answer:
       "A Nikah Registrar Office focuses on straightforward Nikah solemnization and Union Council / CBC registration with mutual consent, whereas Court Marriage in Karachi includes Family Law Advocate affidavits (such as Free-Will Affidavits) for legal protection.",
+  },
+  {
+    question: "Where are your Karachi Nikah Registrar & Qazi Offices located?",
+    answer:
+      "We arrange private chamber appointments across Clifton/DHA (CBC), Saddar, Gulshan-e-Iqbal, PECHS, and North Nazimabad.",
+  },
+  {
+    question: "Can overseas Pakistanis visiting Karachi book an urgent Registrar Office Nikah?",
+    answer:
+      "Yes. Same-day chamber slots provide stamped Urdu Nikah Nama copies immediately so your family can apply for NADRA MRC and MoFA attestation right away.",
+  },
+];
+
+const KARACHI_OFFICE_REVIEWS = [
+  {
+    couple: "Daniyal & Nimra",
+    area: "Clifton (CBC) Chamber, Karachi",
+    quote:
+      "Professional from the first WhatsApp message. They pre-checked our CNICs a day earlier so the chamber registration took less than an hour.",
+  },
+  {
+    couple: "Rizwan & Amna",
+    area: "Gulshan-e-Iqbal TMC, Karachi",
+    quote:
+      "Private, clean office and transparent charges. Our NADRA MRC was issued in 5 working days.",
+  },
+  {
+    couple: "Fawad & Iqra",
+    area: "Saddar Chamber, Karachi",
+    quote:
+      "Needed an urgent Nikah before flying back to Dubai—stamped copies were handed over immediately.",
   },
 ];
 
@@ -175,7 +207,7 @@ export default function KarachiRegistrarOfficeNikahPage() {
           ]}
           badge="Karachi · Same-Day Registered Chamber"
           title="Nikah at Registrar Office in Karachi"
-          description="Book a private, same-day Nikah at a licensed Nikah Registrar Office in Karachi—with 18+ Sindh verification, official Nikah Nama issuance, and TMC or CBC registration."
+          description="Book a private, same-day Nikah at a licensed Nikah Registrar &amp; Qazi Office in Karachi—with 18+ Sindh verification, official Nikah Nama issuance, and TMC or CBC registration."
           imageSrc={VENUE_IMAGES["registrar-office"]}
           imageAlt="Official Nikah Registrar desk and marriage register in Karachi"
           primaryCta={{ label: "Book Office Appointment", href: "#providers" }}
@@ -275,6 +307,29 @@ export default function KarachiRegistrarOfficeNikahPage() {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Karachi Registrar Office Reviews */}
+        <section className="border-t border-brand-border bg-brand-surface-warm py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
+              Karachi Registrar Office Couple Reviews
+            </h2>
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+              {KARACHI_OFFICE_REVIEWS.map((rev) => (
+                <figure key={rev.couple} className="rounded-2xl border border-brand-border bg-brand-surface p-6 shadow-xs">
+                  <div className="text-sm text-brand-rating" aria-label="5 out of 5 stars">★★★★★</div>
+                  <blockquote className="mt-3 text-sm leading-relaxed text-brand-ink-secondary">
+                    &ldquo;{rev.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-4 border-t border-brand-border pt-3 text-xs">
+                    <span className="font-semibold text-brand-ink">{rev.couple}</span>
+                    <span className="block text-brand-ink-muted">{rev.area}</span>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </section>

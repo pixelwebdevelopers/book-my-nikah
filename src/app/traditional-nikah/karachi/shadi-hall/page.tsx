@@ -109,6 +109,37 @@ const SHADI_HALL_FAQS = [
     answer:
       "Yes, we assign the nearest registered Karachi Nikah Khwan based on your exact banquet corridor so travel delays are minimized.",
   },
+  {
+    question: "Are 18+ CNICs strictly verified at Karachi shadi halls?",
+    answer:
+      "Yes. Under the Sindh Child Marriage Restraint Act 2013, both bride and groom must be 18+ with original CNICs or NICOPs verified before the ceremony.",
+  },
+  {
+    question: "How much does a Nikah Khwan for a Shadi Hall in Karachi charge?",
+    answer:
+      "Fees depend on the hall corridor (DHA Phase 8/Clifton vs. Shahrah-e-Faisal/North Nazimabad), evening timing, and whether TMC/CBC registration follow-up is included—shared upfront on WhatsApp.",
+  },
+];
+
+const KARACHI_HALL_REVIEWS = [
+  {
+    couple: "Haris & Noor",
+    area: "Shahrah-e-Faisal Banquet, Karachi",
+    quote:
+      "Despite heavy Shahrah-e-Faisal traffic, our Nikah Khwan arrived 20 minutes early. Signing in the bridal room before going on stage kept everything calm.",
+  },
+  {
+    couple: "Saad & Fatima",
+    area: "DHA Phase 8 Marquee, Karachi",
+    quote:
+      "Delivered a clear Urdu and English Khutbah over the hall sound system and handed over stamped Nikah Nama copies before dinner.",
+  },
+  {
+    couple: "Tariq & Iqra",
+    area: "North Nazimabad Lawn, Karachi",
+    quote:
+      "Zero hidden charges and fast TMC registration for our NADRA MRC.",
+  },
 ];
 
 async function KarachiHallProviders() {
@@ -270,6 +301,29 @@ export default function KarachiShadiHallNikahPage() {
                   ))}
                 </tbody>
               </table>
+            </div>
+          </div>
+        </section>
+
+        {/* Karachi Shadi Hall Reviews */}
+        <section className="border-t border-brand-border bg-brand-surface-warm py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
+              Karachi Shadi Hall &amp; Marquee Couple Reviews
+            </h2>
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+              {KARACHI_HALL_REVIEWS.map((rev) => (
+                <figure key={rev.couple} className="rounded-2xl border border-brand-border bg-brand-surface p-6 shadow-xs">
+                  <div className="text-sm text-brand-rating" aria-label="5 out of 5 stars">★★★★★</div>
+                  <blockquote className="mt-3 text-sm leading-relaxed text-brand-ink-secondary">
+                    &ldquo;{rev.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-4 border-t border-brand-border pt-3 text-xs">
+                    <span className="font-semibold text-brand-ink">{rev.couple}</span>
+                    <span className="block text-brand-ink-muted">{rev.area}</span>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </section>

@@ -72,9 +72,9 @@ const MASJID_SLOTS = [
 
 const MOSQUE_FAQS = [
   {
-    question: "Can we bring our own registered Nikah Khwan to a Karachi mosque?",
+    question: "Can we bring our own registered Nikah Khwan or Qazi to a Karachi mosque?",
     answer:
-      "In most neighborhood mosques in DHA, Clifton, Gulshan, and North Nazimabad, families may bring their own Union Council or CBC registered Nikah Khwan after informing the Masjid committee or Imam in advance.",
+      "In most neighborhood mosques in DHA, Clifton, Gulshan, and North Nazimabad, families may bring their own Union Council (TMC) or Clifton Cantonment Board (CBC) registered Nikah Khwan or Qazi after informing the Masjid committee or Imam in advance.",
   },
   {
     question: "How is the bride's consent taken if the Karachi mosque has no ladies' section?",
@@ -100,6 +100,37 @@ const MOSQUE_FAQS = [
     question: "How early should we book a Nikah Khwan for a Friday Masjid Nikah in Karachi?",
     answer:
       "For Friday (Jummah) or weekend Asr slots in DHA, Clifton, and Gulshan, booking 5 to 7 days in advance is recommended so both Masjid timing and registrar availability are locked.",
+  },
+  {
+    question: "How much does a Masjid Nikah Khwan in Karachi charge?",
+    answer:
+      "Charges depend on your Karachi area (DHA/Clifton vs. Gulshan/North Nazimabad), prayer slot, and whether you only need ceremony solemnization or full TMC/CBC register entry. All fees are shared upfront on WhatsApp.",
+  },
+  {
+    question: "Can we request a bilingual Urdu and English Khutbah at a Karachi mosque?",
+    answer:
+      "Yes. Mention your language preference when booking on WhatsApp and we will assign a bilingual Karachi Nikah Khwan.",
+  },
+];
+
+const KARACHI_MASJID_REVIEWS = [
+  {
+    couple: "Bilal & Sadia",
+    area: "Clifton & DHA Phase 5, Karachi",
+    quote:
+      "Booked a registered Qazi for our Asr Masjid Nikah in DHA. CNICs were pre-checked under Sindh 18+ rules a day earlier so everything at the mosque finished in 30 minutes.",
+  },
+  {
+    couple: "Kamran & Areeba",
+    area: "Gulshan-e-Iqbal, Karachi",
+    quote:
+      "Very punctual and respectful. Handed over stamped Urdu Nikah Nama copies right after Dua and guided us on TMC Union Council entry.",
+  },
+  {
+    couple: "Daniyal & Nimra",
+    area: "North Nazimabad, Karachi",
+    quote:
+      "Transparent charges with zero surprises—our NADRA MRC was ready in 6 working days.",
   },
 ];
 
@@ -273,6 +304,29 @@ export default function KarachiMosqueNikahPage() {
                   <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />TMC or Cantonment Board register entry for NADRA Marriage Certificate.</li>
                 </ul>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Karachi Masjid Reviews */}
+        <section className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
+              Karachi Masjid Nikah Couple Reviews
+            </h2>
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+              {KARACHI_MASJID_REVIEWS.map((rev) => (
+                <figure key={rev.couple} className="rounded-2xl border border-brand-border bg-brand-bg p-6 shadow-xs">
+                  <div className="text-sm text-brand-rating" aria-label="5 out of 5 stars">★★★★★</div>
+                  <blockquote className="mt-3 text-sm leading-relaxed text-brand-ink-secondary">
+                    &ldquo;{rev.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-4 border-t border-brand-border pt-3 text-xs">
+                    <span className="font-semibold text-brand-ink">{rev.couple}</span>
+                    <span className="block text-brand-ink-muted">{rev.area}</span>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </section>

@@ -21,6 +21,7 @@ export const metadata: Metadata = constructMetadata({
   path: "/traditional-nikah/lahore/registrar-office",
   keywords: [
     "Nikah Registrar Office in Lahore",
+    "Nikah Qazi Office in Lahore",
     "Union Council Nikah Office Lahore",
     "Nikah in Registrar Chamber Lahore",
     "LCB Nikah Registrar Office Lahore",
@@ -206,7 +207,7 @@ export default function LahoreRegistrarOfficeNikahPage() {
           ]}
           badge="Lahore · Same-Day MCL & LCB Chamber"
           title="Nikah at Registrar Office in Lahore"
-          description="Book a private, same-day Nikah at a licensed Nikah Registrar Office in Lahore—covering MCL Union Councils, Lahore Cantonment Board (LCB), and Walton Cantt with immediate Nikah Nama issuance."
+          description="Book a private, same-day Nikah at a licensed Nikah Registrar &amp; Qazi Office in Lahore—covering MCL Union Councils, Lahore Cantonment Board (LCB), and Walton Cantt with immediate Nikah Nama issuance."
           imageSrc={VENUE_IMAGES["registrar-office"]}
           imageAlt="Official Nikah Registrar desk and Punjab marriage register in Lahore"
           primaryCta={{ label: "Book Office Appointment", href: "#providers" }}

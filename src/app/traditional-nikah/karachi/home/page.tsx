@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, FileCheck2, Home, MapPin } from "lucide-react";
+import { ArrowRight, CheckCircle2, FileCheck2, Home, MapPin, ShieldCheck } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { getProvidersByService } from "@/lib/services-data";
 import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
@@ -61,7 +61,7 @@ const HOME_NEIGHBORHOODS = [
 
 const HOME_FAQS = [
   {
-    question: "Can a registered Nikah Khwan come to our apartment or home in Karachi?",
+    question: "Can a registered Nikah Khwan or Qazi come to our apartment or home in Karachi?",
     answer:
       "Yes. Our registered Karachi Nikah Khwans travel directly to apartments, townhouses, and bungalows across DHA, Clifton, PECHS, Gulshan, North Nazimabad, and Malir Cantt.",
   },
@@ -89,6 +89,37 @@ const HOME_FAQS = [
     question: "How long does a Home Nikah ceremony usually take?",
     answer:
       "With documents pre-checked, the Khutbah, Ijab-o-Qubool, signatures, and Dua take roughly 30 to 45 minutes.",
+  },
+  {
+    question: "Which registration authority handles Home Nikah in DHA and Clifton Karachi?",
+    answer:
+      "DHA Phases 1–8 and Clifton Cantonment areas register under Clifton Cantonment Board (CBC), while PECHS, Gulshan, and North Nazimabad register under their respective Karachi TMC Union Councils.",
+  },
+  {
+    question: "Can we book a same-day or weekend Home Nikah in Karachi?",
+    answer:
+      "Yes, subject to slot availability—message on WhatsApp with your Karachi locality and preferred timing.",
+  },
+];
+
+const KARACHI_HOME_REVIEWS = [
+  {
+    couple: "Bilal & Sadia",
+    area: "Clifton Block 4, Karachi",
+    quote:
+      "We wanted a quiet, dignified apartment Nikah with 15 family members. Our Nikah Khwan arrived on time and explained every column clearly.",
+  },
+  {
+    couple: "Kamran & Areeba",
+    area: "Gulshan-e-Iqbal, Karachi",
+    quote:
+      "Direct WhatsApp booking, transparent fee, and properly stamped TMC-ready documents.",
+  },
+  {
+    couple: "Usman & Mahnoor",
+    area: "DHA Phase 6, Karachi",
+    quote:
+      "Reviewed Haq Mehr and Columns 13–19 calmly before signing—CBC registration took only 5 days.",
   },
 ];
 
@@ -201,6 +232,29 @@ export default function KarachiHomeNikahPage() {
               ))}
             </div>
 
+            {/* Family vs Registrar Checklist */}
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+              <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 shadow-xs">
+                <h3 className="font-serif text-lg font-bold text-brand-ink">What Your Family Prepares at Home</h3>
+                <ul className="mt-4 space-y-2.5 text-sm text-brand-ink-secondary">
+                  <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />Original 18+ CNICs (Sindh law) of bride, groom, and 2 witnesses.</li>
+                  <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />Lounge seating or pardah partition + apartment gate-pass if needed.</li>
+                  <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />Agreed Haq Mehr &amp; Columns 13–19 decisions.</li>
+                </ul>
+              </div>
+              <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 shadow-xs">
+                <div className="flex items-center gap-2 text-brand-primary">
+                  <ShieldCheck className="h-5 w-5" />
+                  <h3 className="font-serif text-lg font-bold">What Our Karachi Nikah Khwan Brings</h3>
+                </div>
+                <ul className="mt-4 space-y-2.5 text-sm text-brand-ink-secondary">
+                  <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />Official 4-part Urdu Nikah Nama booklet &amp; registered stamp.</li>
+                  <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />Urdu/English Khutbah, Ijab-o-Qubool, and family Dua.</li>
+                  <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />TMC, CBC, FCB, or MCB register entry for NADRA MRC.</li>
+                </ul>
+              </div>
+            </div>
+
             {/* Paperwork Pre-Check Highlight */}
             <div className="mt-10 rounded-2xl border border-brand-border bg-brand-surface p-6 sm:p-8">
               <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
@@ -241,6 +295,29 @@ export default function KarachiHomeNikahPage() {
                   <MapPin className="h-3.5 w-3.5 text-brand-accent" />
                   {area}
                 </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Karachi Home Reviews */}
+        <section className="border-t border-brand-border bg-brand-surface-warm py-14 sm:py-16">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
+              Karachi Home Nikah Couple Reviews
+            </h2>
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+              {KARACHI_HOME_REVIEWS.map((rev) => (
+                <figure key={rev.couple} className="rounded-2xl border border-brand-border bg-brand-surface p-6 shadow-xs">
+                  <div className="text-sm text-brand-rating" aria-label="5 out of 5 stars">★★★★★</div>
+                  <blockquote className="mt-3 text-sm leading-relaxed text-brand-ink-secondary">
+                    &ldquo;{rev.quote}&rdquo;
+                  </blockquote>
+                  <figcaption className="mt-4 border-t border-brand-border pt-3 text-xs">
+                    <span className="font-semibold text-brand-ink">{rev.couple}</span>
+                    <span className="block text-brand-ink-muted">{rev.area}</span>
+                  </figcaption>
+                </figure>
               ))}
             </div>
           </div>

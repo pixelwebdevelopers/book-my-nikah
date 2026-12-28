@@ -21,6 +21,7 @@ export const metadata: Metadata = constructMetadata({
   path: "/traditional-nikah/faisalabad/registrar-office",
   keywords: [
     "Nikah Registrar Office in Faisalabad",
+    "Nikah Qazi Office in Faisalabad",
     "Union Council Nikah Office Faisalabad",
     "Nikah in Registrar Chamber Faisalabad",
     "MCF Nikah Registration Faisalabad",
@@ -206,7 +207,7 @@ export default function FaisalabadRegistrarOfficeNikahPage() {
           ]}
           badge="Faisalabad · Same-Day MCF Chamber"
           title="Nikah at Registrar Office in Faisalabad"
-          description="Book a private, same-day Nikah at a licensed Nikah Registrar Office in Faisalabad—covering MCF Union Councils across Civil Lines, D Ground, Peoples Colony, and Madina Town."
+          description="Book a private, same-day Nikah at a licensed Nikah Registrar &amp; Qazi Office in Faisalabad—covering MCF Union Councils across Civil Lines, D Ground, Peoples Colony, and Madina Town."
           imageSrc={VENUE_IMAGES["registrar-office"]}
           imageAlt="Official Nikah Registrar desk and marriage register in Faisalabad"
           primaryCta={{ label: "Book Office Appointment", href: "#providers" }}
