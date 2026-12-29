@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { CheckCircle2, MapPin } from "lucide-react";
 import { TrackedContactButtons } from "@/components/home/TrackedContactButtons";
-import { SingleProviderFloatingPill } from "@/components/services/SingleProviderFloatingPill";
+import { RandomProviderFloatingPill } from "@/components/services/SingleProviderFloatingPill";
 import type { PublicNikahKhwan } from "@/lib/services-data";
 import {
   matchesSecondaryCity,
@@ -364,9 +364,9 @@ export function ServiceProvidersList({
         </div>
       )}
 
-      {enableFloatingPill && filtered.length === 1 ? (
-        <SingleProviderFloatingPill
-          provider={filtered[0]}
+      {enableFloatingPill ? (
+        <RandomProviderFloatingPill
+          providers={filtered}
           serviceType={serviceType}
           locationOverride={locationOverride}
         />

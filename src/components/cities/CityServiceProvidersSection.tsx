@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getProvidersByService } from "@/lib/services-data";
 import { ServiceProvidersList } from "@/components/services/ServiceProvidersList";
+import { RandomProviderFloatingPill } from "@/components/services/SingleProviderFloatingPill";
 
 interface CityServiceProvidersSectionProps {
   city: string;
@@ -44,26 +45,12 @@ export async function CityServiceProvidersSection({
     courtProviders.length === 1 &&
     onlineProviders[0].id === courtProviders[0].id;
 
-  const uniqueProviderIds = new Set([
-    ...traditionalProviders.map((p) => p.id),
-    ...onlineProviders.map((p) => p.id),
-    ...courtProviders.map((p) => p.id),
-  ]);
-  const hasSinglePageProvider = uniqueProviderIds.size === 1;
-  const pillOnTraditional =
-    hasSinglePageProvider && traditionalProviders.length === 1;
-  const pillOnOnline =
-    hasSinglePageProvider &&
-    !combineTraditionalAndOnline &&
-    !pillOnTraditional &&
-    onlineProviders.length === 1;
-  const pillOnCourt =
-    hasSinglePageProvider &&
-    !combineTraditionalAndCourt &&
-    !combineOnlineAndCourt &&
-    !pillOnTraditional &&
-    !pillOnOnline &&
-    courtProviders.length === 1;
+  const uniqueProviderMap = new Map(
+    [...traditionalProviders, ...onlineProviders, ...courtProviders].map(
+      (p) => [p.id, p]
+    )
+  );
+  const uniqueProviders = Array.from(uniqueProviderMap.values());
 
   const traditionalEyebrow =
     combineTraditionalAndOnline && combineTraditionalAndCourt
@@ -139,7 +126,7 @@ export async function CityServiceProvidersSection({
                 serviceType="TRADITIONAL_NIKAH"
                 initialCity={city}
                 hideCityFilter
-                enableFloatingPill={pillOnTraditional}
+                enableFloatingPill={false}
               />
             </div>
           </div>
@@ -195,7 +182,7 @@ export async function CityServiceProvidersSection({
                 serviceType="ONLINE_NIKAH"
                 initialCity={city}
                 hideCityFilter
-                enableFloatingPill={pillOnOnline}
+                enableFloatingPill={false}
               />
             </div>
           </div>
@@ -238,12 +225,14 @@ export async function CityServiceProvidersSection({
                 serviceType="COURT_MARRIAGE"
                 initialCity={city}
                 hideCityFilter
-                enableFloatingPill={pillOnCourt}
+                enableFloatingPill={false}
               />
             </div>
           </div>
         </section>
       ) : null}
+
+      <RandomProviderFloatingPill providers={uniqueProviders} />
     </div>
   );
 }

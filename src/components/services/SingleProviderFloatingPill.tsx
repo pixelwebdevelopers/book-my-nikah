@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Loader2, MessageCircle, X } from "lucide-react";
 import type { PublicNikahKhwan } from "@/lib/services-data";
@@ -108,5 +108,55 @@ export function SingleProviderFloatingPill({
         </button>
       </div>
     </div>
+  );
+}
+
+interface RandomProviderFloatingPillProps {
+  providers: PublicNikahKhwan[];
+  serviceType?: ServiceTypeKey;
+  locationOverride?: string;
+}
+
+export function RandomProviderFloatingPill({
+  providers,
+  serviceType,
+  locationOverride,
+}: RandomProviderFloatingPillProps) {
+  const [randomIndex, setRandomIndex] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (providers.length >= 2 && providers.length <= 3) {
+      setRandomIndex(Math.floor(Math.random() * providers.length));
+    } else {
+      setRandomIndex(null);
+    }
+  }, [providers.length]);
+
+  if (providers.length === 0 || providers.length > 3) {
+    return null;
+  }
+
+  const selectedProvider =
+    providers.length === 1
+      ? providers[0]
+      : randomIndex !== null
+        ? (providers[randomIndex] ?? providers[0])
+        : null;
+
+  if (!selectedProvider) {
+    return null;
+  }
+
+  const resolvedServiceType =
+    serviceType ||
+    (selectedProvider.services[0]?.serviceType as ServiceTypeKey | undefined) ||
+    "TRADITIONAL_NIKAH";
+
+  return (
+    <SingleProviderFloatingPill
+      provider={selectedProvider}
+      serviceType={resolvedServiceType}
+      locationOverride={locationOverride}
+    />
   );
 }
