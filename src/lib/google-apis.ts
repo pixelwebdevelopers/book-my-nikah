@@ -7,6 +7,9 @@ const SCOPES = [
 ].join(" ");
 
 interface GoogleCredentials {
+  oauthClientId: string;
+  oauthClientSecret: string;
+  oauthRefreshToken: string;
   clientEmail: string;
   privateKey: string;
   gscSiteUrl: string;
@@ -15,6 +18,9 @@ interface GoogleCredentials {
 
 export function getGoogleConfig(): GoogleCredentials {
   return {
+    oauthClientId: (process.env.GOOGLE_OAUTH_CLIENT_ID || "").trim(),
+    oauthClientSecret: (process.env.GOOGLE_OAUTH_CLIENT_SECRET || "").trim(),
+    oauthRefreshToken: (process.env.GOOGLE_OAUTH_REFRESH_TOKEN || "").trim(),
     clientEmail: (process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL || "").trim(),
     privateKey: (process.env.GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY || "")
       .replace(/\\n/g, "\n")
@@ -26,29 +32,39 @@ export function getGoogleConfig(): GoogleCredentials {
   };
 }
 
-async function getGoogleAccessToken(
-  clientEmail: string,
-  privateKeyPem: string
-): Promise<string> {
-  const key = await importPKCS8(privateKeyPem, "RS256");
-  const now = Math.floor(Date.now() / 1000);
+async function getGoogleAccessToken(cfg: GoogleCredentials): Promise<string> {
+  let body: URLSearchParams;
 
-  const assertion = await new SignJWT({ scope: SCOPES })
-    .setProtectedHeader({ alg: "RS256", typ: "JWT" })
-    .setIssuer(clientEmail)
-    .setSubject(clientEmail)
-    .setAudience(GOOGLE_TOKEN_URL)
-    .setIssuedAt(now)
-    .setExpirationTime(now + 3600)
-    .sign(key);
+  if (cfg.oauthClientId && cfg.oauthClientSecret && cfg.oauthRefreshToken) {
+    body = new URLSearchParams({
+      grant_type: "refresh_token",
+      client_id: cfg.oauthClientId,
+      client_secret: cfg.oauthClientSecret,
+      refresh_token: cfg.oauthRefreshToken,
+    });
+  } else {
+    const key = await importPKCS8(cfg.privateKey, "RS256");
+    const now = Math.floor(Date.now() / 1000);
+
+    const assertion = await new SignJWT({ scope: SCOPES })
+      .setProtectedHeader({ alg: "RS256", typ: "JWT" })
+      .setIssuer(cfg.clientEmail)
+      .setSubject(cfg.clientEmail)
+      .setAudience(GOOGLE_TOKEN_URL)
+      .setIssuedAt(now)
+      .setExpirationTime(now + 3600)
+      .sign(key);
+
+    body = new URLSearchParams({
+      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
+      assertion,
+    });
+  }
 
   const res = await fetch(GOOGLE_TOKEN_URL, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
-    body: new URLSearchParams({
-      grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer",
-      assertion,
-    }),
+    body,
     cache: "no-store",
   });
 
@@ -224,9 +240,13 @@ export async function fetchGoogleInsights(
   endDate: string
 ): Promise<{ gsc: GscInsights; ga4: Ga4Insights }> {
   const cfg = getGoogleConfig();
+  const hasOAuth = Boolean(
+    cfg.oauthClientId && cfg.oauthClientSecret && cfg.oauthRefreshToken
+  );
   const hasServiceAccount = Boolean(cfg.clientEmail && cfg.privateKey);
-  const gscConfigured = hasServiceAccount && Boolean(cfg.gscSiteUrl);
-  const ga4Configured = hasServiceAccount && Boolean(cfg.ga4PropertyId);
+  const hasAuth = hasOAuth || hasServiceAccount;
+  const gscConfigured = hasAuth && Boolean(cfg.gscSiteUrl);
+  const ga4Configured = hasAuth && Boolean(cfg.ga4PropertyId);
 
   const emptyGsc: GscInsights = {
     configured: gscConfigured,
@@ -255,13 +275,13 @@ export async function fetchGoogleInsights(
     landingPages: [],
   };
 
-  if (!hasServiceAccount) {
+  if (!hasAuth) {
     return { gsc: emptyGsc, ga4: emptyGa4 };
   }
 
   let token = "";
   try {
-    token = await getGoogleAccessToken(cfg.clientEmail, cfg.privateKey);
+    token = await getGoogleAccessToken(cfg);
   } catch (err) {
     const msg = err instanceof Error ? err.message : "Failed to authenticate";
     if (gscConfigured) emptyGsc.error = msg;
