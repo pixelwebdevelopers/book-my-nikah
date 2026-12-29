@@ -78,7 +78,9 @@ export default function ContactSupportPage() {
                         WhatsApp Support
                       </p>
                       <a
-                        href={`https://wa.me/${siteConfig.supportWhatsappDigits}`}
+                        href={`https://wa.me/${siteConfig.supportWhatsappDigits}?text=${encodeURIComponent(
+                          "Assalamu Alaikum BookMyNikah Support, I would like to inquire about Nikah / Court Marriage services."
+                        )}`}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="mt-1 block text-sm font-medium tabular-nums text-brand-ink-on-dark hover:underline"

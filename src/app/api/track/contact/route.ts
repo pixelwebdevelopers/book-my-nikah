@@ -123,7 +123,11 @@ export async function POST(request: NextRequest) {
     const redirectUrl =
       channel === "CALL"
         ? buildTelUrl(nk.phoneNumber)
-        : buildWhatsAppUrl(nk.whatsappNumber, nk.name);
+        : buildWhatsAppUrl(nk.whatsappNumber, nk.name, {
+            serviceType,
+            city: typeof body.city === "string" ? body.city.trim() : null,
+            refererUrl: request.headers.get("referer"),
+          });
 
     const response = NextResponse.json({
       redirectUrl,
