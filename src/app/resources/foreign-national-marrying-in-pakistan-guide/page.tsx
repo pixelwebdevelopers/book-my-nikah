@@ -42,7 +42,7 @@ const FOREIGN_STEPS = [
   {
     step: "03",
     name: "Conduct Nikah & Register Urdu Nikah Nama",
-    text: "Complete the Nikah before a licensed Nikah Khwan with two adult Muslim witnesses, recording passport numbers cleanly in the Nikah Nama.",
+    text: "Complete the Nikah before a licensed Nikah Khawan with two adult Muslim witnesses, recording passport numbers cleanly in the Nikah Nama.",
   },
   {
     step: "04",
@@ -75,7 +75,7 @@ const FOREIGN_FAQS = [
   {
     question: "How is a foreign national's passport recorded on the Urdu Nikah Nama?",
     answer:
-      "In the Nikah Nama identity fields where CNIC numbers are written, the Nikah Khwan records the foreign spouse's full legal name as on their passport along with their valid passport number and nationality.",
+      "In the Nikah Nama identity fields where CNIC numbers are written, the Nikah Khawan records the foreign spouse's full legal name as on their passport along with their valid passport number and nationality.",
   },
   {
     question: "Do foreign nationals need MoFA attestation on the NADRA MRC?",
@@ -150,7 +150,7 @@ export default function ForeignNationalMarriageGuidePage() {
           headingId="foreign-summary"
           eyebrow="Quick Checklist"
           title="What Documents Does a Foreigner Need to Marry in Pakistan?"
-          directAnswer="A foreign national marrying in Pakistan needs a valid passport, valid Pakistani visa (or POC/NICOP), a Single Status / Certificate of No Impediment (attested by their Embassy if required), two adult Muslim witnesses, and a licensed Nikah Khwan to register the Nikah Nama for a computerized NADRA MRC."
+          directAnswer="A foreign national marrying in Pakistan needs a valid passport, valid Pakistani visa (or POC/NICOP), a Single Status / Certificate of No Impediment (attested by their Embassy if required), two adult Muslim witnesses, and a licensed Nikah Khawan to register the Nikah Nama for a computerized NADRA MRC."
           rows={[
             { label: "Identity Proof", value: "Valid Foreign Passport + Valid Pakistani Visa / Entry Stamp" },
             { label: "Marital Eligibility", value: "Single Status Certificate / Embassy NOC / Prior Divorce Decree" },

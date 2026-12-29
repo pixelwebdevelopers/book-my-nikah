@@ -80,7 +80,7 @@ const LAHORE_OFFICE_STEPS = [
   {
     step: "03",
     title: "Khutbah, Ijab-o-Qubool & Signing",
-    detail: "Our Nikah Khwan conducts the ceremony, verifies signatures/thumbprints, and hands over stamped Nikah Nama copies immediately.",
+    detail: "Our Nikah Khawan conducts the ceremony, verifies signatures/thumbprints, and hands over stamped Nikah Nama copies immediately.",
   },
   {
     step: "04",
@@ -217,7 +217,7 @@ export default function LahoreRegistrarOfficeNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans &amp; Registrars in Lahore
+              Registered Nikah Khawans &amp; Registrars in Lahore
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
               Message on WhatsApp to book a private chamber slot in Gulberg, Model Town, Johar Town, or Lahore Cantt.

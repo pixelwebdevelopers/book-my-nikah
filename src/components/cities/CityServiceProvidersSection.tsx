@@ -63,12 +63,12 @@ export async function CityServiceProvidersSection({
 
   const traditionalHeading =
     combineTraditionalAndOnline && combineTraditionalAndCourt
-      ? `Traditional, Online & Court Marriage Nikah Khwan in ${city}`
+      ? `Traditional, Online & Court Marriage Nikah Khawan in ${city}`
       : combineTraditionalAndOnline
-        ? `Traditional & Online Nikah Khwan in ${city}`
+        ? `Traditional & Online Nikah Khawan in ${city}`
         : combineTraditionalAndCourt
           ? `Traditional Nikah & Court Marriage Registrar in ${city}`
-          : `Traditional Nikah Khwans in ${city}`;
+          : `Traditional Nikah Khawans in ${city}`;
 
   return (
     <div id="providers" className="divide-y divide-brand-border">
@@ -153,7 +153,7 @@ export async function CityServiceProvidersSection({
                 >
                   {combineOnlineAndCourt
                     ? `Online Nikah & Court Marriage Registrar in ${city}`
-                    : `Online Nikah Khwans in ${city}`}
+                    : `Online Nikah Khawans in ${city}`}
                 </h2>
               </div>
               <div className="flex flex-wrap items-center gap-4">

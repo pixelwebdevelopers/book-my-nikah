@@ -15,12 +15,12 @@ import { CitySeoDeepDive } from "@/components/cities/CitySeoDeepDive";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Registration & Nikah Khwan in Karachi — Online & Court Marriage",
+  title: "Nikah Registration & Nikah Khawan in Karachi — Online & Court Marriage",
   description:
-    "Book registered Nikah Khwan services in Karachi for Traditional Nikah, Online Nikah, and 18+ Court Marriage across DHA, Clifton, PECHS, Gulshan, and North Nazimabad.",
+    "Book registered Nikah Khawan services in Karachi for Traditional Nikah, Online Nikah, and 18+ Court Marriage across DHA, Clifton, PECHS, Gulshan, and North Nazimabad.",
   path: "/karachi",
   keywords: [
-    "Nikah Khwan in Karachi",
+    "Nikah Khawan in Karachi",
     "Nikah services Karachi",
     "Court Marriage in Karachi",
     "Online Nikah Karachi",
@@ -70,7 +70,7 @@ const KARACHI_FAQS = [
   {
     question: "What Nikah services are available in Karachi on BookMyNikah?",
     answer:
-      "Families in Karachi can book verified Nikah Khwans for Traditional Nikah (home, masjid, marquee), Online Nikah via Google Meet/Zoom with Wakeel proxy, and same-day 18+ Court Marriage in private chambers.",
+      "Families in Karachi can book verified Nikah Khawans for Traditional Nikah (home, masjid, marquee), Online Nikah via Google Meet/Zoom with Wakeel proxy, and same-day 18+ Court Marriage in private chambers.",
   },
   {
     question: "What is the minimum age for Nikah and Court Marriage in Karachi?",
@@ -83,14 +83,14 @@ const KARACHI_FAQS = [
       "Marriages are registered via Karachi Town Municipal Corporations (TMCs) or Clifton Cantonment Board (CBC) / Malir Cantonment Board for computerized NADRA MRC issuance.",
   },
   {
-    question: "Can we book a Nikah Khwan in DHA or Clifton Karachi for a home ceremony?",
+    question: "Can we book a Nikah Khawan in DHA or Clifton Karachi for a home ceremony?",
     answer:
-      "Yes. Verified Nikah Khwans on BookMyNikah regularly conduct home, apartment, and marquee ceremonies across DHA Phases 1–8, Clifton, PECHS, Gulshan-e-Iqbal, and North Nazimabad.",
+      "Yes. Verified Nikah Khawans on BookMyNikah regularly conduct home, apartment, and marquee ceremonies across DHA Phases 1–8, Clifton, PECHS, Gulshan-e-Iqbal, and North Nazimabad.",
   },
   {
     question: "How do overseas couples register an Online Nikah in Karachi?",
     answer:
-      "An overseas spouse sends an Embassy-attested Wakalat Nama to a trusted Wakeel in Karachi, joins the live video Nikah with the Karachi Nikah Khwan and two physical witnesses, and receives a TMC or CBC registered Nikah Nama.",
+      "An overseas spouse sends an Embassy-attested Wakalat Nama to a trusted Wakeel in Karachi, joins the live video Nikah with the Karachi Nikah Khawan and two physical witnesses, and receives a TMC or CBC registered Nikah Nama.",
   },
   {
     question: "How fast is Court Marriage registration in Karachi?",
@@ -108,7 +108,7 @@ export default function KarachiCityHubPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan, Online Nikah & Court Marriage in Karachi",
+      name: "Nikah Khawan, Online Nikah & Court Marriage in Karachi",
       areaServed: { "@type": "City", name: "Karachi" },
       provider: { "@type": "Organization", name: siteConfig.name },
       url: `${siteConfig.url}/karachi`,
@@ -123,9 +123,9 @@ export default function KarachiCityHubPage() {
       })),
     },
     buildHowToSchema({
-      name: "How to Book a Nikah Khwan & Register a Marriage in Karachi",
+      name: "How to Book a Nikah Khawan & Register a Marriage in Karachi",
       description:
-        "Four steps to book a verified Nikah Khwan and register an 18+ Nikah in Karachi under Sindh law.",
+        "Four steps to book a verified Nikah Khawan and register an 18+ Nikah in Karachi under Sindh law.",
       steps: KARACHI_PROCESS.map((s) => ({ name: s.title, text: s.detail })),
     }),
   ];
@@ -139,11 +139,11 @@ export default function KarachiCityHubPage() {
         <PageHero
           breadcrumbs={[{ label: "Home", href: "/" }, { label: "Karachi" }]}
           badge="Karachi · TMC & CBC Registered"
-          title="Nikah Khwan & Nikah Registration in Karachi"
-          description="Connect directly with licensed Nikah Khwans in Karachi for Traditional Nikah, Online Nikah, and 18+ Court Marriage across DHA, Clifton, PECHS, Gulshan, and North Nazimabad."
+          title="Nikah Khawan & Nikah Registration in Karachi"
+          description="Connect directly with licensed Nikah Khawans in Karachi for Traditional Nikah, Online Nikah, and 18+ Court Marriage across DHA, Clifton, PECHS, Gulshan, and North Nazimabad."
           imageSrc="/images/city-karachi.webp"
           imageAlt="Mazar-e-Quaid in Karachi representing verified Nikah services in Karachi"
-          primaryCta={{ label: "Book Karachi Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Karachi Nikah Khawan", href: "#providers" }}
           secondaryCta={{
             label: "Explore Karachi Services",
             href: "#services",
@@ -154,7 +154,7 @@ export default function KarachiCityHubPage() {
           headingId="karachi-hub-summary"
           eyebrow="Karachi Overview"
           title="Marriage Registration & Nikah Services in Karachi"
-          directAnswer="BookMyNikah connects families in Karachi with TMC and Clifton Cantonment Board (CBC) licensed Nikah Khwans for Traditional Nikah ceremonies, discreet 18+ Court Marriage chambers, and Online Nikah for overseas spouses—producing a valid Nikah Nama and NADRA MRC."
+          directAnswer="BookMyNikah connects families in Karachi with TMC and Clifton Cantonment Board (CBC) licensed Nikah Khawans for Traditional Nikah ceremonies, discreet 18+ Court Marriage chambers, and Online Nikah for overseas spouses—producing a valid Nikah Nama and NADRA MRC."
           rows={[
             { label: "Services Available", value: "Traditional Nikah, Online Nikah & Court Marriage" },
             { label: "Key Areas", value: "DHA, Clifton, PECHS, Gulshan, North Nazimabad, Malir Cantt" },

@@ -17,11 +17,11 @@ import { FaqAccordion } from "@/components/home/FaqAccordion";
 export const metadata: Metadata = constructMetadata({
   title: "Nikah in Masjid in Faisalabad — D Ground, Peoples Colony & Madina Town Qazi",
   description:
-    "Book an MCF Union Council registered Nikah Khwan & Qazi for Nikah in Masjid in Faisalabad (Jamia Masjid Kutchery Bazaar, D Ground, Peoples Colony, Madina Town, Civil Lines, Canal Road).",
+    "Book an MCF Union Council registered Nikah Khawan & Qazi for Nikah in Masjid in Faisalabad (Jamia Masjid Kutchery Bazaar, D Ground, Peoples Colony, Madina Town, Civil Lines, Canal Road).",
   path: "/traditional-nikah/faisalabad/mosque",
   keywords: [
     "Nikah in Masjid in Faisalabad",
-    "Nikah Khwan for Masjid Faisalabad",
+    "Nikah Khawan for Masjid Faisalabad",
     "Qazi for Masjid Nikah Faisalabad",
     "Peoples Colony D Ground Mosque Nikah",
     "Madina Town Faisalabad Masjid Nikah",
@@ -78,9 +78,9 @@ const FAISALABAD_MASJID_REVIEWS = [
 
 const FAISALABAD_MOSQUE_FAQS = [
   {
-    question: "Can we bring our own registered Nikah Khwan to a Faisalabad mosque?",
+    question: "Can we bring our own registered Nikah Khawan to a Faisalabad mosque?",
     answer:
-      "Yes. In most mosques across D Ground, Peoples Colony, Madina Town, Civil Lines, and Canal Road societies, families can bring an MCF-registered Nikah Khwan after informing the Masjid committee beforehand.",
+      "Yes. In most mosques across D Ground, Peoples Colony, Madina Town, Civil Lines, and Canal Road societies, families can bring an MCF-registered Nikah Khawan after informing the Masjid committee beforehand.",
   },
   {
     question: "Which authority registers Masjid Nikah ceremonies in Faisalabad?",
@@ -105,10 +105,10 @@ const FAISALABAD_MOSQUE_FAQS = [
   {
     question: "How long does NADRA MRC issuance take in Faisalabad?",
     answer:
-      "Once your Nikah Khwan enters the signed Punjab Nikah Nama in the Faisalabad Union Council register, the computerized NADRA MRC is typically issued in 3 to 7 working days.",
+      "Once your Nikah Khawan enters the signed Punjab Nikah Nama in the Faisalabad Union Council register, the computerized NADRA MRC is typically issued in 3 to 7 working days.",
   },
   {
-    question: "Do your Nikah Khwans cover Canal Road, Eden Valley, and Wapda City mosques?",
+    question: "Do your Nikah Khawans cover Canal Road, Eden Valley, and Wapda City mosques?",
     answer:
       "Yes. We cover all major Faisalabad neighborhoods and Canal Road housing societies.",
   },
@@ -173,10 +173,10 @@ export default function FaisalabadMosqueNikahPage() {
           ]}
           badge="Faisalabad · D Ground, Peoples Colony & Canal Rd"
           title="Nikah in Masjid in Faisalabad"
-          description="Book an MCF Union Council registered Nikah Khwan & Qazi for a Sunnah Masjid Nikah across D Ground, Peoples Colony, Madina Town, Civil Lines, and Canal Road."
+          description="Book an MCF Union Council registered Nikah Khawan & Qazi for a Sunnah Masjid Nikah across D Ground, Peoples Colony, Madina Town, Civil Lines, and Canal Road."
           imageSrc={VENUE_IMAGES.mosque}
           imageAlt="Sunlit Faisalabad mosque courtyard prepared for a traditional Masjid Nikah"
-          primaryCta={{ label: "Book Faisalabad Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Faisalabad Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "All Faisalabad Venues", href: "/traditional-nikah/faisalabad" }}
         />
 
@@ -184,7 +184,7 @@ export default function FaisalabadMosqueNikahPage() {
           headingId="faisalabad-mosque-summary"
           eyebrow="Faisalabad Masjid Nikah"
           title="Masjid Nikah Rules & Authorities in Faisalabad"
-          directAnswer="A Masjid Nikah in Faisalabad is conducted at D Ground, Peoples Colony, Madina Town, Civil Lines, or Canal Road society mosques by an MCF-registered Nikah Khwan. The signed Punjab Nikah Nama is entered in the local Union Council register for NADRA MRC."
+          directAnswer="A Masjid Nikah in Faisalabad is conducted at D Ground, Peoples Colony, Madina Town, Civil Lines, or Canal Road society mosques by an MCF-registered Nikah Khawan. The signed Punjab Nikah Nama is entered in the local Union Council register for NADRA MRC."
           rows={[
             { label: "Best Windows", value: "Post-Jummah (2–3:15 PM) or Asr–Maghrib" },
             { label: "Authorities", value: "Municipal Corporation Faisalabad (MCF) / District UC" },
@@ -196,7 +196,7 @@ export default function FaisalabadMosqueNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans for Masjid Nikah in Faisalabad
+              Registered Nikah Khawans for Masjid Nikah in Faisalabad
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
               Message on WhatsApp with your Faisalabad mosque name, area, and preferred prayer slot.
@@ -279,7 +279,7 @@ export default function FaisalabadMosqueNikahPage() {
               <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 shadow-xs">
                 <div className="flex items-center gap-2 text-brand-primary">
                   <ShieldCheck className="h-5 w-5" />
-                  <h3 className="font-serif text-lg font-bold">What Our Faisalabad Nikah Khwan Handles</h3>
+                  <h3 className="font-serif text-lg font-bold">What Our Faisalabad Nikah Khawan Handles</h3>
                 </div>
                 <ul className="mt-4 space-y-2 text-sm text-brand-ink-secondary">
                   <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />Official 4-part Punjab Urdu Nikah Nama &amp; licensed stamp.</li>

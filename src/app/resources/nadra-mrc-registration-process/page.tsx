@@ -33,7 +33,7 @@ const MRC_STEPS = [
   {
     step: "01",
     name: "Obtain Signed Urdu Nikah Nama",
-    text: "Complete your Nikah with a licensed Nikah Khwan and collect Copy 2 (Bride) and Copy 3 (Groom) along with Copy 4 for the Union Council.",
+    text: "Complete your Nikah with a licensed Nikah Khawan and collect Copy 2 (Bride) and Copy 3 (Groom) along with Copy 4 for the Union Council.",
   },
   {
     step: "02",

@@ -296,19 +296,19 @@ export default function MofaAttestationGuidePage() {
                 href="/traditional-nikah/islamabad"
                 className="rounded-full border border-brand-border bg-brand-surface px-3 py-1 font-medium text-brand-primary hover:border-brand-accent"
               >
-                Nikah Khwan in Islamabad (MoFA HQ)
+                Nikah Khawan in Islamabad (MoFA HQ)
               </Link>
               <Link
                 href="/traditional-nikah/lahore"
                 className="rounded-full border border-brand-border bg-brand-surface px-3 py-1 font-medium text-brand-primary hover:border-brand-accent"
               >
-                Nikah Khwan in Lahore
+                Nikah Khawan in Lahore
               </Link>
               <Link
                 href="/traditional-nikah/karachi"
                 className="rounded-full border border-brand-border bg-brand-surface px-3 py-1 font-medium text-brand-primary hover:border-brand-accent"
               >
-                Nikah Khwan in Karachi
+                Nikah Khawan in Karachi
               </Link>
             </div>
           </div>

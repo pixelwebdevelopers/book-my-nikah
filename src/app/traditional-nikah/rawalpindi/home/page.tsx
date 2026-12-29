@@ -15,16 +15,16 @@ import { VENUE_IMAGES } from "@/components/services/TraditionalVenueCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah at Home in Rawalpindi — Book Registered Nikah Khwan & Qazi",
+  title: "Nikah at Home in Rawalpindi — Book Registered Nikah Khawan & Qazi",
   description:
-    "Book an RCB, CCB, or MCR registered Nikah Khwan & Qazi for a private Nikah at home in Rawalpindi (Bahria Town, DHA, Chaklala Scheme III, Saddar, Satellite Town, Askari) with official registration.",
+    "Book an RCB, CCB, or MCR registered Nikah Khawan & Qazi for a private Nikah at home in Rawalpindi (Bahria Town, DHA, Chaklala Scheme III, Saddar, Satellite Town, Askari) with official registration.",
   path: "/traditional-nikah/rawalpindi/home",
   keywords: [
     "Nikah at Home in Rawalpindi",
-    "Nikah Khwan for Home Nikah Rawalpindi",
+    "Nikah Khawan for Home Nikah Rawalpindi",
     "Home Nikah Qazi Bahria Town Rawalpindi",
     "Chaklala Scheme 3 Home Nikah",
-    "Satellite Town Home Nikah Khwan",
+    "Satellite Town Home Nikah Khawan",
   ],
 });
 
@@ -84,9 +84,9 @@ const RAWALPINDI_HOME_REVIEWS = [
 
 const RAWALPINDI_HOME_FAQS = [
   {
-    question: "Can a registered Nikah Khwan visit our home in Rawalpindi?",
+    question: "Can a registered Nikah Khawan visit our home in Rawalpindi?",
     answer:
-      "Yes. Our RCB, CCB, and MCR registered Nikah Khwans conduct home Nikah ceremonies across Bahria Town, DHA, Chaklala Scheme III, Askari, Saddar, Satellite Town, and Gulzar-e-Quaid.",
+      "Yes. Our RCB, CCB, and MCR registered Nikah Khawans conduct home Nikah ceremonies across Bahria Town, DHA, Chaklala Scheme III, Askari, Saddar, Satellite Town, and Gulzar-e-Quaid.",
   },
   {
     question: "How many people are legally required for a Home Nikah in Rawalpindi?",
@@ -148,7 +148,7 @@ export default function RawalpindiHomeNikahPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan for Home Nikah in Rawalpindi",
+      name: "Nikah Khawan for Home Nikah in Rawalpindi",
       serviceType: "At-Home Nikah & RCB/CCB/MCR Registration",
       provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
       areaServed: { "@type": "City", name: "Rawalpindi" },
@@ -178,11 +178,11 @@ export default function RawalpindiHomeNikahPage() {
             { label: "Home Nikah" },
           ]}
           badge="Rawalpindi · Private Home & Lawn Ceremony"
-          title="Nikah Khwan for Home Nikah in Rawalpindi"
-          description="Book an RCB, CCB, or MCR registered Nikah Khwan & Qazi for a peaceful Nikah at your Rawalpindi home across Bahria Town, DHA, Chaklala Scheme III, Askari, Saddar, and Satellite Town."
+          title="Nikah Khawan for Home Nikah in Rawalpindi"
+          description="Book an RCB, CCB, or MCR registered Nikah Khawan & Qazi for a peaceful Nikah at your Rawalpindi home across Bahria Town, DHA, Chaklala Scheme III, Askari, Saddar, and Satellite Town."
           imageSrc={VENUE_IMAGES.home}
           imageAlt="Warm Rawalpindi home drawing room arranged for a family Nikah ceremony"
-          primaryCta={{ label: "Book Home Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Home Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "All Rawalpindi Venues", href: "/traditional-nikah/rawalpindi" }}
         />
 
@@ -190,7 +190,7 @@ export default function RawalpindiHomeNikahPage() {
           headingId="rawalpindi-home-summary"
           eyebrow="Rawalpindi Home Nikah"
           title="At-Home Nikah Requirements & Registration in Rawalpindi"
-          directAnswer="A Home Nikah in Rawalpindi is conducted inside your house or lawn by a licensed Nikah Khwan. With two adult witnesses and original 18+ CNICs, the ceremony takes 30–45 minutes and is registered under RCB, CCB, or MCR for NADRA MRC."
+          directAnswer="A Home Nikah in Rawalpindi is conducted inside your house or lawn by a licensed Nikah Khawan. With two adult witnesses and original 18+ CNICs, the ceremony takes 30–45 minutes and is registered under RCB, CCB, or MCR for NADRA MRC."
           rows={[
             { label: "Duration", value: "30–45 minutes at your Rawalpindi residence" },
             { label: "Witnesses", value: "2 adult Muslim witnesses with original CNICs" },
@@ -202,7 +202,7 @@ export default function RawalpindiHomeNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans for Home Ceremonies in Rawalpindi
+              Registered Nikah Khawans for Home Ceremonies in Rawalpindi
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
               Message on WhatsApp with your Rawalpindi locality, date, and preferred home timing.
@@ -246,7 +246,7 @@ export default function RawalpindiHomeNikahPage() {
               <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 shadow-xs">
                 <div className="flex items-center gap-2 text-brand-primary">
                   <ShieldCheck className="h-5 w-5" />
-                  <h3 className="font-serif text-lg font-bold">What Our Rawalpindi Nikah Khwan Brings</h3>
+                  <h3 className="font-serif text-lg font-bold">What Our Rawalpindi Nikah Khawan Brings</h3>
                 </div>
                 <ul className="mt-4 space-y-2.5 text-sm text-brand-ink-secondary">
                   <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />Official 4-part Punjab Urdu Nikah Nama &amp; licensed stamp.</li>

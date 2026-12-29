@@ -6,7 +6,7 @@ import { LegalPageLayout } from "@/components/layout/LegalPageLayout";
 export const metadata: Metadata = constructMetadata({
   title: "Privacy Policy",
   description:
-    "Learn how BookMyNikah collects, uses, and protects visitor, inquiry, and Nikah Khwan verification information.",
+    "Learn how BookMyNikah collects, uses, and protects visitor, inquiry, and Nikah Khawan verification information.",
   path: "/privacy-policy",
 });
 
@@ -29,13 +29,13 @@ export default function PrivacyPolicyPage() {
         </li>
         <li>
           <strong>Tracked Contact Actions:</strong> When you click the{" "}
-          <em>Call</em> or <em>WhatsApp</em> button for a Nikah Khwan, we log
+          <em>Call</em> or <em>WhatsApp</em> button for a Nikah Khawan, we log
           the click channel, timestamp, and a one-way cryptographic hash of your
           IP address to prevent duplicate counts and measure platform inquiries.
         </li>
         <li>
-          <strong>Nikah Khwan Verification Records:</strong> Registered Nikah
-          Khwans provide their name, contact numbers, city/area, qualifications,
+          <strong>Nikah Khawan Verification Records:</strong> Registered Nikah
+          Khawans provide their name, contact numbers, city/area, qualifications,
           and verification documents (such as CNIC and Union Council registrar
           licenses), which are stored securely and restricted to authorized
           administrators.
@@ -45,7 +45,7 @@ export default function PrivacyPolicyPage() {
       <h2>2. How We Use Information</h2>
       <p>
         We use collected information to connect couples with verified Nikah
-        Khwans, maintain service quality, prevent spam or automated abuse, and
+        Khawans, maintain service quality, prevent spam or automated abuse, and
         measure aggregate platform analytics. We do not sell your personal
         information to third parties.
       </p>

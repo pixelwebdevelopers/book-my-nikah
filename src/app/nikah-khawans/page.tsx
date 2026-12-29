@@ -14,16 +14,16 @@ import { ServiceCityCards } from "@/components/services/ServiceCityCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwans in Pakistan — Traditional, Online & Court Marriage",
+  title: "Nikah Khawans in Pakistan — Traditional, Online & Court Marriage",
   description:
-    "Book Union Council and Cantonment Board registered Nikah Khwans in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan for Traditional Nikah, Online Nikah, and Court Marriage.",
-  path: "/nikah-khwans",
+    "Book Union Council and Cantonment Board registered Nikah Khawans in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan for Traditional Nikah, Online Nikah, and Court Marriage.",
+  path: "/nikah-khawans",
   keywords: [
-    "Nikah Khwan Pakistan",
-    "Nikah Khwan service in Pakistan",
-    "Registered Nikah Khwan Lahore Karachi Islamabad",
-    "Book Nikah Khwan online",
-    "Nikah Khwan Rawalpindi Faisalabad Multan",
+    "Nikah Khawan Pakistan",
+    "Nikah Khawan service in Pakistan",
+    "Registered Nikah Khawan Lahore Karachi Islamabad",
+    "Book Nikah Khawan online",
+    "Nikah Khawan Rawalpindi Faisalabad Multan",
   ],
 });
 
@@ -33,7 +33,7 @@ const DIRECTORY_CITIES = [
     href: "/traditional-nikah/lahore",
     image: "/images/city-lahore.webp",
     imageAlt: "Badshahi Mosque in Lahore",
-    tagline: "Nikah Khwan in Lahore",
+    tagline: "Nikah Khawan in Lahore",
     areas:
       "DHA, Gulberg, Model Town, Johar Town, Cantt & Bahria Town (MCL & LCB).",
     ctaLabel: "View Lahore Page",
@@ -43,7 +43,7 @@ const DIRECTORY_CITIES = [
     href: "/traditional-nikah/karachi",
     image: "/images/city-karachi.webp",
     imageAlt: "Mazar-e-Quaid in Karachi",
-    tagline: "Nikah Khwan in Karachi",
+    tagline: "Nikah Khawan in Karachi",
     areas:
       "DHA, Clifton, PECHS, Gulshan & North Nazimabad (TMC & CBC, 18+ Sindh law).",
     ctaLabel: "View Karachi Page",
@@ -53,7 +53,7 @@ const DIRECTORY_CITIES = [
     href: "/traditional-nikah/islamabad",
     image: "/images/city-islamabad.webp",
     imageAlt: "Faisal Mosque in Islamabad",
-    tagline: "Nikah Khwan in Islamabad",
+    tagline: "Nikah Khawan in Islamabad",
     areas:
       "F-6, F-7, F-8, F-10, E-11, DHA & Bahria Enclave (ICT & MoFA-ready).",
     ctaLabel: "View Islamabad Page",
@@ -63,7 +63,7 @@ const DIRECTORY_CITIES = [
     href: "/traditional-nikah/rawalpindi",
     image: "/images/city-rawalpindi.webp",
     imageAlt: "Historic architecture in Rawalpindi",
-    tagline: "Nikah Khwan in Rawalpindi",
+    tagline: "Nikah Khawan in Rawalpindi",
     areas:
       "Bahria Town, DHA, Chaklala Scheme III, Saddar & Satellite Town (RCB & MCR).",
     ctaLabel: "View Rawalpindi Page",
@@ -73,7 +73,7 @@ const DIRECTORY_CITIES = [
     href: "/traditional-nikah/faisalabad",
     image: "/images/city-faisalabad.webp",
     imageAlt: "Clock Tower in Faisalabad",
-    tagline: "Nikah Khwan in Faisalabad",
+    tagline: "Nikah Khawan in Faisalabad",
     areas:
       "D Ground, Peoples Colony, Madina Town, Civil Lines & Canal Road (MCF UC).",
     ctaLabel: "View Faisalabad Page",
@@ -83,7 +83,7 @@ const DIRECTORY_CITIES = [
     href: "/traditional-nikah/multan",
     image: "/images/city-multan.webp",
     imageAlt: "Tomb of Shah Rukn-e-Alam in Multan",
-    tagline: "Nikah Khwan in Multan",
+    tagline: "Nikah Khawan in Multan",
     areas:
       "Multan Cantt, Gulgasht, Bosan Road, Model Town & DHA Multan (MCB & UC).",
     ctaLabel: "View Multan Page",
@@ -92,34 +92,34 @@ const DIRECTORY_CITIES = [
 
 const DIRECTORY_FAQS = [
   {
-    question: "How are Nikah Khwans verified on BookMyNikah?",
+    question: "How are Nikah Khawans verified on BookMyNikah?",
     answer:
-      "Every Nikah Khwan is screened for a valid Union Council or Cantonment Board Nikah Registrar license, CNIC identity, and practical ceremony experience before appearing in our directory.",
+      "Every Nikah Khawan is screened for a valid Union Council or Cantonment Board Nikah Registrar license, CNIC identity, and practical ceremony experience before appearing in our directory.",
   },
   {
-    question: "Can I book the same Nikah Khwan for Online Nikah from any city?",
+    question: "Can I book the same Nikah Khawan for Online Nikah from any city?",
     answer:
       "Yes. Online Nikah ceremonies operate through one unified legal & Shariah workflow regardless of which Pakistani city your family or witnesses reside in. Visit our Online Nikah page for full Wakeel and video details.",
   },
   {
-    question: "Is there any platform fee to contact a Nikah Khwan?",
+    question: "Is there any platform fee to contact a Nikah Khawan?",
     answer:
-      "No. Browsing profiles and contacting verified Nikah Khwans directly via Call or WhatsApp on BookMyNikah is completely free for families.",
+      "No. Browsing profiles and contacting verified Nikah Khawans directly via Call or WhatsApp on BookMyNikah is completely free for families.",
   },
   {
-    question: "Can I verify a Nikah Khwan's Union Council license before the ceremony?",
+    question: "Can I verify a Nikah Khawan's Union Council license before the ceremony?",
     answer:
-      "Yes. You can ask any listed Nikah Khwan for their Union Council or Cantonment Board license number and ward name, and confirm they use a serially numbered bound Form II Nikah register.",
+      "Yes. You can ask any listed Nikah Khawan for their Union Council or Cantonment Board license number and ward name, and confirm they use a serially numbered bound Form II Nikah register.",
   },
   {
-    question: "What languages do Nikah Khwans on BookMyNikah speak?",
+    question: "What languages do Nikah Khawans on BookMyNikah speak?",
     answer:
       "Listed scholars speak Urdu, Arabic, English, Punjabi, Sindhi, Saraiki, and Pashto depending on the city—many offer bilingual Urdu and English Nikah sermons.",
   },
   {
-    question: "Can I book a Nikah Khwan for urgent same-day or next-day ceremonies?",
+    question: "Can I book a Nikah Khawan for urgent same-day or next-day ceremonies?",
     answer:
-      "Yes. Because you contact Nikah Khwans directly via Call or WhatsApp, urgent same-day Court Marriage or next-day Traditional Nikah bookings can be confirmed immediately based on availability.",
+      "Yes. Because you contact Nikah Khawans directly via Call or WhatsApp, urgent same-day Court Marriage or next-day Traditional Nikah bookings can be confirmed immediately based on availability.",
   },
 ];
 
@@ -149,15 +149,15 @@ export default function NikahKhwansPage({
   const schemas = [
     buildBreadcrumbSchema([
       { name: "Home", path: "/" },
-      { name: "Nikah Khwans", path: "/nikah-khwans" },
+      { name: "Nikah Khawans", path: "/nikah-khawans" },
     ]),
     {
       "@context": "https://schema.org",
       "@type": "CollectionPage",
-      name: "Verified Nikah Khwans Directory in Pakistan",
+      name: "Verified Nikah Khawans Directory in Pakistan",
       description:
-        "Directory of Union Council and Cantonment Board licensed Nikah Khwans across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
-      url: `${siteConfig.url}/nikah-khwans`,
+        "Directory of Union Council and Cantonment Board licensed Nikah Khawans across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
+      url: `${siteConfig.url}/nikah-khawans`,
     },
     {
       "@context": "https://schema.org",
@@ -179,14 +179,14 @@ export default function NikahKhwansPage({
         <PageHero
           breadcrumbs={[
             { label: "Home", href: "/" },
-            { label: "Nikah Khwans" },
+            { label: "Nikah Khawans" },
           ]}
-          badge="Registered Nikah Khwans · 6 Major Cities"
-          title="Nikah Khwans in Pakistan"
-          description="Book our registered Nikah Khwans for Traditional Nikah, Online Nikah, or Court Marriage across Pakistan—and connect directly via Call or WhatsApp."
+          badge="Registered Nikah Khawans · 6 Major Cities"
+          title="Nikah Khawans in Pakistan"
+          description="Book our registered Nikah Khawans for Traditional Nikah, Online Nikah, or Court Marriage across Pakistan—and connect directly via Call or WhatsApp."
           imageSrc="/images/nikah-khwans-hero.webp"
-          imageAlt="Registered Pakistani Nikah Khwan reviewing an official Nikah Nama register"
-          primaryCta={{ label: "Book a Nikah Khwan", href: "#directory" }}
+          imageAlt="Registered Pakistani Nikah Khawan reviewing an official Nikah Nama register"
+          primaryCta={{ label: "Book a Nikah Khawan", href: "#directory" }}
           secondaryCta={{ label: "Online Nikah Guide", href: "/online-nikah" }}
         />
 
@@ -198,7 +198,7 @@ export default function NikahKhwansPage({
                 Our Registered Team
               </span>
               <h2 className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-                Browse Licensed Nikah Khwans
+                Browse Licensed Nikah Khawans
               </h2>
             </div>
 
@@ -223,7 +223,7 @@ export default function NikahKhwansPage({
         <ServiceCityCards
           headingId="directory-cities-heading"
           eyebrow="Dedicated City Guides"
-          title="Explore Nikah Khwans by City"
+          title="Explore Nikah Khawans by City"
           subtitle="Select your city for neighborhood coverage, Union Council & Cantonment registration rules, and local ceremony details."
           cities={DIRECTORY_CITIES}
         />

@@ -25,7 +25,7 @@ export function WebMcpTools() {
       registerTool({
         name: "search_nikah_khwans",
         description:
-          "Navigate to verified Nikah Khwans or Family Law Advocates in Pakistan filtered by city and service type.",
+          "Navigate to verified Nikah Khawans or Family Law Advocates in Pakistan filtered by city and service type.",
         inputSchema: {
           type: "object",
           properties: {
@@ -65,7 +65,7 @@ export function WebMcpTools() {
           if (svc === "COURT_MARRIAGE") {
             return { url: city ? `/court-marriage/${city}` : "/court-marriage" };
           }
-          return { url: city ? `/${city}` : "/nikah-khwans" };
+          return { url: city ? `/${city}` : "/nikah-khawans" };
         },
       });
 

@@ -190,7 +190,7 @@ export function CitySeoDeepDive({
                   href="/resources/verify-nikah-khwan-union-council-license"
                   className="flex items-center justify-between rounded-xl border border-brand-border bg-brand-bg px-3.5 py-2.5 text-xs font-semibold text-brand-ink hover:border-brand-accent"
                 >
-                  <span>Verify Nikah Khwan License</span>
+                  <span>Verify Nikah Khawan License</span>
                   <ArrowRight className="h-3.5 w-3.5 text-brand-primary" />
                 </Link>
               </div>
@@ -201,7 +201,7 @@ export function CitySeoDeepDive({
                 Explore Other Cities
               </h3>
               <p className="mt-1 text-xs text-brand-ink-secondary">
-                Compare verified Nikah Khwans and legal registrars across
+                Compare verified Nikah Khawans and legal registrars across
                 Pakistan:
               </p>
               <div className="mt-4 flex flex-wrap gap-2">

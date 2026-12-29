@@ -20,8 +20,8 @@ interface OnlineNikahProvidersSectionProps {
 }
 
 export function OnlineNikahProvidersSection({
-  title = "Online Nikah Khwans in Pakistan",
-  description = "Book our registered Online Nikah Khwan for your live video ceremony and official Union Council registration.",
+  title = "Online Nikah Khawans in Pakistan",
+  description = "Book our registered Online Nikah Khawan for your live video ceremony and official Union Council registration.",
 }: OnlineNikahProvidersSectionProps) {
   return (
     <section

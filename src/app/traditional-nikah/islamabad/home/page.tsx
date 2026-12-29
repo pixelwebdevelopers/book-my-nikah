@@ -15,16 +15,16 @@ import { VENUE_IMAGES } from "@/components/services/TraditionalVenueCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah at Home in Islamabad — Book Registered Nikah Khwan & Qazi",
+  title: "Nikah at Home in Islamabad — Book Registered Nikah Khawan & Qazi",
   description:
-    "Book an ICT-registered Nikah Khwan & Qazi for a private Nikah at home in Islamabad (F-6, F-7, F-8, F-10, E-7, E-11, Chak Shahzad, Gulberg Greens, DHA, Bahria Enclave) with MoFA-ready registration.",
+    "Book an ICT-registered Nikah Khawan & Qazi for a private Nikah at home in Islamabad (F-6, F-7, F-8, F-10, E-7, E-11, Chak Shahzad, Gulberg Greens, DHA, Bahria Enclave) with MoFA-ready registration.",
   path: "/traditional-nikah/islamabad/home",
   keywords: [
     "Nikah at Home in Islamabad",
-    "Nikah Khwan for Home Nikah Islamabad",
+    "Nikah Khawan for Home Nikah Islamabad",
     "Home Nikah Qazi F-6 F-7 F-10 Islamabad",
     "Chak Shahzad Home Nikah Islamabad",
-    "Bilingual Nikah Khwan Islamabad",
+    "Bilingual Nikah Khawan Islamabad",
   ],
 });
 
@@ -72,7 +72,7 @@ const ISLAMABAD_HOME_REVIEWS = [
     couple: "Bilal & Sarah",
     area: "E-11, Islamabad",
     quote:
-      "My wife's family visited from Canada—the Nikah Khwan explained the Khutbah in English and Urdu and guided us on MoFA attestation.",
+      "My wife's family visited from Canada—the Nikah Khawan explained the Khutbah in English and Urdu and guided us on MoFA attestation.",
   },
   {
     couple: "Tariq & Nadia",
@@ -84,12 +84,12 @@ const ISLAMABAD_HOME_REVIEWS = [
 
 const ISLAMABAD_HOME_FAQS = [
   {
-    question: "Can a registered Nikah Khwan visit our home or apartment in Islamabad?",
+    question: "Can a registered Nikah Khawan visit our home or apartment in Islamabad?",
     answer:
-      "Yes. Our ICT-registered Nikah Khwans travel directly to homes, apartments, and farmhouses across F-6, F-7, F-8, F-10, F-11, E-7, E-11, G-11, Chak Shahzad, Gulberg Greens, DHA, and Bahria Enclave.",
+      "Yes. Our ICT-registered Nikah Khawans travel directly to homes, apartments, and farmhouses across F-6, F-7, F-8, F-10, F-11, E-7, E-11, G-11, Chak Shahzad, Gulberg Greens, DHA, and Bahria Enclave.",
   },
   {
-    question: "Are bilingual Urdu and English Nikah Khwans available for Home Nikah in Islamabad?",
+    question: "Are bilingual Urdu and English Nikah Khawans available for Home Nikah in Islamabad?",
     answer:
       "Yes. Bilingual scholars fluent in Urdu, English, and Arabic are available—ideal when relatives or friends from abroad attend your home ceremony.",
   },
@@ -148,7 +148,7 @@ export default function IslamabadHomeNikahPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan for Home Nikah in Islamabad",
+      name: "Nikah Khawan for Home Nikah in Islamabad",
       serviceType: "At-Home Nikah & ICT Registration",
       provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
       areaServed: { "@type": "City", name: "Islamabad" },
@@ -178,11 +178,11 @@ export default function IslamabadHomeNikahPage() {
             { label: "Home Nikah" },
           ]}
           badge="Islamabad · Private Home & Lawn Ceremony"
-          title="Nikah Khwan for Home Nikah in Islamabad"
-          description="Book an ICT-registered, bilingual Nikah Khwan & Qazi for a peaceful Nikah at your Islamabad home, apartment, or farmhouse across F-6, F-7, F-8, F-10, E-11, Chak Shahzad, and DHA."
+          title="Nikah Khawan for Home Nikah in Islamabad"
+          description="Book an ICT-registered, bilingual Nikah Khawan & Qazi for a peaceful Nikah at your Islamabad home, apartment, or farmhouse across F-6, F-7, F-8, F-10, E-11, Chak Shahzad, and DHA."
           imageSrc={VENUE_IMAGES.home}
           imageAlt="Warm Islamabad home drawing room arranged for an intimate family Nikah"
-          primaryCta={{ label: "Book Home Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Home Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "All Islamabad Venues", href: "/traditional-nikah/islamabad" }}
         />
 
@@ -190,7 +190,7 @@ export default function IslamabadHomeNikahPage() {
           headingId="islamabad-home-summary"
           eyebrow="Islamabad Home Nikah"
           title="At-Home Nikah & ICT Registration in Islamabad"
-          directAnswer="A Home Nikah in Islamabad is conducted inside your sector residence, apartment, or Chak Shahzad farmhouse by an ICT-registered Nikah Khwan. With two adult witnesses and valid CNICs/Passports, the ceremony takes 30–45 minutes and produces an official Nikah Nama ready for NADRA MRC and MoFA attestation."
+          directAnswer="A Home Nikah in Islamabad is conducted inside your sector residence, apartment, or Chak Shahzad farmhouse by an ICT-registered Nikah Khawan. With two adult witnesses and valid CNICs/Passports, the ceremony takes 30–45 minutes and produces an official Nikah Nama ready for NADRA MRC and MoFA attestation."
           rows={[
             { label: "Duration", value: "30–45 minutes at your Islamabad residence" },
             { label: "Languages", value: "Urdu, English & Arabic bilingual Khutbah available" },
@@ -202,7 +202,7 @@ export default function IslamabadHomeNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans for Home Ceremonies in Islamabad
+              Registered Nikah Khawans for Home Ceremonies in Islamabad
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
               Message on WhatsApp with your Islamabad sector, preferred timing, and language preference.
@@ -246,7 +246,7 @@ export default function IslamabadHomeNikahPage() {
               <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 shadow-xs">
                 <div className="flex items-center gap-2 text-brand-primary">
                   <ShieldCheck className="h-5 w-5" />
-                  <h3 className="font-serif text-lg font-bold">What Our Islamabad Nikah Khwan Brings</h3>
+                  <h3 className="font-serif text-lg font-bold">What Our Islamabad Nikah Khawan Brings</h3>
                 </div>
                 <ul className="mt-4 space-y-2.5 text-sm text-brand-ink-secondary">
                   <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />Official 4-part ICT Urdu Nikah Nama &amp; licensed stamp.</li>

@@ -11,7 +11,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 export const metadata: Metadata = constructMetadata({
   title: "Nikah Guides & Resources",
   description:
-    "Read practical guides on Traditional Nikah, Online Nikah, Court Marriage, Nikah Khwan verification, and NADRA Marriage Registration Certificates in Pakistan.",
+    "Read practical guides on Traditional Nikah, Online Nikah, Court Marriage, Nikah Khawan verification, and NADRA Marriage Registration Certificates in Pakistan.",
   path: "/resources",
 });
 
@@ -91,7 +91,7 @@ const PILLAR_GUIDES = [
   {
     slug: "/resources/verify-nikah-khwan-union-council-license",
     category: "Verification",
-    title: "How to Verify a Nikah Khwan's Union Council License",
+    title: "How to Verify a Nikah Khawan's Union Council License",
     description:
       "4-point verification checklist and red flags to protect your marriage registration before signing.",
     image: "/images/nikah-khwans-hero.webp",

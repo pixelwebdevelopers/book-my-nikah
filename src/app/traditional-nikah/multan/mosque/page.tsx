@@ -17,11 +17,11 @@ import { FaqAccordion } from "@/components/home/FaqAccordion";
 export const metadata: Metadata = constructMetadata({
   title: "Nikah in Masjid in Multan — Cantt, Gulgasht & DHA Multan Qazi",
   description:
-    "Book an MCB or MCM Union Council registered Nikah Khwan & Qazi for Nikah in Masjid in Multan (Shahi Eidgah, Multan Cantt, Gulgasht Colony, Model Town, Bosan Road, DHA Multan).",
+    "Book an MCB or MCM Union Council registered Nikah Khawan & Qazi for Nikah in Masjid in Multan (Shahi Eidgah, Multan Cantt, Gulgasht Colony, Model Town, Bosan Road, DHA Multan).",
   path: "/traditional-nikah/multan/mosque",
   keywords: [
     "Nikah in Masjid in Multan",
-    "Nikah Khwan for Masjid Multan",
+    "Nikah Khawan for Masjid Multan",
     "Qazi for Masjid Nikah Multan",
     "Multan Cantt Mosque Nikah",
     "Gulgasht Bosan Road Masjid Nikah Multan",
@@ -78,9 +78,9 @@ const MULTAN_MASJID_REVIEWS = [
 
 const MULTAN_MOSQUE_FAQS = [
   {
-    question: "Can we bring our own registered Nikah Khwan to a Multan mosque?",
+    question: "Can we bring our own registered Nikah Khawan to a Multan mosque?",
     answer:
-      "Yes. In most mosques across Multan Cantt, Gulgasht, Model Town, Bosan Road, and DHA Multan, families may bring an MCB or MCM registered Nikah Khwan after informing the Masjid committee.",
+      "Yes. In most mosques across Multan Cantt, Gulgasht, Model Town, Bosan Road, and DHA Multan, families may bring an MCB or MCM registered Nikah Khawan after informing the Masjid committee.",
   },
   {
     question: "Which authority registers Masjid Nikah ceremonies in Multan?",
@@ -108,12 +108,12 @@ const MULTAN_MOSQUE_FAQS = [
       "Once entered in the MCB or MCM Union Council register, your computerized NADRA MRC is typically issued within 3 to 7 working days.",
   },
   {
-    question: "Do your Nikah Khwans cover DHA Multan, Buch Villas, and Wapda Town?",
+    question: "Do your Nikah Khawans cover DHA Multan, Buch Villas, and Wapda Town?",
     answer:
-      "Yes. Our Multan Nikah Khwans cover all city, Cantt, and Bosan Road / DHA Multan sectors.",
+      "Yes. Our Multan Nikah Khawans cover all city, Cantt, and Bosan Road / DHA Multan sectors.",
   },
   {
-    question: "Can we request a bilingual Urdu/English or Saraiki-friendly Nikah Khwan?",
+    question: "Can we request a bilingual Urdu/English or Saraiki-friendly Nikah Khawan?",
     answer:
       "Yes—mention your language preference on WhatsApp when booking.",
   },
@@ -173,10 +173,10 @@ export default function MultanMosqueNikahPage() {
           ]}
           badge="Multan · Cantt, Gulgasht & DHA Masajid"
           title="Nikah in Masjid in Multan"
-          description="Book an MCB or MCM Union Council registered Nikah Khwan & Qazi for a dignified Masjid Nikah across Multan Cantt, Gulgasht Colony, Model Town, Bosan Road, and DHA Multan."
+          description="Book an MCB or MCM Union Council registered Nikah Khawan & Qazi for a dignified Masjid Nikah across Multan Cantt, Gulgasht Colony, Model Town, Bosan Road, and DHA Multan."
           imageSrc={VENUE_IMAGES.mosque}
           imageAlt="Sunlit Multan mosque courtyard prepared for a traditional Masjid Nikah"
-          primaryCta={{ label: "Book Multan Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Multan Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "All Multan Venues", href: "/traditional-nikah/multan" }}
         />
 
@@ -184,7 +184,7 @@ export default function MultanMosqueNikahPage() {
           headingId="multan-mosque-summary"
           eyebrow="Multan Masjid Nikah"
           title="Masjid Nikah Rules & Authorities in Multan"
-          directAnswer="A Masjid Nikah in Multan can be conducted at Multan Cantt, Gulgasht, Model Town, Shahi Eidgah, or DHA Multan mosques by a licensed Nikah Khwan. The signed Punjab Nikah Nama is entered in the MCB or MCM Union Council register for NADRA MRC."
+          directAnswer="A Masjid Nikah in Multan can be conducted at Multan Cantt, Gulgasht, Model Town, Shahi Eidgah, or DHA Multan mosques by a licensed Nikah Khawan. The signed Punjab Nikah Nama is entered in the MCB or MCM Union Council register for NADRA MRC."
           rows={[
             { label: "Best Windows", value: "Post-Jummah, Asr–Maghrib, or Post-Maghrib" },
             { label: "Authorities", value: "Multan Cantonment Board (MCB) or MCM Union Councils" },
@@ -196,7 +196,7 @@ export default function MultanMosqueNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans for Masjid Nikah in Multan
+              Registered Nikah Khawans for Masjid Nikah in Multan
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
               Message on WhatsApp with your Multan mosque name, area, and preferred prayer slot.
@@ -279,7 +279,7 @@ export default function MultanMosqueNikahPage() {
               <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 shadow-xs">
                 <div className="flex items-center gap-2 text-brand-primary">
                   <ShieldCheck className="h-5 w-5" />
-                  <h3 className="font-serif text-lg font-bold">What Our Multan Nikah Khwan Handles</h3>
+                  <h3 className="font-serif text-lg font-bold">What Our Multan Nikah Khawan Handles</h3>
                 </div>
                 <ul className="mt-4 space-y-2 text-sm text-brand-ink-secondary">
                   <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />Official 4-part Punjab Urdu Nikah Nama &amp; licensed stamp.</li>

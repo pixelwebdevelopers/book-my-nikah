@@ -23,16 +23,16 @@ import { TraditionalVenueCards } from "@/components/services/TraditionalVenueCar
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan in Lahore — Qazi for Home & Masjid Nikah",
+  title: "Nikah Khawan in Lahore — Qazi for Home & Masjid Nikah",
   description:
-    "Book a licensed, Union Council & LCB registered Nikah Khwan in Lahore for your home, masjid, or marquee Nikah across DHA, Gulberg, Model Town, Johar Town, Cantt, and Bahria Town.",
+    "Book a licensed, Union Council & LCB registered Nikah Khawan in Lahore for your home, masjid, or marquee Nikah across DHA, Gulberg, Model Town, Johar Town, Cantt, and Bahria Town.",
   path: "/traditional-nikah/lahore",
   keywords: [
-    "Nikah Khwan in Lahore",
+    "Nikah Khawan in Lahore",
     "Nikah Registrar Lahore",
     "Traditional Nikah Lahore",
-    "Nikah Khwan DHA Lahore",
-    "Nikah Khwan Gulberg Johar Town Bahria Town",
+    "Nikah Khawan DHA Lahore",
+    "Nikah Khawan Gulberg Johar Town Bahria Town",
   ],
 });
 
@@ -52,7 +52,7 @@ const VENUE_FORMATS = [
     icon: Home,
     title: "Home & Lawn Ceremonies in Lahore",
     description:
-      "From Model Town ancestral homes to DHA Phase 6 residences, our Nikah Khwans arrive on schedule and coordinate smoothly with elders.",
+      "From Model Town ancestral homes to DHA Phase 6 residences, our Nikah Khawans arrive on schedule and coordinate smoothly with elders.",
   },
   {
     icon: Landmark,
@@ -71,7 +71,7 @@ const VENUE_FORMATS = [
 const LAHORE_STEPS = [
   {
     step: "01",
-    title: "Choose Your Lahore Nikah Khwan",
+    title: "Choose Your Lahore Nikah Khawan",
     detail:
       "Review verified scholars serving DHA, Cantt, Gulberg, or Bahria Town and confirm your date directly via Call or WhatsApp.",
   },
@@ -85,7 +85,7 @@ const LAHORE_STEPS = [
     step: "03",
     title: "In-Person Khutbah & Signing",
     detail:
-      "Your Nikah Khwan recites the Khutbah-e-Nikah, verifies free consent, and records signatures on the official four-part Nikah Nama.",
+      "Your Nikah Khawan recites the Khutbah-e-Nikah, verifies free consent, and records signatures on the official four-part Nikah Nama.",
   },
   {
     step: "04",
@@ -97,29 +97,29 @@ const LAHORE_STEPS = [
 
 const LAHORE_FAQS = [
   {
-    question: "Which areas of Lahore do your Nikah Khwans cover?",
+    question: "Which areas of Lahore do your Nikah Khawans cover?",
     answer:
-      "Verified Nikah Khwans on Book My Nikah cover DHA Phases 1–8, Gulberg, Model Town, Johar Town, Wapda Town, Bahria Town, Cantt, Cavalry Ground, Bedian Road farmhouses, and central Lahore.",
+      "Verified Nikah Khawans on Book My Nikah cover DHA Phases 1–8, Gulberg, Model Town, Johar Town, Wapda Town, Bahria Town, Cantt, Cavalry Ground, Bedian Road farmhouses, and central Lahore.",
   },
   {
     question: "How is a Nikah registered in Lahore Cantt vs. Lahore Union Councils?",
     answer:
-      "Areas under Lahore Cantonment Board (LCB) or Walton Cantonment follow Cantonment Board marriage registration, while city neighborhoods register through their respective Metropolitan Corporation Lahore (MCL) Union Council. Your Nikah Khwan guides you to the exact ward office.",
+      "Areas under Lahore Cantonment Board (LCB) or Walton Cantonment follow Cantonment Board marriage registration, while city neighborhoods register through their respective Metropolitan Corporation Lahore (MCL) Union Council. Your Nikah Khawan guides you to the exact ward office.",
   },
   {
     question: "Can we request an English-translated Nikah Khutbah in Lahore?",
     answer:
-      "Yes. Several Lahore-based Nikah Khwans on our platform deliver bilingual Urdu and English sermons, which is especially helpful when overseas relatives attend.",
+      "Yes. Several Lahore-based Nikah Khawans on our platform deliver bilingual Urdu and English sermons, which is especially helpful when overseas relatives attend.",
   },
   {
-    question: "How early should we book a Nikah Khwan in Lahore?",
+    question: "How early should we book a Nikah Khawan in Lahore?",
     answer:
       "During peak winter wedding months (November to February), we recommend booking at least 1–2 weeks in advance. Urgent same-day or next-day requests can also be coordinated directly via WhatsApp.",
   },
   {
-    question: "How do I verify a Lahore Nikah Khwan's Union Council license?",
+    question: "How do I verify a Lahore Nikah Khawan's Union Council license?",
     answer:
-      "Ask your Nikah Khwan for their MCL Union Council or LCB license number and ward name, and confirm they carry a serially numbered bound Form II Nikah register rather than loose printouts.",
+      "Ask your Nikah Khawan for their MCL Union Council or LCB license number and ward name, and confirm they carry a serially numbered bound Form II Nikah register rather than loose printouts.",
   },
   {
     question: "What documents are required for a Traditional Nikah in Lahore?",
@@ -150,7 +150,7 @@ export default function TraditionalNikahLahorePage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan & Traditional Nikah Services in Lahore",
+      name: "Nikah Khawan & Traditional Nikah Services in Lahore",
       serviceType: "In-Person Traditional Nikah Ceremony",
       areaServed: { "@type": "City", name: "Lahore" },
       provider: {
@@ -170,9 +170,9 @@ export default function TraditionalNikahLahorePage() {
       })),
     },
     buildHowToSchema({
-      name: "How to Book a Nikah Khwan and Register a Nikah in Lahore",
+      name: "How to Book a Nikah Khawan and Register a Nikah in Lahore",
       description:
-        "Step-by-step process to book a verified Nikah Khwan in Lahore and register your Nikah Nama with MCL or LCB for a NADRA MRC.",
+        "Step-by-step process to book a verified Nikah Khawan in Lahore and register your Nikah Nama with MCL or LCB for a NADRA MRC.",
       steps: LAHORE_STEPS.map((s) => ({ name: s.title, text: s.detail })),
     }),
   ];
@@ -190,11 +190,11 @@ export default function TraditionalNikahLahorePage() {
             { label: "Lahore" },
           ]}
           badge="Lahore Traditional Nikah"
-          title="Nikah Khwan & Qazi in Lahore"
-          description="Book a Union Council or Cantonment Board registered Nikah Khwan in Lahore for home, masjid, or marquee ceremonies across DHA, Gulberg, Model Town, Johar Town, and Bahria Town."
+          title="Nikah Khawan & Qazi in Lahore"
+          description="Book a Union Council or Cantonment Board registered Nikah Khawan in Lahore for home, masjid, or marquee ceremonies across DHA, Gulberg, Model Town, Johar Town, and Bahria Town."
           imageSrc="/images/traditional-lahore.webp"
           imageAlt="Traditional Pakistani Nikah ceremony in a sunlit Lahore garden courtyard"
-          primaryCta={{ label: "Book Lahore Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Lahore Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "Lahore Nikah Process", href: "#process" }}
         />
 
@@ -205,7 +205,7 @@ export default function TraditionalNikahLahorePage() {
           headingId="lahore-nikah-summary"
           eyebrow="Lahore Nikah At a Glance"
           title="Traditional Nikah & Registration Rules in Lahore"
-          directAnswer="A Traditional Nikah in Lahore is conducted by a Union Council or Cantonment Board licensed Nikah Khwan at your home, masjid, or marquee. After reciting the Khutbah and recording Ijab-o-Qubool with two adult witnesses, the four-part Punjab Nikah Nama is entered into the MCL or LCB register for your NADRA MRC."
+          directAnswer="A Traditional Nikah in Lahore is conducted by a Union Council or Cantonment Board licensed Nikah Khawan at your home, masjid, or marquee. After reciting the Khutbah and recording Ijab-o-Qubool with two adult witnesses, the four-part Punjab Nikah Nama is entered into the MCL or LCB register for your NADRA MRC."
           rows={[
             { label: "Venue Options", value: "Home, Masjid, Shadi Hall, or Farmhouse" },
             { label: "Registration Authority", value: "Metropolitan Corporation Lahore (MCL) UC or Lahore Cantonment Board (LCB)" },
@@ -240,7 +240,7 @@ export default function TraditionalNikahLahorePage() {
                   id="providers-heading"
                   className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl"
                 >
-                  Verified Nikah Khwans in Lahore
+                  Verified Nikah Khawans in Lahore
                 </h2>
               </div>
               <Link
@@ -392,7 +392,7 @@ export default function TraditionalNikahLahorePage() {
                 </h2>
                 <p className="mt-2 text-sm text-brand-ink-secondary">
                   Looking for legal office registration in Lahore or a Nikah
-                  Khwan in another city?
+                  Khawan in another city?
                 </p>
                 <div className="mt-5 flex flex-col gap-2.5">
                   <Link
@@ -406,14 +406,14 @@ export default function TraditionalNikahLahorePage() {
                     href="/traditional-nikah/karachi"
                     className="inline-flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-accent"
                   >
-                    <span>Nikah Khwan in Karachi</span>
+                    <span>Nikah Khawan in Karachi</span>
                     <ArrowRight className="h-4 w-4 text-brand-primary" />
                   </Link>
                   <Link
                     href="/traditional-nikah/islamabad"
                     className="inline-flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-accent"
                   >
-                    <span>Nikah Khwan in Islamabad</span>
+                    <span>Nikah Khawan in Islamabad</span>
                     <ArrowRight className="h-4 w-4 text-brand-primary" />
                   </Link>
                   <Link

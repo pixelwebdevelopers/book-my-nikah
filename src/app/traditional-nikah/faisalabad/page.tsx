@@ -23,16 +23,16 @@ import { TraditionalVenueCards } from "@/components/services/TraditionalVenueCar
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan in Faisalabad — Qazi for Home & Masjid Nikah",
+  title: "Nikah Khawan in Faisalabad — Qazi for Home & Masjid Nikah",
   description:
-    "Hire a licensed, Union Council registered Nikah Khwan in Faisalabad for home, masjid, or marquee Nikah ceremonies across D Ground, Peoples Colony, Madina Town, Civil Lines, Canal Road, and Wapda City.",
+    "Hire a licensed, Union Council registered Nikah Khawan in Faisalabad for home, masjid, or marquee Nikah ceremonies across D Ground, Peoples Colony, Madina Town, Civil Lines, Canal Road, and Wapda City.",
   path: "/traditional-nikah/faisalabad",
   keywords: [
-    "Nikah Khwan in Faisalabad",
+    "Nikah Khawan in Faisalabad",
     "Nikah Registrar Faisalabad",
     "Traditional Nikah Faisalabad",
-    "Nikah Khwan D Ground Peoples Colony",
-    "Nikah Khwan Madina Town Canal Road Faisalabad",
+    "Nikah Khawan D Ground Peoples Colony",
+    "Nikah Khawan Madina Town Canal Road Faisalabad",
   ],
 });
 
@@ -52,7 +52,7 @@ const VENUE_FORMATS = [
     icon: Home,
     title: "Home Gatherings in Faisalabad",
     description:
-      "Respectful, punctual Nikah Khwans for intimate family ceremonies in Peoples Colony, Madina Town, and Civil Lines.",
+      "Respectful, punctual Nikah Khawans for intimate family ceremonies in Peoples Colony, Madina Town, and Civil Lines.",
   },
   {
     icon: Landmark,
@@ -73,7 +73,7 @@ const FAISALABAD_STEPS = [
     step: "01",
     title: "Choose Your Faisalabad Registrar",
     detail:
-      "Browse verified Nikah Khwans in Faisalabad and confirm your ceremony date and venue directly via Call or WhatsApp.",
+      "Browse verified Nikah Khawans in Faisalabad and confirm your ceremony date and venue directly via Call or WhatsApp.",
   },
   {
     step: "02",
@@ -85,7 +85,7 @@ const FAISALABAD_STEPS = [
     step: "03",
     title: "Khutbah & Mutual Consent",
     detail:
-      "Your Nikah Khwan conducts the Khutbah-e-Nikah, verifies Ijab-o-Qubool, and completes signatures on all four Nikah Nama copies.",
+      "Your Nikah Khawan conducts the Khutbah-e-Nikah, verifies Ijab-o-Qubool, and completes signatures on all four Nikah Nama copies.",
   },
   {
     step: "04",
@@ -97,14 +97,14 @@ const FAISALABAD_STEPS = [
 
 const FAISALABAD_FAQS = [
   {
-    question: "Which areas of Faisalabad do your Nikah Khwans cover?",
+    question: "Which areas of Faisalabad do your Nikah Khawans cover?",
     answer:
-      "Our listed Nikah Khwans serve D Ground, Peoples Colony, Madina Town, Susan Road, Civil Lines, Kohinoor City, Canal Road, Wapda City, FDA City, and marquee corridors across Faisalabad.",
+      "Our listed Nikah Khawans serve D Ground, Peoples Colony, Madina Town, Susan Road, Civil Lines, Kohinoor City, Canal Road, Wapda City, FDA City, and marquee corridors across Faisalabad.",
   },
   {
     question: "How is a Traditional Nikah registered in Faisalabad?",
     answer:
-      "Your licensed Nikah Khwan enters the signed four-part Punjab Nikah Nama into the local Municipal Corporation Faisalabad Union Council register, allowing you to obtain your computerized NADRA Marriage Registration Certificate (MRC).",
+      "Your licensed Nikah Khawan enters the signed four-part Punjab Nikah Nama into the local Municipal Corporation Faisalabad Union Council register, allowing you to obtain your computerized NADRA Marriage Registration Certificate (MRC).",
   },
   {
     question: "Can the Nikah sermon be delivered in Urdu and English?",
@@ -122,9 +122,9 @@ const FAISALABAD_FAQS = [
       "You need original valid CNICs of both bride and groom (18+), original CNICs of two adult Muslim witnesses, agreed Haq Mehr terms, and an official Divorce or Death Certificate if previously married.",
   },
   {
-    question: "Can we verify a Faisalabad Nikah Khwan's Union Council license?",
+    question: "Can we verify a Faisalabad Nikah Khawan's Union Council license?",
     answer:
-      "Yes. Every listed Nikah Khwan can share their Municipal Corporation Faisalabad Union Council license number and bound Form II register details before your ceremony.",
+      "Yes. Every listed Nikah Khawan can share their Municipal Corporation Faisalabad Union Council license number and bound Form II register details before your ceremony.",
   },
 ];
 
@@ -153,7 +153,7 @@ export default function TraditionalNikahFaisalabadPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan & Traditional Nikah Services in Faisalabad",
+      name: "Nikah Khawan & Traditional Nikah Services in Faisalabad",
       serviceType: "In-Person Traditional Nikah Ceremony",
       areaServed: { "@type": "City", name: "Faisalabad" },
       provider: {
@@ -173,9 +173,9 @@ export default function TraditionalNikahFaisalabadPage() {
       })),
     },
     buildHowToSchema({
-      name: "How to Book a Nikah Khwan and Register a Nikah in Faisalabad",
+      name: "How to Book a Nikah Khawan and Register a Nikah in Faisalabad",
       description:
-        "Step-by-step process to book a verified Nikah Khwan in Faisalabad and register your Nikah Nama with the local Union Council.",
+        "Step-by-step process to book a verified Nikah Khawan in Faisalabad and register your Nikah Nama with the local Union Council.",
       steps: FAISALABAD_STEPS.map((s) => ({ name: s.title, text: s.detail })),
     }),
   ];
@@ -193,12 +193,12 @@ export default function TraditionalNikahFaisalabadPage() {
             { label: "Faisalabad" },
           ]}
           badge="Faisalabad Traditional Nikah"
-          title="Nikah Khwan & Qazi in Faisalabad"
-          description="Book a Union Council registered Nikah Khwan in Faisalabad for home, masjid, or marquee ceremonies across D Ground, Peoples Colony, Madina Town, Civil Lines, and Canal Road."
+          title="Nikah Khawan & Qazi in Faisalabad"
+          description="Book a Union Council registered Nikah Khawan in Faisalabad for home, masjid, or marquee ceremonies across D Ground, Peoples Colony, Madina Town, Civil Lines, and Canal Road."
           imageSrc="/images/traditional-faisalabad.webp"
           imageAlt="Traditional Pakistani Nikah ceremony in a candlelit Faisalabad marquee"
           primaryCta={{
-            label: "Book Faisalabad Nikah Khwan",
+            label: "Book Faisalabad Nikah Khawan",
             href: "#providers",
           }}
           secondaryCta={{
@@ -214,7 +214,7 @@ export default function TraditionalNikahFaisalabadPage() {
           headingId="faisalabad-nikah-summary"
           eyebrow="Faisalabad Nikah At a Glance"
           title="Traditional Nikah & Registration Rules in Faisalabad"
-          directAnswer="A Traditional Nikah in Faisalabad is conducted by a Union Council licensed Nikah Khwan at your home, masjid, or marquee in D Ground, Peoples Colony, Madina Town, or Canal Road. Following the Khutbah and signing before two adult witnesses, your Punjab Nikah Nama is entered into the Faisalabad UC register."
+          directAnswer="A Traditional Nikah in Faisalabad is conducted by a Union Council licensed Nikah Khawan at your home, masjid, or marquee in D Ground, Peoples Colony, Madina Town, or Canal Road. Following the Khutbah and signing before two adult witnesses, your Punjab Nikah Nama is entered into the Faisalabad UC register."
           rows={[
             { label: "Venue Options", value: "Home, Masjid, Banquet Hall, or Canal Road Marquee" },
             { label: "Registration Authority", value: "Municipal Corporation Faisalabad (MCF) Union Council" },
@@ -228,7 +228,7 @@ export default function TraditionalNikahFaisalabadPage() {
             details: [
               "Governed by MFLO 1961 and the Punjab Marriage Restraint (Amendment) Act 2015.",
               "All 25 columns of the Punjab Nikah Nama—especially Haq Mehr and Columns 13–19—must be filled clearly before witness signing.",
-              "Your Nikah Khwan enters the signed record in the relevant Faisalabad Union Council register for NADRA MRC.",
+              "Your Nikah Khawan enters the signed record in the relevant Faisalabad Union Council register for NADRA MRC.",
             ],
           }}
         />
@@ -249,7 +249,7 @@ export default function TraditionalNikahFaisalabadPage() {
                   id="providers-heading"
                   className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl"
                 >
-                  Verified Nikah Khwans in Faisalabad
+                  Verified Nikah Khawans in Faisalabad
                 </h2>
               </div>
               <Link
@@ -401,7 +401,7 @@ export default function TraditionalNikahFaisalabadPage() {
                 </h2>
                 <p className="mt-2 text-sm text-brand-ink-secondary">
                   Looking for legal office registration in Faisalabad or a Nikah
-                  Khwan in another city?
+                  Khawan in another city?
                 </p>
                 <div className="mt-5 flex flex-col gap-2.5">
                   <Link
@@ -415,14 +415,14 @@ export default function TraditionalNikahFaisalabadPage() {
                     href="/traditional-nikah/lahore"
                     className="inline-flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-accent"
                   >
-                    <span>Nikah Khwan in Lahore</span>
+                    <span>Nikah Khawan in Lahore</span>
                     <ArrowRight className="h-4 w-4 text-brand-primary" />
                   </Link>
                   <Link
                     href="/traditional-nikah/multan"
                     className="inline-flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-accent"
                   >
-                    <span>Nikah Khwan in Multan</span>
+                    <span>Nikah Khawan in Multan</span>
                     <ArrowRight className="h-4 w-4 text-brand-primary" />
                   </Link>
                   <Link

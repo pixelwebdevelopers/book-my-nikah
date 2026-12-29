@@ -17,12 +17,12 @@ import { FaqAccordion } from "@/components/home/FaqAccordion";
 export const metadata: Metadata = constructMetadata({
   title: "Nikah in Masjid in Islamabad — Shah Faisal Mosque & Sector Markaz Qazi",
   description:
-    "Book an ICT Union Council registered Nikah Khwan & Qazi for Nikah in Masjid in Islamabad (Shah Faisal Mosque E-8, F-6, F-7, F-8, F-10, E-11, DHA & Bahria Enclave) with MoFA-ready registration.",
+    "Book an ICT Union Council registered Nikah Khawan & Qazi for Nikah in Masjid in Islamabad (Shah Faisal Mosque E-8, F-6, F-7, F-8, F-10, E-11, DHA & Bahria Enclave) with MoFA-ready registration.",
   path: "/traditional-nikah/islamabad/mosque",
   keywords: [
     "Nikah in Masjid in Islamabad",
     "Faisal Mosque Nikah booking",
-    "Shah Faisal Mosque Islamabad Nikah Khwan",
+    "Shah Faisal Mosque Islamabad Nikah Khawan",
     "Qazi for Masjid Nikah Islamabad",
     "Sector F-7 F-10 Mosque Nikah Islamabad",
   ],
@@ -60,7 +60,7 @@ const ISLAMABAD_MASJID_REVIEWS = [
     couple: "Daniyal & Ayesha",
     area: "Shah Faisal Mosque, Islamabad",
     quote:
-      "Holding our Nikah at Faisal Mosque was a dream. Our Nikah Khwan arrived early, explained the bilingual Khutbah clearly for our overseas relatives, and completed the ICT Nikah Nama smoothly.",
+      "Holding our Nikah at Faisal Mosque was a dream. Our Nikah Khawan arrived early, explained the bilingual Khutbah clearly for our overseas relatives, and completed the ICT Nikah Nama smoothly.",
   },
   {
     couple: "Kamran & Hira",
@@ -78,9 +78,9 @@ const ISLAMABAD_MASJID_REVIEWS = [
 
 const ISLAMABAD_MOSQUE_FAQS = [
   {
-    question: "How do we book a Nikah Khwan for Shah Faisal Mosque in Islamabad?",
+    question: "How do we book a Nikah Khawan for Shah Faisal Mosque in Islamabad?",
     answer:
-      "Confirm your preferred morning or Asr slot with the Faisal Mosque administration/Dawah office first, then message our Islamabad Nikah Khwan on WhatsApp with your date and CNICs so your ICT Nikah Nama is prepared beforehand.",
+      "Confirm your preferred morning or Asr slot with the Faisal Mosque administration/Dawah office first, then message our Islamabad Nikah Khawan on WhatsApp with your date and CNICs so your ICT Nikah Nama is prepared beforehand.",
   },
   {
     question: "Which registration authority issues the Nikah Nama for Islamabad mosques?",
@@ -90,7 +90,7 @@ const ISLAMABAD_MOSQUE_FAQS = [
   {
     question: "Can overseas Pakistanis or diplomatic families request an English + Urdu Khutbah?",
     answer:
-      "Yes. Many families in Islamabad host international guests—our bilingual Nikah Khwans deliver the Khutbah and key vows in both Urdu and English.",
+      "Yes. Many families in Islamabad host international guests—our bilingual Nikah Khawans deliver the Khutbah and key vows in both Urdu and English.",
   },
   {
     question: "What is the best time for a Masjid Nikah in Islamabad?",
@@ -100,7 +100,7 @@ const ISLAMABAD_MOSQUE_FAQS = [
   {
     question: "Can foreign nationals marry in an Islamabad mosque?",
     answer:
-      "Yes. Foreign nationals provide their valid passport, Pakistani visa/POC, and any required marital-status documents, which our Islamabad Nikah Khwan records accurately for MoFA attestation.",
+      "Yes. Foreign nationals provide their valid passport, Pakistani visa/POC, and any required marital-status documents, which our Islamabad Nikah Khawan records accurately for MoFA attestation.",
   },
   {
     question: "Are ladies allowed inside Islamabad mosques for the Nikah ceremony?",
@@ -173,10 +173,10 @@ export default function IslamabadMosqueNikahPage() {
           ]}
           badge="Islamabad · Shah Faisal Mosque & Sector Masajid"
           title="Nikah in Masjid in Islamabad"
-          description="Book an ICT registered Nikah Khwan & Qazi for a dignified Masjid Nikah at Shah Faisal Mosque (E-8) or sector mosques across F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave."
+          description="Book an ICT registered Nikah Khawan & Qazi for a dignified Masjid Nikah at Shah Faisal Mosque (E-8) or sector mosques across F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave."
           imageSrc={VENUE_IMAGES.mosque}
           imageAlt="Sunlit Islamabad mosque courtyard prepared for a traditional Masjid Nikah"
-          primaryCta={{ label: "Book Islamabad Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Islamabad Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "All Islamabad Venues", href: "/traditional-nikah/islamabad" }}
         />
 
@@ -184,7 +184,7 @@ export default function IslamabadMosqueNikahPage() {
           headingId="islamabad-mosque-summary"
           eyebrow="Islamabad Masjid Nikah"
           title="Faisal Mosque & Sector Masjid Nikah Rules in Islamabad"
-          directAnswer="A Masjid Nikah in Islamabad can be performed at Shah Faisal Mosque (with prior administration approval) or any F/G/E-sector mosque by an ICT-registered Nikah Khwan. The signed Nikah Nama is entered in the ICT Union Council register, ready for NADRA MRC and MoFA attestation in Islamabad."
+          directAnswer="A Masjid Nikah in Islamabad can be performed at Shah Faisal Mosque (with prior administration approval) or any F/G/E-sector mosque by an ICT-registered Nikah Khawan. The signed Nikah Nama is entered in the ICT Union Council register, ready for NADRA MRC and MoFA attestation in Islamabad."
           rows={[
             { label: "Key Mosques", value: "Shah Faisal Mosque (E-8), F-6/F-7/F-10 Markaz Masajid" },
             { label: "Best Windows", value: "10:00 AM–12:00 PM, Post-Jummah, or Asr–Maghrib" },
@@ -196,7 +196,7 @@ export default function IslamabadMosqueNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans for Masjid Nikah in Islamabad
+              Registered Nikah Khawans for Masjid Nikah in Islamabad
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
               Message on WhatsApp with your Islamabad sector, mosque name, and preferred prayer slot.
@@ -279,7 +279,7 @@ export default function IslamabadMosqueNikahPage() {
               <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 shadow-xs">
                 <div className="flex items-center gap-2 text-brand-primary">
                   <ShieldCheck className="h-5 w-5" />
-                  <h3 className="font-serif text-lg font-bold">What Our Islamabad Nikah Khwan Handles</h3>
+                  <h3 className="font-serif text-lg font-bold">What Our Islamabad Nikah Khawan Handles</h3>
                 </div>
                 <ul className="mt-4 space-y-2 text-sm text-brand-ink-secondary">
                   <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />Official 4-part ICT Urdu Nikah Nama &amp; licensed registrar stamp.</li>

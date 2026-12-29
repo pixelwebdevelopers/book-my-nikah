@@ -19,7 +19,7 @@ import { siteConfig } from "@/config/site";
 
 const DROPDOWN_MENUS = {
   nikahKhwans: [
-    { label: "All Nikah Khwans", href: "/nikah-khwans" },
+    { label: "All Nikah Khawans", href: "/nikah-khawans" },
     { label: "Lahore", href: "/traditional-nikah/lahore" },
     { label: "Karachi", href: "/traditional-nikah/karachi" },
     { label: "Islamabad", href: "/traditional-nikah/islamabad" },
@@ -47,7 +47,7 @@ const DROPDOWN_MENUS = {
       href: "/resources/complete-guide-to-online-nikah-in-pakistan",
     },
     {
-      label: "Verify a Nikah Khwan",
+      label: "Verify a Nikah Khawan",
       href: "/resources/how-to-verify-nikah-khwan-license-pakistan",
     },
     {
@@ -108,10 +108,10 @@ export function SiteHeader() {
 
             <div className="group relative">
               <Link
-                href="/nikah-khwans"
+                href="/nikah-khawans"
                 className="inline-flex items-center gap-1 pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
               >
-                <span>Nikah Khwans</span>
+                <span>Nikah Khawans</span>
                 <ChevronDown className="h-3.5 w-3.5" />
               </Link>
               <div className="invisible absolute left-0 top-full z-50 w-52 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
@@ -278,7 +278,7 @@ export function SiteHeader() {
                 <span>Home</span>
               </Link>
 
-              {/* Nikah Khwans Accordion */}
+              {/* Nikah Khawans Accordion */}
               <div className="rounded-xl border border-brand-border bg-brand-surface">
                 <button
                   type="button"
@@ -291,7 +291,7 @@ export function SiteHeader() {
                 >
                   <span className="flex items-center gap-3">
                     <MapPin className="h-4 w-4 text-brand-accent" />
-                    <span>Nikah Khwans</span>
+                    <span>Nikah Khawans</span>
                   </span>
                   <ChevronDown
                     className={`h-4 w-4 text-brand-ink-muted transition-transform ${
@@ -444,11 +444,11 @@ export function SiteHeader() {
             {/* Drawer Footer CTA */}
             <div className="border-t border-brand-border p-4">
               <Link
-                href="/nikah-khwans"
+                href="/nikah-khawans"
                 onClick={() => setMobileOpen(false)}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-brand-accent px-4 py-2.5 text-sm font-semibold text-brand-ink-on-dark transition-colors hover:bg-brand-accent-hover"
               >
-                <span>Browse Nikah Khwans</span>
+                <span>Browse Nikah Khawans</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

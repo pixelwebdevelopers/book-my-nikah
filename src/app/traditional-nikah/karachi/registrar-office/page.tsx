@@ -75,7 +75,7 @@ const OFFICE_WORKFLOW = [
   {
     step: "02",
     title: "Private 60-Minute Chamber Ceremony",
-    detail: "Arrive with two adult witnesses. Our licensed Nikah Khwan verifies 18+ ages under Sindh law, recites the Khutbah, and conducts Ijab-o-Qubool.",
+    detail: "Arrive with two adult witnesses. Our licensed Nikah Khawan verifies 18+ ages under Sindh law, recites the Khutbah, and conducts Ijab-o-Qubool.",
   },
   {
     step: "03",
@@ -230,7 +230,7 @@ export default function KarachiRegistrarOfficeNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans &amp; Registrars in Karachi
+              Registered Nikah Khawans &amp; Registrars in Karachi
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
               Message on WhatsApp to book a private chamber slot and pre-verify your CNICs.

@@ -128,7 +128,7 @@ const COPY_DISTRIBUTION = [
   {
     copy: "Copy 1 (Original)",
     recipient: "Nikah Registrar's Bound Register",
-    purpose: "Permanent official archive retained by the licensed Nikah Khwan.",
+    purpose: "Permanent official archive retained by the licensed Nikah Khawan.",
   },
   {
     copy: "Copy 2",
@@ -151,7 +151,7 @@ const NIKAH_NAMA_FAQS = [
   {
     question: "Can Column 18 of the Nikah Nama be crossed out automatically?",
     answer:
-      "No. Under Pakistani law (including Punjab Nikah Nama Rules amendments), a Nikah Khwan cannot strike out Columns 13–19 on their own. Both the bride and groom must understand each column and agree on the entry before signing.",
+      "No. Under Pakistani law (including Punjab Nikah Nama Rules amendments), a Nikah Khawan cannot strike out Columns 13–19 on their own. Both the bride and groom must understand each column and agree on the entry before signing.",
   },
   {
     question: "Are conditions written in Column 17 legally enforceable in Pakistan?",
@@ -161,7 +161,7 @@ const NIKAH_NAMA_FAQS = [
   {
     question: "What happens if there is a spelling mistake on the Nikah Nama?",
     answer:
-      "Spelling errors or mismatched CNIC digits on the Urdu Nikah Nama cause delays during NADRA MRC issuance and embassy visa checks. Always pre-verify CNIC copies with your Nikah Khwan before the ceremony.",
+      "Spelling errors or mismatched CNIC digits on the Urdu Nikah Nama cause delays during NADRA MRC issuance and embassy visa checks. Always pre-verify CNIC copies with your Nikah Khawan before the ceremony.",
   },
   {
     question: "Is the Urdu Nikah Nama alone enough for a foreign spouse visa?",
@@ -230,7 +230,7 @@ export default function NikahNamaGuidePage() {
           imageSrc="/images/resources/nikah-nama-guide.webp"
           imageAlt="Pakistani Nikah Nama leather register, fountain pen, and gold rings"
           primaryCta={{ label: "Columns 13–19 Breakdown", href: "#cols-13-19" }}
-          secondaryCta={{ label: "Find a Nikah Khwan", href: "/nikah-khwans" }}
+          secondaryCta={{ label: "Find a Nikah Khawan", href: "/nikah-khawans" }}
         />
 
         {/* AEO Quick Summary */}
@@ -360,7 +360,7 @@ export default function NikahNamaGuidePage() {
                   "Never sign a blank Nikah Nama or let someone fill Columns 13–19 after the ceremony.",
                   "Avoid overwriting or white-out fluid—errors can cause MoFA or embassy rejection.",
                   "Ensure names and father names match CNICs and passports character-for-character.",
-                  "Verify that the Nikah Khwan is licensed for the specific Union Council / Cantonment ward.",
+                  "Verify that the Nikah Khawan is licensed for the specific Union Council / Cantonment ward.",
                 ].map((pt) => (
                   <li key={pt} className="flex items-start gap-2.5">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />
@@ -435,7 +435,7 @@ export default function NikahNamaGuidePage() {
                     href={`/traditional-nikah/${city.toLowerCase()}`}
                     className="rounded-full border border-brand-border bg-brand-bg px-3 py-1 font-medium text-brand-primary hover:border-brand-accent"
                   >
-                    Nikah Khwan in {city}
+                    Nikah Khawan in {city}
                   </Link>
                 )
               )}

@@ -15,16 +15,16 @@ import { VENUE_IMAGES } from "@/components/services/TraditionalVenueCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan for Shadi Hall in Multan — Bosan Rd, Cantt & Marquee Nikah",
+  title: "Nikah Khawan for Shadi Hall in Multan — Bosan Rd, Cantt & Marquee Nikah",
   description:
-    "Book a punctual, MCB/MCM registered Nikah Khwan for your Shadi Hall or Marquee in Multan (Bosan Road, Multan Cantt, Northern Bypass, Abdali Road, DHA Multan) with official registration.",
+    "Book a punctual, MCB/MCM registered Nikah Khawan for your Shadi Hall or Marquee in Multan (Bosan Road, Multan Cantt, Northern Bypass, Abdali Road, DHA Multan) with official registration.",
   path: "/traditional-nikah/multan/shadi-hall",
   keywords: [
-    "Nikah Khwan for Shadi Hall in Multan",
-    "Bosan Road Marquee Nikah Khwan Multan",
+    "Nikah Khawan for Shadi Hall in Multan",
+    "Bosan Road Marquee Nikah Khawan Multan",
     "Multan Cantt Banquet Hall Qazi",
     "Northern Bypass Marquee Nikah Multan",
-    "Barat Nikah Khwan Multan",
+    "Barat Nikah Khawan Multan",
   ],
 });
 
@@ -37,7 +37,7 @@ const MULTAN_HALL_TIMELINE = [
   {
     step: "02",
     title: "Early Marquee Arrival",
-    detail: "Our Multan Nikah Khwan arrives 20 minutes early across Bosan Road, Multan Cantt, Abdali Road, or Northern Bypass.",
+    detail: "Our Multan Nikah Khawan arrives 20 minutes early across Bosan Road, Multan Cantt, Abdali Road, or Northern Bypass.",
   },
   {
     step: "03",
@@ -106,9 +106,9 @@ const MULTAN_HALL_FAQS = [
       "Multan marquees enforce the 10:00 PM Punjab closing rule. Scheduling your Nikah between 7:45 PM and 8:45 PM ensures a relaxed ceremony before dinner.",
   },
   {
-    question: "Do your Nikah Khwans cover Bosan Road, Northern Bypass, and Multan Cantt?",
+    question: "Do your Nikah Khawans cover Bosan Road, Northern Bypass, and Multan Cantt?",
     answer:
-      "Yes. Our registered Multan Nikah Khwans serve Bosan Road, Northern Bypass, Multan Cantt, Abdali Road, Vehari Road, and DHA Multan.",
+      "Yes. Our registered Multan Nikah Khawans serve Bosan Road, Northern Bypass, Multan Cantt, Abdali Road, Vehari Road, and DHA Multan.",
   },
   {
     question: "Should we sign the Nikah Nama in the bridal room or on stage?",
@@ -118,7 +118,7 @@ const MULTAN_HALL_FAQS = [
   {
     question: "What if the Barat arrives slightly late?",
     answer:
-      "Keep your assigned Nikah Khwan informed on WhatsApp. We build buffer time between evening bookings.",
+      "Keep your assigned Nikah Khawan informed on WhatsApp. We build buffer time between evening bookings.",
   },
   {
     question: "Do we need cordless microphones at the Multan shadi hall?",
@@ -131,7 +131,7 @@ const MULTAN_HALL_FAQS = [
       "Yes. Entered in the MCB or MCM register, your NADRA MRC is typically issued within 3 to 7 working days.",
   },
   {
-    question: "Can garrison/Cantt mess halls book your Nikah Khwan?",
+    question: "Can garrison/Cantt mess halls book your Nikah Khawan?",
     answer:
       "Yes—just share the entry pass details on WhatsApp a day prior.",
   },
@@ -165,7 +165,7 @@ export default function MultanShadiHallNikahPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan for Shadi Hall in Multan",
+      name: "Nikah Khawan for Shadi Hall in Multan",
       serviceType: "Shadi Hall & Marquee Nikah Service",
       provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
       areaServed: { "@type": "City", name: "Multan" },
@@ -195,11 +195,11 @@ export default function MultanShadiHallNikahPage() {
             { label: "Shadi Hall / Marquee" },
           ]}
           badge="Multan · Bosan Rd, Cantt & Marquees"
-          title="Nikah Khwan for Shadi Hall &amp; Marquee in Multan"
-          description="Book a punctual, MCB &amp; MCM registered Nikah Khwan for your Shadi Hall or Marquee across Bosan Road, Northern Bypass, Multan Cantt, Abdali Road, and DHA Multan."
+          title="Nikah Khawan for Shadi Hall &amp; Marquee in Multan"
+          description="Book a punctual, MCB &amp; MCM registered Nikah Khawan for your Shadi Hall or Marquee across Bosan Road, Northern Bypass, Multan Cantt, Abdali Road, and DHA Multan."
           imageSrc={VENUE_IMAGES["shadi-hall"]}
           imageAlt="Multan shadi hall and marquee stage decorated for a Nikah ceremony"
-          primaryCta={{ label: "Book Hall Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Hall Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "All Multan Venues", href: "/traditional-nikah/multan" }}
         />
 
@@ -207,7 +207,7 @@ export default function MultanShadiHallNikahPage() {
         <section className="border-t border-brand-border bg-brand-surface-warm py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              How Our Nikah Khwan Runs Your Multan Hall Ceremony
+              How Our Nikah Khawan Runs Your Multan Hall Ceremony
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {MULTAN_HALL_TIMELINE.map((item) => (
@@ -226,7 +226,7 @@ export default function MultanShadiHallNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans for Multan Shadi Halls
+              Registered Nikah Khawans for Multan Shadi Halls
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
               Message on WhatsApp with your marquee name, road corridor, and Barat date.

@@ -60,7 +60,7 @@ export default function AdminSettingsPage() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.error || "Failed to reset counts.");
       setResetMessage(
-        `Reset complete: cleared ${json.deletedCount ?? 0} tracked Call & WhatsApp records. All Nikah Khwan counts are now 0.`
+        `Reset complete: cleared ${json.deletedCount ?? 0} tracked Call & WhatsApp records. All Nikah Khawan counts are now 0.`
       );
       setConfirmReset(false);
     } catch (err) {
@@ -167,7 +167,7 @@ export default function AdminSettingsPage() {
             </h2>
             <p className="mt-1 text-xs text-brand-ink-secondary">
               Clear all tracked Call &amp; WhatsApp click events so every Nikah
-              Khwan&apos;s counter starts back at 0 (useful after testing).
+              Khawan&apos;s counter starts back at 0 (useful after testing).
             </p>
           </div>
 
@@ -196,7 +196,7 @@ export default function AdminSettingsPage() {
                 <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                 <p>
                   This will permanently delete all recorded Call and WhatsApp
-                  click events and reset every Nikah Khwan&apos;s count to{" "}
+                  click events and reset every Nikah Khawan&apos;s count to{" "}
                   <strong>0</strong>. Continue?
                 </p>
               </div>

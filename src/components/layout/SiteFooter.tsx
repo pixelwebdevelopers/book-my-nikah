@@ -22,7 +22,7 @@ const CITY_LINKS = [
 ];
 
 const COMPANY_LINKS = [
-  { label: "All Nikah Khwans", href: "/nikah-khwans" },
+  { label: "All Nikah Khawans", href: "/nikah-khawans" },
   { label: "About Us", href: "/about-us" },
   { label: "Reviews", href: "/reviews" },
   { label: "Resources & Blogs", href: "/resources" },
@@ -79,7 +79,7 @@ export function SiteFooter() {
               />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-brand-ink-on-dark-muted">
-              Find trusted Nikah Khwans, book online, and make your special day
+              Find trusted Nikah Khawans, book online, and make your special day
               hassle-free across Pakistan.
             </p>
           </div>

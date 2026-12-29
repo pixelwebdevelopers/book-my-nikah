@@ -118,7 +118,7 @@ const COMPARE_FAQS = [
   {
     question: "Do all three options require two adult Muslim witnesses?",
     answer:
-      "Yes. Traditional Nikah, Court Marriage, and Online Nikah all require two adult, sane Muslim witnesses with valid original CNICs physically present with the Nikah Khwan.",
+      "Yes. Traditional Nikah, Court Marriage, and Online Nikah all require two adult, sane Muslim witnesses with valid original CNICs physically present with the Nikah Khawan.",
   },
   {
     question: "Does Court Marriage mention the word 'Court' on the NADRA MRC?",
@@ -182,7 +182,7 @@ export default function CompareNikahTypesPage() {
           imageSrc="/images/service-traditional.webp"
           imageAlt="Traditional Pakistani mosque courtyard representing Nikah options in Pakistan"
           primaryCta={{ label: "Compare Side-by-Side", href: "#matrix" }}
-          secondaryCta={{ label: "Browse Nikah Khwans", href: "/nikah-khwans" }}
+          secondaryCta={{ label: "Browse Nikah Khawans", href: "/nikah-khawans" }}
         />
 
         <AeoSummaryTable

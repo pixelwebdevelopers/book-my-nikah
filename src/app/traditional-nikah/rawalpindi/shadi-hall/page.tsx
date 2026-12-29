@@ -15,16 +15,16 @@ import { VENUE_IMAGES } from "@/components/services/TraditionalVenueCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan for Shadi Hall in Rawalpindi — Murree Rd, Chaklala & Bahria",
+  title: "Nikah Khawan for Shadi Hall in Rawalpindi — Murree Rd, Chaklala & Bahria",
   description:
-    "Book a punctual, RCB/CCB/MCR registered Nikah Khwan for your Shadi Hall or Marquee in Rawalpindi (Murree Road, Airport Road, Chaklala Scheme III, Bahria Town, DHA, Saddar) with official registration.",
+    "Book a punctual, RCB/CCB/MCR registered Nikah Khawan for your Shadi Hall or Marquee in Rawalpindi (Murree Road, Airport Road, Chaklala Scheme III, Bahria Town, DHA, Saddar) with official registration.",
   path: "/traditional-nikah/rawalpindi/shadi-hall",
   keywords: [
-    "Nikah Khwan for Shadi Hall in Rawalpindi",
-    "Murree Road Marquee Nikah Khwan",
+    "Nikah Khawan for Shadi Hall in Rawalpindi",
+    "Murree Road Marquee Nikah Khawan",
     "Bahria Town Rawalpindi Marquee Qazi",
     "Chaklala Airport Road Hall Nikah",
-    "Barat Nikah Khwan Rawalpindi",
+    "Barat Nikah Khawan Rawalpindi",
   ],
 });
 
@@ -37,7 +37,7 @@ const RAWALPINDI_HALL_TIMELINE = [
   {
     step: "02",
     title: "Early Marquee Arrival",
-    detail: "Our Rawalpindi Nikah Khwan arrives 20 minutes early, accounting for Murree Road, Saddar, or GT Road wedding traffic.",
+    detail: "Our Rawalpindi Nikah Khawan arrives 20 minutes early, accounting for Murree Road, Saddar, or GT Road wedding traffic.",
   },
   {
     step: "03",
@@ -73,7 +73,7 @@ const RAWALPINDI_CORRIDORS = [
   {
     corridor: "Saddar, Mall Road & Peshawar Road",
     venues: "Cantonment halls, mess lawns & heritage clubs",
-    note: "Coordinate mess/club entry pass for your Nikah Khwan",
+    note: "Coordinate mess/club entry pass for your Nikah Khawan",
     authority: "Rawalpindi Cantonment Board (RCB)",
   },
 ];
@@ -106,7 +106,7 @@ const RAWALPINDI_HALL_FAQS = [
       "Rawalpindi marquees and shadi halls enforce the 10:00 PM closing rule. Scheduling your Nikah between 7:45 PM and 8:45 PM gives ample time before dinner and Rukhsati.",
   },
   {
-    question: "Do your Nikah Khwans serve Murree Road, Airport Road, and Bahria Town marquees?",
+    question: "Do your Nikah Khawans serve Murree Road, Airport Road, and Bahria Town marquees?",
     answer:
       "Yes. We cover all major Rawalpindi corridors including Murree Road, Shamsabad, Chaklala Scheme III, Airport Road, Saddar, DHA Phase 2, and Bahria Town.",
   },
@@ -118,7 +118,7 @@ const RAWALPINDI_HALL_FAQS = [
   {
     question: "What if the Barat is delayed by GT Road or Murree Road traffic?",
     answer:
-      "Keep your assigned Nikah Khwan informed on WhatsApp. We build buffer time between evening bookings to accommodate reasonable delays.",
+      "Keep your assigned Nikah Khawan informed on WhatsApp. We build buffer time between evening bookings to accommodate reasonable delays.",
   },
   {
     question: "Do we need two cordless mics at the Rawalpindi shadi hall?",
@@ -126,7 +126,7 @@ const RAWALPINDI_HALL_FAQS = [
       "Yes—ask your hall manager to keep two cordless microphones ready at the Nikah partition.",
   },
   {
-    question: "Can army/garrison mess or club halls in Saddar & Chaklala book your Nikah Khwan?",
+    question: "Can army/garrison mess or club halls in Saddar & Chaklala book your Nikah Khawan?",
     answer:
       "Yes. Simply share the gate pass or entry instructions on WhatsApp a day prior.",
   },
@@ -165,7 +165,7 @@ export default function RawalpindiShadiHallNikahPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan for Shadi Hall in Rawalpindi",
+      name: "Nikah Khawan for Shadi Hall in Rawalpindi",
       serviceType: "Shadi Hall & Marquee Nikah Service",
       provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
       areaServed: { "@type": "City", name: "Rawalpindi" },
@@ -195,11 +195,11 @@ export default function RawalpindiShadiHallNikahPage() {
             { label: "Shadi Hall / Marquee" },
           ]}
           badge="Rawalpindi · Marquees, Halls & Club Lawns"
-          title="Nikah Khwan for Shadi Hall &amp; Marquee in Rawalpindi"
-          description="Book a punctual, RCB, CCB &amp; MCR registered Nikah Khwan for your Shadi Hall or Marquee across Murree Road, Airport Road, Chaklala Scheme III, Saddar, DHA, and Bahria Town."
+          title="Nikah Khawan for Shadi Hall &amp; Marquee in Rawalpindi"
+          description="Book a punctual, RCB, CCB &amp; MCR registered Nikah Khawan for your Shadi Hall or Marquee across Murree Road, Airport Road, Chaklala Scheme III, Saddar, DHA, and Bahria Town."
           imageSrc={VENUE_IMAGES["shadi-hall"]}
           imageAlt="Rawalpindi shadi hall and marquee stage prepared for a Nikah ceremony"
-          primaryCta={{ label: "Book Hall Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Hall Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "All Rawalpindi Venues", href: "/traditional-nikah/rawalpindi" }}
         />
 
@@ -207,7 +207,7 @@ export default function RawalpindiShadiHallNikahPage() {
         <section className="border-t border-brand-border bg-brand-surface-warm py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              How Our Nikah Khwan Runs Your Rawalpindi Hall Ceremony
+              How Our Nikah Khawan Runs Your Rawalpindi Hall Ceremony
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {RAWALPINDI_HALL_TIMELINE.map((item) => (
@@ -226,7 +226,7 @@ export default function RawalpindiShadiHallNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans for Rawalpindi Shadi Halls
+              Registered Nikah Khawans for Rawalpindi Shadi Halls
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
               Message on WhatsApp with your marquee name, road corridor, and Barat date.

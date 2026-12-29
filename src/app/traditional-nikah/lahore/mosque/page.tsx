@@ -17,13 +17,13 @@ import { FaqAccordion } from "@/components/home/FaqAccordion";
 export const metadata: Metadata = constructMetadata({
   title: "Nikah in Masjid in Lahore — Badshahi Mosque, DHA & Qazi Service",
   description:
-    "Book a registered Nikah Khwan & Qazi for Nikah in Masjid in Lahore (Badshahi Mosque, Grand Jamia Mosque Bahria Town, DHA, Model Town, Gulberg) with official MCL or LCB Nikah Nama registration.",
+    "Book a registered Nikah Khawan & Qazi for Nikah in Masjid in Lahore (Badshahi Mosque, Grand Jamia Mosque Bahria Town, DHA, Model Town, Gulberg) with official MCL or LCB Nikah Nama registration.",
   path: "/traditional-nikah/lahore/mosque",
   keywords: [
     "Nikah in Masjid in Lahore",
     "Badshahi Mosque Nikah booking",
     "Grand Jamia Mosque Bahria Town Lahore Nikah",
-    "Nikah Khwan for Masjid Lahore",
+    "Nikah Khawan for Masjid Lahore",
     "Qazi for Masjid Nikah Lahore",
     "Masjid Nikah fees Lahore",
   ],
@@ -61,7 +61,7 @@ const LAHORE_MASJID_REVIEWS = [
     couple: "Bilal & Ayesha",
     area: "Badshahi Mosque, Lahore",
     quote:
-      "We wanted a simple morning Nikah at Badshahi Mosque. Our Nikah Khwan met us on time, handled the Auqaf/committee coordination smoothly, and handed over stamped Nikah Nama copies right after Dua.",
+      "We wanted a simple morning Nikah at Badshahi Mosque. Our Nikah Khawan met us on time, handled the Auqaf/committee coordination smoothly, and handed over stamped Nikah Nama copies right after Dua.",
   },
   {
     couple: "Usman & Mahnoor",
@@ -79,14 +79,14 @@ const LAHORE_MASJID_REVIEWS = [
 
 const LAHORE_MOSQUE_FAQS = [
   {
-    question: "How do I book a Nikah Khwan for Badshahi Mosque in Lahore?",
+    question: "How do I book a Nikah Khawan for Badshahi Mosque in Lahore?",
     answer:
-      "First confirm your preferred morning or Asr slot with the Badshahi Mosque Auqaf office, then contact our Lahore Nikah Khwan on WhatsApp with your date and CNIC copies so the official Punjab Nikah Nama is prepared beforehand.",
+      "First confirm your preferred morning or Asr slot with the Badshahi Mosque Auqaf office, then contact our Lahore Nikah Khawan on WhatsApp with your date and CNIC copies so the official Punjab Nikah Nama is prepared beforehand.",
   },
   {
     question: "Can we hold a Nikah at Grand Jamia Mosque Bahria Town Lahore?",
     answer:
-      "Yes. Grand Jamia Mosque Bahria Town allows Nikah ceremonies with prior Masjid administration approval. Our registered Lahore Nikah Khwan coordinates with your family and brings the official Nikah Nama booklet.",
+      "Yes. Grand Jamia Mosque Bahria Town allows Nikah ceremonies with prior Masjid administration approval. Our registered Lahore Nikah Khawan coordinates with your family and brings the official Nikah Nama booklet.",
   },
   {
     question: "Which registration authority covers DHA and Cantt mosques in Lahore?",
@@ -111,10 +111,10 @@ const LAHORE_MOSQUE_FAQS = [
   {
     question: "Can we get a NADRA Marriage Certificate after a Masjid Nikah in Lahore?",
     answer:
-      "Yes. Once our Nikah Khwan enters your signed Punjab Nikah Nama in the MCL or LCB Union Council register, your computerized NADRA MRC is typically issued within 3 to 7 working days.",
+      "Yes. Once our Nikah Khawan enters your signed Punjab Nikah Nama in the MCL or LCB Union Council register, your computerized NADRA MRC is typically issued within 3 to 7 working days.",
   },
   {
-    question: "How much does a Nikah Khwan for a Masjid Nikah in Lahore charge?",
+    question: "How much does a Nikah Khawan for a Masjid Nikah in Lahore charge?",
     answer:
       "Charges depend on the mosque location, timing, and whether you only need ceremony solemnization or full Union Council / NADRA MRC follow-up. All fees are shared transparently on WhatsApp before booking.",
   },
@@ -174,10 +174,10 @@ export default function LahoreMosqueNikahPage() {
           ]}
           badge="Lahore · Badshahi Mosque, DHA & Sector Masajid"
           title="Nikah in Masjid in Lahore"
-          description="Book a registered Nikah Khwan & Qazi for a Sunnah Masjid Nikah at Badshahi Mosque, Grand Jamia Mosque Bahria Town, DHA, Model Town, or Gulberg—with official MCL or LCB registration."
+          description="Book a registered Nikah Khawan & Qazi for a Sunnah Masjid Nikah at Badshahi Mosque, Grand Jamia Mosque Bahria Town, DHA, Model Town, or Gulberg—with official MCL or LCB registration."
           imageSrc={VENUE_IMAGES.mosque}
           imageAlt="Sunlit Lahore mosque courtyard prepared for a traditional Masjid Nikah"
-          primaryCta={{ label: "Book Lahore Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Lahore Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "All Lahore Venues", href: "/traditional-nikah/lahore" }}
         />
 
@@ -185,7 +185,7 @@ export default function LahoreMosqueNikahPage() {
           headingId="lahore-mosque-summary"
           eyebrow="Lahore Masjid Nikah"
           title="Masjid Nikah Rules & Authorities in Lahore"
-          directAnswer="A Masjid Nikah in Lahore can be performed at Badshahi Mosque (with Auqaf permission), Grand Jamia Mosque Bahria Town, or any DHA, Model Town, or Gulberg sector mosque by a licensed Nikah Khwan. The signed four-part Punjab Nikah Nama is registered with MCL, LCB, or Walton Cantonment for NADRA MRC."
+          directAnswer="A Masjid Nikah in Lahore can be performed at Badshahi Mosque (with Auqaf permission), Grand Jamia Mosque Bahria Town, or any DHA, Model Town, or Gulberg sector mosque by a licensed Nikah Khawan. The signed four-part Punjab Nikah Nama is registered with MCL, LCB, or Walton Cantonment for NADRA MRC."
           rows={[
             { label: "Popular Mosques", value: "Badshahi Mosque, Grand Jamia Bahria, DHA Sector Masajid" },
             { label: "Best Windows", value: "Morning (10 AM–12 PM), Post-Jummah, or Asr–Maghrib" },
@@ -197,10 +197,10 @@ export default function LahoreMosqueNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans for Masjid Nikah in Lahore
+              Registered Nikah Khawans for Masjid Nikah in Lahore
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
-              Contact our Lahore Nikah Khwan on WhatsApp to confirm your mosque, prayer timing, and Punjab Nikah Nama preparation.
+              Contact our Lahore Nikah Khawan on WhatsApp to confirm your mosque, prayer timing, and Punjab Nikah Nama preparation.
             </p>
             <div className="mt-8">
               <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-brand-bg" />}>
@@ -281,7 +281,7 @@ export default function LahoreMosqueNikahPage() {
               <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 shadow-xs">
                 <div className="flex items-center gap-2 text-brand-primary">
                   <ShieldCheck className="h-5 w-5" />
-                  <h3 className="font-serif text-lg font-bold">What Our Lahore Nikah Khwan Handles</h3>
+                  <h3 className="font-serif text-lg font-bold">What Our Lahore Nikah Khawan Handles</h3>
                 </div>
                 <ul className="mt-4 space-y-2 text-sm text-brand-ink-secondary">
                   <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />Official 4-part Punjab Urdu Nikah Nama &amp; licensed stamp.</li>

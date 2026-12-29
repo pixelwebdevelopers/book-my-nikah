@@ -32,7 +32,7 @@ export const metadata: Metadata = constructMetadata({
 const UK_STEPS = [
   {
     step: "01",
-    name: "Book a Licensed Pakistani Nikah Khwan",
+    name: "Book a Licensed Pakistani Nikah Khawan",
     text: "Select a verified Nikah Registrar on BookMyNikah who coordinates with your family and two adult Muslim witnesses in Pakistan.",
   },
   {
@@ -76,7 +76,7 @@ const UK_FAQS = [
   {
     question: "Who can serve as witnesses for a UK-to-Pakistan Online Nikah?",
     answer:
-      "Two adult, sane Muslim witnesses must be physically present in Pakistan with the licensed Nikah Khwan so they can hear the Ijab-o-Qubool and sign the official Urdu Nikah Nama.",
+      "Two adult, sane Muslim witnesses must be physically present in Pakistan with the licensed Nikah Khawan so they can hear the Ijab-o-Qubool and sign the official Urdu Nikah Nama.",
   },
   {
     question: "Do I need MoFA attestation on my NADRA MRC for a UK Spouse Visa?",
@@ -136,7 +136,7 @@ export default function OnlineNikahUkPage() {
           imageSrc="/images/service-online.webp"
           imageAlt="Overseas Pakistani video Nikah call setup for UK residents"
           primaryCta={{
-            label: "Book Online Nikah Khwan",
+            label: "Book Online Nikah Khawan",
             href: "#online-registrars",
           }}
           secondaryCta={{
@@ -151,7 +151,7 @@ export default function OnlineNikahUkPage() {
           headingId="uk-nikah-summary"
           eyebrow="UK Overseas Guide"
           title="Online Nikah Requirements for UK Residents"
-          directAnswer="British Pakistanis can legally complete an Online Nikah in Pakistan via Google Meet or Zoom by appointing a trusted Wakeel (proxy) in Pakistan through an attested Wakalat Nama, having two adult Muslim witnesses physically present with the Nikah Khwan, and registering the Nikah Nama for a computerized NADRA MRC."
+          directAnswer="British Pakistanis can legally complete an Online Nikah in Pakistan via Google Meet or Zoom by appointing a trusted Wakeel (proxy) in Pakistan through an attested Wakalat Nama, having two adult Muslim witnesses physically present with the Nikah Khawan, and registering the Nikah Nama for a computerized NADRA MRC."
           rows={[
             { label: "Time Difference", value: "PKT is +4 hrs (BST) / +5 hrs (GMT) ahead of UK" },
             { label: "Proxy Document", value: "Wakalat Nama attested by Pakistan High Commission / Consulate" },

@@ -20,15 +20,15 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "How to Verify a Nikah Khwan's License",
+  title: "How to Verify a Nikah Khawan's License",
   description:
-    "Protect your marriage registration in Pakistan: learn the 4-point checklist to verify a Nikah Khwan's Union Council or Cantonment Board license, bound register, and ward stamp.",
+    "Protect your marriage registration in Pakistan: learn the 4-point checklist to verify a Nikah Khawan's Union Council or Cantonment Board license, bound register, and ward stamp.",
   path: "/resources/verify-nikah-khwan-union-council-license",
   type: "article",
   keywords: [
-    "Verify Nikah Khwan license Pakistan",
+    "Verify Nikah Khawan license Pakistan",
     "Licensed Nikah Registrar Union Council check",
-    "Fake Nikah Khwan warning Pakistan",
+    "Fake Nikah Khawan warning Pakistan",
     "Check Nikah Registrar registration",
   ],
 });
@@ -67,7 +67,7 @@ const VERIFY_FAQS = [
   {
     question: "Can any Maulana or Masjid Imam sign an official Pakistani Nikah Nama?",
     answer:
-      "Any qualified scholar can lead the religious Nikah Khutbah, but ONLY a government-licensed Nikah Registrar (Nikah Khwan) authorized under Section 5 of MFLO 1961 can legally register the Nikah Nama in the Union Council register.",
+      "Any qualified scholar can lead the religious Nikah Khutbah, but ONLY a government-licensed Nikah Registrar (Nikah Khawan) authorized under Section 5 of MFLO 1961 can legally register the Nikah Nama in the Union Council register.",
   },
   {
     question: "What happens if an unlicensed person conducts and signs our Nikah Nama?",
@@ -77,12 +77,12 @@ const VERIFY_FAQS = [
   {
     question: "How does BookMyNikah help with verification?",
     answer:
-      "BookMyNikah screens Nikah Khwans for active Union Council or Cantonment Board registration, CNIC identity, and local coverage across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
+      "BookMyNikah screens Nikah Khawans for active Union Council or Cantonment Board registration, CNIC identity, and local coverage across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
   },
   {
-    question: "Can a Nikah Khwan licensed in one city register a Nikah in another city?",
+    question: "Can a Nikah Khawan licensed in one city register a Nikah in another city?",
     answer:
-      "Under MFLO 1961, a Nikah Registrar is licensed for a specific Union Council or Cantonment ward. Always book a Nikah Khwan licensed for the city and jurisdiction where your ceremony takes place.",
+      "Under MFLO 1961, a Nikah Registrar is licensed for a specific Union Council or Cantonment ward. Always book a Nikah Khawan licensed for the city and jurisdiction where your ceremony takes place.",
   },
   {
     question: "What should the Nikah Registrar's official stamp show?",
@@ -102,7 +102,7 @@ export default function VerifyNikahKhwanLicensePage() {
       { name: "Home", path: "/" },
       { name: "Resources", path: "/resources" },
       {
-        name: "Verify Nikah Khwan License",
+        name: "Verify Nikah Khawan License",
         path: "/resources/verify-nikah-khwan-union-council-license",
       },
     ]),
@@ -110,7 +110,7 @@ export default function VerifyNikahKhwanLicensePage() {
       "@context": "https://schema.org",
       "@type": "Article",
       headline:
-        "How to Verify a Nikah Khwan's Union Council License Before Signing",
+        "How to Verify a Nikah Khawan's Union Council License Before Signing",
       description:
         "4-step checklist and red flags to verify a licensed Nikah Registrar in Pakistan under MFLO 1961.",
       author: { "@type": "Organization", name: siteConfig.name },
@@ -118,7 +118,7 @@ export default function VerifyNikahKhwanLicensePage() {
       mainEntityOfPage: `${siteConfig.url}/resources/verify-nikah-khwan-union-council-license`,
     },
     buildHowToSchema({
-      name: "How to Verify a Nikah Khwan's License in Pakistan",
+      name: "How to Verify a Nikah Khawan's License in Pakistan",
       description:
         "Four verification checks before signing your Pakistani Nikah Nama.",
       steps: VERIFY_STEPS.map((s) => ({ name: s.name, text: s.text })),
@@ -144,25 +144,25 @@ export default function VerifyNikahKhwanLicensePage() {
           breadcrumbs={[
             { label: "Home", href: "/" },
             { label: "Resources", href: "/resources" },
-            { label: "Verify Nikah Khwan License" },
+            { label: "Verify Nikah Khawan License" },
           ]}
           badge="Family Protection Guide"
-          title="How to Verify a Nikah Khwan's License Before Signing"
+          title="How to Verify a Nikah Khawan's License Before Signing"
           description="Ensure your marriage is legally recorded without Union Council delays: check these 4 official verification signals and spot common red flags before your ceremony."
           imageSrc="/images/nikah-khwans-hero.webp"
           imageAlt="Licensed Pakistani Nikah Registrar reviewing an official bound Nikah register"
           primaryCta={{ label: "4-Point Checklist", href: "#verify-steps" }}
           secondaryCta={{
-            label: "Browse Verified Nikah Khwans",
-            href: "/nikah-khwans",
+            label: "Browse Verified Nikah Khawans",
+            href: "/nikah-khawans",
           }}
         />
 
         <AeoSummaryTable
           headingId="verify-summary"
           eyebrow="Quick Verification"
-          title="How Do You Know a Nikah Khwan Is Licensed in Pakistan?"
-          directAnswer="A licensed Nikah Khwan (Nikah Registrar) in Pakistan holds an official license issued under Section 5 of MFLO 1961 by a Union Council or Cantonment Board, carries a serially numbered bound Form II Nikah register, and affixes a ward-specific official stamp matching their license."
+          title="How Do You Know a Nikah Khawan Is Licensed in Pakistan?"
+          directAnswer="A licensed Nikah Khawan (Nikah Registrar) in Pakistan holds an official license issued under Section 5 of MFLO 1961 by a Union Council or Cantonment Board, carries a serially numbered bound Form II Nikah register, and affixes a ward-specific official stamp matching their license."
           rows={[
             { label: "Legal Authority", value: "Section 5(2), Muslim Family Laws Ordinance 1961" },
             { label: "Issuing Body", value: "Local Union Council or Cantonment Board" },
@@ -232,10 +232,10 @@ export default function VerifyNikahKhwanLicensePage() {
                 </h2>
                 <div className="mt-5 flex flex-col gap-3">
                   <Link
-                    href="/nikah-khwans"
+                    href="/nikah-khawans"
                     className="flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3 text-sm font-semibold text-brand-ink hover:border-brand-accent"
                   >
-                    <span>Browse All Verified Nikah Khwans</span>
+                    <span>Browse All Verified Nikah Khawans</span>
                     <ArrowRight className="h-4 w-4 text-brand-primary" />
                   </Link>
                   <Link

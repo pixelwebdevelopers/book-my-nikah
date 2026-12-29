@@ -15,7 +15,7 @@ export const TESTIMONIALS_ROW_1: TestimonialItem[] = [
     service: "Traditional Nikah",
     rating: 5,
     quote:
-      "We needed a licensed Nikah Khwan in DHA Phase 5 on short notice. Everything was arranged in one call and the Nikah Nama was handed over properly stamped.",
+      "We needed a licensed Nikah Khawan in DHA Phase 5 on short notice. Everything was arranged in one call and the Nikah Nama was handed over properly stamped.",
   },
   {
     id: "t2",
@@ -108,7 +108,7 @@ export const TESTIMONIALS_ROW_2: TestimonialItem[] = [
     service: "Court Marriage",
     rating: 5,
     quote:
-      "Honest guidance and zero delays. We spoke directly with the Nikah Khwan on WhatsApp and everything went smoothly at the court.",
+      "Honest guidance and zero delays. We spoke directly with the Nikah Khawan on WhatsApp and everything went smoothly at the court.",
   },
   {
     id: "t12",

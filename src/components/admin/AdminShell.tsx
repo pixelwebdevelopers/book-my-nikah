@@ -26,8 +26,8 @@ interface AdminShellProps {
 
 const NAV_ITEMS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
-  { href: "/admin/nikah-khwans", label: "Nikah Khwans", icon: Users },
-  { href: "/admin/nikah-khwans/new", label: "Add Nikah Khwan", icon: UserPlus },
+  { href: "/admin/nikah-khwans", label: "Nikah Khawans", icon: Users },
+  { href: "/admin/nikah-khwans/new", label: "Add Nikah Khawan", icon: UserPlus },
   { href: "/admin/analytics", label: "Visitor & Lead Stats", icon: BarChart3 },
   { href: "/admin/seo-insights", label: "SEO & Search Console", icon: Search },
   { href: "/admin/support", label: "Contact Support", icon: MessageSquare },
@@ -212,7 +212,7 @@ export function AdminShell({
               <Menu className="h-5 w-5" />
             </button>
             <span className="text-sm font-medium text-brand-ink-secondary">
-              Nikah Khwan Marketplace Console
+              Nikah Khawan Marketplace Console
             </span>
           </div>
           <div className="flex items-center gap-3">
@@ -221,7 +221,7 @@ export function AdminShell({
               className="inline-flex items-center gap-1.5 rounded-lg bg-brand-accent px-3 py-2 text-xs font-semibold text-brand-ink-on-dark transition-colors hover:bg-brand-accent-hover sm:text-sm"
             >
               <UserPlus className="h-4 w-4" />
-              <span className="hidden sm:inline">Add Nikah Khwan</span>
+              <span className="hidden sm:inline">Add Nikah Khawan</span>
               <span className="sm:hidden">Add</span>
             </Link>
           </div>

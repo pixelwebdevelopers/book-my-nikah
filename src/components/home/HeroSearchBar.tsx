@@ -73,7 +73,7 @@ export function HeroSearchBar({ cities }: HeroSearchBarProps) {
     const params = new URLSearchParams();
     if (city) params.set("city", city);
     const qs = params.toString();
-    router.push(qs ? `/nikah-khwans?${qs}` : "/nikah-khwans");
+    router.push(qs ? `/nikah-khawans?${qs}` : "/nikah-khawans");
   }
 
   const serviceKeys = Object.keys(SERVICE_TYPE_META) as ServiceTypeKey[];
@@ -83,11 +83,11 @@ export function HeroSearchBar({ cities }: HeroSearchBarProps) {
       ref={containerRef}
       onSubmit={handleSearch}
       role="search"
-      aria-label="Find a Nikah Khwan"
+      aria-label="Find a Nikah Khawan"
       {...({
         toolname: "search_nikah_khwans",
         tooldescription:
-          "Find verified Nikah Khwans and marriage registrars in Pakistan by city and service.",
+          "Find verified Nikah Khawans and marriage registrars in Pakistan by city and service.",
       } as Record<string, string>)}
       className="relative z-40 mx-auto mt-7 flex w-full max-w-lg flex-col gap-1.5 rounded-2xl border border-brand-border bg-brand-surface p-1.5 shadow-xl sm:w-fit sm:max-w-none sm:flex-row sm:items-center sm:rounded-full md:mx-0"
     >

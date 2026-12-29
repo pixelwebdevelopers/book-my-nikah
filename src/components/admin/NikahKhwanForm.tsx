@@ -212,7 +212,7 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
       }));
 
     if (services.length === 0) {
-      setError("Please select at least one service offered by this Nikah Khwan.");
+      setError("Please select at least one service offered by this Nikah Khawan.");
       return;
     }
 
@@ -249,14 +249,14 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
 
       const data = await res.json();
       if (!res.ok) {
-        throw new Error(data.error || "Failed to save Nikah Khwan.");
+        throw new Error(data.error || "Failed to save Nikah Khawan.");
       }
 
       router.push("/admin/nikah-khwans");
       router.refresh();
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Failed to save Nikah Khwan."
+        err instanceof Error ? err.message : "Failed to save Nikah Khawan."
       );
       setSaving(false);
     }
@@ -287,7 +287,7 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={avatarUrl}
-                      alt={name || "Nikah Khwan preview"}
+                      alt={name || "Nikah Khawan preview"}
                       className="h-full w-full object-cover"
                     />
                   ) : (
@@ -399,7 +399,7 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                 </label>
                 <p className="mt-1 pl-6 text-xs text-brand-ink-secondary">
                   Shown as a fallback when a selected secondary city has no
-                  primary Nikah Khwan listed.
+                  primary Nikah Khawan listed.
                 </p>
 
                 {enableSecondaryCities ? (
@@ -774,7 +774,7 @@ export function NikahKhwanForm({ mode, initial }: NikahKhwanFormProps) {
                   <span>Saving...</span>
                 </>
               ) : mode === "create" ? (
-                "Create Nikah Khwan"
+                "Create Nikah Khawan"
               ) : (
                 "Save Changes"
               )}

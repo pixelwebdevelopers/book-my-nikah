@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
 
     if (!nk) {
       return NextResponse.json(
-        { error: "Nikah Khwan not found." },
+        { error: "Nikah Khawan not found." },
         { status: 404 }
       );
     }

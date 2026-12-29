@@ -31,8 +31,8 @@ export const metadata: Metadata = constructMetadata({
 const CANADA_STEPS = [
   {
     step: "01",
-    name: "Book a Licensed Pakistani Nikah Khwan",
-    text: "Select a verified Online Nikah Khwan on BookMyNikah who coordinates with your family and two adult Muslim witnesses in Pakistan.",
+    name: "Book a Licensed Pakistani Nikah Khawan",
+    text: "Select a verified Online Nikah Khawan on BookMyNikah who coordinates with your family and two adult Muslim witnesses in Pakistan.",
   },
   {
     step: "02",
@@ -135,7 +135,7 @@ export default function OnlineNikahCanadaPage() {
           imageSrc="/images/service-online.webp"
           imageAlt="Overseas Pakistani video Nikah call setup for Canada residents"
           primaryCta={{
-            label: "Book Online Nikah Khwan",
+            label: "Book Online Nikah Khawan",
             href: "#online-registrars",
           }}
           secondaryCta={{

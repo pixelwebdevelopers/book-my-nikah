@@ -15,16 +15,16 @@ import { VENUE_IMAGES } from "@/components/services/TraditionalVenueCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah at Home in Multan — Book Registered Nikah Khwan & Qazi",
+  title: "Nikah at Home in Multan — Book Registered Nikah Khawan & Qazi",
   description:
-    "Book an MCB or MCM registered Nikah Khwan & Qazi for a private Nikah at home in Multan (Multan Cantt, Gulgasht, Model Town, Bosan Road, Shah Rukn-e-Alam, DHA Multan, Wapda Town) with official registration.",
+    "Book an MCB or MCM registered Nikah Khawan & Qazi for a private Nikah at home in Multan (Multan Cantt, Gulgasht, Model Town, Bosan Road, Shah Rukn-e-Alam, DHA Multan, Wapda Town) with official registration.",
   path: "/traditional-nikah/multan/home",
   keywords: [
     "Nikah at Home in Multan",
-    "Nikah Khwan for Home Nikah Multan",
+    "Nikah Khawan for Home Nikah Multan",
     "Home Nikah Qazi Gulgasht Multan",
     "Multan Cantt Home Nikah",
-    "DHA Multan Home Nikah Khwan",
+    "DHA Multan Home Nikah Khawan",
   ],
 });
 
@@ -84,9 +84,9 @@ const MULTAN_HOME_REVIEWS = [
 
 const MULTAN_HOME_FAQS = [
   {
-    question: "Can a registered Nikah Khwan visit our home in Multan?",
+    question: "Can a registered Nikah Khawan visit our home in Multan?",
     answer:
-      "Yes. Our MCB and MCM registered Nikah Khwans travel across Multan Cantt, Gulgasht, Model Town, Bosan Road, Shah Rukn-e-Alam, New Multan, DHA Multan, and Wapda Town.",
+      "Yes. Our MCB and MCM registered Nikah Khawans travel across Multan Cantt, Gulgasht, Model Town, Bosan Road, Shah Rukn-e-Alam, New Multan, DHA Multan, and Wapda Town.",
   },
   {
     question: "How many witnesses are required for a Home Nikah in Multan?",
@@ -148,7 +148,7 @@ export default function MultanHomeNikahPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan for Home Nikah in Multan",
+      name: "Nikah Khawan for Home Nikah in Multan",
       serviceType: "At-Home Nikah & MCB/MCM Registration",
       provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
       areaServed: { "@type": "City", name: "Multan" },
@@ -178,11 +178,11 @@ export default function MultanHomeNikahPage() {
             { label: "Home Nikah" },
           ]}
           badge="Multan · Private Family Home Ceremony"
-          title="Nikah Khwan for Home Nikah in Multan"
-          description="Book an MCB or MCM registered Nikah Khwan & Qazi for a peaceful Nikah at your Multan home across Multan Cantt, Gulgasht, Model Town, Bosan Road, DHA Multan, and Wapda Town."
+          title="Nikah Khawan for Home Nikah in Multan"
+          description="Book an MCB or MCM registered Nikah Khawan & Qazi for a peaceful Nikah at your Multan home across Multan Cantt, Gulgasht, Model Town, Bosan Road, DHA Multan, and Wapda Town."
           imageSrc={VENUE_IMAGES.home}
           imageAlt="Warm Multan home drawing room arranged for a family Nikah ceremony"
-          primaryCta={{ label: "Book Home Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Home Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "All Multan Venues", href: "/traditional-nikah/multan" }}
         />
 
@@ -190,7 +190,7 @@ export default function MultanHomeNikahPage() {
           headingId="multan-home-summary"
           eyebrow="Multan Home Nikah"
           title="At-Home Nikah Requirements & Registration in Multan"
-          directAnswer="A Home Nikah in Multan is conducted inside your house or lawn by an MCB or MCM registered Nikah Khwan. With two adult witnesses and original 18+ CNICs, the ceremony takes 30–45 minutes and is registered for NADRA MRC."
+          directAnswer="A Home Nikah in Multan is conducted inside your house or lawn by an MCB or MCM registered Nikah Khawan. With two adult witnesses and original 18+ CNICs, the ceremony takes 30–45 minutes and is registered for NADRA MRC."
           rows={[
             { label: "Duration", value: "30–45 minutes at your Multan home" },
             { label: "Witnesses", value: "2 adult Muslim witnesses with original CNICs" },
@@ -202,7 +202,7 @@ export default function MultanHomeNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans for Home Ceremonies in Multan
+              Registered Nikah Khawans for Home Ceremonies in Multan
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
               Message on WhatsApp with your Multan locality, date, and preferred home timing.
@@ -246,7 +246,7 @@ export default function MultanHomeNikahPage() {
               <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 shadow-xs">
                 <div className="flex items-center gap-2 text-brand-primary">
                   <ShieldCheck className="h-5 w-5" />
-                  <h3 className="font-serif text-lg font-bold">What Our Multan Nikah Khwan Brings</h3>
+                  <h3 className="font-serif text-lg font-bold">What Our Multan Nikah Khawan Brings</h3>
                 </div>
                 <ul className="mt-4 space-y-2.5 text-sm text-brand-ink-secondary">
                   <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />Official 4-part Punjab Urdu Nikah Nama &amp; licensed stamp.</li>

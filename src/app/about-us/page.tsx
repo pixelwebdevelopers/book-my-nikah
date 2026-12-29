@@ -22,14 +22,14 @@ import { ProvincialRulesSection } from "@/components/services/ProvincialRulesSec
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "About BookMyNikah — Registered Nikah Khwan & Nikah Registration Services",
+  title: "About BookMyNikah — Registered Nikah Khawan & Nikah Registration Services",
   description:
-    "Learn how BookMyNikah provides Union Council and Cantonment Board registered Nikah Khwan services across Pakistan for Traditional Nikah, Online Nikah, and Court Marriage.",
+    "Learn how BookMyNikah provides Union Council and Cantonment Board registered Nikah Khawan services across Pakistan for Traditional Nikah, Online Nikah, and Court Marriage.",
   path: "/about-us",
   keywords: [
     "About BookMyNikah",
-    "Registered Nikah Khwan Pakistan",
-    "Nikah Khwan service Pakistan",
+    "Registered Nikah Khawan Pakistan",
+    "Nikah Khawan service Pakistan",
     "Shariah compliant Nikah service Pakistan",
   ],
 });
@@ -39,7 +39,7 @@ const VERIFICATION_STEPS = [
     step: "01",
     title: "License & Registration Check",
     description:
-      "We verify each Nikah Khwan's Union Council or Cantonment Board registration credentials before listing their profile.",
+      "We verify each Nikah Khawan's Union Council or Cantonment Board registration credentials before listing their profile.",
   },
   {
     step: "02",
@@ -66,7 +66,7 @@ const CORE_VALUES = [
     icon: ShieldCheck,
     title: "Zero Unverified Middlemen",
     description:
-      "Families connect directly with licensed Nikah Khwans via Call or WhatsApp with clear expectations and no hidden platform markups.",
+      "Families connect directly with licensed Nikah Khawans via Call or WhatsApp with clear expectations and no hidden platform markups.",
   },
   {
     icon: FileCheck2,
@@ -90,9 +90,9 @@ const CORE_VALUES = [
 
 const ABOUT_FAQS = [
   {
-    question: "Does BookMyNikah provide Nikah Khwan and registration services directly?",
+    question: "Does BookMyNikah provide Nikah Khawan and registration services directly?",
     answer:
-      "Yes. BookMyNikah provides Traditional Nikah, Online Nikah, and Court Marriage services across Pakistan through our Union Council and Cantonment Board registered Nikah Khwans and legal team.",
+      "Yes. BookMyNikah provides Traditional Nikah, Online Nikah, and Court Marriage services across Pakistan through our Union Council and Cantonment Board registered Nikah Khawans and legal team.",
   },
   {
     question: "Which cities does BookMyNikah currently cover?",
@@ -100,9 +100,9 @@ const ABOUT_FAQS = [
       "We actively cover six major cities—Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan—for in-person Traditional Nikah and Court Marriage, plus nationwide and worldwide coverage for Online Nikah.",
   },
   {
-    question: "How can a licensed Nikah Khwan join BookMyNikah?",
+    question: "How can a licensed Nikah Khawan join BookMyNikah?",
     answer:
-      "Union Council or Cantonment Board licensed Nikah Khwans can reach out through our Contact Support page to submit their registration details for verification.",
+      "Union Council or Cantonment Board licensed Nikah Khawans can reach out through our Contact Support page to submit their registration details for verification.",
   },
   {
     question: "How does BookMyNikah ensure Nikah Nama and NADRA MRC accuracy?",
@@ -115,7 +115,7 @@ const ABOUT_FAQS = [
       "Yes. Families in the UK, UAE, Saudi Arabia, USA, Canada, and Europe use BookMyNikah to connect with licensed Pakistani registrars for Online Nikah ceremonies with Wakalat Nama guidance.",
   },
   {
-    question: "Are all listed Nikah Khwans compliant with Pakistani family law?",
+    question: "Are all listed Nikah Khawans compliant with Pakistani family law?",
     answer:
       "Yes. Listed registrars operate under Section 5 of the Muslim Family Laws Ordinance (MFLO) 1961 and applicable provincial statutes including Punjab and Sindh 18+ age laws.",
   },
@@ -133,7 +133,7 @@ export default function AboutUsPage() {
       name: `About ${siteConfig.name}`,
       url: `${siteConfig.url}/about-us`,
       description:
-        "How BookMyNikah verifies licensed Nikah Khwans and simplifies Traditional Nikah, Online Nikah, and Court Marriage across Pakistan.",
+        "How BookMyNikah verifies licensed Nikah Khawans and simplifies Traditional Nikah, Online Nikah, and Court Marriage across Pakistan.",
     },
     {
       "@context": "https://schema.org",
@@ -159,10 +159,10 @@ export default function AboutUsPage() {
           ]}
           badge="Trusted Across Pakistan"
           title="Making Every Nikah Dignified, Transparent & Legally Sound"
-          description="BookMyNikah helps families in Pakistan and abroad find Union Council licensed Nikah Khwans for Traditional Nikah, Online Nikah, and Court Marriage without guesswork."
+          description="BookMyNikah helps families in Pakistan and abroad find Union Council licensed Nikah Khawans for Traditional Nikah, Online Nikah, and Court Marriage without guesswork."
           imageSrc="/images/about-hero.webp"
           imageAlt="Serene Pakistani mosque courtyard representing BookMyNikah heritage and trust"
-          primaryCta={{ label: "Browse Nikah Khwans", href: "/nikah-khwans" }}
+          primaryCta={{ label: "Browse Nikah Khawans", href: "/nikah-khawans" }}
           secondaryCta={{ label: "Read Couple Reviews", href: "/reviews" }}
         />
 
@@ -178,7 +178,7 @@ export default function AboutUsPage() {
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-brand-ink-secondary sm:text-base">
                 Finding a punctual, knowledgeable, and genuinely licensed Nikah
-                Khwan in Pakistan has traditionally relied on word-of-mouth
+                Khawan in Pakistan has traditionally relied on word-of-mouth
                 referrals. Families—especially those coordinating across cities
                 or from overseas—often struggled to verify Union Council
                 licenses, understand Nikah Nama columns, or confirm NADRA MRC
@@ -240,7 +240,7 @@ export default function AboutUsPage() {
                 Our Verification Standard
               </span>
               <h2 className="mt-2 font-serif text-2xl font-bold sm:text-3xl">
-                How We Vet Every Nikah Khwan
+                How We Vet Every Nikah Khawan
               </h2>
               <p className="mt-2 text-sm text-brand-ink-on-dark-muted sm:text-base">
                 Every profile listed on BookMyNikah passes a structured four-part
@@ -319,7 +319,7 @@ export default function AboutUsPage() {
                     <span>Serving Families Across Pakistan &amp; Abroad</span>
                   </div>
                   <h2 className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-                    Ready to Book a Registered Nikah Khwan?
+                    Ready to Book a Registered Nikah Khawan?
                   </h2>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {[
@@ -344,10 +344,10 @@ export default function AboutUsPage() {
 
                 <div className="flex flex-wrap gap-3">
                   <Link
-                    href="/nikah-khwans"
+                    href="/nikah-khawans"
                     className="inline-flex items-center gap-2 rounded-full bg-brand-primary px-6 py-3 text-sm font-semibold text-brand-ink-on-dark transition-colors hover:bg-brand-primary-hover"
                   >
-                    <span>View Nikah Khwans</span>
+                    <span>View Nikah Khawans</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link

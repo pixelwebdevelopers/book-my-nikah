@@ -106,10 +106,10 @@ function NikahKhwanDetailContent() {
               className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-ink-secondary hover:text-brand-ink"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              Back to Nikah Khwans
+              Back to Nikah Khawans
             </Link>
             <h1 className="mt-1 text-2xl font-semibold tracking-tight text-brand-ink">
-              {item ? item.name : "Nikah Khwan Details"}
+              {item ? item.name : "Nikah Khawan Details"}
             </h1>
             {item ? (
               <p className="text-sm text-brand-ink-secondary">
@@ -148,7 +148,7 @@ function NikahKhwanDetailContent() {
           <div className="h-48 animate-pulse rounded-xl border border-brand-border bg-white" />
         ) : !item ? (
           <div className="rounded-xl border border-brand-border bg-white p-8 text-center text-sm text-brand-ink-secondary">
-            Nikah Khwan not found.
+            Nikah Khawan not found.
           </div>
         ) : activeTab === "edit" ? (
           <NikahKhwanForm mode="edit" initial={item} />

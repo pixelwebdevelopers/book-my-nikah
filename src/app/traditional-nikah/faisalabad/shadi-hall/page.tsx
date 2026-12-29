@@ -15,16 +15,16 @@ import { VENUE_IMAGES } from "@/components/services/TraditionalVenueCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan for Shadi Hall in Faisalabad — Canal Rd, Susan Rd & Marquee",
+  title: "Nikah Khawan for Shadi Hall in Faisalabad — Canal Rd, Susan Rd & Marquee",
   description:
-    "Book a punctual, MCF-registered Nikah Khwan for your Shadi Hall or Marquee in Faisalabad (Canal Road, Susan Road, Jaranwala Road, Satiana Road, Sargodha Road, D Ground) with official registration.",
+    "Book a punctual, MCF-registered Nikah Khawan for your Shadi Hall or Marquee in Faisalabad (Canal Road, Susan Road, Jaranwala Road, Satiana Road, Sargodha Road, D Ground) with official registration.",
   path: "/traditional-nikah/faisalabad/shadi-hall",
   keywords: [
-    "Nikah Khwan for Shadi Hall in Faisalabad",
-    "Canal Road Marquee Nikah Khwan Faisalabad",
+    "Nikah Khawan for Shadi Hall in Faisalabad",
+    "Canal Road Marquee Nikah Khawan Faisalabad",
     "Susan Road Shadi Hall Qazi Faisalabad",
     "Jaranwala Road Marquee Nikah Faisalabad",
-    "Barat Nikah Khwan Faisalabad",
+    "Barat Nikah Khawan Faisalabad",
   ],
 });
 
@@ -37,7 +37,7 @@ const FAISALABAD_HALL_TIMELINE = [
   {
     step: "02",
     title: "Early Marquee Arrival",
-    detail: "Our Faisalabad Nikah Khwan arrives 20 minutes early across Canal Road, Susan Road, Jaranwala Road, or Satiana Road halls.",
+    detail: "Our Faisalabad Nikah Khawan arrives 20 minutes early across Canal Road, Susan Road, Jaranwala Road, or Satiana Road halls.",
   },
   {
     step: "03",
@@ -106,9 +106,9 @@ const FAISALABAD_HALL_FAQS = [
       "Faisalabad marquees enforce the 10:00 PM Punjab closing rule. Scheduling your Nikah between 7:45 PM and 8:45 PM ensures a relaxed ceremony before dinner.",
   },
   {
-    question: "Do your Nikah Khwans cover Canal Road, Jaranwala Road, and Satiana Road marquees?",
+    question: "Do your Nikah Khawans cover Canal Road, Jaranwala Road, and Satiana Road marquees?",
     answer:
-      "Yes. Our registered Faisalabad Nikah Khwans cover Canal Road, Susan Road, Jaranwala Road, Satiana Road, Sargodha Road, D Ground, and Peoples Colony.",
+      "Yes. Our registered Faisalabad Nikah Khawans cover Canal Road, Susan Road, Jaranwala Road, Satiana Road, Sargodha Road, D Ground, and Peoples Colony.",
   },
   {
     question: "Should we sign the Nikah Nama in the bridal room or on stage?",
@@ -118,7 +118,7 @@ const FAISALABAD_HALL_FAQS = [
   {
     question: "What if the Barat is delayed by weekend traffic?",
     answer:
-      "Keep your Nikah Khwan updated on WhatsApp. We build buffer time between evening bookings to accommodate reasonable Barat delays.",
+      "Keep your Nikah Khawan updated on WhatsApp. We build buffer time between evening bookings to accommodate reasonable Barat delays.",
   },
   {
     question: "Do we need cordless microphones at the Faisalabad shadi hall?",
@@ -165,7 +165,7 @@ export default function FaisalabadShadiHallNikahPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan for Shadi Hall in Faisalabad",
+      name: "Nikah Khawan for Shadi Hall in Faisalabad",
       serviceType: "Shadi Hall & Marquee Nikah Service",
       provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
       areaServed: { "@type": "City", name: "Faisalabad" },
@@ -195,11 +195,11 @@ export default function FaisalabadShadiHallNikahPage() {
             { label: "Shadi Hall / Marquee" },
           ]}
           badge="Faisalabad · Canal Rd, Susan Rd & Marquees"
-          title="Nikah Khwan for Shadi Hall &amp; Marquee in Faisalabad"
-          description="Book a punctual, MCF-registered Nikah Khwan for your Shadi Hall or Marquee across Canal Road, Susan Road, Jaranwala Road, Satiana Road, Sargodha Road, and D Ground."
+          title="Nikah Khawan for Shadi Hall &amp; Marquee in Faisalabad"
+          description="Book a punctual, MCF-registered Nikah Khawan for your Shadi Hall or Marquee across Canal Road, Susan Road, Jaranwala Road, Satiana Road, Sargodha Road, and D Ground."
           imageSrc={VENUE_IMAGES["shadi-hall"]}
           imageAlt="Faisalabad shadi hall and marquee stage decorated for a Nikah ceremony"
-          primaryCta={{ label: "Book Hall Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Hall Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "All Faisalabad Venues", href: "/traditional-nikah/faisalabad" }}
         />
 
@@ -207,7 +207,7 @@ export default function FaisalabadShadiHallNikahPage() {
         <section className="border-t border-brand-border bg-brand-surface-warm py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              How Our Nikah Khwan Runs Your Faisalabad Hall Ceremony
+              How Our Nikah Khawan Runs Your Faisalabad Hall Ceremony
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {FAISALABAD_HALL_TIMELINE.map((item) => (
@@ -226,7 +226,7 @@ export default function FaisalabadShadiHallNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans for Faisalabad Shadi Halls
+              Registered Nikah Khawans for Faisalabad Shadi Halls
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
               Message on WhatsApp with your marquee name, road corridor, and Barat date.

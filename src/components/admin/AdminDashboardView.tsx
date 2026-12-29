@@ -136,7 +136,7 @@ export function AdminDashboardView() {
           </h1>
           <p className="mt-1 text-sm text-brand-ink-secondary">
             Monitor visitor traffic, tracked Call &amp; WhatsApp leads, and Nikah
-            Khwan performance.
+            Khawan performance.
           </p>
         </div>
 
@@ -268,7 +268,7 @@ export function AdminDashboardView() {
         <div className="rounded-xl border border-brand-border bg-white p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium uppercase tracking-wider text-brand-ink-secondary">
-              Nikah Khwans
+              Nikah Khawans
             </span>
             <Users className="h-4 w-4 text-brand-ink-muted" />
           </div>
@@ -373,7 +373,7 @@ export function AdminDashboardView() {
             Services Coverage
           </h2>
           <p className="text-xs text-brand-ink-secondary">
-            Nikah Khwans listed per service category
+            Nikah Khawans listed per service category
           </p>
 
           <div className="mt-5 space-y-4">
@@ -417,7 +417,7 @@ export function AdminDashboardView() {
           <div className="flex items-center justify-between border-b border-brand-border px-5 py-4">
             <div>
               <h2 className="text-base font-semibold text-brand-ink">
-                Top Nikah Khwans (Billable Leads)
+                Top Nikah Khawans (Billable Leads)
               </h2>
               <p className="text-xs text-brand-ink-secondary">
                 Call &amp; WhatsApp clicks per officiant for the selected period
@@ -435,7 +435,7 @@ export function AdminDashboardView() {
             <table className="w-full text-left text-sm">
               <thead className="border-b border-brand-border bg-brand-surface-subtle text-xs uppercase text-brand-ink-secondary">
                 <tr>
-                  <th className="px-5 py-3 font-medium">Nikah Khwan</th>
+                  <th className="px-5 py-3 font-medium">Nikah Khawan</th>
                   <th className="px-5 py-3 font-medium">Location</th>
                   {showCalls ? (
                     <th className="px-5 py-3 text-right font-medium">Calls</th>
@@ -483,7 +483,7 @@ export function AdminDashboardView() {
                     >
                       {loading
                         ? "Loading leaderboard..."
-                        : "No Nikah Khwans added yet. Add your first Nikah Khwan to start tracking leads."}
+                        : "No Nikah Khawans added yet. Add your first Nikah Khawan to start tracking leads."}
                     </td>
                   </tr>
                 )}

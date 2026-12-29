@@ -15,12 +15,12 @@ import { CitySeoDeepDive } from "@/components/cities/CitySeoDeepDive";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Registration & Nikah Khwan in Lahore — Online & Court Marriage",
+  title: "Nikah Registration & Nikah Khawan in Lahore — Online & Court Marriage",
   description:
-    "Book registered Nikah Khwan services in Lahore for Traditional Nikah, Online Nikah, and Court Marriage across DHA, Gulberg, Model Town, Johar Town, Cantt, and Bahria Town.",
+    "Book registered Nikah Khawan services in Lahore for Traditional Nikah, Online Nikah, and Court Marriage across DHA, Gulberg, Model Town, Johar Town, Cantt, and Bahria Town.",
   path: "/lahore",
   keywords: [
-    "Nikah Khwan in Lahore",
+    "Nikah Khawan in Lahore",
     "Nikah services Lahore",
     "Court Marriage in Lahore",
     "Online Nikah Lahore",
@@ -70,7 +70,7 @@ const LAHORE_FAQS = [
   {
     question: "What Nikah services are available in Lahore on BookMyNikah?",
     answer:
-      "Families in Lahore can book verified Nikah Khwans for in-person Traditional Nikah (home, masjid, marquee), remote Online Nikah via Google Meet/Zoom with Wakeel support, and same-day legal Court Marriage in private chambers.",
+      "Families in Lahore can book verified Nikah Khawans for in-person Traditional Nikah (home, masjid, marquee), remote Online Nikah via Google Meet/Zoom with Wakeel support, and same-day legal Court Marriage in private chambers.",
   },
   {
     question: "Which authorities register marriages in Lahore?",
@@ -78,19 +78,19 @@ const LAHORE_FAQS = [
       "City neighborhoods register through Metropolitan Corporation Lahore (MCL) Union Councils, while Cantonment areas register through Lahore Cantonment Board (LCB) or Walton Cantonment for NADRA MRC issuance.",
   },
   {
-    question: "Which Lahore areas do your Nikah Khwans serve?",
+    question: "Which Lahore areas do your Nikah Khawans serve?",
     answer:
-      "Listed Nikah Khwans cover DHA Phases 1–8, Gulberg, Model Town, Johar Town, Wapda Town, Bahria Town, Cantt, Bedian Road farmhouses, and central Lahore.",
+      "Listed Nikah Khawans cover DHA Phases 1–8, Gulberg, Model Town, Johar Town, Wapda Town, Bahria Town, Cantt, Bedian Road farmhouses, and central Lahore.",
   },
   {
     question: "How long does it take to get a NADRA Marriage Certificate in Lahore?",
     answer:
-      "Once your Nikah Khwan enters the signed Nikah Nama into the MCL Union Council or Lahore Cantonment Board (LCB) register, the computerized NADRA MRC is typically issued within 3 to 7 working days.",
+      "Once your Nikah Khawan enters the signed Nikah Nama into the MCL Union Council or Lahore Cantonment Board (LCB) register, the computerized NADRA MRC is typically issued within 3 to 7 working days.",
   },
   {
     question: "Can overseas Pakistanis book an Online Nikah with family in Lahore?",
     answer:
-      "Yes. An overseas bride or groom can appoint a Wakeel in Lahore via an Embassy-attested Wakalat Nama, join live on Google Meet or Zoom, and have two physical witnesses sign with the Lahore Nikah Khwan.",
+      "Yes. An overseas bride or groom can appoint a Wakeel in Lahore via an Embassy-attested Wakalat Nama, join live on Google Meet or Zoom, and have two physical witnesses sign with the Lahore Nikah Khawan.",
   },
   {
     question: "Is same-day Court Marriage available in Lahore?",
@@ -108,7 +108,7 @@ export default function LahoreCityHubPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan, Online Nikah & Court Marriage in Lahore",
+      name: "Nikah Khawan, Online Nikah & Court Marriage in Lahore",
       areaServed: { "@type": "City", name: "Lahore" },
       provider: { "@type": "Organization", name: siteConfig.name },
       url: `${siteConfig.url}/lahore`,
@@ -123,9 +123,9 @@ export default function LahoreCityHubPage() {
       })),
     },
     buildHowToSchema({
-      name: "How to Book a Nikah Khwan & Register a Marriage in Lahore",
+      name: "How to Book a Nikah Khawan & Register a Marriage in Lahore",
       description:
-        "Four steps to book a verified Nikah Khwan and register a Nikah in Lahore.",
+        "Four steps to book a verified Nikah Khawan and register a Nikah in Lahore.",
       steps: LAHORE_PROCESS.map((s) => ({ name: s.title, text: s.detail })),
     }),
   ];
@@ -139,11 +139,11 @@ export default function LahoreCityHubPage() {
         <PageHero
           breadcrumbs={[{ label: "Home", href: "/" }, { label: "Lahore" }]}
           badge="Lahore · MCL & LCB Registered"
-          title="Nikah Khwan & Nikah Registration in Lahore"
-          description="Connect directly with licensed Nikah Khwans in Lahore for Traditional Nikah, Online Nikah, and Court Marriage across DHA, Gulberg, Model Town, Johar Town, Cantt, and Bahria Town."
+          title="Nikah Khawan & Nikah Registration in Lahore"
+          description="Connect directly with licensed Nikah Khawans in Lahore for Traditional Nikah, Online Nikah, and Court Marriage across DHA, Gulberg, Model Town, Johar Town, Cantt, and Bahria Town."
           imageSrc="/images/city-lahore.webp"
           imageAlt="Badshahi Mosque in Lahore representing verified Nikah services in Lahore"
-          primaryCta={{ label: "Book Lahore Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Lahore Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "Explore Lahore Services", href: "#services" }}
         />
 
@@ -151,7 +151,7 @@ export default function LahoreCityHubPage() {
           headingId="lahore-hub-summary"
           eyebrow="Lahore Overview"
           title="Marriage Registration & Nikah Services in Lahore"
-          directAnswer="BookMyNikah connects families in Lahore with Union Council (MCL) and Lahore Cantonment Board (LCB) licensed Nikah Khwans for Traditional Nikah ceremonies, same-day Court Marriage chambers, and Online Nikah for overseas spouses—all yielding a valid Punjab Nikah Nama and NADRA MRC."
+          directAnswer="BookMyNikah connects families in Lahore with Union Council (MCL) and Lahore Cantonment Board (LCB) licensed Nikah Khawans for Traditional Nikah ceremonies, same-day Court Marriage chambers, and Online Nikah for overseas spouses—all yielding a valid Punjab Nikah Nama and NADRA MRC."
           rows={[
             { label: "Services Available", value: "Traditional Nikah, Online Nikah & Court Marriage" },
             { label: "Key Areas", value: "DHA, Gulberg, Model Town, Johar Town, Cantt, Bahria Town" },

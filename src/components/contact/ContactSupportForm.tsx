@@ -7,7 +7,7 @@ const SUBJECT_OPTIONS = [
   "Booking Assistance",
   "Online Nikah Inquiry",
   "Court Marriage Guidance",
-  "Register as a Nikah Khwan",
+  "Register as a Nikah Khawan",
   "Other",
 ];
 

@@ -15,16 +15,16 @@ import { CitySeoDeepDive } from "@/components/cities/CitySeoDeepDive";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Registration & Nikah Khwan in Multan — Online & Court Marriage",
+  title: "Nikah Registration & Nikah Khawan in Multan — Online & Court Marriage",
   description:
-    "Book registered Nikah Khwan services in Multan for Traditional Nikah, Online Nikah, and Court Marriage across Multan Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan.",
+    "Book registered Nikah Khawan services in Multan for Traditional Nikah, Online Nikah, and Court Marriage across Multan Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan.",
   path: "/multan",
   keywords: [
-    "Nikah Khwan in Multan",
+    "Nikah Khawan in Multan",
     "Nikah services Multan",
     "Court Marriage in Multan",
     "Online Nikah Multan",
-    "Multan Cantt Gulgasht DHA Multan Nikah Khwan",
+    "Multan Cantt Gulgasht DHA Multan Nikah Khawan",
   ],
 });
 
@@ -70,7 +70,7 @@ const MULTAN_FAQS = [
   {
     question: "What Nikah services are available in Multan on BookMyNikah?",
     answer:
-      "Families in Multan can book licensed Nikah Khwans for Traditional Nikah (home, masjid, marquee), Online Nikah via Google Meet/Zoom, and same-day Court Marriage near Katcheri Road, Multan Cantt, and Gulgasht.",
+      "Families in Multan can book licensed Nikah Khawans for Traditional Nikah (home, masjid, marquee), Online Nikah via Google Meet/Zoom, and same-day Court Marriage near Katcheri Road, Multan Cantt, and Gulgasht.",
   },
   {
     question: "Which authorities register marriages in Multan?",
@@ -78,9 +78,9 @@ const MULTAN_FAQS = [
       "Multan Cantt marriages register through Multan Cantonment Board (MCB), while city neighborhoods register through Metropolitan Corporation Multan (MCM) Union Councils for NADRA MRC issuance.",
   },
   {
-    question: "Do Multan Nikah Khwans serve DHA Multan and Buch Villas?",
+    question: "Do Multan Nikah Khawans serve DHA Multan and Buch Villas?",
     answer:
-      "Yes. Listed Nikah Khwans travel across DHA Multan, Buch Villas, Wapda Town, Gulgasht, and Bosan Road.",
+      "Yes. Listed Nikah Khawans travel across DHA Multan, Buch Villas, Wapda Town, Gulgasht, and Bosan Road.",
   },
   {
     question: "Can the Nikah Khutbah in Multan be delivered in Urdu, Saraiki, or English?",
@@ -108,7 +108,7 @@ export default function MultanCityHubPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan, Online Nikah & Court Marriage in Multan",
+      name: "Nikah Khawan, Online Nikah & Court Marriage in Multan",
       areaServed: { "@type": "City", name: "Multan" },
       provider: { "@type": "Organization", name: siteConfig.name },
       url: `${siteConfig.url}/multan`,
@@ -123,9 +123,9 @@ export default function MultanCityHubPage() {
       })),
     },
     buildHowToSchema({
-      name: "How to Book a Nikah Khwan & Register a Marriage in Multan",
+      name: "How to Book a Nikah Khawan & Register a Marriage in Multan",
       description:
-        "Four steps to book a verified Nikah Khwan and register a marriage in Multan.",
+        "Four steps to book a verified Nikah Khawan and register a marriage in Multan.",
       steps: MULTAN_PROCESS.map((s) => ({ name: s.title, text: s.detail })),
     }),
   ];
@@ -139,11 +139,11 @@ export default function MultanCityHubPage() {
         <PageHero
           breadcrumbs={[{ label: "Home", href: "/" }, { label: "Multan" }]}
           badge="Multan · MCB & UC Registered"
-          title="Nikah Khwan & Nikah Registration in Multan"
-          description="Connect directly with licensed Nikah Khwans in Multan for Traditional Nikah, Online Nikah, and Court Marriage across Multan Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan."
+          title="Nikah Khawan & Nikah Registration in Multan"
+          description="Connect directly with licensed Nikah Khawans in Multan for Traditional Nikah, Online Nikah, and Court Marriage across Multan Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan."
           imageSrc="/images/city-multan.webp"
           imageAlt="Tomb of Shah Rukn-e-Alam in Multan representing verified Nikah services"
-          primaryCta={{ label: "Book Multan Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Multan Nikah Khawan", href: "#providers" }}
           secondaryCta={{
             label: "Explore Multan Services",
             href: "#services",
@@ -154,7 +154,7 @@ export default function MultanCityHubPage() {
           headingId="multan-hub-summary"
           eyebrow="Multan Overview"
           title="Marriage Registration & Nikah Services in Multan"
-          directAnswer="BookMyNikah connects families in Multan with MCB and Metropolitan Corporation Multan licensed Nikah Khwans for Traditional Nikah ceremonies, discreet Court Marriage chambers near Katcheri Road and Cantt, and Online Nikah for overseas spouses—yielding a valid Punjab Nikah Nama and NADRA MRC."
+          directAnswer="BookMyNikah connects families in Multan with MCB and Metropolitan Corporation Multan licensed Nikah Khawans for Traditional Nikah ceremonies, discreet Court Marriage chambers near Katcheri Road and Cantt, and Online Nikah for overseas spouses—yielding a valid Punjab Nikah Nama and NADRA MRC."
           rows={[
             { label: "Services Available", value: "Traditional Nikah, Online Nikah & Court Marriage" },
             { label: "Key Areas", value: "Multan Cantt, Gulgasht, Bosan Road, Model Town, DHA Multan" },

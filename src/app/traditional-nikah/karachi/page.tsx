@@ -23,16 +23,16 @@ import { TraditionalVenueCards } from "@/components/services/TraditionalVenueCar
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan in Karachi — Qazi for Home & Masjid Nikah",
+  title: "Nikah Khawan in Karachi — Qazi for Home & Masjid Nikah",
   description:
-    "Hire a verified, TMC & Clifton Cantonment Board registered Nikah Khwan in Karachi for home, masjid, or marquee Nikah ceremonies across DHA, Clifton, Gulshan, PECHS, and North Nazimabad.",
+    "Hire a verified, TMC & Clifton Cantonment Board registered Nikah Khawan in Karachi for home, masjid, or marquee Nikah ceremonies across DHA, Clifton, Gulshan, PECHS, and North Nazimabad.",
   path: "/traditional-nikah/karachi",
   keywords: [
-    "Nikah Khwan in Karachi",
+    "Nikah Khawan in Karachi",
     "Nikah Registrar Karachi",
     "Traditional Nikah Karachi",
-    "Nikah Khwan DHA Clifton Karachi",
-    "Nikah Khwan Gulshan PECHS North Nazimabad",
+    "Nikah Khawan DHA Clifton Karachi",
+    "Nikah Khawan Gulshan PECHS North Nazimabad",
   ],
 });
 
@@ -52,7 +52,7 @@ const VENUE_FORMATS = [
     icon: Home,
     title: "Home & Apartment Gatherings",
     description:
-      "Punctual Nikah Khwans for intimate family ceremonies in Clifton, PECHS, and North Nazimabad, keeping elders comfortable.",
+      "Punctual Nikah Khawans for intimate family ceremonies in Clifton, PECHS, and North Nazimabad, keeping elders comfortable.",
   },
   {
     icon: Landmark,
@@ -71,7 +71,7 @@ const VENUE_FORMATS = [
 const KARACHI_STEPS = [
   {
     step: "01",
-    title: "Select a Karachi Nikah Khwan",
+    title: "Select a Karachi Nikah Khawan",
     detail:
       "Pick a verified registrar near your venue—DHA, Clifton, Gulshan, or Malir Cantt—and confirm availability via Call or WhatsApp.",
   },
@@ -85,7 +85,7 @@ const KARACHI_STEPS = [
     step: "03",
     title: "Conduct Khutbah & Ijab-o-Qubool",
     detail:
-      "Your Nikah Khwan conducts the sermon in Urdu, English, or Arabic, confirms mutual consent, and completes all witness signatures.",
+      "Your Nikah Khawan conducts the sermon in Urdu, English, or Arabic, confirms mutual consent, and completes all witness signatures.",
   },
   {
     step: "04",
@@ -97,9 +97,9 @@ const KARACHI_STEPS = [
 
 const KARACHI_FAQS = [
   {
-    question: "Which Karachi neighborhoods do your Nikah Khwans serve?",
+    question: "Which Karachi neighborhoods do your Nikah Khawans serve?",
     answer:
-      "Our listed Nikah Khwans travel across DHA Phases 1–8, Clifton, PECHS, Bahadurabad, Gulshan-e-Iqbal, Gulistan-e-Jauhar, North Nazimabad, Federal B Area, Malir Cantt, and Bahria Town Karachi.",
+      "Our listed Nikah Khawans travel across DHA Phases 1–8, Clifton, PECHS, Bahadurabad, Gulshan-e-Iqbal, Gulistan-e-Jauhar, North Nazimabad, Federal B Area, Malir Cantt, and Bahria Town Karachi.",
   },
   {
     question: "What is the minimum age for Nikah in Karachi (Sindh)?",
@@ -109,22 +109,22 @@ const KARACHI_FAQS = [
   {
     question: "How is a Traditional Nikah registered in Clifton & DHA Karachi?",
     answer:
-      "Marriages in Clifton and DHA fall under Clifton Cantonment Board (CBC) or relevant Karachi Town Municipal Corporation (TMC) Union Councils. Your Nikah Khwan registers the Nikah Nama in the appropriate government register so you can obtain your NADRA MRC.",
+      "Marriages in Clifton and DHA fall under Clifton Cantonment Board (CBC) or relevant Karachi Town Municipal Corporation (TMC) Union Councils. Your Nikah Khawan registers the Nikah Nama in the appropriate government register so you can obtain your NADRA MRC.",
   },
   {
-    question: "Can the Nikah Khwan accommodate late-evening Karachi wedding timings?",
+    question: "Can the Nikah Khawan accommodate late-evening Karachi wedding timings?",
     answer:
-      "Yes. Karachi Nikah Khwans on our platform regularly conduct evening ceremonies at banquet halls and marquees, coordinating directly with your event timeline.",
+      "Yes. Karachi Nikah Khawans on our platform regularly conduct evening ceremonies at banquet halls and marquees, coordinating directly with your event timeline.",
   },
   {
     question: "Can we request a bilingual Urdu and English Nikah Khutbah in Karachi?",
     answer:
-      "Yes. Many Karachi Nikah Khwans listed on BookMyNikah deliver the Nikah sermon and explain the marriage vows in both Urdu and English for local and overseas guests.",
+      "Yes. Many Karachi Nikah Khawans listed on BookMyNikah deliver the Nikah sermon and explain the marriage vows in both Urdu and English for local and overseas guests.",
   },
   {
     question: "How do we get a NADRA MRC after a Traditional Nikah in Karachi?",
     answer:
-      "Once your Nikah Khwan enters the signed Nikah Nama into the Karachi TMC Union Council or Clifton Cantonment Board (CBC) register, submit copies at that office to collect your computerized NADRA MRC.",
+      "Once your Nikah Khawan enters the signed Nikah Nama into the Karachi TMC Union Council or Clifton Cantonment Board (CBC) register, submit copies at that office to collect your computerized NADRA MRC.",
   },
 ];
 
@@ -150,7 +150,7 @@ export default function TraditionalNikahKarachiPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan & Traditional Nikah Services in Karachi",
+      name: "Nikah Khawan & Traditional Nikah Services in Karachi",
       serviceType: "In-Person Traditional Nikah Ceremony",
       areaServed: { "@type": "City", name: "Karachi" },
       provider: {
@@ -170,9 +170,9 @@ export default function TraditionalNikahKarachiPage() {
       })),
     },
     buildHowToSchema({
-      name: "How to Book a Nikah Khwan and Register a Nikah in Karachi",
+      name: "How to Book a Nikah Khawan and Register a Nikah in Karachi",
       description:
-        "Step-by-step process to book a verified Nikah Khwan in Karachi and register your Nikah Nama with TMC or CBC under Sindh law.",
+        "Step-by-step process to book a verified Nikah Khawan in Karachi and register your Nikah Nama with TMC or CBC under Sindh law.",
       steps: KARACHI_STEPS.map((s) => ({ name: s.title, text: s.detail })),
     }),
   ];
@@ -190,11 +190,11 @@ export default function TraditionalNikahKarachiPage() {
             { label: "Karachi" },
           ]}
           badge="Karachi Traditional Nikah"
-          title="Nikah Khwan & Qazi in Karachi"
-          description="Connect with licensed, TMC & Cantonment Board registered Nikah Khwans in Karachi for dignified in-person ceremonies across DHA, Clifton, PECHS, Gulshan, and North Nazimabad."
+          title="Nikah Khawan & Qazi in Karachi"
+          description="Connect with licensed, TMC & Cantonment Board registered Nikah Khawans in Karachi for dignified in-person ceremonies across DHA, Clifton, PECHS, Gulshan, and North Nazimabad."
           imageSrc="/images/traditional-karachi.webp"
           imageAlt="Evening Traditional Nikah ceremony in a Karachi courtyard marquee"
-          primaryCta={{ label: "Book Karachi Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Karachi Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "Karachi Nikah Process", href: "#process" }}
         />
 
@@ -205,7 +205,7 @@ export default function TraditionalNikahKarachiPage() {
           headingId="karachi-nikah-summary"
           eyebrow="Karachi Nikah At a Glance"
           title="Traditional Nikah & Registration Rules in Karachi"
-          directAnswer="A Traditional Nikah in Karachi is conducted by a licensed Nikah Khwan at your home, masjid, or marquee. Under Sindh law, both partners must be at least 18 years old with valid CNICs. Once signed before two adult witnesses, your Nikah Nama is entered into the TMC or Clifton Cantonment Board register."
+          directAnswer="A Traditional Nikah in Karachi is conducted by a licensed Nikah Khawan at your home, masjid, or marquee. Under Sindh law, both partners must be at least 18 years old with valid CNICs. Once signed before two adult witnesses, your Nikah Nama is entered into the TMC or Clifton Cantonment Board register."
           rows={[
             { label: "Venue Options", value: "Home, Masjid, Banquet Hall, or Lawn Marquee" },
             { label: "Registration Authority", value: "Karachi Town Municipal Corporation (TMC) UC or Clifton Cantonment Board (CBC)" },
@@ -218,7 +218,7 @@ export default function TraditionalNikahKarachiPage() {
             title: "Sindh & Karachi Nikah Regulations",
             details: [
               "Strictly regulated by the Sindh Child Marriage Restraint Act 2013 and MFLO 1961—both bride and groom must be 18 or older.",
-              "Original valid CNICs or NICOPs are mandatory for age verification before the Nikah Khwan conducts the ceremony.",
+              "Original valid CNICs or NICOPs are mandatory for age verification before the Nikah Khawan conducts the ceremony.",
               "DHA and Clifton residents register under Clifton Cantonment Board (CBC) or their respective Karachi TMC Union Council.",
             ],
           }}
@@ -240,7 +240,7 @@ export default function TraditionalNikahKarachiPage() {
                   id="providers-heading"
                   className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl"
                 >
-                  Verified Nikah Khwans in Karachi
+                  Verified Nikah Khawans in Karachi
                 </h2>
               </div>
               <Link
@@ -391,7 +391,7 @@ export default function TraditionalNikahKarachiPage() {
                   Explore Other Cities & Services
                 </h2>
                 <p className="mt-2 text-sm text-brand-ink-secondary">
-                  Need legal office registration in Karachi or a Nikah Khwan in
+                  Need legal office registration in Karachi or a Nikah Khawan in
                   another city?
                 </p>
                 <div className="mt-5 flex flex-col gap-2.5">
@@ -406,14 +406,14 @@ export default function TraditionalNikahKarachiPage() {
                     href="/traditional-nikah/lahore"
                     className="inline-flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-accent"
                   >
-                    <span>Nikah Khwan in Lahore</span>
+                    <span>Nikah Khawan in Lahore</span>
                     <ArrowRight className="h-4 w-4 text-brand-primary" />
                   </Link>
                   <Link
                     href="/traditional-nikah/islamabad"
                     className="inline-flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-accent"
                   >
-                    <span>Nikah Khwan in Islamabad</span>
+                    <span>Nikah Khawan in Islamabad</span>
                     <ArrowRight className="h-4 w-4 text-brand-primary" />
                   </Link>
                   <Link

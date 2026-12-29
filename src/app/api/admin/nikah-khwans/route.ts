@@ -83,7 +83,7 @@ export async function GET(request: Request) {
   } catch (error) {
     console.error("GET /api/admin/nikah-khwans error:", error);
     return NextResponse.json(
-      { error: "Failed to load Nikah Khwans." },
+      { error: "Failed to load Nikah Khawans." },
       { status: 500 }
     );
   }
@@ -227,7 +227,7 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("POST /api/admin/nikah-khwans error:", error);
     return NextResponse.json(
-      { error: "Failed to create Nikah Khwan." },
+      { error: "Failed to create Nikah Khawan." },
       { status: 500 }
     );
   }

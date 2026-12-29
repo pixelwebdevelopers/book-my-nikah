@@ -42,7 +42,7 @@ export default function CookiePolicyPage() {
       <h2>3. Managing Cookies</h2>
       <p>
         You can clear or disable cookies anytime through your browser settings.
-        Disabling cookies will not prevent you from browsing public Nikah Khwan
+        Disabling cookies will not prevent you from browsing public Nikah Khawan
         listings.
       </p>
     </LegalPageLayout>

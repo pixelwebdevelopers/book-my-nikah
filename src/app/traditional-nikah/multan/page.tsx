@@ -23,16 +23,16 @@ import { TraditionalVenueCards } from "@/components/services/TraditionalVenueCar
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan in Multan — Qazi for Home & Masjid Nikah",
+  title: "Nikah Khawan in Multan — Qazi for Home & Masjid Nikah",
   description:
-    "Book a licensed, Union Council & Multan Cantonment Board registered Nikah Khwan in Multan for home, masjid, or marquee Nikah ceremonies across Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan.",
+    "Book a licensed, Union Council & Multan Cantonment Board registered Nikah Khawan in Multan for home, masjid, or marquee Nikah ceremonies across Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan.",
   path: "/traditional-nikah/multan",
   keywords: [
-    "Nikah Khwan in Multan",
+    "Nikah Khawan in Multan",
     "Nikah Registrar Multan",
     "Traditional Nikah Multan",
-    "Nikah Khwan Cantt Gulgasht Bosan Road",
-    "Nikah Khwan DHA Multan Model Town",
+    "Nikah Khawan Cantt Gulgasht Bosan Road",
+    "Nikah Khawan DHA Multan Model Town",
   ],
 });
 
@@ -71,7 +71,7 @@ const VENUE_FORMATS = [
 const MULTAN_STEPS = [
   {
     step: "01",
-    title: "Select Your Multan Nikah Khwan",
+    title: "Select Your Multan Nikah Khawan",
     detail:
       "Browse verified registrars serving Multan Cantt, Gulgasht, DHA, or Bosan Road and confirm your ceremony time.",
   },
@@ -85,7 +85,7 @@ const MULTAN_STEPS = [
     step: "03",
     title: "Khutbah & Ijab-o-Qubool",
     detail:
-      "Your Nikah Khwan conducts the ceremony in Urdu, Arabic, Saraiki, or English and completes all signatures.",
+      "Your Nikah Khawan conducts the ceremony in Urdu, Arabic, Saraiki, or English and completes all signatures.",
   },
   {
     step: "04",
@@ -97,22 +97,22 @@ const MULTAN_STEPS = [
 
 const MULTAN_FAQS = [
   {
-    question: "Which areas of Multan do your Nikah Khwans cover?",
+    question: "Which areas of Multan do your Nikah Khawans cover?",
     answer:
-      "Verified Nikah Khwans cover Multan Cantt, Gulgasht Colony, Bosan Road, Model Town, New Multan, DHA Multan, Wapda Town, Buch Villas, and Northern Bypass marquee venues.",
+      "Verified Nikah Khawans cover Multan Cantt, Gulgasht Colony, Bosan Road, Model Town, New Multan, DHA Multan, Wapda Town, Buch Villas, and Northern Bypass marquee venues.",
   },
   {
     question: "How is a Nikah registered in Multan Cantt vs. City areas?",
     answer:
-      "Cantonment areas register through the Multan Cantonment Board (MCB), while city neighborhoods register through Metropolitan Corporation Multan Union Councils. Your Nikah Khwan ensures proper entry for your NADRA MRC.",
+      "Cantonment areas register through the Multan Cantonment Board (MCB), while city neighborhoods register through Metropolitan Corporation Multan Union Councils. Your Nikah Khawan ensures proper entry for your NADRA MRC.",
   },
   {
     question: "Can the Nikah Khutbah be delivered in Urdu, Saraiki, or English?",
     answer:
-      "Yes. Listed Nikah Khwans in Multan can conduct the Khutbah and explain the vows in Urdu, Arabic, and English (or Saraiki for family elders) upon request.",
+      "Yes. Listed Nikah Khawans in Multan can conduct the Khutbah and explain the vows in Urdu, Arabic, and English (or Saraiki for family elders) upon request.",
   },
   {
-    question: "Do Multan Nikah Khwans travel to DHA Multan and Buch Villas?",
+    question: "Do Multan Nikah Khawans travel to DHA Multan and Buch Villas?",
     answer:
       "Yes, verified scholars on Book My Nikah travel across DHA Multan, Buch Villas, and Wapda Town for both daytime and evening ceremonies.",
   },
@@ -150,7 +150,7 @@ export default function TraditionalNikahMultanPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan & Traditional Nikah Services in Multan",
+      name: "Nikah Khawan & Traditional Nikah Services in Multan",
       serviceType: "In-Person Traditional Nikah Ceremony",
       areaServed: { "@type": "City", name: "Multan" },
       provider: {
@@ -170,9 +170,9 @@ export default function TraditionalNikahMultanPage() {
       })),
     },
     buildHowToSchema({
-      name: "How to Book a Nikah Khwan and Register a Nikah in Multan",
+      name: "How to Book a Nikah Khawan and Register a Nikah in Multan",
       description:
-        "Step-by-step process to book a verified Nikah Khwan in Multan and register your Nikah Nama with MCB or the Multan Union Council.",
+        "Step-by-step process to book a verified Nikah Khawan in Multan and register your Nikah Nama with MCB or the Multan Union Council.",
       steps: MULTAN_STEPS.map((s) => ({ name: s.title, text: s.detail })),
     }),
   ];
@@ -190,12 +190,12 @@ export default function TraditionalNikahMultanPage() {
             { label: "Multan" },
           ]}
           badge="Multan Traditional Nikah"
-          title="Nikah Khwan & Qazi in Multan"
-          description="Book a Union Council or Cantonment Board registered Nikah Khwan in Multan for home, masjid, or marquee ceremonies across Multan Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan."
+          title="Nikah Khawan & Qazi in Multan"
+          description="Book a Union Council or Cantonment Board registered Nikah Khawan in Multan for home, masjid, or marquee ceremonies across Multan Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan."
           imageSrc="/images/traditional-lahore.webp"
           imageAlt="Traditional Pakistani Nikah ceremony in a heritage-inspired Multan courtyard"
           primaryCta={{
-            label: "Book Multan Nikah Khwan",
+            label: "Book Multan Nikah Khawan",
             href: "#providers",
           }}
           secondaryCta={{ label: "Multan Nikah Process", href: "#process" }}
@@ -208,7 +208,7 @@ export default function TraditionalNikahMultanPage() {
           headingId="multan-nikah-summary"
           eyebrow="Multan Nikah At a Glance"
           title="Traditional Nikah & Registration Rules in Multan"
-          directAnswer="A Traditional Nikah in Multan is conducted by a Union Council or Cantonment Board licensed Nikah Khwan at your home, masjid, or marquee in Multan Cantt, Gulgasht, Bosan Road, or DHA Multan. Once signed before two adult witnesses, the Punjab Nikah Nama is entered into the MCB or Multan UC register."
+          directAnswer="A Traditional Nikah in Multan is conducted by a Union Council or Cantonment Board licensed Nikah Khawan at your home, masjid, or marquee in Multan Cantt, Gulgasht, Bosan Road, or DHA Multan. Once signed before two adult witnesses, the Punjab Nikah Nama is entered into the MCB or Multan UC register."
           rows={[
             { label: "Venue Options", value: "Home, Masjid, Marquee, or Farmhouse" },
             { label: "Registration Authority", value: "Multan Cantonment Board (MCB) or Metropolitan Corporation Multan UC" },
@@ -243,7 +243,7 @@ export default function TraditionalNikahMultanPage() {
                   id="providers-heading"
                   className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl"
                 >
-                  Verified Nikah Khwans in Multan
+                  Verified Nikah Khawans in Multan
                 </h2>
               </div>
               <Link
@@ -395,7 +395,7 @@ export default function TraditionalNikahMultanPage() {
                 </h2>
                 <p className="mt-2 text-sm text-brand-ink-secondary">
                   Looking for legal office registration in Multan or a Nikah
-                  Khwan in another city?
+                  Khawan in another city?
                 </p>
                 <div className="mt-5 flex flex-col gap-2.5">
                   <Link
@@ -409,14 +409,14 @@ export default function TraditionalNikahMultanPage() {
                     href="/traditional-nikah/lahore"
                     className="inline-flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-accent"
                   >
-                    <span>Nikah Khwan in Lahore</span>
+                    <span>Nikah Khawan in Lahore</span>
                     <ArrowRight className="h-4 w-4 text-brand-primary" />
                   </Link>
                   <Link
                     href="/traditional-nikah/faisalabad"
                     className="inline-flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-accent"
                   >
-                    <span>Nikah Khwan in Faisalabad</span>
+                    <span>Nikah Khawan in Faisalabad</span>
                     <ArrowRight className="h-4 w-4 text-brand-primary" />
                   </Link>
                   <Link

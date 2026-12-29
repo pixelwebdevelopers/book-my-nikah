@@ -21,16 +21,16 @@ import { ProvincialRulesSection } from "@/components/services/ProvincialRulesSec
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Traditional Nikah Khwan Service in Pakistan",
+  title: "Traditional Nikah Khawan Service in Pakistan",
   description:
-    "Book our registered Nikah Khwan service for an in-person Traditional Nikah at your home, masjid, or shadi hall across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
+    "Book our registered Nikah Khawan service for an in-person Traditional Nikah at your home, masjid, or shadi hall across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
   path: "/traditional-nikah",
   keywords: [
     "Traditional Nikah Pakistan",
-    "Nikah Khwan & Qazi in Pakistan",
-    "Nikah Khwan for home Nikah",
+    "Nikah Khawan & Qazi in Pakistan",
+    "Nikah Khawan for home Nikah",
     "Mosque Nikah service",
-    "Shadi hall Nikah Khwan",
+    "Shadi hall Nikah Khawan",
     "Registered Nikah Registrar Lahore Karachi Islamabad",
   ],
 });
@@ -40,61 +40,61 @@ const TRADITIONAL_CITIES = [
     city: "Lahore",
     href: "/traditional-nikah/lahore",
     image: "/images/city-lahore.webp",
-    imageAlt: "Badshahi Mosque in Lahore representing Nikah Khwans in Lahore",
-    tagline: "Nikah Khwan in Lahore",
+    imageAlt: "Badshahi Mosque in Lahore representing Nikah Khawans in Lahore",
+    tagline: "Nikah Khawan in Lahore",
     areas:
       "Serving DHA, Gulberg, Model Town, Johar Town, Cantt, and Bahria Town with MCL & LCB registration.",
-    ctaLabel: "Explore Lahore Nikah Khwans",
+    ctaLabel: "Explore Lahore Nikah Khawans",
   },
   {
     city: "Karachi",
     href: "/traditional-nikah/karachi",
     image: "/images/city-karachi.webp",
-    imageAlt: "Mazar-e-Quaid in Karachi representing Nikah Khwans in Karachi",
-    tagline: "Nikah Khwan in Karachi",
+    imageAlt: "Mazar-e-Quaid in Karachi representing Nikah Khawans in Karachi",
+    tagline: "Nikah Khawan in Karachi",
     areas:
       "Covering DHA, Clifton, PECHS, Gulshan, and North Nazimabad with TMC & CBC registration.",
-    ctaLabel: "Explore Karachi Nikah Khwans",
+    ctaLabel: "Explore Karachi Nikah Khawans",
   },
   {
     city: "Islamabad",
     href: "/traditional-nikah/islamabad",
     image: "/images/city-islamabad.webp",
-    imageAlt: "Faisal Mosque in Islamabad representing Nikah Khwans in Islamabad",
-    tagline: "Nikah Khwan in Islamabad",
+    imageAlt: "Faisal Mosque in Islamabad representing Nikah Khawans in Islamabad",
+    tagline: "Nikah Khawan in Islamabad",
     areas:
       "Serving F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave with ICT & MoFA-ready paperwork.",
-    ctaLabel: "Explore Islamabad Nikah Khwans",
+    ctaLabel: "Explore Islamabad Nikah Khawans",
   },
   {
     city: "Rawalpindi",
     href: "/traditional-nikah/rawalpindi",
     image: "/images/city-rawalpindi.webp",
-    imageAlt: "Historic architecture in Rawalpindi representing Nikah Khwans in Rawalpindi",
-    tagline: "Nikah Khwan in Rawalpindi",
+    imageAlt: "Historic architecture in Rawalpindi representing Nikah Khawans in Rawalpindi",
+    tagline: "Nikah Khawan in Rawalpindi",
     areas:
       "Covering Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town with RCB & MCR registration.",
-    ctaLabel: "Explore Rawalpindi Nikah Khwans",
+    ctaLabel: "Explore Rawalpindi Nikah Khawans",
   },
   {
     city: "Faisalabad",
     href: "/traditional-nikah/faisalabad",
     image: "/images/city-faisalabad.webp",
-    imageAlt: "Clock Tower in Faisalabad representing Nikah Khwans in Faisalabad",
-    tagline: "Nikah Khwan in Faisalabad",
+    imageAlt: "Clock Tower in Faisalabad representing Nikah Khawans in Faisalabad",
+    tagline: "Nikah Khawan in Faisalabad",
     areas:
       "Serving D Ground, Peoples Colony, Madina Town, Civil Lines, and Canal Road with Union Council registration.",
-    ctaLabel: "Explore Faisalabad Nikah Khwans",
+    ctaLabel: "Explore Faisalabad Nikah Khawans",
   },
   {
     city: "Multan",
     href: "/traditional-nikah/multan",
     image: "/images/city-multan.webp",
-    imageAlt: "Tomb of Shah Rukn-e-Alam in Multan representing Nikah Khwans in Multan",
-    tagline: "Nikah Khwan in Multan",
+    imageAlt: "Tomb of Shah Rukn-e-Alam in Multan representing Nikah Khawans in Multan",
+    tagline: "Nikah Khawan in Multan",
     areas:
       "Covering Multan Cantt, Gulgasht, Bosan Road, Model Town, and DHA Multan with MCB & UC registration.",
-    ctaLabel: "Explore Multan Nikah Khwans",
+    ctaLabel: "Explore Multan Nikah Khawans",
   },
 ];
 
@@ -124,7 +124,7 @@ const CEREMONY_STEPS = [
     step: "01",
     title: "Select Your City & Registrar",
     detail:
-      "Browse verified Nikah Khwans in your city and connect directly via Call or WhatsApp to lock your ceremony date and time.",
+      "Browse verified Nikah Khawans in your city and connect directly via Call or WhatsApp to lock your ceremony date and time.",
   },
   {
     step: "02",
@@ -136,7 +136,7 @@ const CEREMONY_STEPS = [
     step: "03",
     title: "Khutbah & Ijab-o-Qubool",
     detail:
-      "Your Nikah Khwan conducts the ceremony in Urdu, Arabic, or English, confirms mutual consent, and completes signatures.",
+      "Your Nikah Khawan conducts the ceremony in Urdu, Arabic, or English, confirms mutual consent, and completes signatures.",
   },
   {
     step: "04",
@@ -158,12 +158,12 @@ const FAQS = [
   {
     question: "Where can a Traditional Nikah be conducted in Pakistan?",
     answer:
-      "A Traditional Nikah can be conducted at your home, a local masjid, or a wedding marquee / shadi hall. Licensed Nikah Khwans on Book My Nikah travel to your chosen venue across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
+      "A Traditional Nikah can be conducted at your home, a local masjid, or a wedding marquee / shadi hall. Licensed Nikah Khawans on Book My Nikah travel to your chosen venue across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
   },
   {
     question: "Can the Nikah Khutbah be delivered in English and Urdu?",
     answer:
-      "Yes. Many verified Nikah Khwans listed on Book My Nikah are fluent in Urdu, English, Arabic, and regional languages and can explain the Nikah sermon and vows in English for guests.",
+      "Yes. Many verified Nikah Khawans listed on Book My Nikah are fluent in Urdu, English, Arabic, and regional languages and can explain the Nikah sermon and vows in English for guests.",
   },
   {
     question: "How is the Nikah Nama registered after a Traditional Nikah?",
@@ -171,19 +171,19 @@ const FAQS = [
       "Under Section 5 of the Muslim Family Laws Ordinance 1961, the licensed Nikah Registrar enters your signed Nikah Nama into the official Union Council register, enabling you to obtain your NADRA Marriage Registration Certificate (MRC).",
   },
   {
-    question: "How early should we book a Nikah Khwan for a weekend event?",
+    question: "How early should we book a Nikah Khawan for a weekend event?",
     answer:
       "For Friday, Saturday, or Sunday ceremonies—especially during peak wedding months—we recommend booking at least 1 to 2 weeks in advance.",
   },
   {
     question: "Can the bride and groom review Nikah Nama Columns 13–19 before signing?",
     answer:
-      "Yes. Both families should review Haq Mehr (Columns 13–16), special conditions (Column 17), and delegated divorce rights (Column 18) with the Nikah Khwan 24–48 hours before the ceremony.",
+      "Yes. Both families should review Haq Mehr (Columns 13–16), special conditions (Column 17), and delegated divorce rights (Column 18) with the Nikah Khawan 24–48 hours before the ceremony.",
   },
   {
     question: "What happens if a Traditional Nikah is held at a masjid or marquee outside our home ward?",
     answer:
-      "Your Nikah Khwan registers the marriage in the Union Council or Cantonment Board ward where the ceremony takes place, or guides you on the exact ward office for your NADRA MRC.",
+      "Your Nikah Khawan registers the marriage in the Union Council or Cantonment Board ward where the ceremony takes place, or guides you on the exact ward office for your NADRA MRC.",
   },
 ];
 
@@ -222,7 +222,7 @@ export default function TraditionalNikahPage() {
         "Multan",
       ],
       description:
-        "Licensed, Union Council registered Nikah Khwans for Traditional Nikah ceremonies at homes, masjids, and wedding halls across Pakistan.",
+        "Licensed, Union Council registered Nikah Khawans for Traditional Nikah ceremonies at homes, masjids, and wedding halls across Pakistan.",
     },
     {
       "@context": "https://schema.org",
@@ -247,12 +247,12 @@ export default function TraditionalNikahPage() {
             { label: "Traditional Nikah" },
           ]}
           badge="In-Person Ceremony & Union Council Registration"
-          title="Nikah Khwan &amp; Qazi Service in Pakistan"
-          description="Book a verified, Union Council licensed Nikah Khwan for your home, masjid, or shadi hall ceremony in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan."
+          title="Nikah Khawan &amp; Qazi Service in Pakistan"
+          description="Book a verified, Union Council licensed Nikah Khawan for your home, masjid, or shadi hall ceremony in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan."
           imageSrc="/images/service-traditional.webp"
           imageAlt="Traditional Pakistani mosque courtyard for in-person Nikah ceremony"
           primaryCta={{
-            label: "Browse Traditional Nikah Khwans",
+            label: "Browse Traditional Nikah Khawans",
             href: "#available-nikah-khwans",
           }}
           secondaryCta={{
@@ -265,8 +265,8 @@ export default function TraditionalNikahPage() {
         <ServiceCityCards
           headingId="traditional-cities-heading"
           eyebrow="City-Specific Services"
-          title="Book a Nikah Khwan by City"
-          subtitle="Select your city for local venue coverage, Union Council / Cantonment registration guidance, and registered Nikah Khwan services."
+          title="Book a Nikah Khawan by City"
+          subtitle="Select your city for local venue coverage, Union Council / Cantonment registration guidance, and registered Nikah Khawan services."
           cities={TRADITIONAL_CITIES}
         />
 
@@ -307,7 +307,7 @@ export default function TraditionalNikahPage() {
           </div>
         </section>
 
-        {/* Live Verified Traditional Nikah Khwans */}
+        {/* Live Verified Traditional Nikah Khawans */}
         <section
           id="available-nikah-khwans"
           className="border-t border-brand-border bg-brand-bg py-14 lg:py-18"
@@ -315,7 +315,7 @@ export default function TraditionalNikahPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
               <h2 className="font-serif text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl">
-                Verified Traditional Nikah Khwans
+                Verified Traditional Nikah Khawans
               </h2>
               <p className="mt-2 text-sm text-brand-ink-secondary">
                 Filter by city and connect directly via Call or WhatsApp.

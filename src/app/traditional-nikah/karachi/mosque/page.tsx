@@ -15,14 +15,14 @@ import { VENUE_IMAGES } from "@/components/services/TraditionalVenueCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah in Masjid in Karachi — Nikah Khwan, Rules & Registration",
+  title: "Nikah in Masjid in Karachi — Nikah Khawan, Rules & Registration",
   description:
-    "Book a registered Nikah Khwan for a Masjid Nikah in Karachi (Masjid-e-Tooba DHA, Bait-ul-Mukarram Gulshan, Memon Masjid, Clifton, North Nazimabad) with official TMC or CBC Nikah Nama registration.",
+    "Book a registered Nikah Khawan for a Masjid Nikah in Karachi (Masjid-e-Tooba DHA, Bait-ul-Mukarram Gulshan, Memon Masjid, Clifton, North Nazimabad) with official TMC or CBC Nikah Nama registration.",
   path: "/traditional-nikah/karachi/mosque",
   keywords: [
     "Nikah in Masjid in Karachi",
     "Mosque Nikah Karachi",
-    "Nikah Khwan for Masjid Karachi",
+    "Nikah Khawan for Masjid Karachi",
     "Masjid-e-Tooba Nikah booking",
     "Qazi for Masjid Nikah Karachi",
   ],
@@ -66,15 +66,15 @@ const MASJID_SLOTS = [
   },
   {
     slot: "After Maghrib or Isha",
-    note: "Convenient for working guests in Saddar, PECHS, and Clifton. Our Nikah Khwan arrives 15 minutes prior to pre-check CNICs before Jamaat finishes.",
+    note: "Convenient for working guests in Saddar, PECHS, and Clifton. Our Nikah Khawan arrives 15 minutes prior to pre-check CNICs before Jamaat finishes.",
   },
 ];
 
 const MOSQUE_FAQS = [
   {
-    question: "Can we bring our own registered Nikah Khwan or Qazi to a Karachi mosque?",
+    question: "Can we bring our own registered Nikah Khawan or Qazi to a Karachi mosque?",
     answer:
-      "In most neighborhood mosques in DHA, Clifton, Gulshan, and North Nazimabad, families may bring their own Union Council (TMC) or Clifton Cantonment Board (CBC) registered Nikah Khwan or Qazi after informing the Masjid committee or Imam in advance.",
+      "In most neighborhood mosques in DHA, Clifton, Gulshan, and North Nazimabad, families may bring their own Union Council (TMC) or Clifton Cantonment Board (CBC) registered Nikah Khawan or Qazi after informing the Masjid committee or Imam in advance.",
   },
   {
     question: "How is the bride's consent taken if the Karachi mosque has no ladies' section?",
@@ -84,12 +84,12 @@ const MOSQUE_FAQS = [
   {
     question: "Are 18+ CNICs strictly checked for a Masjid Nikah in Karachi?",
     answer:
-      "Yes. Under the Sindh Child Marriage Restraint Act 2013, both bride and groom must be at least 18 years old with original CNICs or NICOPs verified by the Nikah Khwan before the Khutbah.",
+      "Yes. Under the Sindh Child Marriage Restraint Act 2013, both bride and groom must be at least 18 years old with original CNICs or NICOPs verified by the Nikah Khawan before the Khutbah.",
   },
   {
     question: "Does a Masjid Nikah in Karachi include an official NADRA-ready Nikah Nama?",
     answer:
-      "Yes. Our registered Nikah Khwan issues the official 4-part Urdu Nikah Nama and enters it into the relevant Karachi TMC Union Council or Clifton Cantonment Board (CBC) register for NADRA MRC.",
+      "Yes. Our registered Nikah Khawan issues the official 4-part Urdu Nikah Nama and enters it into the relevant Karachi TMC Union Council or Clifton Cantonment Board (CBC) register for NADRA MRC.",
   },
   {
     question: "What should the family bring to the mosque for the Nikah?",
@@ -97,19 +97,19 @@ const MOSQUE_FAQS = [
       "Bring original CNICs of the bride, groom, and two adult Muslim witnesses, plus agreed Haq Mehr and Columns 13–19 details. Dates (chuharay) or sweets are optional per family tradition.",
   },
   {
-    question: "How early should we book a Nikah Khwan for a Friday Masjid Nikah in Karachi?",
+    question: "How early should we book a Nikah Khawan for a Friday Masjid Nikah in Karachi?",
     answer:
       "For Friday (Jummah) or weekend Asr slots in DHA, Clifton, and Gulshan, booking 5 to 7 days in advance is recommended so both Masjid timing and registrar availability are locked.",
   },
   {
-    question: "How much does a Masjid Nikah Khwan in Karachi charge?",
+    question: "How much does a Masjid Nikah Khawan in Karachi charge?",
     answer:
       "Charges depend on your Karachi area (DHA/Clifton vs. Gulshan/North Nazimabad), prayer slot, and whether you only need ceremony solemnization or full TMC/CBC register entry. All fees are shared upfront on WhatsApp.",
   },
   {
     question: "Can we request a bilingual Urdu and English Khutbah at a Karachi mosque?",
     answer:
-      "Yes. Mention your language preference when booking on WhatsApp and we will assign a bilingual Karachi Nikah Khwan.",
+      "Yes. Mention your language preference when booking on WhatsApp and we will assign a bilingual Karachi Nikah Khawan.",
   },
 ];
 
@@ -188,10 +188,10 @@ export default function KarachiMosqueNikahPage() {
           ]}
           badge="Karachi · Sunnah Masjid Ceremony"
           title="Nikah in Masjid in Karachi"
-          description="Book a Union Council or Cantonment Board registered Nikah Khwan for a dignified Masjid Nikah across DHA, Clifton, PECHS, Gulshan-e-Iqbal, Saddar, and North Nazimabad."
+          description="Book a Union Council or Cantonment Board registered Nikah Khawan for a dignified Masjid Nikah across DHA, Clifton, PECHS, Gulshan-e-Iqbal, Saddar, and North Nazimabad."
           imageSrc={VENUE_IMAGES.mosque}
           imageAlt="Pakistani mosque courtyard prepared for a Nikah ceremony in Karachi"
-          primaryCta={{ label: "Book Karachi Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Karachi Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "All Karachi Venues", href: "/traditional-nikah/karachi" }}
         />
 
@@ -211,10 +211,10 @@ export default function KarachiMosqueNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans for Masjid Nikah in Karachi
+              Registered Nikah Khawans for Masjid Nikah in Karachi
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
-              Contact our Karachi Nikah Khwan directly on WhatsApp to confirm your mosque, prayer slot, and documentation.
+              Contact our Karachi Nikah Khawan directly on WhatsApp to confirm your mosque, prayer slot, and documentation.
             </p>
             <div className="mt-8">
               <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-brand-bg" />}>
@@ -296,7 +296,7 @@ export default function KarachiMosqueNikahPage() {
               <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 shadow-xs">
                 <div className="flex items-center gap-2 text-brand-primary">
                   <ShieldCheck className="h-5 w-5" />
-                  <h3 className="font-serif text-lg font-bold">What Our Nikah Khwan Brings</h3>
+                  <h3 className="font-serif text-lg font-bold">What Our Nikah Khawan Brings</h3>
                 </div>
                 <ul className="mt-4 space-y-2.5 text-sm text-brand-ink-secondary">
                   <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />Official 4-part Urdu Nikah Nama booklet &amp; registered Union Council stamp.</li>

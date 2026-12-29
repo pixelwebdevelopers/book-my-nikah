@@ -15,12 +15,12 @@ import { CitySeoDeepDive } from "@/components/cities/CitySeoDeepDive";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Registration & Nikah Khwan in Islamabad — Online & Court Marriage",
+  title: "Nikah Registration & Nikah Khawan in Islamabad — Online & Court Marriage",
   description:
-    "Book registered Nikah Khwan services in Islamabad for Traditional Nikah, Online Nikah, and Court Marriage across F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave.",
+    "Book registered Nikah Khawan services in Islamabad for Traditional Nikah, Online Nikah, and Court Marriage across F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave.",
   path: "/islamabad",
   keywords: [
-    "Nikah Khwan in Islamabad",
+    "Nikah Khawan in Islamabad",
     "Nikah services Islamabad",
     "Court Marriage in Islamabad",
     "Online Nikah Islamabad",
@@ -56,7 +56,7 @@ const ISLAMABAD_PROCESS = [
     step: "03",
     title: "Bilingual Khutbah & Signing",
     detail:
-      "Your Nikah Khwan conducts the ceremony in Urdu, Arabic, or English and completes all four copies of the official Nikah Nama.",
+      "Your Nikah Khawan conducts the ceremony in Urdu, Arabic, or English and completes all four copies of the official Nikah Nama.",
   },
   {
     step: "04",
@@ -70,7 +70,7 @@ const ISLAMABAD_FAQS = [
   {
     question: "What Nikah services are available in Islamabad on BookMyNikah?",
     answer:
-      "Families in Islamabad can book ICT-licensed Nikah Khwans for Traditional Nikah (home, masjid, marquee), Online Nikah via Google Meet/Zoom, and same-day Court Marriage chambers in F-8 Markaz, Blue Area, and G-10.",
+      "Families in Islamabad can book ICT-licensed Nikah Khawans for Traditional Nikah (home, masjid, marquee), Online Nikah via Google Meet/Zoom, and same-day Court Marriage chambers in F-8 Markaz, Blue Area, and G-10.",
   },
   {
     question: "Are Islamabad marriage documents eligible for MoFA & Embassy attestation?",
@@ -78,14 +78,14 @@ const ISLAMABAD_FAQS = [
       "Yes. Marriages registered with Islamabad Capital Territory (ICT) Union Councils yield computerized NADRA MRCs eligible for Ministry of Foreign Affairs (MoFA) attestation in Islamabad.",
   },
   {
-    question: "Do Islamabad Nikah Khwans deliver bilingual English/Urdu Khutbahs?",
+    question: "Do Islamabad Nikah Khawans deliver bilingual English/Urdu Khutbahs?",
     answer:
       "Yes. Several verified scholars in Islamabad deliver bilingual Urdu and English Nikah sermons for local and international guests.",
   },
   {
-    question: "Which sectors of Islamabad are covered by your Nikah Khwans?",
+    question: "Which sectors of Islamabad are covered by your Nikah Khawans?",
     answer:
-      "Verified Nikah Khwans serve F-6, F-7, F-8, F-10, F-11, G-11, E-7, E-11, Chak Shahzad, Gulberg Greens, DHA Islamabad, and Bahria Enclave.",
+      "Verified Nikah Khawans serve F-6, F-7, F-8, F-10, F-11, G-11, E-7, E-11, Chak Shahzad, Gulberg Greens, DHA Islamabad, and Bahria Enclave.",
   },
   {
     question: "Can a foreign national marry a Pakistani citizen in Islamabad?",
@@ -108,7 +108,7 @@ export default function IslamabadCityHubPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan, Online Nikah & Court Marriage in Islamabad",
+      name: "Nikah Khawan, Online Nikah & Court Marriage in Islamabad",
       areaServed: { "@type": "City", name: "Islamabad" },
       provider: { "@type": "Organization", name: siteConfig.name },
       url: `${siteConfig.url}/islamabad`,
@@ -123,9 +123,9 @@ export default function IslamabadCityHubPage() {
       })),
     },
     buildHowToSchema({
-      name: "How to Book a Nikah Khwan & Register a Marriage in Islamabad",
+      name: "How to Book a Nikah Khawan & Register a Marriage in Islamabad",
       description:
-        "Four steps to book an ICT-licensed Nikah Khwan and register a marriage in Islamabad.",
+        "Four steps to book an ICT-licensed Nikah Khawan and register a marriage in Islamabad.",
       steps: ISLAMABAD_PROCESS.map((s) => ({ name: s.title, text: s.detail })),
     }),
   ];
@@ -139,12 +139,12 @@ export default function IslamabadCityHubPage() {
         <PageHero
           breadcrumbs={[{ label: "Home", href: "/" }, { label: "Islamabad" }]}
           badge="Islamabad · ICT & MoFA Ready"
-          title="Nikah Khwan & Nikah Registration in Islamabad"
-          description="Connect directly with ICT-licensed Nikah Khwans in Islamabad for Traditional Nikah, Online Nikah, and Court Marriage across F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave."
+          title="Nikah Khawan & Nikah Registration in Islamabad"
+          description="Connect directly with ICT-licensed Nikah Khawans in Islamabad for Traditional Nikah, Online Nikah, and Court Marriage across F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave."
           imageSrc="/images/city-islamabad.webp"
           imageAlt="Shah Faisal Mosque in Islamabad representing verified Nikah services in Islamabad"
           primaryCta={{
-            label: "Book Islamabad Nikah Khwan",
+            label: "Book Islamabad Nikah Khawan",
             href: "#providers",
           }}
           secondaryCta={{
@@ -157,7 +157,7 @@ export default function IslamabadCityHubPage() {
           headingId="islamabad-hub-summary"
           eyebrow="Islamabad Overview"
           title="Marriage Registration & Nikah Services in Islamabad"
-          directAnswer="BookMyNikah connects families in Islamabad with ICT Union Council licensed Nikah Khwans for Traditional Nikah ceremonies, discreet Court Marriage chambers in F-8 and Blue Area, and Online Nikah for overseas spouses—with NADRA MRC and MoFA attestation readiness."
+          directAnswer="BookMyNikah connects families in Islamabad with ICT Union Council licensed Nikah Khawans for Traditional Nikah ceremonies, discreet Court Marriage chambers in F-8 and Blue Area, and Online Nikah for overseas spouses—with NADRA MRC and MoFA attestation readiness."
           rows={[
             { label: "Services Available", value: "Traditional Nikah, Online Nikah & Court Marriage" },
             { label: "Key Sectors", value: "F-6, F-7, F-8, F-10, E-11, DHA, Bahria Enclave" },

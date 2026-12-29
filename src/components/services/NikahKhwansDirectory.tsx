@@ -185,7 +185,7 @@ export function NikahKhwansDirectory({
                 href={`/traditional-nikah/${citySlug}`}
                 className="inline-flex items-center gap-1 text-brand-primary hover:text-brand-accent-ink"
               >
-                <span>Nikah Khwan in {selectedCity}</span>
+                <span>Nikah Khawan in {selectedCity}</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
               <Link
@@ -205,7 +205,7 @@ export function NikahKhwansDirectory({
         <span>
           Showing <strong className="text-brand-ink">{filtered.length}</strong>{" "}
           verified{" "}
-          {filtered.length === 1 ? "Nikah Khwan" : "Nikah Khwans"}
+          {filtered.length === 1 ? "Nikah Khawan" : "Nikah Khawans"}
           {selectedCity !== "ALL" ? ` in ${selectedCity}` : " across Pakistan"}
         </span>
         {selectedCity !== "ALL" || selectedService !== "ALL" ? (
@@ -225,7 +225,7 @@ export function NikahKhwansDirectory({
       {/* Providers Grid */}
       {filtered.length === 0 ? (
         <div className="mt-6 rounded-2xl border border-brand-border bg-brand-surface p-8 text-center text-sm text-brand-ink-secondary">
-          No verified Nikah Khwans match the selected filter right now. Try
+          No verified Nikah Khawans match the selected filter right now. Try
           resetting your filters above.
         </div>
       ) : (
@@ -248,7 +248,7 @@ export function NikahKhwansDirectory({
                   {nk.avatarUrl ? (
                     <Image
                       src={nk.avatarUrl}
-                      alt={`${nk.name} — Nikah Khwan in ${nk.city}`}
+                      alt={`${nk.name} — Nikah Khawan in ${nk.city}`}
                       fill
                       unoptimized
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"

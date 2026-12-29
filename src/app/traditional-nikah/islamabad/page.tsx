@@ -23,16 +23,16 @@ import { TraditionalVenueCards } from "@/components/services/TraditionalVenueCar
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan in Islamabad — Qazi for Home & Masjid Nikah",
+  title: "Nikah Khawan in Islamabad — Qazi for Home & Masjid Nikah",
   description:
-    "Book an ICT Union Council registered Nikah Khwan in Islamabad for home, Faisal Mosque vicinity, or marquee Nikah ceremonies across F-6, F-7, F-8, F-10, F-11, E-11, DHA, and Bahria Enclave.",
+    "Book an ICT Union Council registered Nikah Khawan in Islamabad for home, Faisal Mosque vicinity, or marquee Nikah ceremonies across F-6, F-7, F-8, F-10, F-11, E-11, DHA, and Bahria Enclave.",
   path: "/traditional-nikah/islamabad",
   keywords: [
-    "Nikah Khwan in Islamabad",
+    "Nikah Khawan in Islamabad",
     "Nikah Registrar Islamabad",
     "Traditional Nikah Islamabad",
-    "Nikah Khwan F-6 F-7 F-8 Islamabad",
-    "Faisal Mosque Nikah Khwan",
+    "Nikah Khawan F-6 F-7 F-8 Islamabad",
+    "Faisal Mosque Nikah Khawan",
   ],
 });
 
@@ -52,7 +52,7 @@ const VENUE_FORMATS = [
     icon: Home,
     title: "Sector Residences & Farmhouses",
     description:
-      "Calm, punctual Nikah Khwans for intimate home ceremonies in F-6, F-7, E-7, and Chak Shahzad farmhouses.",
+      "Calm, punctual Nikah Khawans for intimate home ceremonies in F-6, F-7, E-7, and Chak Shahzad farmhouses.",
   },
   {
     icon: Landmark,
@@ -71,7 +71,7 @@ const VENUE_FORMATS = [
 const ISLAMABAD_STEPS = [
   {
     step: "01",
-    title: "Book Your Islamabad Nikah Khwan",
+    title: "Book Your Islamabad Nikah Khawan",
     detail:
       "Select a verified registrar serving your Islamabad sector, DHA, or Bahria Enclave and confirm directly via Call or WhatsApp.",
   },
@@ -85,7 +85,7 @@ const ISLAMABAD_STEPS = [
     step: "03",
     title: "Bilingual Khutbah & Signing",
     detail:
-      "Your Nikah Khwan conducts the ceremony in Urdu, Arabic, or English and completes all four copies of the official Nikah Nama.",
+      "Your Nikah Khawan conducts the ceremony in Urdu, Arabic, or English and completes all four copies of the official Nikah Nama.",
   },
   {
     step: "04",
@@ -97,24 +97,24 @@ const ISLAMABAD_STEPS = [
 
 const ISLAMABAD_FAQS = [
   {
-    question: "Which sectors of Islamabad do your Nikah Khwans cover?",
+    question: "Which sectors of Islamabad do your Nikah Khawans cover?",
     answer:
-      "Verified Nikah Khwans cover all central Islamabad sectors (F-6, F-7, F-8, F-10, F-11, G-11, E-7, E-11, I-8), Chak Shahzad, Gulberg Greens, DHA Islamabad, and Bahria Enclave.",
+      "Verified Nikah Khawans cover all central Islamabad sectors (F-6, F-7, F-8, F-10, F-11, G-11, E-7, E-11, I-8), Chak Shahzad, Gulberg Greens, DHA Islamabad, and Bahria Enclave.",
   },
   {
     question: "Can we get an English Nikah Khutbah and MoFA-ready documentation?",
     answer:
-      "Yes. Many Islamabad Nikah Khwans deliver bilingual Urdu/English sermons and ensure the Urdu Nikah Nama is cleanly filled so you can smoothly apply for NADRA MRC and Ministry of Foreign Affairs (MoFA) attestation.",
+      "Yes. Many Islamabad Nikah Khawans deliver bilingual Urdu/English sermons and ensure the Urdu Nikah Nama is cleanly filled so you can smoothly apply for NADRA MRC and Ministry of Foreign Affairs (MoFA) attestation.",
   },
   {
     question: "Where is an Islamabad Traditional Nikah registered?",
     answer:
-      "Your Nikah Khwan registers the Nikah Nama with the relevant Islamabad Capital Territory (ICT) Union Council or CDA sector office, enabling you to collect your computerized NADRA Marriage Registration Certificate.",
+      "Your Nikah Khawan registers the Nikah Nama with the relevant Islamabad Capital Territory (ICT) Union Council or CDA sector office, enabling you to collect your computerized NADRA Marriage Registration Certificate.",
   },
   {
-    question: "Do Islamabad Nikah Khwans also travel to Rawalpindi or Bahria Town?",
+    question: "Do Islamabad Nikah Khawans also travel to Rawalpindi or Bahria Town?",
     answer:
-      "Yes, most Islamabad-based Nikah Khwans also serve DHA Islamabad, Bahria Town, and nearby Rawalpindi venues upon confirmation.",
+      "Yes, most Islamabad-based Nikah Khawans also serve DHA Islamabad, Bahria Town, and nearby Rawalpindi venues upon confirmation.",
   },
   {
     question: "What documents are needed for a Traditional Nikah in Islamabad?",
@@ -124,7 +124,7 @@ const ISLAMABAD_FAQS = [
   {
     question: "How soon can we get a NADRA MRC in Islamabad after the Nikah?",
     answer:
-      "After your Nikah Khwan deposits Copy 4 in the ICT Union Council register, the computerized NADRA Marriage Registration Certificate is typically issued within 3 to 7 working days.",
+      "After your Nikah Khawan deposits Copy 4 in the ICT Union Council register, the computerized NADRA Marriage Registration Certificate is typically issued within 3 to 7 working days.",
   },
 ];
 
@@ -153,7 +153,7 @@ export default function TraditionalNikahIslamabadPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan & Traditional Nikah Services in Islamabad",
+      name: "Nikah Khawan & Traditional Nikah Services in Islamabad",
       serviceType: "In-Person Traditional Nikah Ceremony",
       areaServed: { "@type": "City", name: "Islamabad" },
       provider: {
@@ -173,9 +173,9 @@ export default function TraditionalNikahIslamabadPage() {
       })),
     },
     buildHowToSchema({
-      name: "How to Book a Nikah Khwan and Register a Nikah in Islamabad",
+      name: "How to Book a Nikah Khawan and Register a Nikah in Islamabad",
       description:
-        "Step-by-step process to book a verified Nikah Khwan in Islamabad and register your Nikah Nama with the ICT Union Council.",
+        "Step-by-step process to book a verified Nikah Khawan in Islamabad and register your Nikah Nama with the ICT Union Council.",
       steps: ISLAMABAD_STEPS.map((s) => ({ name: s.title, text: s.detail })),
     }),
   ];
@@ -193,12 +193,12 @@ export default function TraditionalNikahIslamabadPage() {
             { label: "Islamabad" },
           ]}
           badge="Islamabad Traditional Nikah"
-          title="Nikah Khwan & Qazi in Islamabad"
-          description="Book an ICT Union Council registered Nikah Khwan in Islamabad for home, masjid, or marquee ceremonies across F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave."
+          title="Nikah Khawan & Qazi in Islamabad"
+          description="Book an ICT Union Council registered Nikah Khawan in Islamabad for home, masjid, or marquee ceremonies across F-6, F-7, F-8, F-10, E-11, DHA, and Bahria Enclave."
           imageSrc="/images/traditional-islamabad.webp"
           imageAlt="Daytime Traditional Nikah ceremony in an Islamabad garden pavilion with Margalla Hills in the distance"
           primaryCta={{
-            label: "Book Islamabad Nikah Khwan",
+            label: "Book Islamabad Nikah Khawan",
             href: "#providers",
           }}
           secondaryCta={{ label: "Islamabad Nikah Process", href: "#process" }}
@@ -211,7 +211,7 @@ export default function TraditionalNikahIslamabadPage() {
           headingId="islamabad-nikah-summary"
           eyebrow="Islamabad Nikah At a Glance"
           title="Traditional Nikah & Registration Rules in Islamabad"
-          directAnswer="A Traditional Nikah in Islamabad is conducted by an ICT-licensed Nikah Khwan at your sector residence, masjid, or farmhouse. After the Khutbah and signing before two adult witnesses, the Nikah Nama is entered into the Islamabad Capital Territory (ICT) Union Council register for NADRA MRC and MoFA attestation."
+          directAnswer="A Traditional Nikah in Islamabad is conducted by an ICT-licensed Nikah Khawan at your sector residence, masjid, or farmhouse. After the Khutbah and signing before two adult witnesses, the Nikah Nama is entered into the Islamabad Capital Territory (ICT) Union Council register for NADRA MRC and MoFA attestation."
           rows={[
             { label: "Venue Options", value: "Sector Residence, Masjid, Farmhouse, or Marquee" },
             { label: "Registration Authority", value: "Islamabad Capital Territory (ICT) Union Council / CDA" },
@@ -246,7 +246,7 @@ export default function TraditionalNikahIslamabadPage() {
                   id="providers-heading"
                   className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl"
                 >
-                  Verified Nikah Khwans in Islamabad
+                  Verified Nikah Khawans in Islamabad
                 </h2>
               </div>
               <Link
@@ -398,7 +398,7 @@ export default function TraditionalNikahIslamabadPage() {
                 </h2>
                 <p className="mt-2 text-sm text-brand-ink-secondary">
                   Looking for legal office registration in Islamabad or a Nikah
-                  Khwan in another city?
+                  Khawan in another city?
                 </p>
                 <div className="mt-5 flex flex-col gap-2.5">
                   <Link
@@ -412,14 +412,14 @@ export default function TraditionalNikahIslamabadPage() {
                     href="/traditional-nikah/lahore"
                     className="inline-flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-accent"
                   >
-                    <span>Nikah Khwan in Lahore</span>
+                    <span>Nikah Khawan in Lahore</span>
                     <ArrowRight className="h-4 w-4 text-brand-primary" />
                   </Link>
                   <Link
                     href="/traditional-nikah/karachi"
                     className="inline-flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-accent"
                   >
-                    <span>Nikah Khwan in Karachi</span>
+                    <span>Nikah Khawan in Karachi</span>
                     <ArrowRight className="h-4 w-4 text-brand-primary" />
                   </Link>
                   <Link

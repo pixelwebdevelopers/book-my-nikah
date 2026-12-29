@@ -15,16 +15,16 @@ import { VENUE_IMAGES } from "@/components/services/TraditionalVenueCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan for Shadi Hall in Lahore — Marquee & Farmhouse Nikah",
+  title: "Nikah Khawan for Shadi Hall in Lahore — Marquee & Farmhouse Nikah",
   description:
-    "Book a punctual, registered Nikah Khwan & Qazi for your Shadi Hall, Marquee, or Farmhouse in Lahore (Bedian Road, Raiwind Road, Canal Bank, Gulberg, DHA, Johar Town) with official MCL or LCB registration.",
+    "Book a punctual, registered Nikah Khawan & Qazi for your Shadi Hall, Marquee, or Farmhouse in Lahore (Bedian Road, Raiwind Road, Canal Bank, Gulberg, DHA, Johar Town) with official MCL or LCB registration.",
   path: "/traditional-nikah/lahore/shadi-hall",
   keywords: [
-    "Nikah Khwan for Shadi Hall in Lahore",
-    "Nikah Khwan for Marquee Lahore",
-    "Bedian Road Farmhouse Nikah Khwan",
+    "Nikah Khawan for Shadi Hall in Lahore",
+    "Nikah Khawan for Marquee Lahore",
+    "Bedian Road Farmhouse Nikah Khawan",
     "Raiwind Road Marquee Qazi Lahore",
-    "Barat Nikah Khwan in Lahore",
+    "Barat Nikah Khawan in Lahore",
   ],
 });
 
@@ -37,7 +37,7 @@ const LAHORE_MARQUEE_TIMELINE = [
   {
     step: "02",
     title: "Punctual Farmhouse / Hall Arrival",
-    detail: "Our Lahore Nikah Khwan arrives 20–25 minutes before your slot—factoring in Bedian Road, Canal Bank, or Raiwind Road wedding traffic.",
+    detail: "Our Lahore Nikah Khawan arrives 20–25 minutes before your slot—factoring in Bedian Road, Canal Bank, or Raiwind Road wedding traffic.",
   },
   {
     step: "03",
@@ -89,7 +89,7 @@ const LAHORE_HALL_REVIEWS = [
     couple: "Haris & Noor",
     area: "Canal Bank Marquee, Lahore",
     quote:
-      "Our marquee schedule ran tight with the 10 PM Punjab curfew, yet our Nikah Khwan conducted a warm Urdu-English Khutbah and completed all paperwork smoothly.",
+      "Our marquee schedule ran tight with the 10 PM Punjab curfew, yet our Nikah Khawan conducted a warm Urdu-English Khutbah and completed all paperwork smoothly.",
   },
   {
     couple: "Taimoor & Sana",
@@ -101,14 +101,14 @@ const LAHORE_HALL_REVIEWS = [
 
 const LAHORE_HALL_FAQS = [
   {
-    question: "How do we schedule a Nikah Khwan around Lahore's 10:00 PM marriage hall curfew?",
+    question: "How do we schedule a Nikah Khawan around Lahore's 10:00 PM marriage hall curfew?",
     answer:
       "Under Punjab's Marriage Functions regulations, halls close at 10:00 PM. We recommend scheduling the Nikah between 7:45 PM and 8:45 PM so there is plenty of time for Ijab-o-Qubool, dinner, and Rukhsati.",
   },
   {
-    question: "Do your Lahore Nikah Khwans travel to Bedian Road farmhouses and Raiwind Road marquees?",
+    question: "Do your Lahore Nikah Khawans travel to Bedian Road farmhouses and Raiwind Road marquees?",
     answer:
-      "Yes. Our registered Lahore Nikah Khwans cover Bedian Road farmhouses, Raiwind Road marquees, DHA clubs, Gulberg/Canal Bank hotels, and Johar Town / Pine Avenue halls.",
+      "Yes. Our registered Lahore Nikah Khawans cover Bedian Road farmhouses, Raiwind Road marquees, DHA clubs, Gulberg/Canal Bank hotels, and Johar Town / Pine Avenue halls.",
   },
   {
     question: "Should we sign the Punjab Nikah Nama on stage or in the bridal room?",
@@ -118,7 +118,7 @@ const LAHORE_HALL_FAQS = [
   {
     question: "What if the Barat arrives late due to Canal Bank or Ring Road traffic?",
     answer:
-      "Keep your Nikah Khwan updated on WhatsApp. We build buffer time between evening bookings so reasonable Barat delays are handled smoothly.",
+      "Keep your Nikah Khawan updated on WhatsApp. We build buffer time between evening bookings so reasonable Barat delays are handled smoothly.",
   },
   {
     question: "Do we need to arrange sound/mics at the Lahore shadi hall?",
@@ -126,14 +126,14 @@ const LAHORE_HALL_FAQS = [
       "Yes—ask your hall coordinator to keep two working cordless microphones at the Nikah partition (pardah) so both sides hear the Ijab-o-Qubool clearly.",
   },
   {
-    question: "Can the Nikah Khwan deliver the Khutbah in both Urdu and English?",
+    question: "Can the Nikah Khawan deliver the Khutbah in both Urdu and English?",
     answer:
-      "Yes. Bilingual Urdu and English Nikah Khwans are available across Lahore—just mention this when messaging on WhatsApp.",
+      "Yes. Bilingual Urdu and English Nikah Khawans are available across Lahore—just mention this when messaging on WhatsApp.",
   },
   {
     question: "Is a Shadi Hall Nikah in Lahore registered for NADRA MRC?",
     answer:
-      "Yes. Our licensed Nikah Khwan enters the signed Punjab Nikah Nama in the relevant MCL, LCB, or Walton Cantonment register for your computerized NADRA MRC.",
+      "Yes. Our licensed Nikah Khawan enters the signed Punjab Nikah Nama in the relevant MCL, LCB, or Walton Cantonment register for your computerized NADRA MRC.",
   },
   {
     question: "How far in advance should we book for November–February or Eid wedding seasons in Lahore?",
@@ -165,7 +165,7 @@ export default function LahoreShadiHallNikahPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan for Shadi Hall in Lahore",
+      name: "Nikah Khawan for Shadi Hall in Lahore",
       serviceType: "Shadi Hall & Marquee Nikah Service",
       provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
       areaServed: { "@type": "City", name: "Lahore" },
@@ -195,11 +195,11 @@ export default function LahoreShadiHallNikahPage() {
             { label: "Shadi Hall / Marquee" },
           ]}
           badge="Lahore · Marquees, Halls & Farmhouses"
-          title="Nikah Khwan for Shadi Hall &amp; Marquee in Lahore"
-          description="Book a punctual, MCL &amp; LCB registered Nikah Khwan for your Shadi Hall, Marquee, or Farmhouse ceremony across Bedian Road, Raiwind Road, Canal Bank, Gulberg, DHA, and Johar Town."
+          title="Nikah Khawan for Shadi Hall &amp; Marquee in Lahore"
+          description="Book a punctual, MCL &amp; LCB registered Nikah Khawan for your Shadi Hall, Marquee, or Farmhouse ceremony across Bedian Road, Raiwind Road, Canal Bank, Gulberg, DHA, and Johar Town."
           imageSrc={VENUE_IMAGES["shadi-hall"]}
           imageAlt="Luxury Lahore shadi hall and marquee stage prepared for a Nikah ceremony"
-          primaryCta={{ label: "Book Hall Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Hall Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "All Lahore Venues", href: "/traditional-nikah/lahore" }}
         />
 
@@ -207,7 +207,7 @@ export default function LahoreShadiHallNikahPage() {
         <section className="border-t border-brand-border bg-brand-surface-warm py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              How Our Nikah Khwan Runs Your Lahore Marquee Ceremony
+              How Our Nikah Khawan Runs Your Lahore Marquee Ceremony
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {LAHORE_MARQUEE_TIMELINE.map((item) => (
@@ -226,7 +226,7 @@ export default function LahoreShadiHallNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans for Lahore Shadi Halls &amp; Farmhouses
+              Registered Nikah Khawans for Lahore Shadi Halls &amp; Farmhouses
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
               Message on WhatsApp with your marquee name, road corridor, and Barat date to reserve your slot.

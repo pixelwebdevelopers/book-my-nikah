@@ -101,11 +101,11 @@ export default function NikahKhwansListPage() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h1 className="text-2xl font-semibold tracking-tight text-brand-ink">
-              Nikah Khwans
+              Nikah Khawans
             </h1>
             <p className="mt-1 text-sm text-brand-ink-secondary">
               Add, edit, verify documents, or inspect Call &amp; WhatsApp stats
-              per Nikah Khwan.
+              per Nikah Khawan.
             </p>
           </div>
           <Link
@@ -113,7 +113,7 @@ export default function NikahKhwansListPage() {
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-brand-accent px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-accent-hover"
           >
             <UserPlus className="h-4 w-4" />
-            <span>Add Nikah Khwan</span>
+            <span>Add Nikah Khawan</span>
           </Link>
         </div>
 
@@ -169,7 +169,7 @@ export default function NikahKhwansListPage() {
             <table className="w-full text-left text-sm">
               <thead className="border-b border-brand-border bg-brand-surface-subtle text-xs uppercase text-brand-ink-secondary">
                 <tr>
-                  <th className="px-5 py-3.5 font-medium">Nikah Khwan</th>
+                  <th className="px-5 py-3.5 font-medium">Nikah Khawan</th>
                   <th className="px-5 py-3.5 font-medium">City &amp; Area</th>
                   <th className="px-5 py-3.5 font-medium">Services</th>
                   <th className="px-5 py-3.5 font-medium">Docs</th>
@@ -192,7 +192,7 @@ export default function NikahKhwansListPage() {
                       colSpan={showCalls ? 8 : 7}
                       className="px-5 py-10 text-center text-sm text-brand-ink-secondary"
                     >
-                      Loading Nikah Khwans...
+                      Loading Nikah Khawans...
                     </td>
                   </tr>
                 ) : items.length === 0 ? (
@@ -201,7 +201,7 @@ export default function NikahKhwansListPage() {
                       colSpan={showCalls ? 8 : 7}
                       className="px-5 py-10 text-center text-sm text-brand-ink-secondary"
                     >
-                      No Nikah Khwans found. Click &ldquo;Add Nikah Khwan&rdquo;
+                      No Nikah Khawans found. Click &ldquo;Add Nikah Khawan&rdquo;
                       to create your first listing.
                     </td>
                   </tr>
@@ -341,7 +341,7 @@ export default function NikahKhwansListPage() {
               id="delete-dialog-title"
               className="text-lg font-semibold text-brand-ink"
             >
-              Remove Nikah Khwan
+              Remove Nikah Khawan
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
               Are you sure you want to remove{" "}

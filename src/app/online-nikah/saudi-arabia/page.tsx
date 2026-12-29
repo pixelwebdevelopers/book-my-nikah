@@ -31,8 +31,8 @@ export const metadata: Metadata = constructMetadata({
 const KSA_STEPS = [
   {
     step: "01",
-    name: "Select a Verified Pakistani Nikah Khwan",
-    text: "Book an Online Nikah Khwan on BookMyNikah who coordinates with your family and two adult Muslim witnesses in Pakistan.",
+    name: "Select a Verified Pakistani Nikah Khawan",
+    text: "Book an Online Nikah Khawan on BookMyNikah who coordinates with your family and two adult Muslim witnesses in Pakistan.",
   },
   {
     step: "02",
@@ -80,7 +80,7 @@ const KSA_FAQS = [
   {
     question: "How long does Union Council registration take after a Saudi-to-Pakistan Online Nikah?",
     answer:
-      "Once the Nikah Khwan completes the live ceremony and signs with your Wakeel and two witnesses, the computerized NADRA MRC is typically issued within 3 to 7 working days.",
+      "Once the Nikah Khawan completes the live ceremony and signs with your Wakeel and two witnesses, the computerized NADRA MRC is typically issued within 3 to 7 working days.",
   },
 ];
 
@@ -131,11 +131,11 @@ export default function OnlineNikahSaudiPage() {
           ]}
           badge="Saudi Arabia to Pakistan · AST (+2 hrs PKT)"
           title="Online Nikah in Pakistan from Saudi Arabia"
-          description="Conduct a Shariah-compliant Online Nikah from Riyadh, Jeddah, Dammam, or Makkah with a licensed Pakistani Nikah Khwan, Wakalat Nama guidance, and Iqama-ready NADRA MRC."
+          description="Conduct a Shariah-compliant Online Nikah from Riyadh, Jeddah, Dammam, or Makkah with a licensed Pakistani Nikah Khawan, Wakalat Nama guidance, and Iqama-ready NADRA MRC."
           imageSrc="/images/resources/mofa-attestation-guide.webp"
           imageAlt="Evening Online Nikah video call setup for Saudi Arabia residents"
           primaryCta={{
-            label: "Book Online Nikah Khwan",
+            label: "Book Online Nikah Khawan",
             href: "#online-registrars",
           }}
           secondaryCta={{

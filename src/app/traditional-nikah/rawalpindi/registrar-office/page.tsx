@@ -217,7 +217,7 @@ export default function RawalpindiRegistrarOfficeNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans &amp; Registrars in Rawalpindi
+              Registered Nikah Khawans &amp; Registrars in Rawalpindi
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
               Message on WhatsApp to book a private chamber slot in Saddar, Chaklala Scheme III, or Satellite Town.

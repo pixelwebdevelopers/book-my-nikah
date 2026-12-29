@@ -27,7 +27,7 @@ export const metadata: Metadata = constructMetadata({
 
 const COST_FACTORS = [
   {
-    item: "Licensed Nikah Khwan & Nikah Nama Fee",
+    item: "Licensed Nikah Khawan & Nikah Nama Fee",
     detail:
       "Covers preparation of the 4-part official Urdu Nikah Nama, Khutbah, and official register entry.",
   },

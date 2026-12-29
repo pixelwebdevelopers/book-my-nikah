@@ -6,7 +6,7 @@ import { LegalPageLayout } from "@/components/layout/LegalPageLayout";
 export const metadata: Metadata = constructMetadata({
   title: "Legal Disclaimer",
   description:
-    "Important legal disclaimer regarding Nikah Khwan listings, Shariah guidance, and court marriage services on BookMyNikah.",
+    "Important legal disclaimer regarding Nikah Khawan listings, Shariah guidance, and court marriage services on BookMyNikah.",
   path: "/disclaimer",
 });
 
@@ -20,7 +20,7 @@ export default function DisclaimerPage() {
 
       <h2>1. Independent Service Providers</h2>
       <p>
-        Nikah Khwans and Nikah Registrars listed on {siteConfig.name} are
+        Nikah Khawans and Nikah Registrars listed on {siteConfig.name} are
         independent professionals. {siteConfig.name} is not a law firm, court,
         or government Union Council office, and does not directly perform Nikah
         ceremonies or issue government marriage certificates.

@@ -101,8 +101,8 @@ export function ServiceProvidersList({
       {filtered.length === 0 ? (
         <div className="mt-8 rounded-2xl border border-brand-border bg-brand-surface p-8 text-center text-sm text-brand-ink-secondary">
           {hideCityFilter
-            ? `No registered Nikah Khwans are currently available for ${selectedCity} under this service.`
-            : `No registered Nikah Khwans available for ${selectedCity} under this service yet. Try selecting "All Cities" above.`}
+            ? `No registered Nikah Khawans are currently available for ${selectedCity} under this service.`
+            : `No registered Nikah Khawans available for ${selectedCity} under this service yet. Try selecting "All Cities" above.`}
         </div>
       ) : filtered.length === 1 ? (
         (() => {
@@ -116,7 +116,7 @@ export function ServiceProvidersList({
                 {nk.avatarUrl ? (
                   <Image
                     src={nk.avatarUrl}
-                    alt={`${nk.name} — Nikah Khwan in ${nk.city}`}
+                    alt={`${nk.name} — Nikah Khawan in ${nk.city}`}
                     fill
                     unoptimized
                     sizes="(max-width: 640px) 128px, (max-width: 768px) 192px, 288px"
@@ -201,7 +201,7 @@ export function ServiceProvidersList({
                   {nk.avatarUrl ? (
                     <Image
                       src={nk.avatarUrl}
-                      alt={`${nk.name} — Nikah Khwan in ${nk.city}`}
+                      alt={`${nk.name} — Nikah Khawan in ${nk.city}`}
                       fill
                       unoptimized
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 224px"
@@ -294,7 +294,7 @@ export function ServiceProvidersList({
                   {nk.avatarUrl ? (
                     <Image
                       src={nk.avatarUrl}
-                      alt={`${nk.name} — Nikah Khwan in ${nk.city}`}
+                      alt={`${nk.name} — Nikah Khawan in ${nk.city}`}
                       fill
                       unoptimized
                       sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"

@@ -32,7 +32,7 @@ const HOW_IT_WORKS = [
     icon: PhoneCall,
     title: "Ceremony & Nikah Nama",
     description:
-      "Our registered Nikah Khwan conducts the ceremony and completes your official Nikah Nama registration.",
+      "Our registered Nikah Khawan conducts the ceremony and completes your official Nikah Nama registration.",
   },
 ];
 
@@ -59,7 +59,7 @@ const COMPLIANCE_PILLARS = [
     icon: Award,
     title: "Experienced Scholars",
     description:
-      "Bilingual Nikah Khwans fluent in Urdu, English, Arabic, and regional languages.",
+      "Bilingual Nikah Khawans fluent in Urdu, English, Arabic, and regional languages.",
   },
 ];
 
@@ -106,7 +106,7 @@ export function HomeInfoSections() {
               How Book My Nikah Works
             </h2>
             <p className="mt-2.5 text-sm text-brand-ink-secondary sm:text-base">
-              Book your Nikah Khwan in three simple steps
+              Book your Nikah Khawan in three simple steps
             </p>
           </div>
 
@@ -139,7 +139,7 @@ export function HomeInfoSections() {
         </div>
       </section>
 
-      {/* Why Choose Verified Nikah Khwans (E-E-A-T & Legal Compliance) */}
+      {/* Why Choose Verified Nikah Khawans (E-E-A-T & Legal Compliance) */}
       <section
         aria-labelledby="compliance-heading"
         className="border-t border-brand-border bg-brand-surface-warm py-14 lg:py-20"
@@ -150,7 +150,7 @@ export function HomeInfoSections() {
               id="compliance-heading"
               className="font-serif text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl"
             >
-              Registered Nikah Khwans &amp; Legal Nikah Nama Registration
+              Registered Nikah Khawans &amp; Legal Nikah Nama Registration
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-brand-ink-secondary sm:text-base">
               Our registered registrars handle Union Council licensing, proper
@@ -183,10 +183,10 @@ export function HomeInfoSections() {
 
           <div className="mt-9 text-center">
             <Link
-              href="/nikah-khwans"
+              href="/nikah-khawans"
               className="inline-flex items-center gap-2 rounded-full bg-brand-primary px-7 py-3 text-sm font-semibold text-brand-ink-on-dark shadow-sm transition-colors hover:bg-brand-primary-hover"
             >
-              <span>Book a Nikah Khwan</span>
+              <span>Book a Nikah Khawan</span>
               <ArrowRight size={16} className="h-4 w-4" />
             </Link>
           </div>
@@ -205,17 +205,17 @@ export function HomeInfoSections() {
                 id="coverage-heading"
                 className="font-serif text-3xl font-bold tracking-tight text-brand-ink sm:text-4xl"
               >
-                Nikah Khwans Across Pakistan
+                Nikah Khawans Across Pakistan
               </h2>
               <p className="mt-1.5 text-sm text-brand-ink-secondary sm:text-base">
-                Book registered Nikah Khwan services by city and neighborhood
+                Book registered Nikah Khawan services by city and neighborhood
               </p>
             </div>
             <Link
-              href="/nikah-khwans"
+              href="/nikah-khawans"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent-ink hover:text-brand-primary"
             >
-              <span>View All Nikah Khwans</span>
+              <span>View All Nikah Khawans</span>
               <ArrowRight size={16} className="h-4 w-4" />
             </Link>
           </div>
@@ -224,7 +224,7 @@ export function HomeInfoSections() {
             {SEO_CITIES.map((city) => (
               <Link
                 key={city}
-                href={`/nikah-khwans?city=${encodeURIComponent(city)}`}
+                href={`/nikah-khawans?city=${encodeURIComponent(city)}`}
                 className="group flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3.5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-accent hover:shadow-sm"
               >
                 <div className="flex items-center gap-2.5">
@@ -252,7 +252,7 @@ export function HomeInfoSections() {
               {SEO_AREAS.map((area) => (
                 <Link
                   key={area.label}
-                  href={`/nikah-khwans?city=${encodeURIComponent(area.city)}`}
+                  href={`/nikah-khawans?city=${encodeURIComponent(area.city)}`}
                   className="rounded-full border border-brand-border bg-brand-bg px-4 py-1.5 text-xs font-medium text-brand-ink-secondary transition-colors hover:border-brand-accent hover:bg-brand-accent-soft hover:text-brand-ink"
                 >
                   {area.label}

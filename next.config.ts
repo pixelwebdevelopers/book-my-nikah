@@ -20,6 +20,20 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      {
+        source: "/nikah-khwans",
+        destination: "/nikah-khawans",
+        statusCode: 301,
+      },
+      {
+        source: "/nikah-khwans/:path*",
+        destination: "/nikah-khawans/:path*",
+        statusCode: 301,
+      },
+    ];
+  },
   async headers() {
     return [
       {

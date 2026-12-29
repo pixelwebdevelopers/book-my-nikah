@@ -15,14 +15,14 @@ import { VENUE_IMAGES } from "@/components/services/TraditionalVenueCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan for Shadi Hall in Islamabad — Marquee, Hotel & Farmhouse Nikah",
+  title: "Nikah Khawan for Shadi Hall in Islamabad — Marquee, Hotel & Farmhouse Nikah",
   description:
-    "Book a registered, bilingual Nikah Khwan for your Shadi Hall, Marquee, Hotel, or Farmhouse in Islamabad (Club Road, Margalla Road, E-11, Chak Shahzad, Gulberg Greens, Expressway) with ICT registration.",
+    "Book a registered, bilingual Nikah Khawan for your Shadi Hall, Marquee, Hotel, or Farmhouse in Islamabad (Club Road, Margalla Road, E-11, Chak Shahzad, Gulberg Greens, Expressway) with ICT registration.",
   path: "/traditional-nikah/islamabad/shadi-hall",
   keywords: [
-    "Nikah Khwan for Shadi Hall in Islamabad",
-    "Nikah Khwan for Marquee Islamabad",
-    "Serena Marriott Club Road Nikah Khwan",
+    "Nikah Khawan for Shadi Hall in Islamabad",
+    "Nikah Khawan for Marquee Islamabad",
+    "Serena Marriott Club Road Nikah Khawan",
     "Chak Shahzad Farmhouse Nikah Islamabad",
     "E-11 Marquee Qazi Islamabad",
   ],
@@ -37,7 +37,7 @@ const ISLAMABAD_HALL_TIMELINE = [
   {
     step: "02",
     title: "Punctual Marquee or Hotel Arrival",
-    detail: "Our Islamabad Nikah Khwan arrives 20 minutes early across Club Road, Margalla Road, E-11, or Chak Shahzad farmhouses.",
+    detail: "Our Islamabad Nikah Khawan arrives 20 minutes early across Club Road, Margalla Road, E-11, or Chak Shahzad farmhouses.",
   },
   {
     step: "03",
@@ -83,7 +83,7 @@ const ISLAMABAD_HALL_REVIEWS = [
     couple: "Zain & Mariam",
     area: "Club Road Venue, Islamabad",
     quote:
-      "We had guests from the UK and Canada—our Nikah Khwan delivered the Khutbah in both Urdu and English and handled all ICT paperwork effortlessly.",
+      "We had guests from the UK and Canada—our Nikah Khawan delivered the Khutbah in both Urdu and English and handled all ICT paperwork effortlessly.",
   },
   {
     couple: "Ahsan & Sana",
@@ -101,19 +101,19 @@ const ISLAMABAD_HALL_REVIEWS = [
 
 const ISLAMABAD_HALL_FAQS = [
   {
-    question: "What is the best time to schedule a Nikah Khwan at an Islamabad marquee?",
+    question: "What is the best time to schedule a Nikah Khawan at an Islamabad marquee?",
     answer:
       "Because Islamabad Capital Territory (ICT) enforces a 10:00 PM curfew on wedding halls and marquees, scheduling the Nikah between 7:30 PM and 8:30 PM ensures a relaxed ceremony before dinner.",
   },
   {
-    question: "Do your Nikah Khwans cover Club Road hotels and Chak Shahzad farmhouses?",
+    question: "Do your Nikah Khawans cover Club Road hotels and Chak Shahzad farmhouses?",
     answer:
-      "Yes. Our registered Islamabad Nikah Khwans serve Serena, Marriott, Islamabad Club, E-11 marquees, Margalla Road lawns, Chak Shahzad farmhouses, and Gulberg Greens.",
+      "Yes. Our registered Islamabad Nikah Khawans serve Serena, Marriott, Islamabad Club, E-11 marquees, Margalla Road lawns, Chak Shahzad farmhouses, and Gulberg Greens.",
   },
   {
     question: "Can we request a bilingual English and Urdu Khutbah for international guests?",
     answer:
-      "Yes. Many Islamabad weddings include overseas relatives and diplomats—bilingual Urdu/English Nikah Khwans are available on request.",
+      "Yes. Many Islamabad weddings include overseas relatives and diplomats—bilingual Urdu/English Nikah Khawans are available on request.",
   },
   {
     question: "Should we sign the Nikah Nama in the bridal suite or on the main stage?",
@@ -128,7 +128,7 @@ const ISLAMABAD_HALL_FAQS = [
   {
     question: "How early should we book for spring (March–April) or autumn (October–November) in Islamabad?",
     answer:
-      "Outdoor marquee and farmhouse weekends in Islamabad book up quickly—reserving your Nikah Khwan 7 to 14 days ahead is recommended.",
+      "Outdoor marquee and farmhouse weekends in Islamabad book up quickly—reserving your Nikah Khawan 7 to 14 days ahead is recommended.",
   },
   {
     question: "Do we need to arrange microphones at the Islamabad hall?",
@@ -165,7 +165,7 @@ export default function IslamabadShadiHallNikahPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan for Shadi Hall in Islamabad",
+      name: "Nikah Khawan for Shadi Hall in Islamabad",
       serviceType: "Marquee, Hotel & Farmhouse Nikah Service",
       provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
       areaServed: { "@type": "City", name: "Islamabad" },
@@ -195,11 +195,11 @@ export default function IslamabadShadiHallNikahPage() {
             { label: "Shadi Hall / Marquee" },
           ]}
           badge="Islamabad · Marquees, Hotels & Farmhouses"
-          title="Nikah Khwan for Shadi Hall &amp; Marquee in Islamabad"
-          description="Book a punctual, ICT-registered, bilingual Nikah Khwan for your Shadi Hall, Hotel Ballroom, Marquee, or Farmhouse across Club Road, E-11, Margalla Road, Chak Shahzad, and Gulberg Greens."
+          title="Nikah Khawan for Shadi Hall &amp; Marquee in Islamabad"
+          description="Book a punctual, ICT-registered, bilingual Nikah Khawan for your Shadi Hall, Hotel Ballroom, Marquee, or Farmhouse across Club Road, E-11, Margalla Road, Chak Shahzad, and Gulberg Greens."
           imageSrc={VENUE_IMAGES["shadi-hall"]}
           imageAlt="Islamabad wedding marquee and banquet hall stage decorated for a Nikah ceremony"
-          primaryCta={{ label: "Book Hall Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Hall Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "All Islamabad Venues", href: "/traditional-nikah/islamabad" }}
         />
 
@@ -207,7 +207,7 @@ export default function IslamabadShadiHallNikahPage() {
         <section className="border-t border-brand-border bg-brand-surface-warm py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              How Our Nikah Khwan Runs Your Islamabad Marquee Ceremony
+              How Our Nikah Khawan Runs Your Islamabad Marquee Ceremony
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {ISLAMABAD_HALL_TIMELINE.map((item) => (
@@ -226,7 +226,7 @@ export default function IslamabadShadiHallNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans for Islamabad Shadi Halls &amp; Farmhouses
+              Registered Nikah Khawans for Islamabad Shadi Halls &amp; Farmhouses
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
               Message on WhatsApp with your Islamabad venue name, sector/road, and Barat date.
@@ -284,7 +284,7 @@ export default function IslamabadShadiHallNikahPage() {
                   <h3 className="font-serif text-lg font-bold">Bilingual Diplomatic &amp; Expat Ceremonies</h3>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-brand-ink-secondary">
-                  For Club Road hotels and international guests, our Nikah Khwans conduct the Khutbah and key terms in both Urdu and English and prepare MoFA-ready paperwork.
+                  For Club Road hotels and international guests, our Nikah Khawans conduct the Khutbah and key terms in both Urdu and English and prepare MoFA-ready paperwork.
                 </p>
               </div>
             </div>

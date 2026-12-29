@@ -13,7 +13,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
     {
-      url: `${siteConfig.url}/nikah-khwans`,
+      url: `${siteConfig.url}/nikah-khawans`,
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.95,

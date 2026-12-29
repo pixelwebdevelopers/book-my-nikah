@@ -7,7 +7,7 @@ export async function GET() {
       name: siteConfig.name,
       version: "1.0.0",
       description:
-        "BookMyNikah — Registered Nikah Khwan, Online Nikah, and Court Marriage services in Pakistan with Union Council and NADRA registration.",
+        "BookMyNikah — Registered Nikah Khawan, Online Nikah, and Court Marriage services in Pakistan with Union Council and NADRA registration.",
       url: siteConfig.url,
       endpoint: `${siteConfig.url}/api/markdown`,
       capabilities: {
@@ -15,7 +15,7 @@ export async function GET() {
           {
             name: "search_nikah_khwans",
             description:
-              "Find verified Nikah Khwans and marriage registrars in Pakistan by city (Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan) and service (Traditional Nikah, Online Nikah, Court Marriage).",
+              "Find verified Nikah Khawans and marriage registrars in Pakistan by city (Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, Multan) and service (Traditional Nikah, Online Nikah, Court Marriage).",
           },
           {
             name: "get_city_nikah_guide",

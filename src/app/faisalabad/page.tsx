@@ -15,16 +15,16 @@ import { CitySeoDeepDive } from "@/components/cities/CitySeoDeepDive";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Registration & Nikah Khwan in Faisalabad — Online & Court Marriage",
+  title: "Nikah Registration & Nikah Khawan in Faisalabad — Online & Court Marriage",
   description:
-    "Book registered Nikah Khwan services in Faisalabad for Traditional Nikah, Online Nikah, and Court Marriage across D Ground, Peoples Colony, Madina Town, Civil Lines, and Canal Road.",
+    "Book registered Nikah Khawan services in Faisalabad for Traditional Nikah, Online Nikah, and Court Marriage across D Ground, Peoples Colony, Madina Town, Civil Lines, and Canal Road.",
   path: "/faisalabad",
   keywords: [
-    "Nikah Khwan in Faisalabad",
+    "Nikah Khawan in Faisalabad",
     "Nikah services Faisalabad",
     "Court Marriage in Faisalabad",
     "Online Nikah Faisalabad",
-    "D Ground Peoples Colony Madina Town Nikah Khwan",
+    "D Ground Peoples Colony Madina Town Nikah Khawan",
   ],
 });
 
@@ -70,7 +70,7 @@ const FAISALABAD_FAQS = [
   {
     question: "What Nikah services are available in Faisalabad on BookMyNikah?",
     answer:
-      "Families in Faisalabad can book Union Council licensed Nikah Khwans for Traditional Nikah (home, masjid, marquee), Online Nikah via Google Meet/Zoom, and same-day Court Marriage near Civil Lines, D Ground, and Madina Town.",
+      "Families in Faisalabad can book Union Council licensed Nikah Khawans for Traditional Nikah (home, masjid, marquee), Online Nikah via Google Meet/Zoom, and same-day Court Marriage near Civil Lines, D Ground, and Madina Town.",
   },
   {
     question: "Which authority issues NADRA MRC in Faisalabad?",
@@ -78,14 +78,14 @@ const FAISALABAD_FAQS = [
       "Marriages are entered in the local Municipal Corporation Faisalabad (MCF) Union Council register, which issues your computerized NADRA Marriage Registration Certificate (MRC).",
   },
   {
-    question: "Which Faisalabad areas do your Nikah Khwans cover?",
+    question: "Which Faisalabad areas do your Nikah Khawans cover?",
     answer:
       "Verified scholars cover D Ground, Peoples Colony, Madina Town, Civil Lines, Kohinoor City, Canal Road, Wapda City, and major marquee corridors.",
   },
   {
-    question: "Can we book a Nikah Khwan for a Canal Road marquee in Faisalabad?",
+    question: "Can we book a Nikah Khawan for a Canal Road marquee in Faisalabad?",
     answer:
-      "Yes. Listed Nikah Khwans regularly conduct marquee and banquet ceremonies along Canal Road, Satiana Road, and Sargodha Road with punctual coordination.",
+      "Yes. Listed Nikah Khawans regularly conduct marquee and banquet ceremonies along Canal Road, Satiana Road, and Sargodha Road with punctual coordination.",
   },
   {
     question: "How long does Court Marriage registration take in Faisalabad?",
@@ -108,7 +108,7 @@ export default function FaisalabadCityHubPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan, Online Nikah & Court Marriage in Faisalabad",
+      name: "Nikah Khawan, Online Nikah & Court Marriage in Faisalabad",
       areaServed: { "@type": "City", name: "Faisalabad" },
       provider: { "@type": "Organization", name: siteConfig.name },
       url: `${siteConfig.url}/faisalabad`,
@@ -123,9 +123,9 @@ export default function FaisalabadCityHubPage() {
       })),
     },
     buildHowToSchema({
-      name: "How to Book a Nikah Khwan & Register a Marriage in Faisalabad",
+      name: "How to Book a Nikah Khawan & Register a Marriage in Faisalabad",
       description:
-        "Four steps to book a verified Nikah Khwan and register a marriage in Faisalabad.",
+        "Four steps to book a verified Nikah Khawan and register a marriage in Faisalabad.",
       steps: FAISALABAD_PROCESS.map((s) => ({ name: s.title, text: s.detail })),
     }),
   ];
@@ -139,12 +139,12 @@ export default function FaisalabadCityHubPage() {
         <PageHero
           breadcrumbs={[{ label: "Home", href: "/" }, { label: "Faisalabad" }]}
           badge="Faisalabad · Union Council Registered"
-          title="Nikah Khwan & Nikah Registration in Faisalabad"
-          description="Connect directly with licensed Nikah Khwans in Faisalabad for Traditional Nikah, Online Nikah, and Court Marriage across D Ground, Peoples Colony, Madina Town, Civil Lines, and Canal Road."
+          title="Nikah Khawan & Nikah Registration in Faisalabad"
+          description="Connect directly with licensed Nikah Khawans in Faisalabad for Traditional Nikah, Online Nikah, and Court Marriage across D Ground, Peoples Colony, Madina Town, Civil Lines, and Canal Road."
           imageSrc="/images/city-faisalabad.webp"
           imageAlt="Ghanta Ghar Clock Tower in Faisalabad representing verified Nikah services"
           primaryCta={{
-            label: "Book Faisalabad Nikah Khwan",
+            label: "Book Faisalabad Nikah Khawan",
             href: "#providers",
           }}
           secondaryCta={{
@@ -157,7 +157,7 @@ export default function FaisalabadCityHubPage() {
           headingId="faisalabad-hub-summary"
           eyebrow="Faisalabad Overview"
           title="Marriage Registration & Nikah Services in Faisalabad"
-          directAnswer="BookMyNikah connects families in Faisalabad with Municipal Corporation Faisalabad (MCF) licensed Nikah Khwans for Traditional Nikah ceremonies, discreet Court Marriage chambers near Civil Lines and D Ground, and Online Nikah for overseas spouses—yielding a valid Punjab Nikah Nama and NADRA MRC."
+          directAnswer="BookMyNikah connects families in Faisalabad with Municipal Corporation Faisalabad (MCF) licensed Nikah Khawans for Traditional Nikah ceremonies, discreet Court Marriage chambers near Civil Lines and D Ground, and Online Nikah for overseas spouses—yielding a valid Punjab Nikah Nama and NADRA MRC."
           rows={[
             { label: "Services Available", value: "Traditional Nikah, Online Nikah & Court Marriage" },
             { label: "Key Areas", value: "D Ground, Peoples Colony, Madina Town, Civil Lines, Canal Road" },

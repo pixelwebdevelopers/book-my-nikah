@@ -15,16 +15,16 @@ import { VENUE_IMAGES } from "@/components/services/TraditionalVenueCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah at Home in Lahore — Book Registered Nikah Khwan & Qazi",
+  title: "Nikah at Home in Lahore — Book Registered Nikah Khawan & Qazi",
   description:
-    "Book a registered Nikah Khwan & Qazi for a private Nikah at home in Lahore (DHA Phases 1–8, Gulberg, Model Town, Johar Town, Bahria Town, Cantt) with official MCL or LCB Nikah Nama registration.",
+    "Book a registered Nikah Khawan & Qazi for a private Nikah at home in Lahore (DHA Phases 1–8, Gulberg, Model Town, Johar Town, Bahria Town, Cantt) with official MCL or LCB Nikah Nama registration.",
   path: "/traditional-nikah/lahore/home",
   keywords: [
     "Nikah at Home in Lahore",
-    "Nikah Khwan for Home Nikah Lahore",
+    "Nikah Khawan for Home Nikah Lahore",
     "Home Nikah Qazi in Lahore",
     "Simple Home Nikah Lahore",
-    "DHA Lahore Home Nikah Khwan",
+    "DHA Lahore Home Nikah Khawan",
   ],
 });
 
@@ -66,7 +66,7 @@ const LAHORE_HOME_REVIEWS = [
     couple: "Hamza & Mahnoor",
     area: "DHA Phase 5, Lahore",
     quote:
-      "We needed a licensed Nikah Khwan at our DHA Phase 5 home on short notice. Everything was arranged on one WhatsApp message and the Nikah Nama was handed over properly stamped.",
+      "We needed a licensed Nikah Khawan at our DHA Phase 5 home on short notice. Everything was arranged on one WhatsApp message and the Nikah Nama was handed over properly stamped.",
   },
   {
     couple: "Saad & Fatima",
@@ -84,9 +84,9 @@ const LAHORE_HOME_REVIEWS = [
 
 const LAHORE_HOME_FAQS = [
   {
-    question: "Can a registered Nikah Khwan come to our home in Lahore?",
+    question: "Can a registered Nikah Khawan come to our home in Lahore?",
     answer:
-      "Yes. Our Union Council and Cantonment Board registered Nikah Khwans conduct at-home ceremonies across DHA Phases 1–8, Gulberg, Model Town, Johar Town, Cantt, Bahria Town, and surrounding Lahore sectors.",
+      "Yes. Our Union Council and Cantonment Board registered Nikah Khawans conduct at-home ceremonies across DHA Phases 1–8, Gulberg, Model Town, Johar Town, Cantt, Bahria Town, and surrounding Lahore sectors.",
   },
   {
     question: "How many people are needed for a legal Home Nikah in Lahore?",
@@ -94,14 +94,14 @@ const LAHORE_HOME_FAQS = [
       "Islamically and legally under MFLO 1961, only the bride, groom (or Wakeel), and two adult Muslim witnesses with original 18+ CNICs are required.",
   },
   {
-    question: "Do we need to arrange anything special at home before the Nikah Khwan arrives?",
+    question: "Do we need to arrange anything special at home before the Nikah Khawan arrives?",
     answer:
       "Just keep original CNICs of the couple and two witnesses ready, a quiet seating area (or separate partition if preferred), and your agreed Haq Mehr and Columns 13–19 details.",
   },
   {
     question: "Is a Home Nikah in Lahore valid for NADRA MRC and foreign spouse visas?",
     answer:
-      "Yes. Our Nikah Khwan issues the exact same official 4-part Punjab Urdu Nikah Nama and enters it into your MCL, LCB, or Walton Cantonment register for NADRA MRC and MoFA attestation.",
+      "Yes. Our Nikah Khawan issues the exact same official 4-part Punjab Urdu Nikah Nama and enters it into your MCL, LCB, or Walton Cantonment register for NADRA MRC and MoFA attestation.",
   },
   {
     question: "Can we pre-check the Punjab Nikah Nama columns before signing at home?",
@@ -148,7 +148,7 @@ export default function LahoreHomeNikahPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan for Home Nikah in Lahore",
+      name: "Nikah Khawan for Home Nikah in Lahore",
       serviceType: "At-Home Nikah & Union Council Registration",
       provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
       areaServed: { "@type": "City", name: "Lahore" },
@@ -178,11 +178,11 @@ export default function LahoreHomeNikahPage() {
             { label: "Home Nikah" },
           ]}
           badge="Lahore · Private Family Home Ceremony"
-          title="Nikah Khwan for Home Nikah in Lahore"
-          description="Book a registered Nikah Khwan & Qazi for a peaceful Nikah at your Lahore home, lawn, or apartment across DHA, Gulberg, Model Town, Johar Town, Cantt, and Bahria Town."
+          title="Nikah Khawan for Home Nikah in Lahore"
+          description="Book a registered Nikah Khawan & Qazi for a peaceful Nikah at your Lahore home, lawn, or apartment across DHA, Gulberg, Model Town, Johar Town, Cantt, and Bahria Town."
           imageSrc={VENUE_IMAGES.home}
           imageAlt="Warm Lahore home drawing room decorated for an intimate family Nikah"
-          primaryCta={{ label: "Book Home Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Home Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "All Lahore Venues", href: "/traditional-nikah/lahore" }}
         />
 
@@ -190,7 +190,7 @@ export default function LahoreHomeNikahPage() {
           headingId="lahore-home-summary"
           eyebrow="Lahore Home Nikah"
           title="At-Home Nikah Requirements & Registration in Lahore"
-          directAnswer="A Home Nikah in Lahore is conducted inside your house, lawn, or apartment by an MCL, LCB, or Walton Cantt licensed Nikah Khwan. With two adult witnesses and original 18+ CNICs, the ceremony takes 30–45 minutes and produces an official Punjab Nikah Nama eligible for NADRA MRC."
+          directAnswer="A Home Nikah in Lahore is conducted inside your house, lawn, or apartment by an MCL, LCB, or Walton Cantt licensed Nikah Khawan. With two adult witnesses and original 18+ CNICs, the ceremony takes 30–45 minutes and produces an official Punjab Nikah Nama eligible for NADRA MRC."
           rows={[
             { label: "Ceremony Time", value: "30–45 minutes at your home or lawn" },
             { label: "Witnesses", value: "2 adult Muslim witnesses with original CNICs" },
@@ -202,7 +202,7 @@ export default function LahoreHomeNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans for Home Ceremonies in Lahore
+              Registered Nikah Khawans for Home Ceremonies in Lahore
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
               Message on WhatsApp with your Lahore locality, date, and preferred time for home visit availability.
@@ -246,7 +246,7 @@ export default function LahoreHomeNikahPage() {
               <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 shadow-xs">
                 <div className="flex items-center gap-2 text-brand-primary">
                   <ShieldCheck className="h-5 w-5" />
-                  <h3 className="font-serif text-lg font-bold">What Our Lahore Nikah Khwan Brings</h3>
+                  <h3 className="font-serif text-lg font-bold">What Our Lahore Nikah Khawan Brings</h3>
                 </div>
                 <ul className="mt-4 space-y-2.5 text-sm text-brand-ink-secondary">
                   <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />Official 4-part Punjab Urdu Nikah Nama booklet &amp; official stamp.</li>

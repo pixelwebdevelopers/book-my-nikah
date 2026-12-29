@@ -190,7 +190,7 @@ export function buildHomeServicesAndFaqSchema() {
               "@type": "Service",
               name: "Traditional Nikah",
               description:
-                "In-person Nikah ceremony with verified, experienced Nikah Khwans across Pakistan.",
+                "In-person Nikah ceremony with verified, experienced Nikah Khawans across Pakistan.",
             },
           },
           {
@@ -217,9 +217,9 @@ export function buildHomeServicesAndFaqSchema() {
     {
       "@context": "https://schema.org",
       "@type": "HowTo",
-      name: "How to Book a Verified Nikah Khwan on BookMyNikah",
+      name: "How to Book a Verified Nikah Khawan on BookMyNikah",
       description:
-        "Find and contact a verified Nikah Khwan for Traditional Nikah, Online Nikah, or Court Marriage in Pakistan.",
+        "Find and contact a verified Nikah Khawan for Traditional Nikah, Online Nikah, or Court Marriage in Pakistan.",
       step: [
         {
           "@type": "HowToStep",
@@ -231,13 +231,13 @@ export function buildHomeServicesAndFaqSchema() {
           "@type": "HowToStep",
           position: 2,
           name: "Review Verified Profiles",
-          text: "Compare experienced Nikah Khwans by area, languages, qualifications, and services offered.",
+          text: "Compare experienced Nikah Khawans by area, languages, qualifications, and services offered.",
         },
         {
           "@type": "HowToStep",
           position: 3,
           name: "Connect Directly via Call or WhatsApp",
-          text: "Click Call or WhatsApp on your chosen Nikah Khwan's profile to confirm your date and requirements.",
+          text: "Click Call or WhatsApp on your chosen Nikah Khawan's profile to confirm your date and requirements.",
         },
       ],
     },
@@ -247,10 +247,10 @@ export function buildHomeServicesAndFaqSchema() {
       mainEntity: [
         {
           "@type": "Question",
-          name: "How do I book a Nikah Khwan on BookMyNikah?",
+          name: "How do I book a Nikah Khawan on BookMyNikah?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Select your city and preferred service (Traditional Nikah, Online Nikah, or Court Marriage) in the search bar and contact our registered Nikah Khwan directly via Call or WhatsApp.",
+            text: "Select your city and preferred service (Traditional Nikah, Online Nikah, or Court Marriage) in the search bar and contact our registered Nikah Khawan directly via Call or WhatsApp.",
           },
         },
         {
@@ -258,7 +258,7 @@ export function buildHomeServicesAndFaqSchema() {
           name: "Are Online Nikah ceremonies Shariah-compliant and legally valid?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. Our registered Nikah Khwans conduct online Nikah ceremonies following Islamic Shariah requirements with witnesses and proper Nikah Nama registration.",
+            text: "Yes. Our registered Nikah Khawans conduct online Nikah ceremonies following Islamic Shariah requirements with witnesses and proper Nikah Nama registration.",
           },
         },
         {
@@ -266,15 +266,15 @@ export function buildHomeServicesAndFaqSchema() {
           name: "What documents are required for Traditional Nikah or Court Marriage in Pakistan?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Typically valid CNICs of the bride, groom, and witnesses, passport-sized photographs, and guardian details where applicable. Your assigned Nikah Khwan guides you step-by-step.",
+            text: "Typically valid CNICs of the bride, groom, and witnesses, passport-sized photographs, and guardian details where applicable. Your assigned Nikah Khawan guides you step-by-step.",
           },
         },
         {
           "@type": "Question",
-          name: "Are your Nikah Khwans Union Council registered?",
+          name: "Are your Nikah Khawans Union Council registered?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. Every Nikah Khwan on BookMyNikah holds an official Union Council or Cantonment Board Nikah Registrar license and Islamic qualification certificates.",
+            text: "Yes. Every Nikah Khawan on BookMyNikah holds an official Union Council or Cantonment Board Nikah Registrar license and Islamic qualification certificates.",
           },
         },
         {
@@ -282,7 +282,7 @@ export function buildHomeServicesAndFaqSchema() {
           name: "Which cities in Pakistan does BookMyNikah cover?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "BookMyNikah provides registered Nikah Khwan services across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
+            text: "BookMyNikah provides registered Nikah Khawan services across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
           },
         },
       ],
@@ -291,7 +291,7 @@ export function buildHomeServicesAndFaqSchema() {
 }
 
 export function buildFeaturedKhwansSchema(
-  khwans: Array<{
+  khawans: Array<{
     name: string;
     slug: string;
     city: string;
@@ -301,15 +301,15 @@ export function buildFeaturedKhwansSchema(
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Registered Nikah Khwans in Pakistan",
-    itemListElement: khwans.map((nk, index) => ({
+    name: "Registered Nikah Khawans in Pakistan",
+    itemListElement: khawans.map((nk, index) => ({
       "@type": "ListItem",
       position: index + 1,
       item: {
         "@type": "Person",
         name: nk.name,
-        jobTitle: "Verified Nikah Khwan",
-        url: new URL(`/nikah-khwans/${nk.slug}`, siteConfig.url).toString(),
+        jobTitle: "Verified Nikah Khawan",
+        url: new URL(`/nikah-khawans/${nk.slug}`, siteConfig.url).toString(),
         ...(nk.avatarUrl
           ? { image: new URL(nk.avatarUrl, siteConfig.url).toString() }
           : {}),

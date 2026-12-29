@@ -61,7 +61,7 @@ const ONLINE_COUNTRY_SLUGS: Record<string, string> = {
 
 const VENUE_MESSAGE_PHRASES: Record<string, string> = {
   mosque: "Nikah in a Mosque",
-  "shadi-hall": "Nikah Khwan services for a Shadi Hall / Marquee",
+  "shadi-hall": "Nikah Khawan services for a Shadi Hall / Marquee",
   home: "Home Nikah services",
   "registrar-office": "Nikah at a Nikah Registrar Office",
 };

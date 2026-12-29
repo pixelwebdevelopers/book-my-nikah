@@ -49,7 +49,7 @@ export async function GET(
 
     if (!item) {
       return NextResponse.json(
-        { error: "Nikah Khwan not found" },
+        { error: "Nikah Khawan not found" },
         { status: 404 }
       );
     }
@@ -111,7 +111,7 @@ export async function GET(
   } catch (error) {
     console.error("GET /api/admin/nikah-khwans/[id] error:", error);
     return NextResponse.json(
-      { error: "Failed to load Nikah Khwan details." },
+      { error: "Failed to load Nikah Khawan details." },
       { status: 500 }
     );
   }
@@ -297,7 +297,7 @@ export async function PATCH(
   } catch (error) {
     console.error("PATCH /api/admin/nikah-khwans/[id] error:", error);
     return NextResponse.json(
-      { error: "Failed to update Nikah Khwan." },
+      { error: "Failed to update Nikah Khawan." },
       { status: 500 }
     );
   }
@@ -329,7 +329,7 @@ export async function DELETE(
 
     if (!existing) {
       return NextResponse.json(
-        { error: "Nikah Khwan not found." },
+        { error: "Nikah Khawan not found." },
         { status: 404 }
       );
     }
@@ -346,7 +346,7 @@ export async function DELETE(
   } catch (error) {
     console.error("DELETE /api/admin/nikah-khwans/[id] error:", error);
     return NextResponse.json(
-      { error: "Failed to delete Nikah Khwan." },
+      { error: "Failed to delete Nikah Khawan." },
       { status: 500 }
     );
   }

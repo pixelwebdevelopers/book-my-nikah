@@ -10,7 +10,7 @@ import { ContactSupportForm } from "@/components/contact/ContactSupportForm";
 export const metadata: Metadata = constructMetadata({
   title: "Contact Support",
   description:
-    "Reach BookMyNikah Support via email, WhatsApp, or our contact form for Nikah booking assistance and Nikah Khwan inquiries.",
+    "Reach BookMyNikah Support via email, WhatsApp, or our contact form for Nikah booking assistance and Nikah Khawan inquiries.",
   path: "/contact-support",
 });
 
@@ -34,7 +34,7 @@ export default function ContactSupportPage() {
               Contact Support
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-brand-ink-secondary sm:text-base">
-              Have a question about booking a Nikah Khwan, Online Nikah, Court
+              Have a question about booking a Nikah Khawan, Online Nikah, Court
               Marriage, or listing your profile? Reach out to our team below.
             </p>
           </div>

@@ -75,7 +75,7 @@ const WAKALAT_FAQS = [
   {
     question: "Should I send the original Wakalat Nama or a scanned copy to Pakistan?",
     answer:
-      "While your Nikah Khwan can review a scanned copy beforehand, the Wakeel should hold the original Embassy-attested Wakalat Nama on the Nikah day so it can be attached to the Union Council file.",
+      "While your Nikah Khawan can review a scanned copy beforehand, the Wakeel should hold the original Embassy-attested Wakalat Nama on the Nikah day so it can be attached to the Union Council file.",
   },
   {
     question: "What columns of the Nikah Nama record the Wakeel's details?",

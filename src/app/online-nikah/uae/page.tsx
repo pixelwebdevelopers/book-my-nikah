@@ -32,8 +32,8 @@ export const metadata: Metadata = constructMetadata({
 const UAE_STEPS = [
   {
     step: "01",
-    name: "Connect with a Pakistani Nikah Khwan",
-    text: "Choose a verified Online Nikah Khwan on BookMyNikah who coordinates directly with your family and two adult Muslim witnesses in Pakistan.",
+    name: "Connect with a Pakistani Nikah Khawan",
+    text: "Choose a verified Online Nikah Khawan on BookMyNikah who coordinates directly with your family and two adult Muslim witnesses in Pakistan.",
   },
   {
     step: "02",
@@ -81,7 +81,7 @@ const UAE_FAQS = [
   {
     question: "Can witnesses join from Dubai or must they be in Pakistan?",
     answer:
-      "Two adult Muslim witnesses must be physically present at the Nikah Khwan's location in Pakistan to witness the live video ceremony and sign the official Nikah register.",
+      "Two adult Muslim witnesses must be physically present at the Nikah Khawan's location in Pakistan to witness the live video ceremony and sign the official Nikah register.",
   },
 ];
 
@@ -132,11 +132,11 @@ export default function OnlineNikahUaePage() {
           ]}
           badge="UAE to Pakistan · GST (+1 hr PKT)"
           title="Online Nikah in Pakistan from the UAE"
-          description="Complete your Shariah-compliant Online Nikah from Dubai, Abu Dhabi, or Sharjah with a licensed Pakistani Nikah Khwan, Wakalat Nama guidance, and UAE-ready NADRA MRC attestation."
+          description="Complete your Shariah-compliant Online Nikah from Dubai, Abu Dhabi, or Sharjah with a licensed Pakistani Nikah Khawan, Wakalat Nama guidance, and UAE-ready NADRA MRC attestation."
           imageSrc="/images/resources/mofa-attestation-guide.webp"
           imageAlt="Evening Online Nikah video call setup for UAE and GCC residents"
           primaryCta={{
-            label: "Book Online Nikah Khwan",
+            label: "Book Online Nikah Khawan",
             href: "#online-registrars",
           }}
           secondaryCta={{

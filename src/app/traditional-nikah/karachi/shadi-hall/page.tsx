@@ -15,14 +15,14 @@ import { VENUE_IMAGES } from "@/components/services/TraditionalVenueCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan for Shadi Hall in Karachi — Marquee & Banquet Nikah",
+  title: "Nikah Khawan for Shadi Hall in Karachi — Marquee & Banquet Nikah",
   description:
-    "Book a punctual, registered Nikah Khwan for your Shadi Hall, Banquet, or Lawn Marquee in Karachi (Shahrah-e-Faisal, Clifton, DHA Phase 8, Karsaz, North Nazimabad) with complete Nikah Nama registration.",
+    "Book a punctual, registered Nikah Khawan for your Shadi Hall, Banquet, or Lawn Marquee in Karachi (Shahrah-e-Faisal, Clifton, DHA Phase 8, Karsaz, North Nazimabad) with complete Nikah Nama registration.",
   path: "/traditional-nikah/karachi/shadi-hall",
   keywords: [
-    "Nikah Khwan for Shadi Hall in Karachi",
+    "Nikah Khawan for Shadi Hall in Karachi",
     "Nikah in Marquee Karachi",
-    "Banquet Hall Nikah Khwan Karachi",
+    "Banquet Hall Nikah Khawan Karachi",
     "Qazi for Barat in Karachi",
     "Shahrah-e-Faisal Shadi Hall Nikah",
   ],
@@ -64,7 +64,7 @@ const HALL_TIMELINE = [
   {
     step: "02",
     title: "Punctual Hall Arrival",
-    detail: "Our Karachi Nikah Khwan arrives 20 minutes before your scheduled Nikah slot, accounting for Shahrah-e-Faisal or Rashid Minhas traffic.",
+    detail: "Our Karachi Nikah Khawan arrives 20 minutes before your scheduled Nikah slot, accounting for Shahrah-e-Faisal or Rashid Minhas traffic.",
   },
   {
     step: "03",
@@ -90,7 +90,7 @@ const SHADI_HALL_FAQS = [
       "In busy Karachi banquet halls, signing and verifying CNICs in the quiet bridal/VIP room prevents noise mistakes, while the Khutbah, Ijab-o-Qubool, and Dua can still be announced on the stage.",
   },
   {
-    question: "Do your Nikah Khwans stay available for evening slots before Karachi's venue curfew?",
+    question: "Do your Nikah Khawans stay available for evening slots before Karachi's venue curfew?",
     answer:
       "Yes. Our registrars coordinate around Sindh's banquet closing hours (typically 10:00 PM–11:00 PM) and recommend scheduling the Nikah between 8:30 PM and 9:30 PM.",
   },
@@ -102,12 +102,12 @@ const SHADI_HALL_FAQS = [
   {
     question: "What if the Barat arrives late due to Karachi traffic?",
     answer:
-      "Let your assigned Nikah Khwan know on WhatsApp before the event. Because we schedule buffer time between evening bookings, minor Barat delays are accommodated smoothly.",
+      "Let your assigned Nikah Khawan know on WhatsApp before the event. Because we schedule buffer time between evening bookings, minor Barat delays are accommodated smoothly.",
   },
   {
-    question: "Can we book the same Nikah Khwan for both DHA Phase 8 marquees and North Nazimabad halls?",
+    question: "Can we book the same Nikah Khawan for both DHA Phase 8 marquees and North Nazimabad halls?",
     answer:
-      "Yes, we assign the nearest registered Karachi Nikah Khwan based on your exact banquet corridor so travel delays are minimized.",
+      "Yes, we assign the nearest registered Karachi Nikah Khawan based on your exact banquet corridor so travel delays are minimized.",
   },
   {
     question: "Are 18+ CNICs strictly verified at Karachi shadi halls?",
@@ -115,7 +115,7 @@ const SHADI_HALL_FAQS = [
       "Yes. Under the Sindh Child Marriage Restraint Act 2013, both bride and groom must be 18+ with original CNICs or NICOPs verified before the ceremony.",
   },
   {
-    question: "How much does a Nikah Khwan for a Shadi Hall in Karachi charge?",
+    question: "How much does a Nikah Khawan for a Shadi Hall in Karachi charge?",
     answer:
       "Fees depend on the hall corridor (DHA Phase 8/Clifton vs. Shahrah-e-Faisal/North Nazimabad), evening timing, and whether TMC/CBC registration follow-up is included—shared upfront on WhatsApp.",
   },
@@ -126,7 +126,7 @@ const KARACHI_HALL_REVIEWS = [
     couple: "Haris & Noor",
     area: "Shahrah-e-Faisal Banquet, Karachi",
     quote:
-      "Despite heavy Shahrah-e-Faisal traffic, our Nikah Khwan arrived 20 minutes early. Signing in the bridal room before going on stage kept everything calm.",
+      "Despite heavy Shahrah-e-Faisal traffic, our Nikah Khawan arrived 20 minutes early. Signing in the bridal room before going on stage kept everything calm.",
   },
   {
     couple: "Saad & Fatima",
@@ -165,7 +165,7 @@ export default function KarachiShadiHallNikahPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan for Shadi Hall in Karachi",
+      name: "Nikah Khawan for Shadi Hall in Karachi",
       serviceType: "Banquet & Marquee Nikah Service",
       provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
       areaServed: { "@type": "City", name: "Karachi" },
@@ -195,11 +195,11 @@ export default function KarachiShadiHallNikahPage() {
             { label: "Shadi Hall / Marquee" },
           ]}
           badge="Karachi · Banquets, Lawns & Marquees"
-          title="Nikah Khwan for Shadi Hall &amp; Marquee in Karachi"
-          description="Punctual, registered Nikah Khwans for Barat &amp; Nikah ceremonies across Shahrah-e-Faisal, DHA Phase 8, Clifton, Karsaz, North Nazimabad, and Rashid Minhas Road."
+          title="Nikah Khawan for Shadi Hall &amp; Marquee in Karachi"
+          description="Punctual, registered Nikah Khawans for Barat &amp; Nikah ceremonies across Shahrah-e-Faisal, DHA Phase 8, Clifton, Karsaz, North Nazimabad, and Rashid Minhas Road."
           imageSrc={VENUE_IMAGES["shadi-hall"]}
           imageAlt="Karachi shadi hall and marquee stage decorated for a Nikah ceremony"
-          primaryCta={{ label: "Book Hall Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Hall Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "All Karachi Venues", href: "/traditional-nikah/karachi" }}
         />
 
@@ -207,7 +207,7 @@ export default function KarachiShadiHallNikahPage() {
           headingId="karachi-hall-summary"
           eyebrow="Karachi Banquet Nikah"
           title="Shadi Hall & Marquee Nikah Coordination in Karachi"
-          directAnswer="Booking a registered Nikah Khwan for a Karachi shadi hall or marquee requires pre-drafting the Nikah Nama 24 hours ahead, timing the ceremony before Sindh's 10–11 PM banquet curfew, and coordinating quiet VIP-room signing with stage Khutbah."
+          directAnswer="Booking a registered Nikah Khawan for a Karachi shadi hall or marquee requires pre-drafting the Nikah Nama 24 hours ahead, timing the ceremony before Sindh's 10–11 PM banquet curfew, and coordinating quiet VIP-room signing with stage Khutbah."
           rows={[
             { label: "Ideal Hall Slot", value: "8:30 PM – 9:45 PM (before dinner / curfew)" },
             { label: "Pre-Check", value: "18+ CNICs & Haq Mehr verified via WhatsApp 1 day prior" },
@@ -219,7 +219,7 @@ export default function KarachiShadiHallNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans for Karachi Shadi Halls
+              Registered Nikah Khawans for Karachi Shadi Halls
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
               Message on WhatsApp with your hall name, corridor, and Barat date to lock your ceremony slot.
@@ -236,7 +236,7 @@ export default function KarachiShadiHallNikahPage() {
         <section className="border-t border-brand-border bg-brand-surface-warm py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              How Our Nikah Khwan Runs Your Shadi Hall Ceremony
+              How Our Nikah Khawan Runs Your Shadi Hall Ceremony
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {HALL_TIMELINE.map((item) => (
@@ -267,7 +267,7 @@ export default function KarachiShadiHallNikahPage() {
                   <h3 className="font-serif text-lg font-bold">Main Stage Pardah Ceremony</h3>
                 </div>
                 <p className="mt-2 text-sm leading-relaxed text-brand-ink-secondary">
-                  After paperwork is checked, our Nikah Khwan delivers the Khutbah, conducts Ijab-o-Qubool over the hall sound system, and leads the family Dua.
+                  After paperwork is checked, our Nikah Khawan delivers the Khutbah, conducts Ijab-o-Qubool over the hall sound system, and leads the family Dua.
                 </p>
               </div>
             </div>

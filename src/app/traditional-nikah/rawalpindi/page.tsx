@@ -23,16 +23,16 @@ import { TraditionalVenueCards } from "@/components/services/TraditionalVenueCar
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan in Rawalpindi — Qazi for Home & Masjid Nikah",
+  title: "Nikah Khawan in Rawalpindi — Qazi for Home & Masjid Nikah",
   description:
-    "Book a verified, RCB, CCB & Union Council registered Nikah Khwan in Rawalpindi for home, masjid, or marquee Nikah ceremonies across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town.",
+    "Book a verified, RCB, CCB & Union Council registered Nikah Khawan in Rawalpindi for home, masjid, or marquee Nikah ceremonies across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town.",
   path: "/traditional-nikah/rawalpindi",
   keywords: [
-    "Nikah Khwan in Rawalpindi",
+    "Nikah Khawan in Rawalpindi",
     "Nikah Registrar Rawalpindi",
     "Traditional Nikah Rawalpindi",
-    "Nikah Khwan Bahria Town Rawalpindi",
-    "Nikah Khwan Chaklala Cantt Satellite Town",
+    "Nikah Khawan Bahria Town Rawalpindi",
+    "Nikah Khawan Chaklala Cantt Satellite Town",
   ],
 });
 
@@ -52,7 +52,7 @@ const VENUE_FORMATS = [
     icon: Home,
     title: "Home & Lawn Ceremonies in Rawalpindi",
     description:
-      "Punctual Nikah Khwans for intimate family ceremonies across Satellite Town, Chaklala Scheme III, and Bahria Town residences.",
+      "Punctual Nikah Khawans for intimate family ceremonies across Satellite Town, Chaklala Scheme III, and Bahria Town residences.",
   },
   {
     icon: Landmark,
@@ -71,7 +71,7 @@ const VENUE_FORMATS = [
 const RAWALPINDI_STEPS = [
   {
     step: "01",
-    title: "Select Your Rawalpindi Nikah Khwan",
+    title: "Select Your Rawalpindi Nikah Khawan",
     detail:
       "Browse verified registrars serving Rawalpindi Cantt, Bahria Town, or Satellite Town and confirm your date directly.",
   },
@@ -85,7 +85,7 @@ const RAWALPINDI_STEPS = [
     step: "03",
     title: "Khutbah & Ijab-o-Qubool",
     detail:
-      "Your Nikah Khwan delivers the sermon in Urdu, Arabic, or English, confirms free consent, and completes all signatures.",
+      "Your Nikah Khawan delivers the sermon in Urdu, Arabic, or English, confirms free consent, and completes all signatures.",
   },
   {
     step: "04",
@@ -97,20 +97,20 @@ const RAWALPINDI_STEPS = [
 
 const RAWALPINDI_FAQS = [
   {
-    question: "Which areas of Rawalpindi do your Nikah Khwans cover?",
+    question: "Which areas of Rawalpindi do your Nikah Khawans cover?",
     answer:
-      "Verified Nikah Khwans cover Bahria Town Phases 1–8, DHA Rawalpindi, Chaklala Scheme III, Rawalpindi Cantt, Saddar, Satellite Town, Askari sectors, Gulraiz, and GT Road marquee venues.",
+      "Verified Nikah Khawans cover Bahria Town Phases 1–8, DHA Rawalpindi, Chaklala Scheme III, Rawalpindi Cantt, Saddar, Satellite Town, Askari sectors, Gulraiz, and GT Road marquee venues.",
   },
   {
     question:
       "How does Nikah registration differ between Rawalpindi Cantt and City areas?",
     answer:
-      "Cantonment areas fall under Rawalpindi Cantonment Board (RCB) or Chaklala Cantonment Board (CCB), whereas city neighborhoods register through Municipal Corporation Rawalpindi (MCR) Union Councils. Your Nikah Khwan guides you to the correct office for your NADRA MRC.",
+      "Cantonment areas fall under Rawalpindi Cantonment Board (RCB) or Chaklala Cantonment Board (CCB), whereas city neighborhoods register through Municipal Corporation Rawalpindi (MCR) Union Councils. Your Nikah Khawan guides you to the correct office for your NADRA MRC.",
   },
   {
-    question: "Can we book a Nikah Khwan for Bahria Town or DHA Rawalpindi?",
+    question: "Can we book a Nikah Khawan for Bahria Town or DHA Rawalpindi?",
     answer:
-      "Yes. Many listed Rawalpindi and twin-city Nikah Khwans regularly serve Bahria Town Phases 1–8 and DHA Rawalpindi residences and marquees.",
+      "Yes. Many listed Rawalpindi and twin-city Nikah Khawans regularly serve Bahria Town Phases 1–8 and DHA Rawalpindi residences and marquees.",
   },
   {
     question: "Is an English-translated Khutbah available in Rawalpindi?",
@@ -125,7 +125,7 @@ const RAWALPINDI_FAQS = [
   {
     question: "How do we collect our NADRA Marriage Certificate in Rawalpindi?",
     answer:
-      "Submit your signed Urdu Nikah Nama and CNIC copies at the Rawalpindi Cantonment Board (RCB), Chaklala CB (CCB), or MCR Union Council where your Nikah Khwan registered the marriage.",
+      "Submit your signed Urdu Nikah Nama and CNIC copies at the Rawalpindi Cantonment Board (RCB), Chaklala CB (CCB), or MCR Union Council where your Nikah Khawan registered the marriage.",
   },
 ];
 
@@ -154,7 +154,7 @@ export default function TraditionalNikahRawalpindiPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan & Traditional Nikah Services in Rawalpindi",
+      name: "Nikah Khawan & Traditional Nikah Services in Rawalpindi",
       serviceType: "In-Person Traditional Nikah Ceremony",
       areaServed: { "@type": "City", name: "Rawalpindi" },
       provider: {
@@ -174,9 +174,9 @@ export default function TraditionalNikahRawalpindiPage() {
       })),
     },
     buildHowToSchema({
-      name: "How to Book a Nikah Khwan and Register a Nikah in Rawalpindi",
+      name: "How to Book a Nikah Khawan and Register a Nikah in Rawalpindi",
       description:
-        "Step-by-step process to book a verified Nikah Khwan in Rawalpindi and register your Nikah Nama with RCB, CCB, or MCR.",
+        "Step-by-step process to book a verified Nikah Khawan in Rawalpindi and register your Nikah Nama with RCB, CCB, or MCR.",
       steps: RAWALPINDI_STEPS.map((s) => ({ name: s.title, text: s.detail })),
     }),
   ];
@@ -194,12 +194,12 @@ export default function TraditionalNikahRawalpindiPage() {
             { label: "Rawalpindi" },
           ]}
           badge="Rawalpindi Traditional Nikah"
-          title="Nikah Khwan & Qazi in Rawalpindi"
-          description="Book an RCB, CCB, or Union Council registered Nikah Khwan in Rawalpindi for home, masjid, or marquee ceremonies across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town."
+          title="Nikah Khawan & Qazi in Rawalpindi"
+          description="Book an RCB, CCB, or Union Council registered Nikah Khawan in Rawalpindi for home, masjid, or marquee ceremonies across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town."
           imageSrc="/images/service-traditional.webp"
           imageAlt="Traditional Pakistani Nikah ceremony in a sunlit Rawalpindi garden marquee"
           primaryCta={{
-            label: "Book Rawalpindi Nikah Khwan",
+            label: "Book Rawalpindi Nikah Khawan",
             href: "#providers",
           }}
           secondaryCta={{ label: "Rawalpindi Nikah Process", href: "#process" }}
@@ -212,7 +212,7 @@ export default function TraditionalNikahRawalpindiPage() {
           headingId="rawalpindi-nikah-summary"
           eyebrow="Rawalpindi Nikah At a Glance"
           title="Traditional Nikah & Registration Rules in Rawalpindi"
-          directAnswer="A Traditional Nikah in Rawalpindi is conducted by a licensed Nikah Khwan at your home, masjid, or marquee in Bahria Town, DHA, Chaklala, or Satellite Town. After Ijab-o-Qubool before two adult witnesses, the four-part Punjab Nikah Nama is entered into the RCB, CCB, or MCR register for your NADRA MRC."
+          directAnswer="A Traditional Nikah in Rawalpindi is conducted by a licensed Nikah Khawan at your home, masjid, or marquee in Bahria Town, DHA, Chaklala, or Satellite Town. After Ijab-o-Qubool before two adult witnesses, the four-part Punjab Nikah Nama is entered into the RCB, CCB, or MCR register for your NADRA MRC."
           rows={[
             { label: "Venue Options", value: "Home, Masjid, Garrison Club, or Marquee" },
             { label: "Registration Authority", value: "Rawalpindi Cantonment Board (RCB), Chaklala CB (CCB), or MCR Union Council" },
@@ -247,7 +247,7 @@ export default function TraditionalNikahRawalpindiPage() {
                   id="providers-heading"
                   className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl"
                 >
-                  Verified Nikah Khwans in Rawalpindi
+                  Verified Nikah Khawans in Rawalpindi
                 </h2>
               </div>
               <Link
@@ -398,7 +398,7 @@ export default function TraditionalNikahRawalpindiPage() {
                   Explore Related Services & Cities
                 </h2>
                 <p className="mt-2 text-sm text-brand-ink-secondary">
-                  Need legal office registration in Rawalpindi or a Nikah Khwan
+                  Need legal office registration in Rawalpindi or a Nikah Khawan
                   in Islamabad or Lahore?
                 </p>
                 <div className="mt-5 flex flex-col gap-2.5">
@@ -413,14 +413,14 @@ export default function TraditionalNikahRawalpindiPage() {
                     href="/traditional-nikah/islamabad"
                     className="inline-flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-accent"
                   >
-                    <span>Nikah Khwan in Islamabad</span>
+                    <span>Nikah Khawan in Islamabad</span>
                     <ArrowRight className="h-4 w-4 text-brand-primary" />
                   </Link>
                   <Link
                     href="/traditional-nikah/lahore"
                     className="inline-flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-accent"
                   >
-                    <span>Nikah Khwan in Lahore</span>
+                    <span>Nikah Khawan in Lahore</span>
                     <ArrowRight className="h-4 w-4 text-brand-primary" />
                   </Link>
                   <Link

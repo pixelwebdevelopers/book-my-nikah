@@ -26,7 +26,7 @@ const VENUE_ITEMS: Array<{
   {
     slug: "shadi-hall",
     title: "Nikah in Shadi Hall / Marquee",
-    subtitle: "Punctual Nikah Khwan coordination for Barat, banquet halls & lawns",
+    subtitle: "Punctual Nikah Khawan coordination for Barat, banquet halls & lawns",
     icon: Building2,
   },
   {
@@ -64,7 +64,7 @@ export function TraditionalVenueCards({ city }: TraditionalVenueCardsProps) {
             id={`venues-${citySlug}-heading`}
             className="mt-2 font-serif text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl"
           >
-            Nikah Khwan Services by Venue in {city}
+            Nikah Khawan Services by Venue in {city}
           </h2>
           <p className="mt-2 text-sm text-brand-ink-secondary">
             Select where you plan to hold your Nikah in {city} for local rules,

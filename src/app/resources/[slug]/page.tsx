@@ -205,7 +205,7 @@ async function ArticleContent({
         <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-3xl bg-brand-primary p-6 text-brand-ink-on-dark sm:flex-row sm:items-center sm:p-8">
           <div>
             <h2 className="font-serif text-xl font-bold">
-              Need a Verified Nikah Khwan?
+              Need a Verified Nikah Khawan?
             </h2>
             <p className="mt-1 text-sm text-brand-ink-on-dark-muted">
               Connect with licensed registrars in Lahore, Karachi, Islamabad,
@@ -216,7 +216,7 @@ async function ArticleContent({
             href="/#featured-nikah-khwans"
             className="inline-flex shrink-0 items-center gap-2 rounded-full bg-brand-accent-light px-5 py-2.5 text-sm font-semibold text-brand-primary-deep transition-colors hover:bg-brand-accent hover:text-brand-ink-on-dark"
           >
-            <span>Browse Nikah Khwans</span>
+            <span>Browse Nikah Khawans</span>
             <ArrowRight className="h-4 w-4" />
           </Link>
         </div>

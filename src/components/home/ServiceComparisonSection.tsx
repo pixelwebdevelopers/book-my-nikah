@@ -19,7 +19,7 @@ const COMPARISON_ROWS = [
   {
     label: "Witnesses",
     traditional: "2 adult witnesses at venue",
-    online: "2 witnesses with Nikah Khwan",
+    online: "2 witnesses with Nikah Khawan",
     court: "2 witnesses with original CNICs",
   },
   {

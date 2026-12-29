@@ -15,12 +15,12 @@ import { CitySeoDeepDive } from "@/components/cities/CitySeoDeepDive";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Registration & Nikah Khwan in Rawalpindi — Online & Court Marriage",
+  title: "Nikah Registration & Nikah Khawan in Rawalpindi — Online & Court Marriage",
   description:
-    "Book registered Nikah Khwan services in Rawalpindi for Traditional Nikah, Online Nikah, and Court Marriage across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town.",
+    "Book registered Nikah Khawan services in Rawalpindi for Traditional Nikah, Online Nikah, and Court Marriage across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town.",
   path: "/rawalpindi",
   keywords: [
-    "Nikah Khwan in Rawalpindi",
+    "Nikah Khawan in Rawalpindi",
     "Nikah services Rawalpindi",
     "Court Marriage in Rawalpindi",
     "Online Nikah Rawalpindi",
@@ -70,7 +70,7 @@ const RAWALPINDI_FAQS = [
   {
     question: "What Nikah services are available in Rawalpindi on BookMyNikah?",
     answer:
-      "Families in Rawalpindi can book verified Nikah Khwans for Traditional Nikah (home, masjid, marquee), Online Nikah via Google Meet/Zoom, and same-day Court Marriage near Katcheri Chowk, Saddar, and Bahria Town.",
+      "Families in Rawalpindi can book verified Nikah Khawans for Traditional Nikah (home, masjid, marquee), Online Nikah via Google Meet/Zoom, and same-day Court Marriage near Katcheri Chowk, Saddar, and Bahria Town.",
   },
   {
     question: "Which authorities register marriages in Rawalpindi?",
@@ -78,7 +78,7 @@ const RAWALPINDI_FAQS = [
       "Cantonment areas register via Rawalpindi Cantonment Board (RCB) or Chaklala Cantonment Board (CCB), while city neighborhoods register via Municipal Corporation Rawalpindi (MCR) Union Councils.",
   },
   {
-    question: "Do Rawalpindi Nikah Khwans cover Bahria Town & DHA?",
+    question: "Do Rawalpindi Nikah Khawans cover Bahria Town & DHA?",
     answer:
       "Yes. Listed Rawalpindi scholars regularly serve Bahria Town Phases 1–8, DHA Rawalpindi, Chaklala Scheme III, and Satellite Town.",
   },
@@ -108,7 +108,7 @@ export default function RawalpindiCityHubPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan, Online Nikah & Court Marriage in Rawalpindi",
+      name: "Nikah Khawan, Online Nikah & Court Marriage in Rawalpindi",
       areaServed: { "@type": "City", name: "Rawalpindi" },
       provider: { "@type": "Organization", name: siteConfig.name },
       url: `${siteConfig.url}/rawalpindi`,
@@ -123,9 +123,9 @@ export default function RawalpindiCityHubPage() {
       })),
     },
     buildHowToSchema({
-      name: "How to Book a Nikah Khwan & Register a Marriage in Rawalpindi",
+      name: "How to Book a Nikah Khawan & Register a Marriage in Rawalpindi",
       description:
-        "Four steps to book a verified Nikah Khwan and register a marriage in Rawalpindi.",
+        "Four steps to book a verified Nikah Khawan and register a marriage in Rawalpindi.",
       steps: RAWALPINDI_PROCESS.map((s) => ({ name: s.title, text: s.detail })),
     }),
   ];
@@ -139,12 +139,12 @@ export default function RawalpindiCityHubPage() {
         <PageHero
           breadcrumbs={[{ label: "Home", href: "/" }, { label: "Rawalpindi" }]}
           badge="Rawalpindi · RCB, CCB & MCR"
-          title="Nikah Khwan & Nikah Registration in Rawalpindi"
-          description="Connect directly with licensed Nikah Khwans in Rawalpindi for Traditional Nikah, Online Nikah, and Court Marriage across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town."
+          title="Nikah Khawan & Nikah Registration in Rawalpindi"
+          description="Connect directly with licensed Nikah Khawans in Rawalpindi for Traditional Nikah, Online Nikah, and Court Marriage across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town."
           imageSrc="/images/city-rawalpindi.webp"
           imageAlt="Historic architecture in Rawalpindi representing verified Nikah services"
           primaryCta={{
-            label: "Book Rawalpindi Nikah Khwan",
+            label: "Book Rawalpindi Nikah Khawan",
             href: "#providers",
           }}
           secondaryCta={{
@@ -157,7 +157,7 @@ export default function RawalpindiCityHubPage() {
           headingId="rawalpindi-hub-summary"
           eyebrow="Rawalpindi Overview"
           title="Marriage Registration & Nikah Services in Rawalpindi"
-          directAnswer="BookMyNikah connects families in Rawalpindi with RCB, CCB, and MCR licensed Nikah Khwans for Traditional Nikah ceremonies, discreet Court Marriage chambers near Katcheri Chowk and Saddar, and Online Nikah for overseas spouses—yielding a valid Punjab Nikah Nama and NADRA MRC."
+          directAnswer="BookMyNikah connects families in Rawalpindi with RCB, CCB, and MCR licensed Nikah Khawans for Traditional Nikah ceremonies, discreet Court Marriage chambers near Katcheri Chowk and Saddar, and Online Nikah for overseas spouses—yielding a valid Punjab Nikah Nama and NADRA MRC."
           rows={[
             { label: "Services Available", value: "Traditional Nikah, Online Nikah & Court Marriage" },
             { label: "Key Areas", value: "Bahria Town, DHA, Chaklala, Saddar, Satellite Town" },

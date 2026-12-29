@@ -17,12 +17,12 @@ import { FaqAccordion } from "@/components/home/FaqAccordion";
 export const metadata: Metadata = constructMetadata({
   title: "Nikah in Masjid in Rawalpindi — Bahria Town, Chaklala & Cantt Qazi",
   description:
-    "Book an RCB, CCB, or MCR registered Nikah Khwan & Qazi for Nikah in Masjid in Rawalpindi (Markazi Jamia Masjid, Bahria Town Phases 1–8, DHA, Chaklala Scheme III, Saddar, Satellite Town).",
+    "Book an RCB, CCB, or MCR registered Nikah Khawan & Qazi for Nikah in Masjid in Rawalpindi (Markazi Jamia Masjid, Bahria Town Phases 1–8, DHA, Chaklala Scheme III, Saddar, Satellite Town).",
   path: "/traditional-nikah/rawalpindi/mosque",
   keywords: [
     "Nikah in Masjid in Rawalpindi",
     "Bahria Town Rawalpindi Mosque Nikah",
-    "Nikah Khwan for Masjid Rawalpindi",
+    "Nikah Khawan for Masjid Rawalpindi",
     "Qazi for Masjid Nikah Rawalpindi",
     "Chaklala Scheme 3 Mosque Nikah",
   ],
@@ -78,9 +78,9 @@ const RAWALPINDI_MASJID_REVIEWS = [
 
 const RAWALPINDI_MOSQUE_FAQS = [
   {
-    question: "Can we bring our own registered Nikah Khwan to a Rawalpindi mosque?",
+    question: "Can we bring our own registered Nikah Khawan to a Rawalpindi mosque?",
     answer:
-      "Yes. In most mosques across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town, families may bring an RCB, CCB, or MCR registered Nikah Khwan after informing the Masjid committee in advance.",
+      "Yes. In most mosques across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town, families may bring an RCB, CCB, or MCR registered Nikah Khawan after informing the Masjid committee in advance.",
   },
   {
     question: "Which registration authority covers Rawalpindi mosques?",
@@ -100,7 +100,7 @@ const RAWALPINDI_MOSQUE_FAQS = [
   {
     question: "How long does it take to get a NADRA MRC after a Rawalpindi Masjid Nikah?",
     answer:
-      "Once your Nikah Khwan enters the signed Punjab Nikah Nama into the RCB, CCB, or MCR register, the computerized NADRA MRC is typically issued within 3 to 7 working days.",
+      "Once your Nikah Khawan enters the signed Punjab Nikah Nama into the RCB, CCB, or MCR register, the computerized NADRA MRC is typically issued within 3 to 7 working days.",
   },
   {
     question: "What documents are required for a Masjid Nikah in Rawalpindi?",
@@ -108,9 +108,9 @@ const RAWALPINDI_MOSQUE_FAQS = [
       "Original 18+ CNICs (or Passports/NICOPs) of the bride, groom, and two adult Muslim witnesses, plus agreed Haq Mehr and Columns 13–19 details.",
   },
   {
-    question: "Can we book a Nikah Khwan for Bahria Town Phases 1–8 mosques?",
+    question: "Can we book a Nikah Khawan for Bahria Town Phases 1–8 mosques?",
     answer:
-      "Yes. Our Rawalpindi Nikah Khwans regularly conduct Masjid Nikah ceremonies across Bahria Town Phases 1–8 and DHA Rawalpindi.",
+      "Yes. Our Rawalpindi Nikah Khawans regularly conduct Masjid Nikah ceremonies across Bahria Town Phases 1–8 and DHA Rawalpindi.",
   },
   {
     question: "Are bilingual Urdu and English Khutbahs available?",
@@ -173,10 +173,10 @@ export default function RawalpindiMosqueNikahPage() {
           ]}
           badge="Rawalpindi · Bahria, Cantt & City Masajid"
           title="Nikah in Masjid in Rawalpindi"
-          description="Book an RCB, CCB, or MCR registered Nikah Khwan & Qazi for a dignified Masjid Nikah across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town."
+          description="Book an RCB, CCB, or MCR registered Nikah Khawan & Qazi for a dignified Masjid Nikah across Bahria Town, DHA, Chaklala Scheme III, Saddar, and Satellite Town."
           imageSrc={VENUE_IMAGES.mosque}
           imageAlt="Sunlit Rawalpindi mosque courtyard prepared for a traditional Masjid Nikah"
-          primaryCta={{ label: "Book Rawalpindi Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Rawalpindi Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "All Rawalpindi Venues", href: "/traditional-nikah/rawalpindi" }}
         />
 
@@ -184,7 +184,7 @@ export default function RawalpindiMosqueNikahPage() {
           headingId="rawalpindi-mosque-summary"
           eyebrow="Rawalpindi Masjid Nikah"
           title="Masjid Nikah Rules & Authorities in Rawalpindi"
-          directAnswer="A Masjid Nikah in Rawalpindi can be conducted at Bahria Town, DHA, Chaklala Scheme III, Saddar, or Satellite Town mosques by a licensed Nikah Khwan. The signed four-part Punjab Nikah Nama is entered in the RCB, CCB, or MCR register for NADRA MRC."
+          directAnswer="A Masjid Nikah in Rawalpindi can be conducted at Bahria Town, DHA, Chaklala Scheme III, Saddar, or Satellite Town mosques by a licensed Nikah Khawan. The signed four-part Punjab Nikah Nama is entered in the RCB, CCB, or MCR register for NADRA MRC."
           rows={[
             { label: "Best Windows", value: "Post-Jummah (2–3:15 PM) or Asr–Maghrib" },
             { label: "Authorities", value: "RCB (Saddar/Cantt), CCB (Chaklala), MCR (City)" },
@@ -196,7 +196,7 @@ export default function RawalpindiMosqueNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans for Masjid Nikah in Rawalpindi
+              Registered Nikah Khawans for Masjid Nikah in Rawalpindi
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
               Message on WhatsApp with your Rawalpindi mosque name, area, and preferred prayer slot.
@@ -279,7 +279,7 @@ export default function RawalpindiMosqueNikahPage() {
               <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 shadow-xs">
                 <div className="flex items-center gap-2 text-brand-primary">
                   <ShieldCheck className="h-5 w-5" />
-                  <h3 className="font-serif text-lg font-bold">What Our Rawalpindi Nikah Khwan Handles</h3>
+                  <h3 className="font-serif text-lg font-bold">What Our Rawalpindi Nikah Khawan Handles</h3>
                 </div>
                 <ul className="mt-4 space-y-2 text-sm text-brand-ink-secondary">
                   <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />Official 4-part Punjab Urdu Nikah Nama &amp; licensed stamp.</li>

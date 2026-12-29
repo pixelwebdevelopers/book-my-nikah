@@ -38,16 +38,16 @@ import { HomeInfoSections } from "@/components/home/HomeInfoSections";
 import { DetectedCityPill } from "@/components/home/DetectedCityPill";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah Khwan Service in Pakistan — Traditional, Online & Court Marriage",
+  title: "Nikah Khawan Service in Pakistan — Traditional, Online & Court Marriage",
   description:
-    "Book registered Nikah Khwan, Online Nikah, and Court Marriage services in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan with official Nikah Nama registration.",
+    "Book registered Nikah Khawan, Online Nikah, and Court Marriage services in Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan with official Nikah Nama registration.",
   path: "/",
 });
 
 const SERVICES = [
   {
     title: "Traditional Nikah",
-    description: "In-Person Ceremony with Experienced Nikah Khwan",
+    description: "In-Person Ceremony with Experienced Nikah Khawan",
     image: "/images/service-traditional.webp",
     alt: "Grand Pakistani mosque courtyard for Traditional Nikah ceremony",
     href: "/traditional-nikah",
@@ -109,35 +109,35 @@ const FEATURED_CITIES = [
 
 const FAQS = [
   {
-    question: "How do I book a Nikah Khwan on BookMyNikah?",
+    question: "How do I book a Nikah Khawan on BookMyNikah?",
     answer:
-      "Select your city and preferred service (Traditional Nikah, Online Nikah, or Court Marriage) above, review our registered Nikah Khwans, and contact us directly via Call or WhatsApp.",
+      "Select your city and preferred service (Traditional Nikah, Online Nikah, or Court Marriage) above, review our registered Nikah Khawans, and contact us directly via Call or WhatsApp.",
   },
   {
     question: "Are Online Nikah ceremonies Shariah-compliant and legally valid?",
     answer:
-      "Yes. Our registered Nikah Khwans conduct online Nikah ceremonies following Islamic Shariah requirements with witnesses and official Nikah Nama documentation.",
+      "Yes. Our registered Nikah Khawans conduct online Nikah ceremonies following Islamic Shariah requirements with witnesses and official Nikah Nama documentation.",
   },
   {
     question:
       "What documents are required for Traditional Nikah or Court Marriage?",
     answer:
-      "Typically valid CNICs of bride, groom, and witnesses, passport-sized photographs, and guardian details where applicable. Your assigned Nikah Khwan guides you step-by-step.",
+      "Typically valid CNICs of bride, groom, and witnesses, passport-sized photographs, and guardian details where applicable. Your assigned Nikah Khawan guides you step-by-step.",
   },
   {
-    question: "Are your Nikah Khwans Union Council registered?",
+    question: "Are your Nikah Khawans Union Council registered?",
     answer:
-      "Yes. Every Nikah Khwan on BookMyNikah holds an official Union Council or Cantonment Board Nikah Registrar license and Islamic qualification certificates.",
+      "Yes. Every Nikah Khawan on BookMyNikah holds an official Union Council or Cantonment Board Nikah Registrar license and Islamic qualification certificates.",
   },
   {
     question: "Which cities in Pakistan does BookMyNikah cover?",
     answer:
-      "BookMyNikah provides registered Nikah Khwan services across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
+      "BookMyNikah provides registered Nikah Khawan services across Lahore, Karachi, Islamabad, Rawalpindi, Faisalabad, and Multan.",
   },
   {
     question: "How do I get a computerized NADRA Marriage Certificate after my Nikah?",
     answer:
-      "After your licensed Nikah Khwan enters the signed Urdu Nikah Nama into the local Union Council or Cantonment Board register, submit your Nikah Nama and CNIC copies at that Union Council office to receive your bilingual NADRA Marriage Registration Certificate (MRC).",
+      "After your licensed Nikah Khawan enters the signed Urdu Nikah Nama into the local Union Council or Cantonment Board register, submit your Nikah Nama and CNIC copies at that Union Council office to receive your bilingual NADRA Marriage Registration Certificate (MRC).",
   },
   {
     question: "Are there any hidden consultation charges when contacting BookMyNikah?",
@@ -229,7 +229,7 @@ async function FeaturedNikahKhwansContent() {
               {nk.avatarUrl ? (
                 <Image
                   src={nk.avatarUrl}
-                  alt={`${nk.name} — Nikah Khwan in ${nk.city}`}
+                  alt={`${nk.name} — Nikah Khawan in ${nk.city}`}
                   fill
                   unoptimized
                   sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
@@ -370,13 +370,13 @@ export default function HomePage() {
                     id="hero-heading"
                     className="mt-4 font-serif text-4xl font-bold leading-[1.12] tracking-tight text-brand-ink-on-dark sm:text-5xl lg:text-[54px]"
                   >
-                    Nikah Khwan Service
+                    Nikah Khawan Service
                     <br />
                     Across Pakistan
                   </h1>
 
                   <p className="mt-4 max-w-xl text-base leading-relaxed text-brand-ink-on-dark-muted sm:text-lg">
-                    Book our registered Nikah Khwans for Traditional Nikah,
+                    Book our registered Nikah Khawans for Traditional Nikah,
                     Online Nikah, and legal Court Marriage with complete Nikah
                     Nama registration.
                   </p>
@@ -399,7 +399,7 @@ export default function HomePage() {
                     <span className="block font-semibold text-brand-ink-on-dark">
                       Verified
                     </span>
-                    Nikah Khwans
+                    Nikah Khawans
                   </span>
                 </div>
 
@@ -555,18 +555,18 @@ export default function HomePage() {
                     id="cities-heading"
                     className="font-serif text-2xl font-bold leading-tight sm:text-3xl"
                   >
-                    Nikah Khwan Services
+                    Nikah Khawan Services
                     <br />
                     Across Major Cities
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-brand-ink-on-dark-muted">
-                    Our registered Nikah Khwans serve families across Pakistan.
+                    Our registered Nikah Khawans serve families across Pakistan.
                   </p>
                   <Link
-                    href="/nikah-khwans"
+                    href="/nikah-khawans"
                     className="mt-5 inline-flex items-center gap-2 rounded-full bg-brand-accent-light px-5 py-2.5 text-xs font-semibold text-brand-primary-deep transition-colors hover:bg-brand-accent hover:text-brand-ink-on-dark sm:text-sm"
                   >
-                    <span>View All Nikah Khwans</span>
+                    <span>View All Nikah Khawans</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
@@ -616,7 +616,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Featured Verified Nikah Khwans (Live from MySQL) */}
+        {/* Featured Verified Nikah Khawans (Live from MySQL) */}
         <section
           id="featured-nikah-khwans"
           aria-labelledby="featured-heading"
@@ -647,18 +647,18 @@ export default function HomePage() {
                   id="featured-heading"
                   className="font-serif text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl"
                 >
-                  Our Registered Nikah Khwans
+                  Our Registered Nikah Khawans
                 </h2>
                 <p className="mt-1.5 text-sm text-brand-ink-secondary">
-                  Experienced, Union Council registered Nikah Khwans serving
+                  Experienced, Union Council registered Nikah Khawans serving
                   families across Pakistan.
                 </p>
               </div>
               <Link
-                href="/nikah-khwans"
+                href="/nikah-khawans"
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-accent-ink hover:text-brand-primary"
               >
-                <span>View All Nikah Khwans</span>
+                <span>View All Nikah Khawans</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -740,7 +740,7 @@ export default function HomePage() {
                 Frequently Asked Questions
               </h2>
               <p className="mt-2 text-sm text-brand-ink-secondary">
-                Everything you need to know about booking our Nikah Khwan services
+                Everything you need to know about booking our Nikah Khawan services
                 in Pakistan
               </p>
             </div>

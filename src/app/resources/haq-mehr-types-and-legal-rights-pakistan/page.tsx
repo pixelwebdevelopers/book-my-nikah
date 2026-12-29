@@ -242,7 +242,7 @@ export default function HaqMehrGuidePage() {
                   href="/traditional-nikah"
                   className="flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3 text-sm font-semibold text-brand-ink hover:border-brand-accent"
                 >
-                  <span>Book a Traditional Nikah Khwan</span>
+                  <span>Book a Traditional Nikah Khawan</span>
                   <ArrowRight className="h-4 w-4 text-brand-primary" />
                 </Link>
                 <div className="mt-2 flex flex-wrap gap-2 text-xs">

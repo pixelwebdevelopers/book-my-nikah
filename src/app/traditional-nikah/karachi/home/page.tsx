@@ -15,16 +15,16 @@ import { VENUE_IMAGES } from "@/components/services/TraditionalVenueCards";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Nikah at Home in Karachi — Book Registered Nikah Khwan",
+  title: "Nikah at Home in Karachi — Book Registered Nikah Khawan",
   description:
-    "Book a registered Nikah Khwan for a private Nikah at home in Karachi (DHA, Clifton, PECHS, Bahadurabad, Gulshan-e-Iqbal, North Nazimabad) with complete Union Council & CBC Nikah Nama registration.",
+    "Book a registered Nikah Khawan for a private Nikah at home in Karachi (DHA, Clifton, PECHS, Bahadurabad, Gulshan-e-Iqbal, North Nazimabad) with complete Union Council & CBC Nikah Nama registration.",
   path: "/traditional-nikah/karachi/home",
   keywords: [
     "Nikah at Home in Karachi",
-    "Nikah Khwan for Home Nikah Karachi",
+    "Nikah Khawan for Home Nikah Karachi",
     "Home Nikah Qazi Karachi",
     "Simple Home Nikah Karachi",
-    "DHA Clifton Home Nikah Khwan",
+    "DHA Clifton Home Nikah Khawan",
   ],
 });
 
@@ -32,7 +32,7 @@ const HOME_SETTINGS = [
   {
     type: "Clifton & DHA Apartments",
     idealFor: "10–25 close family members",
-    guidance: "Share tower gate-pass / visitor parking details beforehand. Our Nikah Khwan conducts a quiet drawing-room ceremony without disturbing neighbors.",
+    guidance: "Share tower gate-pass / visitor parking details beforehand. Our Nikah Khawan conducts a quiet drawing-room ceremony without disturbing neighbors.",
   },
   {
     type: "PECHS, DHA & KDA Bungalows",
@@ -61,9 +61,9 @@ const HOME_NEIGHBORHOODS = [
 
 const HOME_FAQS = [
   {
-    question: "Can a registered Nikah Khwan or Qazi come to our apartment or home in Karachi?",
+    question: "Can a registered Nikah Khawan or Qazi come to our apartment or home in Karachi?",
     answer:
-      "Yes. Our registered Karachi Nikah Khwans travel directly to apartments, townhouses, and bungalows across DHA, Clifton, PECHS, Gulshan, North Nazimabad, and Malir Cantt.",
+      "Yes. Our registered Karachi Nikah Khawans travel directly to apartments, townhouses, and bungalows across DHA, Clifton, PECHS, Gulshan, North Nazimabad, and Malir Cantt.",
   },
   {
     question: "How many guests or witnesses are legally required for a Home Nikah in Karachi?",
@@ -81,9 +81,9 @@ const HOME_FAQS = [
       "Yes. Whether conducted at home or in a marquee, the same official 4-part Urdu Nikah Nama is signed and entered into your Karachi TMC Union Council or Cantonment Board register.",
   },
   {
-    question: "Can our Nikah Khwan recite the Khutbah and Dua in both Urdu and English?",
+    question: "Can our Nikah Khawan recite the Khutbah and Dua in both Urdu and English?",
     answer:
-      "Yes. Mention your language preference when booking on WhatsApp and we will assign a bilingual Karachi Nikah Khwan.",
+      "Yes. Mention your language preference when booking on WhatsApp and we will assign a bilingual Karachi Nikah Khawan.",
   },
   {
     question: "How long does a Home Nikah ceremony usually take?",
@@ -107,7 +107,7 @@ const KARACHI_HOME_REVIEWS = [
     couple: "Bilal & Sadia",
     area: "Clifton Block 4, Karachi",
     quote:
-      "We wanted a quiet, dignified apartment Nikah with 15 family members. Our Nikah Khwan arrived on time and explained every column clearly.",
+      "We wanted a quiet, dignified apartment Nikah with 15 family members. Our Nikah Khawan arrived on time and explained every column clearly.",
   },
   {
     couple: "Kamran & Areeba",
@@ -146,7 +146,7 @@ export default function KarachiHomeNikahPage() {
     {
       "@context": "https://schema.org",
       "@type": "Service",
-      name: "Nikah Khwan for Home Nikah in Karachi",
+      name: "Nikah Khawan for Home Nikah in Karachi",
       serviceType: "Home Nikah Ceremony & Registration",
       provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.url },
       areaServed: { "@type": "City", name: "Karachi" },
@@ -176,11 +176,11 @@ export default function KarachiHomeNikahPage() {
             { label: "Home Nikah" },
           ]}
           badge="Karachi · Private Family Ceremony"
-          title="Nikah Khwan for Home Nikah in Karachi"
-          description="Book a Union Council or CBC registered Nikah Khwan for an intimate, dignified Nikah at your home or apartment anywhere in Karachi—with full legal Nikah Nama registration."
+          title="Nikah Khawan for Home Nikah in Karachi"
+          description="Book a Union Council or CBC registered Nikah Khawan for an intimate, dignified Nikah at your home or apartment anywhere in Karachi—with full legal Nikah Nama registration."
           imageSrc={VENUE_IMAGES.home}
           imageAlt="Warm Karachi home drawing room arranged for a family Nikah ceremony"
-          primaryCta={{ label: "Book Home Nikah Khwan", href: "#providers" }}
+          primaryCta={{ label: "Book Home Nikah Khawan", href: "#providers" }}
           secondaryCta={{ label: "All Karachi Venues", href: "/traditional-nikah/karachi" }}
         />
 
@@ -188,7 +188,7 @@ export default function KarachiHomeNikahPage() {
           headingId="karachi-home-summary"
           eyebrow="Karachi Home Nikah"
           title="At-Home Nikah Requirements in Karachi"
-          directAnswer="A Home Nikah in Karachi is conducted inside your apartment, bungalow, or family lounge by a registered Nikah Khwan. Both spouses must be 18+ under Sindh law with original CNICs and two adult witnesses, and the signed Nikah Nama is entered into the local TMC or Cantonment Board register."
+          directAnswer="A Home Nikah in Karachi is conducted inside your apartment, bungalow, or family lounge by a registered Nikah Khawan. Both spouses must be 18+ under Sindh law with original CNICs and two adult witnesses, and the signed Nikah Nama is entered into the local TMC or Cantonment Board register."
           rows={[
             { label: "Duration", value: "30–45 minutes (with pre-checked CNICs)" },
             { label: "Minimum Age (Sindh)", value: "18+ years for bride and groom" },
@@ -200,10 +200,10 @@ export default function KarachiHomeNikahPage() {
         <section id="providers" className="border-t border-brand-border bg-brand-surface py-14 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <h2 className="font-serif text-2xl font-bold text-brand-ink sm:text-3xl">
-              Registered Nikah Khwans for Home Ceremonies in Karachi
+              Registered Nikah Khawans for Home Ceremonies in Karachi
             </h2>
             <p className="mt-2 text-sm text-brand-ink-secondary">
-              Contact our Karachi Nikah Khwan on WhatsApp with your area and preferred home timing.
+              Contact our Karachi Nikah Khawan on WhatsApp with your area and preferred home timing.
             </p>
             <div className="mt-8">
               <Suspense fallback={<div className="h-64 animate-pulse rounded-2xl bg-brand-bg" />}>
@@ -245,7 +245,7 @@ export default function KarachiHomeNikahPage() {
               <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 shadow-xs">
                 <div className="flex items-center gap-2 text-brand-primary">
                   <ShieldCheck className="h-5 w-5" />
-                  <h3 className="font-serif text-lg font-bold">What Our Karachi Nikah Khwan Brings</h3>
+                  <h3 className="font-serif text-lg font-bold">What Our Karachi Nikah Khawan Brings</h3>
                 </div>
                 <ul className="mt-4 space-y-2.5 text-sm text-brand-ink-secondary">
                   <li className="flex items-start gap-2"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-whatsapp" />Official 4-part Urdu Nikah Nama booklet &amp; registered stamp.</li>

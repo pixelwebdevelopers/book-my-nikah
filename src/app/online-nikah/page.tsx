@@ -23,12 +23,12 @@ import { FaqAccordion } from "@/components/home/FaqAccordion";
 export const metadata: Metadata = constructMetadata({
   title: "Online Nikah in Pakistan — Video Nikah & NADRA Registration",
   description:
-    "Conduct a Shariah-compliant, legally registered Online Nikah in Pakistan via Google Meet or Zoom with a licensed Nikah Khwan, Wakeel proxy, and NADRA-ready Nikah Nama.",
+    "Conduct a Shariah-compliant, legally registered Online Nikah in Pakistan via Google Meet or Zoom with a licensed Nikah Khawan, Wakeel proxy, and NADRA-ready Nikah Nama.",
   path: "/online-nikah",
   keywords: [
     "Online Nikah Pakistan",
     "Online Nikah for overseas Pakistanis",
-    "Zoom Nikah Khwan",
+    "Zoom Nikah Khawan",
     "Google Meet Nikah ceremony",
     "Legal Online Nikah registration NADRA",
   ],
@@ -92,12 +92,12 @@ const ONLINE_FAQS = [
   {
     question: "Is an Online Nikah valid under Islam and Pakistani law?",
     answer:
-      "Yes. Under Islamic Shariah and Pakistani law, an Online Nikah is valid when conducted with mutual consent, agreed Haq Mehr, two adult sane Muslim witnesses physically present with the licensed Nikah Khwan, and proper Wakeel (proxy) authorization for any remote partner.",
+      "Yes. Under Islamic Shariah and Pakistani law, an Online Nikah is valid when conducted with mutual consent, agreed Haq Mehr, two adult sane Muslim witnesses physically present with the licensed Nikah Khawan, and proper Wakeel (proxy) authorization for any remote partner.",
   },
   {
     question: "How do witnesses work in an Online Nikah?",
     answer:
-      "At least two adult Muslim witnesses must be physically present at the location where the licensed Nikah Khwan / Registrar sits in Pakistan so they can hear the proceedings and sign the official Nikah Nama.",
+      "At least two adult Muslim witnesses must be physically present at the location where the licensed Nikah Khawan / Registrar sits in Pakistan so they can hear the proceedings and sign the official Nikah Nama.",
   },
   {
     question: "What is a Wakeel / Wakalat Nama in Online Nikah?",
@@ -107,17 +107,17 @@ const ONLINE_FAQS = [
   {
     question: "Which video platforms can we use?",
     answer:
-      "Our listed Nikah Khwans conduct ceremonies over Google Meet, Zoom, or WhatsApp Video depending on your family's preference and internet stability.",
+      "Our listed Nikah Khawans conduct ceremonies over Google Meet, Zoom, or WhatsApp Video depending on your family's preference and internet stability.",
   },
   {
     question: "How do we get the NADRA Marriage Certificate after an Online Nikah?",
     answer:
-      "Once the Nikah Khwan completes the live ceremony and signs the Nikah Nama with the Wakeel and two witnesses in Pakistan, the record is entered into the Union Council register so your family can collect the computerized NADRA MRC.",
+      "Once the Nikah Khawan completes the live ceremony and signs the Nikah Nama with the Wakeel and two witnesses in Pakistan, the record is entered into the Union Council register so your family can collect the computerized NADRA MRC.",
   },
   {
     question: "Can both the bride and groom be abroad during an Online Nikah?",
     answer:
-      "Yes. If both partners are outside Pakistan, each partner appoints their own separate Wakeel in Pakistan via an Embassy-attested Wakalat Nama while two adult Muslim witnesses sit physically with the Nikah Khwan.",
+      "Yes. If both partners are outside Pakistan, each partner appoints their own separate Wakeel in Pakistan via an Embassy-attested Wakalat Nama while two adult Muslim witnesses sit physically with the Nikah Khawan.",
   },
 ];
 
@@ -179,9 +179,9 @@ export default function OnlineNikahPage() {
           title="Online Nikah in Pakistan"
           description="Complete your Nikah from anywhere in the world with a licensed Pakistani Nikah Registrar, live video ceremony, Wakeel authorization, and official Union Council registration."
           imageSrc="/images/service-online.webp"
-          imageAlt="Laptop showing an Online Nikah video ceremony with a Pakistani Nikah Khwan"
+          imageAlt="Laptop showing an Online Nikah video ceremony with a Pakistani Nikah Khawan"
           primaryCta={{
-            label: "Choose an Online Nikah Khwan",
+            label: "Choose an Online Nikah Khawan",
             href: "#online-registrars",
           }}
           secondaryCta={{
@@ -242,8 +242,8 @@ export default function OnlineNikahPage() {
                 <ul className="mt-5 space-y-3 text-sm text-brand-ink-secondary">
                   {[
                     "Remote partner appoints a trusted Wakeel (proxy) via Special Power of Attorney / Wakalat Nama.",
-                    "Two adult Muslim witnesses attend physically at the Nikah Khwan's office or family home in Pakistan.",
-                    "Nikah Khwan verifies identities live on video, confirms Haq Mehr, and completes Ijab-o-Qubool.",
+                    "Two adult Muslim witnesses attend physically at the Nikah Khawan's office or family home in Pakistan.",
+                    "Nikah Khawan verifies identities live on video, confirms Haq Mehr, and completes Ijab-o-Qubool.",
                     "Official Nikah Nama is registered with the Union Council for NADRA MRC & embassy attestation.",
                   ].map((pt) => (
                     <li key={pt} className="flex items-start gap-2.5">
@@ -347,10 +347,10 @@ export default function OnlineNikahPage() {
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mb-8 max-w-2xl">
               <h2 className="font-serif text-2xl font-bold tracking-tight text-brand-ink sm:text-3xl">
-                Verified Online Nikah Khwans
+                Verified Online Nikah Khawans
               </h2>
               <p className="mt-2 text-sm text-brand-ink-secondary">
-                Connect directly with a verified Online Nikah Khwan for your
+                Connect directly with a verified Online Nikah Khawan for your
                 live video ceremony and legal registration.
               </p>
             </div>

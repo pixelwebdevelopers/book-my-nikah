@@ -349,7 +349,7 @@ export default function CourtMarriageIslamabadPage() {
                     href="/traditional-nikah/islamabad"
                     className="inline-flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-accent"
                   >
-                    <span>Traditional Nikah Khwan in Islamabad</span>
+                    <span>Traditional Nikah Khawan in Islamabad</span>
                     <ArrowRight className="h-4 w-4 text-brand-primary" />
                   </Link>
                   <Link

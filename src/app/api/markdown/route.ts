@@ -5,7 +5,7 @@ import { siteConfig } from "@/config/site";
 export async function GET(request: NextRequest) {
   const pathParam = request.nextUrl.searchParams.get("path") || "/";
 
-  const markdown = `# ${siteConfig.name} — Registered Nikah Khwan & Nikah Registration Services in Pakistan
+  const markdown = `# ${siteConfig.name} — Registered Nikah Khawan & Nikah Registration Services in Pakistan
 
 > ${siteConfig.description}
 
@@ -40,7 +40,7 @@ export async function GET(request: NextRequest) {
 - [Traditional vs. Court vs. Online Nikah](${siteConfig.url}/resources/traditional-nikah-vs-court-marriage-vs-online-nikah)
 - [Foreign National Marrying in Pakistan](${siteConfig.url}/resources/foreign-national-marrying-in-pakistan-guide)
 - [Second Marriage Permission (MFLO Section 6)](${siteConfig.url}/resources/second-marriage-permission-pakistan-mflo)
-- [Verify a Nikah Khwan License](${siteConfig.url}/resources/verify-nikah-khwan-union-council-license)
+- [Verify a Nikah Khawan License](${siteConfig.url}/resources/verify-nikah-khwan-union-council-license)
 
 ## Full AI Index
 See ${siteConfig.url}/llms.txt and ${siteConfig.url}/sitemap.xml.

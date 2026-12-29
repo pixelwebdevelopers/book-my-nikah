@@ -20,7 +20,7 @@ export const metadata: Metadata = constructMetadata({
   path: "/reviews",
   keywords: [
     "BookMyNikah reviews",
-    "Nikah Khwan reviews Pakistan",
+    "Nikah Khawan reviews Pakistan",
     "Online Nikah Pakistan reviews",
     "Court Marriage reviews Lahore Karachi Islamabad",
   ],
@@ -36,7 +36,7 @@ const COUPLE_REVIEWS: CoupleReviewItem[] = [
     dateLabel: "Nov 2026",
     venueOrContext: "DHA Phase 6 Home",
     quote:
-      "We booked our Nikah Khwan for an intimate home ceremony in DHA. He arrived 15 minutes early, checked both CNICs beforehand, and delivered a calm Urdu and English Khutbah that both families appreciated.",
+      "We booked our Nikah Khawan for an intimate home ceremony in DHA. He arrived 15 minutes early, checked both CNICs beforehand, and delivered a calm Urdu and English Khutbah that both families appreciated.",
   },
   {
     id: "r2",
@@ -80,7 +80,7 @@ const COUPLE_REVIEWS: CoupleReviewItem[] = [
     dateLabel: "Oct 2026",
     venueOrContext: "Canal Road Marquee",
     quote:
-      "During a busy marquee schedule, our Nikah Khwan coordinated cleanly with the family elders, explained Columns 13 to 19 transparently, and handed over the signed Nikah Nama copies on the spot.",
+      "During a busy marquee schedule, our Nikah Khawan coordinated cleanly with the family elders, explained Columns 13 to 19 transparently, and handed over the signed Nikah Nama copies on the spot.",
   },
   {
     id: "r6",
@@ -102,7 +102,7 @@ const COUPLE_REVIEWS: CoupleReviewItem[] = [
     dateLabel: "Sep 2026",
     venueOrContext: "Lahore to Dubai (Google Meet)",
     quote:
-      "We needed an urgent Online Nikah before submitting spouse visa paperwork in the UAE. The Nikah Khwan verified all documents over WhatsApp and had our Union Council entry processed without any spelling errors.",
+      "We needed an urgent Online Nikah before submitting spouse visa paperwork in the UAE. The Nikah Khawan verified all documents over WhatsApp and had our Union Council entry processed without any spelling errors.",
   },
   {
     id: "r8",
@@ -172,7 +172,7 @@ const REVIEWS_FAQS = [
   {
     question: "How does BookMyNikah collect family feedback?",
     answer:
-      "Feedback is gathered from couples and families who contacted verified Nikah Khwans through BookMyNikah across Traditional Nikah, Online Nikah, and Court Marriage ceremonies.",
+      "Feedback is gathered from couples and families who contacted verified Nikah Khawans through BookMyNikah across Traditional Nikah, Online Nikah, and Court Marriage ceremonies.",
   },
   {
     question: "What do families rate most highly?",
@@ -180,9 +180,9 @@ const REVIEWS_FAQS = [
       "Families consistently highlight punctual arrival, respectful guidance for elders, clear explanation of Nikah Nama columns, and error-free Union Council registration for NADRA MRC.",
   },
   {
-    question: "Can I contact the Nikah Khwans mentioned in these cities?",
+    question: "Can I contact the Nikah Khawans mentioned in these cities?",
     answer:
-      "Yes. Visit our Nikah Khwans directory or select your city page to view verified profiles and connect directly via Call or WhatsApp.",
+      "Yes. Visit our Nikah Khawans directory or select your city page to view verified profiles and connect directly via Call or WhatsApp.",
   },
   {
     question: "Do these reviews cover Online Nikah and Court Marriage as well?",
@@ -192,7 +192,7 @@ const REVIEWS_FAQS = [
   {
     question: "How do couples rate the Nikah Nama and Union Council paperwork process?",
     answer:
-      "Couples consistently rate paperwork accuracy at 5.0/5 because listed Nikah Khwans pre-verify CNIC spellings and Haq Mehr entries before the ceremony.",
+      "Couples consistently rate paperwork accuracy at 5.0/5 because listed Nikah Khawans pre-verify CNIC spellings and Haq Mehr entries before the ceremony.",
   },
   {
     question: "How can our family submit a review after our Nikah?",
@@ -258,7 +258,7 @@ export default function ReviewsPage() {
           imageSrc="/images/reviews-hero.webp"
           imageAlt="Newlywed Pakistani couple holding hands beside an open Nikah Nama register"
           primaryCta={{ label: "Browse All Reviews", href: "#all-reviews" }}
-          secondaryCta={{ label: "Find a Nikah Khwan", href: "/nikah-khwans" }}
+          secondaryCta={{ label: "Find a Nikah Khawan", href: "/nikah-khawans" }}
         />
 
         {/* Rating Breakdown Banner */}
@@ -329,7 +329,7 @@ export default function ReviewsPage() {
             <div className="flex flex-col items-start justify-between gap-6 rounded-3xl bg-brand-primary p-6 text-brand-ink-on-dark sm:p-10 lg:flex-row lg:items-center">
               <div className="max-w-xl">
                 <h2 className="font-serif text-2xl font-bold sm:text-3xl">
-                  Ready to Book Your Verified Nikah Khwan?
+                  Ready to Book Your Verified Nikah Khawan?
                 </h2>
                 <p className="mt-2 text-sm text-brand-ink-on-dark-muted sm:text-base">
                   Browse Union Council licensed registrars across Lahore,
@@ -338,10 +338,10 @@ export default function ReviewsPage() {
               </div>
               <div className="flex flex-wrap gap-3">
                 <Link
-                  href="/nikah-khwans"
+                  href="/nikah-khawans"
                   className="inline-flex items-center gap-2 rounded-full bg-brand-accent px-6 py-3 text-sm font-semibold text-brand-ink-on-dark transition-colors hover:bg-brand-accent-light hover:text-brand-primary-deep"
                 >
-                  <span>Find a Nikah Khwan</span>
+                  <span>Find a Nikah Khawan</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
