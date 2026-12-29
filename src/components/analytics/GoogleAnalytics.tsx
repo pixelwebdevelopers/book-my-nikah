@@ -1,6 +1,8 @@
 import Script from "next/script";
 import { db } from "@/lib/db";
 
+const GTM_CONTAINER_ID = "GTM-K5299KZD";
+
 export async function GoogleAnalytics() {
   let gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "";
 
@@ -16,19 +18,30 @@ export async function GoogleAnalytics() {
     // Fallback to env var if DB is unavailable during build/startup
   }
 
-  if (!gaId || !/^G-[A-Z0-9]+$/i.test(gaId)) {
-    return null;
-  }
+  const hasValidGa4 = Boolean(gaId && /^G-[A-Z0-9]+$/i.test(gaId));
 
   return (
     <>
       <Script
-        src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+        src={`https://www.googletagmanager.com/gtm.js?id=${GTM_CONTAINER_ID}`}
         strategy="afterInteractive"
       />
-      <Script id="ga4-init" strategy="afterInteractive">
-        {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaId}');`}
+      <Script id="gtm-gtag-init" strategy="afterInteractive">
+        {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
       </Script>
+      {hasValidGa4 ? (
+        <>
+          <Script
+            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+            strategy="afterInteractive"
+          />
+          <Script id="ga4-init" strategy="afterInteractive">
+            {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${gaId}');`}
+          </Script>
+        </>
+      ) : null}
     </>
   );
 }
