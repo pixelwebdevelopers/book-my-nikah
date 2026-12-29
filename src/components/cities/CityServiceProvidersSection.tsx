@@ -32,6 +32,18 @@ export async function CityServiceProvidersSection({
     onlineProviders.length === 1 &&
     traditionalProviders[0].id === onlineProviders[0].id;
 
+  const combineTraditionalAndCourt =
+    traditionalProviders.length === 1 &&
+    courtProviders.length === 1 &&
+    traditionalProviders[0].id === courtProviders[0].id;
+
+  const combineOnlineAndCourt =
+    !combineTraditionalAndOnline &&
+    !combineTraditionalAndCourt &&
+    onlineProviders.length === 1 &&
+    courtProviders.length === 1 &&
+    onlineProviders[0].id === courtProviders[0].id;
+
   const uniqueProviderIds = new Set([
     ...traditionalProviders.map((p) => p.id),
     ...onlineProviders.map((p) => p.id),
@@ -47,13 +59,33 @@ export async function CityServiceProvidersSection({
     onlineProviders.length === 1;
   const pillOnCourt =
     hasSinglePageProvider &&
+    !combineTraditionalAndCourt &&
+    !combineOnlineAndCourt &&
     !pillOnTraditional &&
     !pillOnOnline &&
     courtProviders.length === 1;
 
+  const traditionalEyebrow =
+    combineTraditionalAndOnline && combineTraditionalAndCourt
+      ? "In-Person, Remote Video & Legal Chambers"
+      : combineTraditionalAndOnline
+        ? "In-Person Home, Masjid, Marquee & Remote Video"
+        : combineTraditionalAndCourt
+          ? "In-Person Home, Masjid, Marquee & Legal Chambers"
+          : "In-Person Home, Masjid & Marquee";
+
+  const traditionalHeading =
+    combineTraditionalAndOnline && combineTraditionalAndCourt
+      ? `Traditional, Online & Court Marriage Nikah Khwan in ${city}`
+      : combineTraditionalAndOnline
+        ? `Traditional & Online Nikah Khwan in ${city}`
+        : combineTraditionalAndCourt
+          ? `Traditional Nikah & Court Marriage Registrar in ${city}`
+          : `Traditional Nikah Khwans in ${city}`;
+
   return (
     <div id="providers" className="divide-y divide-brand-border">
-      {/* Traditional (or combined Traditional & Online) Nikah in City (Hidden if 0 providers) */}
+      {/* Traditional (or combined) Nikah in City (Hidden if 0 providers) */}
       {traditionalProviders.length > 0 ? (
         <section
           aria-labelledby={`traditional-${citySlug}-heading`}
@@ -63,17 +95,13 @@ export async function CityServiceProvidersSection({
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-widest text-brand-accent-ink">
-                  {combineTraditionalAndOnline
-                    ? "In-Person Home, Masjid, Marquee & Remote Video"
-                    : "In-Person Home, Masjid & Marquee"}
+                  {traditionalEyebrow}
                 </span>
                 <h2
                   id={`traditional-${citySlug}-heading`}
                   className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl"
                 >
-                  {combineTraditionalAndOnline
-                    ? `Traditional & Online Nikah Khwan in ${city}`
-                    : `Traditional Nikah Khwans in ${city}`}
+                  {traditionalHeading}
                 </h2>
               </div>
               <div className="flex flex-wrap items-center gap-4">
@@ -90,6 +118,15 @@ export async function CityServiceProvidersSection({
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary hover:text-brand-accent-ink"
                   >
                     <span>Online Nikah Guide</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                ) : null}
+                {combineTraditionalAndCourt ? (
+                  <Link
+                    href={`/court-marriage/${citySlug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary hover:text-brand-accent-ink"
+                  >
+                    <span>{city} Court Marriage Guide</span>
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 ) : null}
@@ -119,22 +156,37 @@ export async function CityServiceProvidersSection({
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <span className="text-xs font-semibold uppercase tracking-widest text-brand-accent-ink">
-                  Remote Video &amp; Wakeel Registration
+                  {combineOnlineAndCourt
+                    ? "Remote Video & Same-Day Legal Chambers"
+                    : "Remote Video & Wakeel Registration"}
                 </span>
                 <h2
                   id={`online-${citySlug}-heading`}
                   className="mt-2 font-serif text-2xl font-bold text-brand-ink sm:text-3xl"
                 >
-                  Online Nikah Khwans in {city}
+                  {combineOnlineAndCourt
+                    ? `Online Nikah & Court Marriage Registrar in ${city}`
+                    : `Online Nikah Khwans in ${city}`}
                 </h2>
               </div>
-              <Link
-                href="/online-nikah"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary hover:text-brand-accent-ink"
-              >
-                <span>Complete Online Nikah Guide</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link
+                  href="/online-nikah"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary hover:text-brand-accent-ink"
+                >
+                  <span>Complete Online Nikah Guide</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                {combineOnlineAndCourt ? (
+                  <Link
+                    href={`/court-marriage/${citySlug}`}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-primary hover:text-brand-accent-ink"
+                  >
+                    <span>{city} Court Marriage Guide</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                ) : null}
+              </div>
             </div>
 
             <div className="mt-8">
@@ -150,8 +202,10 @@ export async function CityServiceProvidersSection({
         </section>
       ) : null}
 
-      {/* Court Marriage in City (Hidden if 0 providers) */}
-      {courtProviders.length > 0 ? (
+      {/* Court Marriage in City (Hidden if 0 providers or combined above) */}
+      {!combineTraditionalAndCourt &&
+      !combineOnlineAndCourt &&
+      courtProviders.length > 0 ? (
         <section
           aria-labelledby={`court-${citySlug}-heading`}
           className="py-12 sm:py-16"
