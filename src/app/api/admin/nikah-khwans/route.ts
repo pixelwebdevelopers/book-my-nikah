@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getAdminSession } from "@/lib/auth";
 import { parseAdminDateRange } from "@/lib/admin-date-range";
+import { getAdminFeatureSettings } from "@/lib/admin-settings";
 import { serializeSecondaryCities, slugifyName } from "@/lib/nikah-khwan";
 import type { ServiceType, DocumentType } from "@prisma/client";
 
@@ -18,40 +19,42 @@ export async function GET(request: Request) {
     const service = searchParams.get("service")?.trim() || "";
     const dateFilter = parseAdminDateRange(searchParams).filter;
 
-    const nikahKhwans = await db.nikahKhwan.findMany({
-      where: {
-        ...(search
-          ? {
-              OR: [
-                { name: { contains: search } },
-                { city: { contains: search } },
-                { area: { contains: search } },
-              ],
-            }
-          : {}),
-        ...(city ? { city } : {}),
-        ...(service
-          ? {
-              services: {
-                some: {
-                  serviceType: service as ServiceType,
+    const [featureSettings, nikahKhwans, eventCounts] = await Promise.all([
+      getAdminFeatureSettings(),
+      db.nikahKhwan.findMany({
+        where: {
+          ...(search
+            ? {
+                OR: [
+                  { name: { contains: search } },
+                  { city: { contains: search } },
+                  { area: { contains: search } },
+                ],
+              }
+            : {}),
+          ...(city ? { city } : {}),
+          ...(service
+            ? {
+                services: {
+                  some: {
+                    serviceType: service as ServiceType,
+                  },
                 },
-              },
-            }
-          : {}),
-      },
-      include: {
-        services: true,
-        documents: true,
-      },
-      orderBy: { createdAt: "desc" },
-    });
-
-    const eventCounts = await db.contactEvent.groupBy({
-      by: ["nikahKhwanId", "channel"],
-      where: dateFilter ? { createdAt: dateFilter } : undefined,
-      _count: { id: true },
-    });
+              }
+            : {}),
+        },
+        include: {
+          services: true,
+          documents: true,
+        },
+        orderBy: { createdAt: "desc" },
+      }),
+      db.contactEvent.groupBy({
+        by: ["nikahKhwanId", "channel"],
+        where: dateFilter ? { createdAt: dateFilter } : undefined,
+        _count: { id: true },
+      }),
+    ]);
 
     const countMap = new Map<number, { calls: number; whatsapp: number }>();
     for (const row of eventCounts) {
@@ -76,7 +79,7 @@ export async function GET(request: Request) {
       };
     });
 
-    return NextResponse.json({ items });
+    return NextResponse.json({ settings: featureSettings, items });
   } catch (error) {
     console.error("GET /api/admin/nikah-khwans error:", error);
     return NextResponse.json(

@@ -235,6 +235,40 @@ async function queryGa4(
   return json.rows ?? [];
 }
 
+/**
+ * Lightweight GA4 summary fetch used by `/api/admin/stats` so the admin
+ * dashboard can display bot-filtered Unique Visitors (`activeUsers`) and
+ * Page Views (`screenPageViews`) when GA4 is configured.
+ */
+export async function fetchGa4VisitorSummary(
+  startDate: string,
+  endDate: string
+): Promise<{ activeUsers: number; screenPageViews: number } | null> {
+  const cfg = getGoogleConfig();
+  const hasOAuth = Boolean(
+    cfg.oauthClientId && cfg.oauthClientSecret && cfg.oauthRefreshToken
+  );
+  const hasServiceAccount = Boolean(cfg.clientEmail && cfg.privateKey);
+  if ((!hasOAuth && !hasServiceAccount) || !cfg.ga4PropertyId) {
+    return null;
+  }
+
+  try {
+    const token = await getGoogleAccessToken(cfg);
+    const rows = await queryGa4(token, cfg.ga4PropertyId, {
+      dateRanges: [{ startDate, endDate }],
+      metrics: [{ name: "activeUsers" }, { name: "screenPageViews" }],
+    });
+    const vals = rows[0]?.metricValues ?? [];
+    return {
+      activeUsers: Number(vals[0]?.value || 0) || 0,
+      screenPageViews: Number(vals[1]?.value || 0) || 0,
+    };
+  } catch {
+    return null;
+  }
+}
+
 export async function fetchGoogleInsights(
   startDate: string,
   endDate: string

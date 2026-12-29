@@ -33,6 +33,7 @@ interface NikahKhwanRow {
 
 export default function NikahKhwansListPage() {
   const [items, setItems] = useState<NikahKhwanRow[]>([]);
+  const [showCalls, setShowCalls] = useState(false);
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [serviceFilter, setServiceFilter] = useState("");
@@ -63,7 +64,10 @@ export default function NikahKhwansListPage() {
       .then((res) => res.json().then((json) => ({ ok: res.ok, json })))
       .then(({ ok, json }) => {
         if (!active) return;
-        if (ok) setItems(json.items || []);
+        if (ok) {
+          setItems(json.items || []);
+          setShowCalls(Boolean(json.settings?.showCallStatsInAdmin));
+        }
         setLoading(false);
       })
       .catch(() => {
@@ -169,7 +173,9 @@ export default function NikahKhwansListPage() {
                   <th className="px-5 py-3.5 font-medium">City &amp; Area</th>
                   <th className="px-5 py-3.5 font-medium">Services</th>
                   <th className="px-5 py-3.5 font-medium">Docs</th>
-                  <th className="px-5 py-3.5 text-right font-medium">Calls</th>
+                  {showCalls ? (
+                    <th className="px-5 py-3.5 text-right font-medium">Calls</th>
+                  ) : null}
                   <th className="px-5 py-3.5 text-right font-medium">
                     WhatsApp
                   </th>
@@ -183,7 +189,7 @@ export default function NikahKhwansListPage() {
                 {loading ? (
                   <tr>
                     <td
-                      colSpan={8}
+                      colSpan={showCalls ? 8 : 7}
                       className="px-5 py-10 text-center text-sm text-brand-ink-secondary"
                     >
                       Loading Nikah Khwans...
@@ -192,7 +198,7 @@ export default function NikahKhwansListPage() {
                 ) : items.length === 0 ? (
                   <tr>
                     <td
-                      colSpan={8}
+                      colSpan={showCalls ? 8 : 7}
                       className="px-5 py-10 text-center text-sm text-brand-ink-secondary"
                     >
                       No Nikah Khwans found. Click &ldquo;Add Nikah Khwan&rdquo;
@@ -265,12 +271,14 @@ export default function NikahKhwansListPage() {
                         </span>
                       </td>
 
-                      <td className="px-5 py-3.5 text-right tabular-nums text-brand-ink">
-                        <span className="inline-flex items-center gap-1">
-                          <PhoneCall className="h-3.5 w-3.5 text-brand-ink-muted" />
-                          {nk.stats.calls}
-                        </span>
-                      </td>
+                      {showCalls ? (
+                        <td className="px-5 py-3.5 text-right tabular-nums text-brand-ink">
+                          <span className="inline-flex items-center gap-1">
+                            <PhoneCall className="h-3.5 w-3.5 text-brand-ink-muted" />
+                            {nk.stats.calls}
+                          </span>
+                        </td>
+                      ) : null}
 
                       <td className="px-5 py-3.5 text-right tabular-nums text-brand-accent-ink">
                         <span className="inline-flex items-center gap-1 font-medium">

@@ -13,6 +13,9 @@ import {
 import { SERVICE_TYPE_META, type ServiceTypeKey } from "@/lib/nikah-khwan";
 
 interface StatsResponse {
+  settings?: {
+    showCallStatsInAdmin: boolean;
+  };
   summary: {
     totalNikahKhwans: number;
     activeNikahKhwans: number;
@@ -22,6 +25,7 @@ interface StatsResponse {
     totalContacts: number;
     totalVisitors: number;
     uniqueVisitors: number;
+    visitorsSource?: "ga4" | "db";
   };
   dailySeries: Array<{ date: string; calls: number; whatsapp: number }>;
   servicesBreakdown: Array<{ serviceType: ServiceTypeKey; count: number }>;
@@ -114,9 +118,12 @@ export function AdminDashboardView() {
     };
   }, [period, buildUrl]);
 
+  const showCalls = Boolean(data?.settings?.showCallStatsInAdmin);
   const maxDaily = Math.max(
     1,
-    ...(data?.dailySeries.map((d) => d.calls + d.whatsapp) || [1])
+    ...(data?.dailySeries.map((d) =>
+      showCalls ? d.calls + d.whatsapp : d.whatsapp
+    ) || [1])
   );
 
   return (
@@ -200,7 +207,11 @@ export function AdminDashboardView() {
       ) : null}
 
       {/* KPI Strip */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div
+        className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${
+          showCalls ? "xl:grid-cols-4" : "xl:grid-cols-3"
+        }`}
+      >
         <div className="rounded-xl border border-brand-border bg-white p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium uppercase tracking-wider text-brand-ink-secondary">
@@ -214,24 +225,30 @@ export function AdminDashboardView() {
           <p className="mt-1 text-xs text-brand-ink-secondary">
             {loading
               ? "Loading..."
-              : `${data?.summary.totalVisitors.toLocaleString() ?? 0} total page views`}
+              : `${data?.summary.totalVisitors.toLocaleString() ?? 0} page views · ${
+                  data?.summary.visitorsSource === "ga4"
+                    ? "GA4 (bots filtered)"
+                    : "Bot-filtered"
+                }`}
           </p>
         </div>
 
-        <div className="rounded-xl border border-brand-border bg-white p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-brand-ink-secondary">
-              Call Button Clicks
-            </span>
-            <PhoneCall className="h-4 w-4 text-brand-primary" />
+        {showCalls ? (
+          <div className="rounded-xl border border-brand-border bg-white p-5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium uppercase tracking-wider text-brand-ink-secondary">
+                Call Button Clicks
+              </span>
+              <PhoneCall className="h-4 w-4 text-brand-primary" />
+            </div>
+            <p className="mt-3 text-2xl font-semibold tabular-nums text-brand-ink">
+              {loading ? "—" : data?.summary.totalCalls.toLocaleString()}
+            </p>
+            <p className="mt-1 text-xs text-brand-ink-secondary">
+              Tracked direct phone inquiries
+            </p>
           </div>
-          <p className="mt-3 text-2xl font-semibold tabular-nums text-brand-ink">
-            {loading ? "—" : data?.summary.totalCalls.toLocaleString()}
-          </p>
-          <p className="mt-1 text-xs text-brand-ink-secondary">
-            Tracked direct phone inquiries
-          </p>
-        </div>
+        ) : null}
 
         <div className="rounded-xl border border-brand-border bg-white p-5">
           <div className="flex items-center justify-between">
@@ -277,14 +294,18 @@ export function AdminDashboardView() {
                 Daily Contact Leads
               </h2>
               <p className="text-xs text-brand-ink-secondary">
-                Combined Call and WhatsApp button clicks
+                {showCalls
+                  ? "Combined Call and WhatsApp button clicks"
+                  : "WhatsApp button clicks"}
               </p>
             </div>
             <div className="flex items-center gap-4 text-xs text-brand-ink-secondary">
-              <span className="flex items-center gap-1.5">
-                <span className="h-2.5 w-2.5 rounded-xs bg-brand-primary" />
-                Calls
-              </span>
+              {showCalls ? (
+                <span className="flex items-center gap-1.5">
+                  <span className="h-2.5 w-2.5 rounded-xs bg-brand-primary" />
+                  Calls
+                </span>
+              ) : null}
               <span className="flex items-center gap-1.5">
                 <span className="h-2.5 w-2.5 rounded-xs bg-brand-accent" />
                 WhatsApp
@@ -296,17 +317,27 @@ export function AdminDashboardView() {
             <div className="mt-6 h-48 animate-pulse rounded-lg bg-brand-surface-warm" />
           ) : data &&
             data.dailySeries.length > 0 &&
-            data.summary.totalContacts > 0 ? (
+            (showCalls
+              ? data.summary.totalContacts > 0
+              : data.summary.totalWhatsapp > 0) ? (
             <div className="mt-6 flex h-48 items-end gap-2 overflow-x-auto pb-2">
               {data.dailySeries.map((day) => {
-                const total = day.calls + day.whatsapp;
-                const callPct = Math.round((day.calls / maxDaily) * 100);
+                const total = showCalls
+                  ? day.calls + day.whatsapp
+                  : day.whatsapp;
+                const callPct = showCalls
+                  ? Math.round((day.calls / maxDaily) * 100)
+                  : 0;
                 const waPct = Math.round((day.whatsapp / maxDaily) * 100);
                 return (
                   <div
                     key={day.date}
                     className="flex min-w-[28px] flex-1 flex-col items-center gap-1.5"
-                    title={`${day.date}: ${day.calls} calls, ${day.whatsapp} WhatsApp`}
+                    title={
+                      showCalls
+                        ? `${day.date}: ${day.calls} calls, ${day.whatsapp} WhatsApp`
+                        : `${day.date}: ${day.whatsapp} WhatsApp`
+                    }
                   >
                     <span className="text-[10px] font-medium tabular-nums text-brand-ink-secondary">
                       {total}
@@ -316,10 +347,12 @@ export function AdminDashboardView() {
                         style={{ height: `${waPct}%` }}
                         className="w-full bg-brand-accent transition-all"
                       />
-                      <div
-                        style={{ height: `${callPct}%` }}
-                        className="w-full bg-brand-primary transition-all"
-                      />
+                      {showCalls ? (
+                        <div
+                          style={{ height: `${callPct}%` }}
+                          className="w-full bg-brand-primary transition-all"
+                        />
+                      ) : null}
                     </div>
                     <span className="text-[10px] tabular-nums text-brand-ink-muted">
                       {day.date.slice(5)}
@@ -404,7 +437,9 @@ export function AdminDashboardView() {
                 <tr>
                   <th className="px-5 py-3 font-medium">Nikah Khwan</th>
                   <th className="px-5 py-3 font-medium">Location</th>
-                  <th className="px-5 py-3 text-right font-medium">Calls</th>
+                  {showCalls ? (
+                    <th className="px-5 py-3 text-right font-medium">Calls</th>
+                  ) : null}
                   <th className="px-5 py-3 text-right font-medium">WhatsApp</th>
                   <th className="px-5 py-3 text-right font-medium">Total</th>
                 </tr>
@@ -427,21 +462,23 @@ export function AdminDashboardView() {
                       <td className="px-5 py-3.5 text-brand-ink-secondary">
                         {row.area}, {row.city}
                       </td>
-                      <td className="px-5 py-3.5 text-right tabular-nums text-brand-ink">
-                        {row.calls}
-                      </td>
+                      {showCalls ? (
+                        <td className="px-5 py-3.5 text-right tabular-nums text-brand-ink">
+                          {row.calls}
+                        </td>
+                      ) : null}
                       <td className="px-5 py-3.5 text-right tabular-nums text-brand-ink">
                         {row.whatsapp}
                       </td>
                       <td className="px-5 py-3.5 text-right font-semibold tabular-nums text-brand-accent-ink">
-                        {row.totalContacts}
+                        {showCalls ? row.totalContacts : row.whatsapp}
                       </td>
                     </tr>
                   ))
                 ) : (
                   <tr>
                     <td
-                      colSpan={5}
+                      colSpan={showCalls ? 5 : 4}
                       className="px-5 py-8 text-center text-sm text-brand-ink-secondary"
                     >
                       {loading
@@ -461,12 +498,19 @@ export function AdminDashboardView() {
               Recent Inquiries
             </h2>
             <p className="text-xs text-brand-ink-secondary">
-              Latest tracked Call &amp; WhatsApp actions
+              {showCalls
+                ? "Latest tracked Call & WhatsApp actions"
+                : "Latest tracked WhatsApp actions"}
             </p>
           </div>
           <div className="divide-y divide-brand-border">
-            {data && data.recentContacts.length > 0 ? (
-              data.recentContacts.map((ev) => (
+            {data &&
+            data.recentContacts.filter(
+              (ev) => showCalls || ev.channel === "WHATSAPP"
+            ).length > 0 ? (
+              data.recentContacts
+                .filter((ev) => showCalls || ev.channel === "WHATSAPP")
+                .map((ev) => (
                 <div
                   key={ev.id}
                   className="flex items-center justify-between gap-3 px-5 py-3.5 text-sm"

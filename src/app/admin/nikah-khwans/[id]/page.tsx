@@ -41,6 +41,7 @@ function NikahKhwanDetailContent() {
 
   const [item, setItem] = useState<NikahKhwanFormInitial | null>(null);
   const [stats, setStats] = useState<DetailStats | null>(null);
+  const [showCalls, setShowCalls] = useState(false);
   const [period, setPeriod] = useState("30d");
   const [fromDate, setFromDate] = useState("");
   const [toDate, setToDate] = useState("");
@@ -67,6 +68,7 @@ function NikahKhwanDetailContent() {
       if (res.ok) {
         setItem(json.item);
         setStats(json.stats);
+        setShowCalls(Boolean(json.settings?.showCallStatsInAdmin));
       }
     } finally {
       setLoading(false);
@@ -83,6 +85,7 @@ function NikahKhwanDetailContent() {
         if (ok) {
           setItem(json.item);
           setStats(json.stats);
+          setShowCalls(Boolean(json.settings?.showCallStatsInAdmin));
         }
         setLoading(false);
       })
@@ -214,21 +217,27 @@ function NikahKhwanDetailContent() {
             </div>
 
             {/* KPIs */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              <div className="rounded-xl border border-brand-border bg-white p-5">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium uppercase tracking-wider text-brand-ink-secondary">
-                    Period Calls
-                  </span>
-                  <PhoneCall className="h-4 w-4 text-brand-ink-muted" />
+            <div
+              className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${
+                showCalls ? "xl:grid-cols-4" : "xl:grid-cols-3"
+              }`}
+            >
+              {showCalls ? (
+                <div className="rounded-xl border border-brand-border bg-white p-5">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-medium uppercase tracking-wider text-brand-ink-secondary">
+                      Period Calls
+                    </span>
+                    <PhoneCall className="h-4 w-4 text-brand-ink-muted" />
+                  </div>
+                  <p className="mt-3 text-2xl font-semibold tabular-nums text-brand-ink">
+                    {stats?.period.calls ?? 0}
+                  </p>
+                  <p className="mt-1 text-xs text-brand-ink-secondary">
+                    All-time: {stats?.allTime.calls ?? 0}
+                  </p>
                 </div>
-                <p className="mt-3 text-2xl font-semibold tabular-nums text-brand-ink">
-                  {stats?.period.calls ?? 0}
-                </p>
-                <p className="mt-1 text-xs text-brand-ink-secondary">
-                  All-time: {stats?.allTime.calls ?? 0}
-                </p>
-              </div>
+              ) : null}
 
               <div className="rounded-xl border border-brand-border bg-white p-5">
                 <div className="flex items-center justify-between">

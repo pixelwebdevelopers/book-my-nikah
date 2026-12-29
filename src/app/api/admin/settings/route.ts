@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getAdminSession } from "@/lib/auth";
+import { SHOW_CALL_STATS_SETTING_KEY } from "@/lib/admin-settings";
 
 export async function GET() {
   const session = await getAdminSession();
@@ -18,6 +19,7 @@ export async function GET() {
       settings: {
         gaMeasurementId:
           map.ga_measurement_id || process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || "",
+        showCallStatsInAdmin: map[SHOW_CALL_STATS_SETTING_KEY] === "true",
       },
     });
   } catch (error) {
@@ -41,15 +43,26 @@ export async function PUT(request: Request) {
       typeof body.gaMeasurementId === "string"
         ? body.gaMeasurementId.trim()
         : "";
+    const showCallStatsInAdmin = Boolean(body.showCallStatsInAdmin);
 
-    await db.siteSetting.upsert({
-      where: { key: "ga_measurement_id" },
-      update: { value: gaMeasurementId },
-      create: { key: "ga_measurement_id", value: gaMeasurementId },
-    });
+    await Promise.all([
+      db.siteSetting.upsert({
+        where: { key: "ga_measurement_id" },
+        update: { value: gaMeasurementId },
+        create: { key: "ga_measurement_id", value: gaMeasurementId },
+      }),
+      db.siteSetting.upsert({
+        where: { key: SHOW_CALL_STATS_SETTING_KEY },
+        update: { value: showCallStatsInAdmin ? "true" : "false" },
+        create: {
+          key: SHOW_CALL_STATS_SETTING_KEY,
+          value: showCallStatsInAdmin ? "true" : "false",
+        },
+      }),
+    ]);
 
     return NextResponse.json({
-      settings: { gaMeasurementId },
+      settings: { gaMeasurementId, showCallStatsInAdmin },
     });
   } catch (error) {
     console.error("PUT /api/admin/settings error:", error);

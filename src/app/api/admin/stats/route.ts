@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getAdminSession } from "@/lib/auth";
 import { parseAdminDateRange } from "@/lib/admin-date-range";
+import { getAdminFeatureSettings } from "@/lib/admin-settings";
+import { fetchGa4VisitorSummary } from "@/lib/google-apis";
 
 export async function GET(request: Request) {
   const session = await getAdminSession();
@@ -13,8 +15,16 @@ export async function GET(request: Request) {
     const { searchParams } = new URL(request.url);
     const range = parseAdminDateRange(searchParams);
     const dateFilter = range.filter;
+    const gaStartDate = dateFilter?.gte
+      ? dateFilter.gte.toISOString().slice(0, 10)
+      : "2024-01-01";
+    const gaEndDate = dateFilter?.lte
+      ? dateFilter.lte.toISOString().slice(0, 10)
+      : new Date().toISOString().slice(0, 10);
 
     const [
+      featureSettings,
+      ga4Summary,
       totalNikahKhwans,
       activeNikahKhwans,
       verifiedNikahKhwans,
@@ -26,6 +36,8 @@ export async function GET(request: Request) {
       topKhwansRaw,
       recentContacts,
     ] = await Promise.all([
+      getAdminFeatureSettings(),
+      fetchGa4VisitorSummary(gaStartDate, gaEndDate),
       db.nikahKhwan.count(),
       db.nikahKhwan.count({ where: { isActive: true } }),
       db.nikahKhwan.count({ where: { isVerified: true } }),
@@ -155,6 +167,7 @@ export async function GET(request: Request) {
       .slice(0, 8);
 
     return NextResponse.json({
+      settings: featureSettings,
       summary: {
         totalNikahKhwans,
         activeNikahKhwans,
@@ -162,8 +175,11 @@ export async function GET(request: Request) {
         totalCalls,
         totalWhatsapp,
         totalContacts: totalCalls + totalWhatsapp,
-        totalVisitors: totalPageViews,
-        uniqueVisitors: uniqueSessions.length,
+        totalVisitors: ga4Summary ? ga4Summary.screenPageViews : totalPageViews,
+        uniqueVisitors: ga4Summary
+          ? ga4Summary.activeUsers
+          : uniqueSessions.length,
+        visitorsSource: ga4Summary ? "ga4" : "db",
       },
       dailySeries: Array.from(dailyMap.values()),
       servicesBreakdown: byService.map((s) => ({

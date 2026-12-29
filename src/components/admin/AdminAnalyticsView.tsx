@@ -12,12 +12,16 @@ import {
 } from "lucide-react";
 
 interface AnalyticsResponse {
+  settings?: {
+    showCallStatsInAdmin: boolean;
+  };
   summary: {
     totalCalls: number;
     totalWhatsapp: number;
     totalContacts: number;
     totalVisitors: number;
     uniqueVisitors: number;
+    visitorsSource?: "ga4" | "db";
   };
   cityBreakdown: Array<{
     city: string;
@@ -75,6 +79,7 @@ export function AdminAnalyticsView() {
     };
   }, [period, buildUrl]);
 
+  const showCalls = Boolean(data?.settings?.showCallStatsInAdmin);
   const totalContacts = data?.summary.totalContacts || 0;
   const callShare =
     totalContacts > 0
@@ -153,7 +158,11 @@ export function AdminAnalyticsView() {
       </div>
 
       {/* Summary Strip */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div
+        className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${
+          showCalls ? "xl:grid-cols-4" : "xl:grid-cols-3"
+        }`}
+      >
         <div className="rounded-xl border border-brand-border bg-white p-5">
           <div className="flex items-center justify-between">
             <span className="text-xs font-medium uppercase tracking-wider text-brand-ink-secondary">
@@ -164,7 +173,11 @@ export function AdminAnalyticsView() {
           <p className="mt-3 text-2xl font-semibold tabular-nums text-brand-ink">
             {loading ? "—" : data?.summary.uniqueVisitors.toLocaleString()}
           </p>
-          <p className="mt-1 text-xs text-brand-ink-secondary">Distinct visitor sessions</p>
+          <p className="mt-1 text-xs text-brand-ink-secondary">
+            {data?.summary.visitorsSource === "ga4"
+              ? "Live GA4 users (bots filtered)"
+              : "Distinct visitor sessions (bots filtered)"}
+          </p>
         </div>
 
         <div className="rounded-xl border border-brand-border bg-white p-5">
@@ -178,27 +191,28 @@ export function AdminAnalyticsView() {
             {loading ? "—" : data?.summary.totalVisitors.toLocaleString()}
           </p>
           <p className="mt-1 text-xs text-brand-ink-secondary">
-            <Link href="/admin/settings" className="text-brand-accent-ink hover:underline">
-              Configure GA4
-            </Link>{" "}
-            for deeper attribution
+            <Link href="/admin/seo-insights" className="text-brand-accent-ink hover:underline">
+              View Search Console &amp; GA4
+            </Link>
           </p>
         </div>
 
-        <div className="rounded-xl border border-brand-border bg-white p-5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-brand-ink-secondary">
-              Call Share
-            </span>
-            <PhoneCall className="h-4 w-4 text-brand-ink-muted" />
+        {showCalls ? (
+          <div className="rounded-xl border border-brand-border bg-white p-5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-medium uppercase tracking-wider text-brand-ink-secondary">
+                Call Share
+              </span>
+              <PhoneCall className="h-4 w-4 text-brand-ink-muted" />
+            </div>
+            <p className="mt-3 text-2xl font-semibold tabular-nums text-brand-ink">
+              {loading ? "—" : `${callShare}%`}
+            </p>
+            <p className="mt-1 text-xs tabular-nums text-brand-ink-secondary">
+              {data?.summary.totalCalls ?? 0} phone calls
+            </p>
           </div>
-          <p className="mt-3 text-2xl font-semibold tabular-nums text-brand-ink">
-            {loading ? "—" : `${callShare}%`}
-          </p>
-          <p className="mt-1 text-xs tabular-nums text-brand-ink-secondary">
-            {data?.summary.totalCalls ?? 0} phone calls
-          </p>
-        </div>
+        ) : null}
 
         <div className="rounded-xl border border-brand-border bg-white p-5">
           <div className="flex items-center justify-between">
@@ -240,10 +254,10 @@ export function AdminAnalyticsView() {
                 >
                   <span className="font-medium text-brand-ink">{row.city}</span>
                   <div className="flex items-center gap-4 text-xs tabular-nums text-brand-ink-secondary">
-                    <span>{row.calls} calls</span>
+                    {showCalls ? <span>{row.calls} calls</span> : null}
                     <span>{row.whatsapp} WhatsApp</span>
                     <span className="font-semibold text-brand-accent-ink">
-                      {row.total} total
+                      {showCalls ? row.total : row.whatsapp} total
                     </span>
                   </div>
                 </div>

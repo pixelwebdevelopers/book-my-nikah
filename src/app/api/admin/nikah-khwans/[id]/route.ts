@@ -4,6 +4,7 @@ import path from "path";
 import { db } from "@/lib/db";
 import { getAdminSession } from "@/lib/auth";
 import { parseAdminDateRange } from "@/lib/admin-date-range";
+import { getAdminFeatureSettings } from "@/lib/admin-settings";
 import { serializeSecondaryCities } from "@/lib/nikah-khwan";
 import type { ServiceType, DocumentType } from "@prisma/client";
 
@@ -87,7 +88,10 @@ export async function GET(
       if (row.channel === "WHATSAPP") allTimeWhatsapp = row._count.id;
     }
 
+    const featureSettings = await getAdminFeatureSettings();
+
     return NextResponse.json({
+      settings: featureSettings,
       item,
       stats: {
         period: {
