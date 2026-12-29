@@ -150,6 +150,8 @@ export default function NikahKhwansListPage() {
             }}
             className="rounded-lg border border-brand-border-strong bg-white px-3 py-2 text-sm focus:border-brand-accent focus:outline-none"
           >
+            <option value="today">Stats: Today</option>
+            <option value="yesterday">Stats: Yesterday</option>
             <option value="7d">Stats: Last 7 Days</option>
             <option value="30d">Stats: Last 30 Days</option>
             <option value="90d">Stats: Last 90 Days</option>

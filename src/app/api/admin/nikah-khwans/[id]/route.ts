@@ -3,34 +3,9 @@ import { unlink } from "fs/promises";
 import path from "path";
 import { db } from "@/lib/db";
 import { getAdminSession } from "@/lib/auth";
+import { parseAdminDateRange } from "@/lib/admin-date-range";
 import { serializeSecondaryCities } from "@/lib/nikah-khwan";
 import type { ServiceType, DocumentType } from "@prisma/client";
-
-function parseDateFilter(searchParams: URLSearchParams) {
-  const period = searchParams.get("period") || "30d";
-  const fromParam = searchParams.get("from");
-  const toParam = searchParams.get("to");
-
-  if (fromParam || toParam) {
-    const gte = fromParam ? new Date(`${fromParam}T00:00:00.000Z`) : undefined;
-    const lte = toParam ? new Date(`${toParam}T23:59:59.999Z`) : undefined;
-    return {
-      gte: gte && !Number.isNaN(gte.getTime()) ? gte : undefined,
-      lte: lte && !Number.isNaN(lte.getTime()) ? lte : undefined,
-    };
-  }
-
-  if (period === "7d") {
-    return { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) };
-  }
-  if (period === "30d") {
-    return { gte: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) };
-  }
-  if (period === "90d") {
-    return { gte: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000) };
-  }
-  return undefined;
-}
 
 async function removeLocalUpload(fileUrl: string | null | undefined) {
   if (!fileUrl || !fileUrl.startsWith("/api/uploads/")) return;
@@ -61,7 +36,7 @@ export async function GET(
 
   try {
     const { searchParams } = new URL(request.url);
-    const dateFilter = parseDateFilter(searchParams);
+    const dateFilter = parseAdminDateRange(searchParams).filter;
 
     const item = await db.nikahKhwan.findUnique({
       where: { id: nikahKhwanId },

@@ -14,20 +14,31 @@ export async function GET(request: Request) {
 
   const { searchParams } = new URL(request.url);
   const period = searchParams.get("period") || "30d";
-  const days = period === "7d" ? 7 : period === "90d" ? 90 : 30;
 
   const end = new Date();
-  const start = new Date(end.getTime() - days * 24 * 60 * 60 * 1000);
+  let startDate: string;
+  let endDate: string;
 
-  const data = await fetchGoogleInsights(
-    formatDateYmd(start),
-    formatDateYmd(end)
-  );
+  if (period === "today") {
+    startDate = formatDateYmd(end);
+    endDate = formatDateYmd(end);
+  } else if (period === "yesterday") {
+    const yesterday = new Date(end.getTime() - 24 * 60 * 60 * 1000);
+    startDate = formatDateYmd(yesterday);
+    endDate = formatDateYmd(yesterday);
+  } else {
+    const days = period === "7d" ? 7 : period === "90d" ? 90 : 30;
+    const start = new Date(end.getTime() - days * 24 * 60 * 60 * 1000);
+    startDate = formatDateYmd(start);
+    endDate = formatDateYmd(end);
+  }
+
+  const data = await fetchGoogleInsights(startDate, endDate);
 
   return NextResponse.json({
     period,
-    startDate: formatDateYmd(start),
-    endDate: formatDateYmd(end),
+    startDate,
+    endDate,
     ...data,
   });
 }

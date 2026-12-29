@@ -136,6 +136,8 @@ export function AdminDashboardView() {
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex items-center rounded-lg border border-brand-border bg-white p-1">
             {[
+              { id: "today", label: "Today" },
+              { id: "yesterday", label: "Yesterday" },
               { id: "7d", label: "7D" },
               { id: "30d", label: "30D" },
               { id: "90d", label: "90D" },

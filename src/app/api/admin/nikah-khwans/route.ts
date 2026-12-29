@@ -1,34 +1,9 @@
 import { NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { getAdminSession } from "@/lib/auth";
+import { parseAdminDateRange } from "@/lib/admin-date-range";
 import { serializeSecondaryCities, slugifyName } from "@/lib/nikah-khwan";
 import type { ServiceType, DocumentType } from "@prisma/client";
-
-function parseDateRange(searchParams: URLSearchParams) {
-  const period = searchParams.get("period") || "30d";
-  const fromParam = searchParams.get("from");
-  const toParam = searchParams.get("to");
-
-  if (fromParam || toParam) {
-    const from = fromParam ? new Date(`${fromParam}T00:00:00.000Z`) : undefined;
-    const to = toParam ? new Date(`${toParam}T23:59:59.999Z`) : undefined;
-    return {
-      gte: from && !Number.isNaN(from.getTime()) ? from : undefined,
-      lte: to && !Number.isNaN(to.getTime()) ? to : undefined,
-    };
-  }
-
-  if (period === "7d") {
-    return { gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) };
-  }
-  if (period === "30d") {
-    return { gte: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) };
-  }
-  if (period === "90d") {
-    return { gte: new Date(Date.now() - 90 * 24 * 60 * 60 * 1000) };
-  }
-  return undefined;
-}
 
 export async function GET(request: Request) {
   const session = await getAdminSession();
@@ -41,7 +16,7 @@ export async function GET(request: Request) {
     const search = searchParams.get("search")?.trim() || "";
     const city = searchParams.get("city")?.trim() || "";
     const service = searchParams.get("service")?.trim() || "";
-    const dateFilter = parseDateRange(searchParams);
+    const dateFilter = parseAdminDateRange(searchParams).filter;
 
     const nikahKhwans = await db.nikahKhwan.findMany({
       where: {

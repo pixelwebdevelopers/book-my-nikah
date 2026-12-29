@@ -32,13 +32,15 @@ function formatDuration(seconds: number): string {
   return mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
 }
 
+type InsightsPeriod = "today" | "yesterday" | "7d" | "30d" | "90d";
+
 export function AdminGoogleInsightsView() {
-  const [period, setPeriod] = useState<"7d" | "30d" | "90d">("30d");
+  const [period, setPeriod] = useState<InsightsPeriod>("30d");
   const [data, setData] = useState<InsightsResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [querySearch, setQuerySearch] = useState("");
 
-  const loadData = useCallback(async (selectedPeriod: "7d" | "30d" | "90d") => {
+  const loadData = useCallback(async (selectedPeriod: InsightsPeriod) => {
     setLoading(true);
     try {
       const res = await fetch(
@@ -80,18 +82,26 @@ export function AdminGoogleInsightsView() {
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex items-center rounded-lg border border-brand-border bg-white p-1">
-            {(["7d", "30d", "90d"] as const).map((opt) => (
+            {(
+              [
+                { id: "today", label: "Today" },
+                { id: "yesterday", label: "Yesterday" },
+                { id: "7d", label: "7D" },
+                { id: "30d", label: "30D" },
+                { id: "90d", label: "90D" },
+              ] as const
+            ).map((opt) => (
               <button
-                key={opt}
+                key={opt.id}
                 type="button"
-                onClick={() => setPeriod(opt)}
-                className={`rounded-md px-3 py-1.5 text-xs font-medium uppercase transition-colors ${
-                  period === opt
+                onClick={() => setPeriod(opt.id)}
+                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                  period === opt.id
                     ? "bg-brand-accent text-white"
                     : "text-brand-ink-secondary hover:bg-brand-surface-warm"
                 }`}
               >
-                {opt}
+                {opt.label}
               </button>
             ))}
           </div>
