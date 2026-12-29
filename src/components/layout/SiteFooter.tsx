@@ -181,9 +181,48 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* Bottom Copyright & Tagline Bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-b border-t border-brand-accent/45 py-4 text-xs text-brand-ink-on-dark-muted sm:flex-row">
+        {/* Bottom Copyright, Social Profiles & Tagline Bar */}
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-b border-t border-brand-accent/45 py-4 text-xs text-brand-ink-on-dark-muted sm:flex-row">
           <p>&copy; 2026 {siteConfig.name}. All rights reserved.</p>
+
+          <div className="flex items-center gap-3">
+            <a
+              href="https://www.crunchbase.com/organization/book-my-nikah"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="BookMyNikah on Crunchbase"
+              title="BookMyNikah on Crunchbase"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-brand-accent/40 bg-brand-primary-deep/60 text-brand-ink-on-dark-muted transition-colors hover:border-brand-accent hover:text-brand-accent-light"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="h-4 w-4"
+                aria-hidden="true"
+              >
+                <path d="M21.6 0H2.4A2.4 2.4 0 0 0 0 2.4v19.2A2.4 2.4 0 0 0 2.4 24h19.2a2.4 2.4 0 0 0 2.4-2.4V2.4A2.4 2.4 0 0 0 21.6 0zM9.84 15.65a3.7 3.7 0 0 1-3.71-3.7 3.7 3.7 0 0 1 3.71-3.7c1.49 0 2.83.88 3.42 2.25h-1.88a1.93 1.93 0 0 0-1.54-.77 2.22 2.22 0 1 0 1.54 3.7h1.88a3.71 3.71 0 0 1-3.42 2.22zm7.2 0a3.69 3.69 0 0 1-2.06-.63v.49H13.3V6.1h1.68v3.78a3.69 3.69 0 0 1 2.06-.63 3.7 3.7 0 1 1 0 7.4zm-.33-5.23a2.22 2.22 0 1 0 2.22 2.22 2.22 2.22 0 0 0-2.22-2.22z" />
+              </svg>
+            </a>
+
+            <a
+              href="https://www.facebook.com/profile.php?id=61577532671532"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="BookMyNikah on Facebook"
+              title="BookMyNikah on Facebook"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-brand-accent/40 bg-brand-primary-deep/60 text-brand-ink-on-dark-muted transition-colors hover:border-brand-accent hover:text-brand-accent-light"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                className="h-4 w-4"
+                aria-hidden="true"
+              >
+                <path d="M22.675 0h-21.35C.595 0 0 .593 0 1.325v21.351C0 23.406.595 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.406 0 22.675 0z" />
+              </svg>
+            </a>
+          </div>
+
           <p className="flex items-center gap-2.5 tracking-wide">
             <span className="text-brand-accent">|</span>
             <span>Find</span>

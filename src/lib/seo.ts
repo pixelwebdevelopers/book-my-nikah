@@ -107,7 +107,8 @@ export function buildOrganizationSchema() {
       "Multan",
     ],
     sameAs: [
-      "https://www.facebook.com/bookmynikah",
+      "https://www.crunchbase.com/organization/book-my-nikah",
+      "https://www.facebook.com/profile.php?id=61577532671532",
       "https://www.instagram.com/bookmynikah",
       "https://www.youtube.com/@bookmynikah",
       "https://www.linkedin.com/company/bookmynikah",
