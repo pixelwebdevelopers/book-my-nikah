@@ -51,6 +51,8 @@ export async function CityServiceProvidersSection({
     )
   );
   const uniqueProviders = Array.from(uniqueProviderMap.values());
+  const pillProviders =
+    traditionalProviders.length > 0 ? traditionalProviders : uniqueProviders;
 
   const traditionalEyebrow =
     combineTraditionalAndOnline && combineTraditionalAndCourt
@@ -232,7 +234,12 @@ export async function CityServiceProvidersSection({
         </section>
       ) : null}
 
-      <RandomProviderFloatingPill providers={uniqueProviders} />
+      <RandomProviderFloatingPill
+        providers={pillProviders}
+        serviceType={
+          traditionalProviders.length > 0 ? "TRADITIONAL_NIKAH" : undefined
+        }
+      />
     </div>
   );
 }
