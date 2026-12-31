@@ -7,11 +7,13 @@ import type { ServiceTypeKey } from "@/lib/nikah-khwan";
 interface TrackedContactButtonsProps {
   nikahKhwanId: number;
   serviceType?: ServiceTypeKey;
+  city?: string;
 }
 
 export function TrackedContactButtons({
   nikahKhwanId,
   serviceType,
+  city,
 }: TrackedContactButtonsProps) {
   const [loadingChannel, setLoadingChannel] = useState<
     "CALL" | "WHATSAPP" | null
@@ -23,7 +25,7 @@ export function TrackedContactButtons({
       const res = await fetch("/api/track/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nikahKhwanId, channel, serviceType }),
+        body: JSON.stringify({ nikahKhwanId, channel, serviceType, city }),
       });
       const data = await res.json();
       if (res.ok && data.redirectUrl) {
