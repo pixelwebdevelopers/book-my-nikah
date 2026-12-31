@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   ArrowRight,
   BookOpen,
@@ -58,7 +59,31 @@ const DROPDOWN_MENUS = {
 };
 
 export function SiteHeader() {
+  const pathname = usePathname() || "/";
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const isHomeActive = pathname === "/";
+  const isKhawansActive = pathname.startsWith("/nikah-khawans");
+  const isServicesActive =
+    pathname.startsWith("/traditional-nikah") ||
+    pathname.startsWith("/online-nikah") ||
+    pathname.startsWith("/court-marriage");
+  const isCitiesActive = [
+    "/lahore",
+    "/karachi",
+    "/islamabad",
+    "/rawalpindi",
+    "/faisalabad",
+    "/multan",
+  ].includes(pathname);
+  const isAboutActive = pathname === "/about-us";
+  const isResourcesActive = pathname.startsWith("/resources");
+  const isReviewsActive = pathname === "/reviews";
+
+  const activeNavClass =
+    "border-b-2 border-brand-accent pb-1 text-sm font-semibold text-brand-ink";
+  const inactiveNavClass =
+    "pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary";
   const [openSection, setOpenSection] = useState<
     "nikahKhwans" | "services" | "cities" | "resources" | null
   >("services");
@@ -100,7 +125,9 @@ export function SiteHeader() {
           >
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 border-b-2 border-brand-accent pb-1 text-sm font-semibold text-brand-ink"
+              className={`inline-flex items-center gap-1.5 ${
+                isHomeActive ? activeNavClass : inactiveNavClass
+              }`}
             >
               <Home className="h-3.5 w-3.5 text-brand-primary" />
               <span>Home</span>
@@ -109,7 +136,9 @@ export function SiteHeader() {
             <div className="group relative">
               <Link
                 href="/nikah-khawans"
-                className="inline-flex items-center gap-1 pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
+                className={`inline-flex items-center gap-1 ${
+                  isKhawansActive ? activeNavClass : inactiveNavClass
+                }`}
               >
                 <span>Nikah Khawans</span>
                 <ChevronDown className="h-3.5 w-3.5" />
@@ -132,7 +161,9 @@ export function SiteHeader() {
             <div className="group relative">
               <Link
                 href="/#services"
-                className="inline-flex items-center gap-1 pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
+                className={`inline-flex items-center gap-1 ${
+                  isServicesActive ? activeNavClass : inactiveNavClass
+                }`}
               >
                 <span>Our Services</span>
                 <ChevronDown className="h-3.5 w-3.5" />
@@ -155,7 +186,9 @@ export function SiteHeader() {
             <div className="group relative">
               <Link
                 href="/#cities"
-                className="inline-flex items-center gap-1 pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
+                className={`inline-flex items-center gap-1 ${
+                  isCitiesActive ? activeNavClass : inactiveNavClass
+                }`}
               >
                 <span>Cities</span>
                 <ChevronDown className="h-3.5 w-3.5" />
@@ -177,15 +210,17 @@ export function SiteHeader() {
 
             <Link
               href="/about-us"
-              className="pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
+              className={isAboutActive ? activeNavClass : inactiveNavClass}
             >
               About Us
             </Link>
 
             <div className="group relative">
               <Link
-                href="/#faq"
-                className="inline-flex items-center gap-1 pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
+                href="/resources"
+                className={`inline-flex items-center gap-1 ${
+                  isResourcesActive ? activeNavClass : inactiveNavClass
+                }`}
               >
                 <span>Resources</span>
                 <ChevronDown className="h-3.5 w-3.5" />
@@ -207,7 +242,7 @@ export function SiteHeader() {
 
             <Link
               href="/reviews"
-              className="pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary"
+              className={isReviewsActive ? activeNavClass : inactiveNavClass}
             >
               Reviews
             </Link>

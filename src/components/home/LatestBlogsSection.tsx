@@ -2,21 +2,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, Clock } from "lucide-react";
 import { db } from "@/lib/db";
+import { PILLAR_GUIDES } from "@/data/resource-guides";
+
+interface LatestArticleCard {
+  key: string;
+  href: string;
+  title: string;
+  excerpt: string;
+  coverImage: string | null;
+  category: string;
+  readTimeMinutes: number;
+  publishedAt: Date;
+}
 
 export async function LatestBlogsContent() {
-  let posts: Array<{
-    id: number;
-    slug: string;
-    title: string;
-    excerpt: string;
-    coverImage: string | null;
-    category: string;
-    readTimeMinutes: number;
-    publishedAt: Date;
-  }> = [];
+  let dbPosts: LatestArticleCard[] = [];
 
   try {
-    posts = await db.blogPost.findMany({
+    const rows = await db.blogPost.findMany({
       where: { isPublished: true },
       select: {
         id: true,
@@ -31,9 +34,34 @@ export async function LatestBlogsContent() {
       orderBy: { publishedAt: "desc" },
       take: 3,
     });
+    dbPosts = rows.map((p) => ({
+      key: `db-${p.id}`,
+      href: `/resources/${p.slug}`,
+      title: p.title,
+      excerpt: p.excerpt,
+      coverImage: p.coverImage,
+      category: p.category,
+      readTimeMinutes: p.readTimeMinutes,
+      publishedAt: new Date(p.publishedAt),
+    }));
   } catch {
-    posts = [];
+    dbPosts = [];
   }
+
+  const staticPosts: LatestArticleCard[] = PILLAR_GUIDES.map((g) => ({
+    key: `guide-${g.slug}`,
+    href: g.slug,
+    title: g.title,
+    excerpt: g.description,
+    coverImage: g.image,
+    category: g.category,
+    readTimeMinutes: g.readTimeMinutes,
+    publishedAt: new Date(g.publishedAt),
+  }));
+
+  const posts = [...dbPosts, ...staticPosts]
+    .sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime())
+    .slice(0, 3);
 
   if (posts.length === 0) return null;
 
@@ -41,11 +69,11 @@ export async function LatestBlogsContent() {
     <div className="-mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-6 sm:scroll-px-6 sm:px-6 md:mx-0 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
       {posts.map((post) => (
         <article
-          key={post.id}
+          key={post.key}
           className="group flex w-[72vw] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-brand-border bg-brand-surface shadow-xs transition-all hover:-translate-y-0.5 hover:border-brand-accent/70 hover:shadow-md sm:w-[56vw] md:w-auto"
         >
           <Link
-            href={`/resources/${post.slug}`}
+            href={post.href}
             className="relative block aspect-[16/10] w-full overflow-hidden bg-brand-surface-warm"
           >
             {post.coverImage ? (
@@ -71,7 +99,7 @@ export async function LatestBlogsContent() {
             <div>
               <div className="flex items-center gap-3 text-[11px] text-brand-ink-muted">
                 <span>
-                  {new Date(post.publishedAt).toLocaleDateString("en-US", {
+                  {post.publishedAt.toLocaleDateString("en-US", {
                     month: "short",
                     day: "numeric",
                     year: "numeric",
@@ -84,7 +112,7 @@ export async function LatestBlogsContent() {
               </div>
 
               <h3 className="mt-2 font-serif text-base font-bold leading-snug text-brand-ink group-hover:text-brand-primary sm:text-lg">
-                <Link href={`/resources/${post.slug}`}>{post.title}</Link>
+                <Link href={post.href}>{post.title}</Link>
               </h3>
 
               <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-brand-ink-secondary sm:text-sm">
@@ -93,7 +121,7 @@ export async function LatestBlogsContent() {
             </div>
 
             <Link
-              href={`/resources/${post.slug}`}
+              href={post.href}
               className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-brand-accent-ink hover:text-brand-primary"
             >
               <span>Read More</span>
