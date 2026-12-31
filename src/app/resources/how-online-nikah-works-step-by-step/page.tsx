@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Video } from "lucide-react";
+import { ArrowRight, CheckCircle2, FileText, Globe, Video } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import {
   buildBreadcrumbSchema,
@@ -15,16 +15,17 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "How Online Nikah Works Step-by-Step in Pakistan",
+  title: "How Online Nikah Works Step-by-Step in Pakistan (2027 Guide)",
   description:
-    "Follow the 6-step Online Nikah process in Pakistan: document verification, Wakeel authorization, live Google Meet/Zoom ceremony, Union Council filing, and NADRA MRC delivery.",
+    "Follow the complete 6-step Online Nikah procedure in Pakistan: CNIC/passport checks, Wakeel appointment, Google Meet/Zoom Ijab-o-Qabool, Union Council filing, and NADRA MRC courier.",
   path: "/resources/how-online-nikah-works-step-by-step",
   type: "article",
   keywords: [
     "How Online Nikah works",
-    "Online Nikah procedure Pakistan",
+    "Online Nikah procedure Pakistan 2027",
     "Online Nikah step by step guide",
     "Remote video Nikah registration",
+    "Online Nikah NADRA MRC courier",
   ],
 });
 
@@ -84,6 +85,15 @@ const TIMELINE_ROWS = [
   },
 ];
 
+const DOCUMENTS_NEEDED = [
+  "Clear scans of Bride & Groom CNICs, NICOPs, or Passports (18+)",
+  "Father/Wali details and CNIC copies for both families",
+  "Two adult Muslim witnesses in Pakistan with valid CNICs",
+  "Agreed Haq Mehr (prompt & deferred) and any Column 17–19 conditions",
+  "Wakalat Nama / Wakeel CNIC if one or both spouses are overseas",
+  "Divorce Effectiveness Certificate or Death Certificate (if previously married)",
+];
+
 const PROCESS_FAQS = [
   {
     question: "How long does the complete Online Nikah process take?",
@@ -105,6 +115,16 @@ const PROCESS_FAQS = [
     answer:
       "Yes. Digital scans are shared immediately after registration, and the original stamped Nikah Nama and NADRA MRC are delivered to your Pakistani address or couriered overseas.",
   },
+  {
+    question: "What if both bride and groom are overseas and neither is in Pakistan?",
+    answer:
+      "Both spouses can appoint authorized Wakeels in Pakistan (or one relative represents the assembly) with valid Wakalat Namas so the ceremony is solemnized and registered legally in Pakistan.",
+  },
+  {
+    question: "Are the NADRA MRC and MoFA fees included in the ceremony fee?",
+    answer:
+      "Government Union Council, NADRA MRC, and MoFA attestation charges are separate statutory/processing items from the Nikah Khawan's ceremony fee—always confirm an itemized breakdown upfront.",
+  },
 ];
 
 export default function HowOnlineNikahWorksPage() {
@@ -120,7 +140,7 @@ export default function HowOnlineNikahWorksPage() {
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "How Online Nikah Works Step-by-Step in Pakistan",
+    headline: "How Online Nikah Works Step-by-Step in Pakistan (2027 Guide)",
     description:
       "6-step guide to arranging a Shariah-compliant, legally registered Online Nikah in Pakistan with NADRA MRC delivery.",
     author: { "@type": "Organization", name: siteConfig.name },
@@ -152,7 +172,7 @@ export default function HowOnlineNikahWorksPage() {
 
       <main>
         <PageHero
-          badge="Step-by-Step Procedure"
+          badge="Step-by-Step Procedure · 2027"
           title="How Online Nikah Works Step-by-Step in Pakistan"
           description="From document verification and Wakeel appointment to live video Ijab-o-Qabool and official NADRA Marriage Registration Certificate delivery."
           breadcrumbs={[
@@ -208,6 +228,57 @@ export default function HowOnlineNikahWorksPage() {
               directAnswer="Online Nikah ceremonies can be solemnized the same day after document verification, while Union Council entry and NADRA MRC issuance typically take 3–7 working days."
               rows={TIMELINE_ROWS}
             />
+
+            {/* Documents Checklist */}
+            <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-brand-primary">
+                <FileText className="h-5 w-5" />
+                <span className="text-xs font-semibold uppercase tracking-wider">
+                  Preparation Checklist
+                </span>
+              </div>
+              <h2 className="mt-2 font-serif text-2xl font-bold text-brand-ink">
+                What to Send Before Your Video Call
+              </h2>
+              <ul className="mt-4 grid grid-cols-1 gap-2.5 text-sm text-brand-ink-secondary sm:grid-cols-2">
+                {DOCUMENTS_NEEDED.map((doc) => (
+                  <li key={doc} className="flex items-start gap-2">
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-primary" />
+                    <span>{doc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Country Guides */}
+            <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-brand-primary">
+                <Globe className="h-5 w-5" />
+                <span className="text-xs font-semibold uppercase tracking-wider">
+                  Country-Specific Guides
+                </span>
+              </div>
+              <h2 className="mt-2 font-serif text-xl font-bold text-brand-ink">
+                Book Online Nikah From Abroad
+              </h2>
+              <div className="mt-4 flex flex-wrap gap-2.5 text-xs font-semibold">
+                {[
+                  { label: "United Kingdom (UK)", href: "/online-nikah/uk" },
+                  { label: "United Arab Emirates (UAE)", href: "/online-nikah/uae" },
+                  { label: "Saudi Arabia (KSA)", href: "/online-nikah/saudi-arabia" },
+                  { label: "United States (USA)", href: "/online-nikah/usa" },
+                  { label: "Canada", href: "/online-nikah/canada" },
+                ].map((c) => (
+                  <Link
+                    key={c.href}
+                    href={c.href}
+                    className="rounded-full border border-brand-border bg-brand-bg px-4 py-2 text-brand-ink hover:border-brand-accent hover:text-brand-primary"
+                  >
+                    {c.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
 
             <div className="flex flex-wrap gap-3 rounded-2xl border border-brand-border bg-brand-surface-warm p-6">
               <Link

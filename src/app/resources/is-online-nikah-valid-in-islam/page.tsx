@@ -1,6 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Globe, Scale, ShieldCheck } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Globe,
+  Scale,
+  ShieldCheck,
+} from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -11,16 +19,17 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Is Online Nikah Valid in Islam? Shariah & Legal Rulings",
+  title: "Is Online Nikah Valid in Islam? Shariah Rulings, Wakeel & Legal Law",
   description:
-    "Understand the Shariah conditions for Online Nikah via video call: Majlis-e-Aqd, Wakeel (proxy) authorization, witnesses, and legal validity under Pakistani law (MFLO 1961).",
+    "Detailed Shariah and Pakistani legal analysis of Online Nikah via Zoom, Google Meet, or WhatsApp: Majlis-e-Aqd, Wakeel proxy rules, two witnesses, and NADRA/Embassy acceptance.",
   path: "/resources/is-online-nikah-valid-in-islam",
   type: "article",
   keywords: [
     "Is Online Nikah valid in Islam",
-    "Online Nikah Shariah rulings",
+    "Online Nikah Shariah rulings fatwa",
     "Online Nikah Wakeel rules Pakistan",
     "Video call Nikah Islamic validity",
+    "Is online nikah legal in Pakistan",
   ],
 });
 
@@ -31,7 +40,7 @@ const SHARIAH_CONDITIONS = [
   },
   {
     label: "2. Unity of Session (Ittihad-ul-Majlis)",
-    value: "Both parties, the Nikah Khawan, and witnesses remain connected live with clear audio/video.",
+    value: "Both parties, the Nikah Khawan, and witnesses remain connected live with uninterrupted audio/video.",
   },
   {
     label: "3. Two Adult Muslim Witnesses",
@@ -51,6 +60,24 @@ const SHARIAH_CONDITIONS = [
   },
 ];
 
+const SCHOLAR_COMPARISON = [
+  {
+    method: "Direct Video Call Without Wakeel",
+    shariahStatus: "Debated among classical Hanafi jurists",
+    risk: "Some scholars question physical unity of the assembly (Majlis-e-Aqd) when witnesses are in a different city/country.",
+  },
+  {
+    method: "Video Call + Appointed Wakeel (Proxy) in Pakistan",
+    shariahStatus: "Widely Accepted Across All Major Schools",
+    risk: "Safest standard: the Wakeel, Nikah Khawan, and two witnesses sit together in one physical assembly while spouses join live on video.",
+  },
+  {
+    method: "Recorded Voice Note / Text Message Only",
+    shariahStatus: "Invalid",
+    risk: "Breaks continuity of the session (Ittihad-ul-Majlis) and lacks live witnessing.",
+  },
+];
+
 const ONLINE_VALIDITY_FAQS = [
   {
     question: "Is an Online Nikah over Zoom, Google Meet, or WhatsApp Video valid in Islam?",
@@ -63,6 +90,11 @@ const ONLINE_VALIDITY_FAQS = [
       "Classical Islamic jurisprudence requires unity of the assembly (Majlis-e-Aqd) between the contracting parties and the witnesses. Appointing a Wakeel in Pakistan via a Wakalat Nama ensures the physical assembly and witnesses are together in one room while the overseas spouse participates live on video.",
   },
   {
+    question: "Can a woman appoint a Wakeel for her Online Nikah?",
+    answer:
+      "Yes. An adult Muslim woman can authorize her father, brother, or another trusted adult male relative as her Wakeel (with her clear verbal/written consent) to represent her Ijab-o-Qabool before the Nikah Khawan and witnesses.",
+  },
+  {
     question: "Is an Online Nikah legally recognized in Pakistan for NADRA MRC and visas?",
     answer:
       "Yes. When solemnized by a Union Council-licensed Nikah Khawan and signed by the Wakeel and witnesses on Form II, the marriage is legally registered in Pakistan and eligible for a computerized NADRA MRC and MoFA attestation.",
@@ -70,7 +102,12 @@ const ONLINE_VALIDITY_FAQS = [
   {
     question: "Do foreign embassies (UK, USA, UAE, Saudi Arabia) accept Online Nikah?",
     answer:
-      "Embassies evaluate the official NADRA Marriage Registration Certificate (MRC) and MoFA-attested Nikah Nama. Because requirements vary by country (especially if neither spouse met in person before filing), consult your destination immigration rules alongside our MoFA attestation guide.",
+      "Embassies evaluate the official NADRA Marriage Registration Certificate (MRC) and MoFA-attested Nikah Nama. Note that some immigration jurisdictions (such as US USCIS) require proof that the couple met in person after a proxy marriage before filing a spouse petition.",
+  },
+  {
+    question: "What happens if the internet disconnects mid-ceremony?",
+    answer:
+      "If audio or video drops before both Ijab and Qabool are clearly heard by the witnesses, the Nikah Khawan simply reconnects and restarts the Ijab-o-Qabool cleanly so there is zero ambiguity.",
   },
 ];
 
@@ -87,7 +124,7 @@ export default function IsOnlineNikahValidPage() {
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "Is Online Nikah Valid in Islam? Shariah & Legal Rulings",
+    headline: "Is Online Nikah Valid in Islam? Shariah Rulings, Wakeel & Legal Law",
     description:
       "Comprehensive Shariah and Pakistani legal breakdown of Online Nikah validity, Majlis-e-Aqd, Wakeel representation, and NADRA MRC registration.",
     author: { "@type": "Organization", name: siteConfig.name },
@@ -112,7 +149,7 @@ export default function IsOnlineNikahValidPage() {
 
       <main>
         <PageHero
-          badge="Shariah & Legal Guide"
+          badge="Shariah & Legal Guide · 2027"
           title="Is Online Nikah Valid in Islam? Shariah & Legal Rulings"
           description="How video-link Nikah satisfies Islamic jurisprudence through Wakeel representation, live witnessing, and official Pakistani Union Council registration."
           breadcrumbs={[
@@ -131,6 +168,7 @@ export default function IsOnlineNikahValidPage() {
 
         <section className="py-12 sm:py-16">
           <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-10">
+            {/* Direct Answer */}
             <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 sm:p-8">
               <div className="flex items-center gap-2 text-brand-primary">
                 <ShieldCheck className="h-5 w-5" />
@@ -139,7 +177,7 @@ export default function IsOnlineNikahValidPage() {
                 </span>
               </div>
               <h2 className="mt-2 font-serif text-2xl font-bold text-brand-ink">
-                Shariah Principle: Presence, Consent, and Representation
+                Shariah Principle: Presence, Consent, and Wakeel Representation
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-brand-ink-secondary sm:text-base">
                 In Islamic law, marriage is a solemn contract (*Aqd*) built on
@@ -163,6 +201,45 @@ export default function IsOnlineNikahValidPage() {
               rows={SHARIAH_CONDITIONS}
             />
 
+            {/* Comparison Table */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2 text-brand-primary">
+                <BookOpen className="h-5 w-5" />
+                <span className="text-xs font-semibold uppercase tracking-wider">
+                  Fiqh &amp; Practical Comparison
+                </span>
+              </div>
+              <h2 className="font-serif text-2xl font-bold text-brand-ink">
+                Comparing Online Nikah Formats Under Islamic Jurisprudence
+              </h2>
+              <div className="overflow-x-auto rounded-2xl border border-brand-border bg-brand-surface">
+                <table className="w-full text-left text-sm">
+                  <thead className="border-b border-brand-border bg-brand-surface-subtle text-xs uppercase text-brand-ink-secondary">
+                    <tr>
+                      <th className="px-5 py-3.5 font-semibold">Format</th>
+                      <th className="px-5 py-3.5 font-semibold">Shariah Standing</th>
+                      <th className="px-5 py-3.5 font-semibold">Key Consideration</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-brand-border">
+                    {SCHOLAR_COMPARISON.map((row) => (
+                      <tr key={row.method}>
+                        <td className="px-5 py-4 font-semibold text-brand-ink">
+                          {row.method}
+                        </td>
+                        <td className="px-5 py-4 font-medium text-brand-primary">
+                          {row.shariahStatus}
+                        </td>
+                        <td className="px-5 py-4 text-brand-ink-secondary">
+                          {row.risk}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div className="rounded-2xl border border-brand-border bg-brand-surface p-6">
                 <Globe className="h-5 w-5 text-brand-primary" />
@@ -174,7 +251,7 @@ export default function IsOnlineNikahValidPage() {
                   Council registration for couples in the UK, UAE, Saudi Arabia,
                   USA, Canada, and Europe.
                 </p>
-                <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+                <div className="mt-4 flex flex-wrap gap-3 text-xs font-semibold">
                   <Link href="/online-nikah/uk" className="text-brand-primary hover:underline">
                     UK →
                   </Link>
@@ -213,6 +290,33 @@ export default function IsOnlineNikahValidPage() {
                     <span>NADRA Computerized MRC &amp; MoFA Attestation</span>
                   </li>
                 </ul>
+              </div>
+            </div>
+
+            {/* Immigration Caution */}
+            <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-6">
+              <div className="flex items-start gap-3">
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
+                <div>
+                  <h3 className="font-serif text-lg font-bold text-brand-ink">
+                    Important Immigration Note for Proxy / Online Marriages
+                  </h3>
+                  <p className="mt-1.5 text-sm text-brand-ink-secondary">
+                    While Pakistan legally recognizes Wakeel-based Online Nikah
+                    with a NADRA MRC, countries like the{" "}
+                    <strong className="text-brand-ink">United States</strong>{" "}
+                    require proof that the couple met physically in person after
+                    the ceremony before approving a spouse visa petition. Plan
+                    your{" "}
+                    <Link
+                      href="/resources/mofa-attestation-nikah-nama-nadra-mrc"
+                      className="font-semibold text-brand-primary hover:underline"
+                    >
+                      MoFA attestation
+                    </Link>{" "}
+                    and travel timeline accordingly.
+                  </p>
+                </div>
               </div>
             </div>
 

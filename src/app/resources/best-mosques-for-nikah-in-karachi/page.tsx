@@ -1,6 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Building2, CheckCircle2, Clock } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowRight,
+  Building2,
+  CheckCircle2,
+  Clock,
+  MapPin,
+} from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -11,16 +18,17 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Best Mosques for Nikah in Karachi: Permissions & Timings",
+  title: "Best Mosques for Nikah in Karachi: Permissions, Timings & Guide (2027)",
   description:
-    "Practical guide to Masjid Nikah in Karachi: popular areas (DHA, Clifton, PECHS, Gulshan, North Nazimabad), committee permissions, prayer timings, and licensed Nikah Khawan booking.",
+    "Complete 2027 guide to Masjid Nikah in Karachi: DHA, Clifton, PECHS, Gulshan, and North Nazimabad mosque permissions, prayer timings, ladies seating, and licensed Nikah Khawan booking.",
   path: "/resources/best-mosques-for-nikah-in-karachi",
   type: "article",
   keywords: [
     "Best mosques for Nikah in Karachi",
-    "Masjid Nikah Karachi permissions",
+    "Masjid Nikah Karachi permissions timings",
     "Nikah Khawan for Masjid in Karachi",
-    "DHA Clifton Masjid Nikah booking",
+    "Masjid-e-Tooba Nikah booking",
+    "DHA Clifton Masjid Nikah guide",
   ],
 });
 
@@ -51,11 +59,39 @@ const KARACHI_MOSQUE_ZONES = [
   },
 ];
 
+const AREA_MATRIX = [
+  {
+    zone: "DHA & Clifton",
+    notableSettings: "Masjid-e-Tooba, Defence Phase 5/6/8 Jamia Masajid",
+    seating: "Separate ladies gallery / hall available in major mosques",
+    authority: "Clifton Cantonment Board (CBC)",
+  },
+  {
+    zone: "PECHS & Bahadurabad",
+    notableSettings: "Block 2 & Block 6 Jamia Masajid, Alamgir Masjid area",
+    seating: "Side courtyard or nearby home signing for bride",
+    authority: "Chanesar / Jamshed TMC",
+  },
+  {
+    zone: "Gulshan & Jauhar",
+    notableSettings: "Block 13-D, Block 10 & Jauhar Jamia Masajid",
+    seating: "Men's main hall; bride signs in family room or home",
+    authority: "Gulshan / Safoora TMC",
+  },
+  {
+    zone: "North Nazimabad & FB Area",
+    notableSettings: "Block H, Block N & Karimabad Jamia Masajid",
+    seating: "Family hall coordination available on request",
+    authority: "Nazimabad / Gulberg TMC",
+  },
+];
+
 const MOSQUE_ETIQUETTE = [
-  "Obtain written/verbal confirmation from the Masjid Mutawalli or Committee at least 3–5 days prior.",
+  "Obtain written or confirmed verbal permission from the Masjid Mutawalli / Committee at least 3–5 days prior.",
   "Confirm whether your Masjid Imam holds an active TMC/CBC Nikah Registrar license—if not, bring a licensed Nikah Khawan.",
-  "Keep photography and videography discreet and strictly inside permitted areas of the Masjid.",
-  "Arrive 15 minutes early with original CNICs and two adult witnesses so the ceremony finishes before the next Azan.",
+  "Keep photography and videography discreet, silent, and strictly inside permitted areas of the Masjid.",
+  "Arrive 15 minutes early with original CNICs and two adult witnesses so the ceremony finishes cleanly before the next Azan.",
+  "Coordinate dates (chuharay) or dry-fruit distribution cleanly with mosque staff so carpets stay spotless.",
 ];
 
 const KARACHI_MOSQUE_FAQS = [
@@ -67,7 +103,7 @@ const KARACHI_MOSQUE_FAQS = [
   {
     question: "Which time is best for a Masjid Nikah in Karachi?",
     answer:
-      "After Asr (4:30 PM – 5:30 PM depending on season) or right after Maghrib are the quietest and most preferred slots at Karachi mosques.",
+      "After Asr (around 4:30 PM – 5:30 PM depending on season) or right after Maghrib are the quietest and most preferred slots at Karachi mosques.",
   },
   {
     question: "Where does the bride sit during a Masjid Nikah in Karachi?",
@@ -78,6 +114,16 @@ const KARACHI_MOSQUE_FAQS = [
     question: "Do Karachi mosques charge a booking fee for Nikah?",
     answer:
       "Some Masajid request a modest cleanliness/utility donation to the Masjid fund, while others charge nothing. This is separate from the licensed Nikah Khawan's statutory and registration fee.",
+  },
+  {
+    question: "Can we book a Masjid Nikah in Karachi on Friday after Jummah?",
+    answer:
+      "Friday post-Jummah is possible at select mosques if pre-approved by the committee, though Asr or Maghrib slots on weekends offer much calmer parking and seating for guests.",
+  },
+  {
+    question: "How far in advance should we book a Nikah Khawan for a Karachi mosque?",
+    answer:
+      "Book at least 3–7 days in advance for weekend Asr/Maghrib slots—especially during peak wedding seasons (Rabi-ul-Awwal, Shawwal, and winter months).",
   },
 ];
 
@@ -94,7 +140,8 @@ export default function BestMosquesKarachiPage() {
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "Best Mosques for Nikah in Karachi: Permissions & Timings",
+    headline:
+      "Best Mosques for Nikah in Karachi: Permissions, Timings & Guide (2027)",
     description:
       "Area-by-area guide to booking a Masjid Nikah in Karachi with committee permissions, timings, and TMC/CBC legal registration.",
     author: { "@type": "Organization", name: siteConfig.name },
@@ -119,7 +166,7 @@ export default function BestMosquesKarachiPage() {
 
       <main>
         <PageHero
-          badge="Karachi Masjid Guide"
+          badge="Karachi Masjid Guide · 2027"
           title="Best Mosques for Nikah in Karachi: Permissions & Timings"
           description="Plan a dignified Sunnah Masjid Nikah in DHA, Clifton, PECHS, Gulshan, or North Nazimabad with proper TMC or CBC registration."
           breadcrumbs={[
@@ -171,6 +218,49 @@ export default function BestMosquesKarachiPage() {
               rows={KARACHI_MOSQUE_ZONES}
             />
 
+            {/* Zone Matrix */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2 text-brand-primary">
+                <MapPin className="h-5 w-5" />
+                <span className="text-xs font-semibold uppercase tracking-wider">
+                  Karachi Zone Comparison
+                </span>
+              </div>
+              <h2 className="font-serif text-2xl font-bold text-brand-ink">
+                Karachi Masjid Zones, Family Seating &amp; Registration Wards
+              </h2>
+              <div className="overflow-x-auto rounded-2xl border border-brand-border bg-brand-surface">
+                <table className="w-full text-left text-sm">
+                  <thead className="border-b border-brand-border bg-brand-surface-subtle text-xs uppercase text-brand-ink-secondary">
+                    <tr>
+                      <th className="px-5 py-3.5 font-semibold">Zone</th>
+                      <th className="px-5 py-3.5 font-semibold">Popular Areas / Masajid</th>
+                      <th className="px-5 py-3.5 font-semibold">Ladies Seating</th>
+                      <th className="px-5 py-3.5 font-semibold">Authority</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-brand-border">
+                    {AREA_MATRIX.map((row) => (
+                      <tr key={row.zone}>
+                        <td className="px-5 py-4 font-semibold text-brand-ink">
+                          {row.zone}
+                        </td>
+                        <td className="px-5 py-4 text-brand-ink-secondary">
+                          {row.notableSettings}
+                        </td>
+                        <td className="px-5 py-4 text-brand-ink-secondary">
+                          {row.seating}
+                        </td>
+                        <td className="px-5 py-4 font-medium text-brand-primary">
+                          {row.authority}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
             <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 sm:p-8">
               <div className="flex items-center gap-2 text-brand-primary">
                 <Clock className="h-5 w-5" />
@@ -179,7 +269,7 @@ export default function BestMosquesKarachiPage() {
                 </span>
               </div>
               <h2 className="mt-2 font-serif text-xl font-bold text-brand-ink">
-                4 Things to Confirm Before Ceremony Day
+                5 Things to Confirm Before Ceremony Day
               </h2>
               <ul className="mt-4 space-y-2.5 text-sm text-brand-ink-secondary">
                 {MOSQUE_ETIQUETTE.map((tip) => (
@@ -189,6 +279,29 @@ export default function BestMosquesKarachiPage() {
                   </li>
                 ))}
               </ul>
+            </div>
+
+            <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-6">
+              <div className="flex items-start gap-3">
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-700" />
+                <div>
+                  <h3 className="font-serif text-lg font-bold text-brand-ink">
+                    Don&apos;t Assume Every Masjid Imam Is a Licensed Registrar
+                  </h3>
+                  <p className="mt-1.5 text-sm text-brand-ink-secondary">
+                    Always ask for the Imam&apos;s{" "}
+                    <Link
+                      href="/resources/verify-nikah-khwan-union-council-license"
+                      className="font-semibold text-brand-primary hover:underline"
+                    >
+                      Union Council / CBC license number
+                    </Link>{" "}
+                    beforehand. If the mosque Imam only recites the Khutbah,
+                    book a registered Karachi Nikah Khawan to bring the bound
+                    Form II register.
+                  </p>
+                </div>
+              </div>
             </div>
 
             <div className="flex flex-wrap gap-3 rounded-2xl border border-brand-border bg-brand-surface-warm p-6">

@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, CheckCircle2, Clock } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  ShieldCheck,
+} from "lucide-react";
 import { siteConfig } from "@/config/site";
 import {
   buildBreadcrumbSchema,
@@ -15,9 +21,9 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Urgent Same-Day Nikah Khawan in Karachi: Booking Guide",
+  title: "Urgent Same-Day Nikah Khawan in Karachi: Fast Booking Guide (2027)",
   description:
-    "Need an urgent same-day Nikah Khawan in Karachi? Learn how rapid doorstep dispatch, WhatsApp pre-drafting, 18+ CNIC checks, and TMC/CBC registration work.",
+    "Need an urgent same-day Nikah Khawan in Karachi? Learn how rapid doorstep dispatch, WhatsApp Form II pre-drafting, Sindh 18+ CNIC checks, and TMC/CBC registration work.",
   path: "/resources/urgent-same-day-nikah-karachi",
   type: "article",
   keywords: [
@@ -25,6 +31,7 @@ export const metadata: Metadata = constructMetadata({
     "Same day Nikah service Karachi",
     "Emergency Nikah Khawan Karachi",
     "Book Nikah Khawan today Karachi",
+    "24/7 Nikah Khawan Karachi",
   ],
 });
 
@@ -70,6 +77,24 @@ const URGENT_ROWS = [
   },
 ];
 
+const URGENT_OPTIONS = [
+  {
+    option: "Doorstep Home / Masjid Dispatch",
+    bestFor: "Families wanting a private home or neighborhood mosque ceremony today",
+    turnaround: "2–4 hours across DHA, Clifton, PECHS, Gulshan, Johar & Nazimabad",
+  },
+  {
+    option: "Private Registrar Chamber / Court Marriage",
+    bestFor: "Couples needing witnesses, affidavits, and same-day legal filing in one visit",
+    turnaround: "Same-day appointment during legal working hours",
+  },
+  {
+    option: "Urgent Online Video Nikah",
+    bestFor: "One spouse abroad with an urgent flight or visa timeline",
+    turnaround: "Same-day Google Meet / Zoom ceremony once Wakeel & CNICs are ready",
+  },
+];
+
 const URGENT_FAQS = [
   {
     question: "Can I book a licensed Nikah Khawan in Karachi on the same day?",
@@ -91,6 +116,16 @@ const URGENT_FAQS = [
     answer:
       "You can book a private same-day Court Marriage / Registrar Chamber appointment in Karachi with full legal paperwork and witnesses.",
   },
+  {
+    question: "Can an urgent Nikah be arranged late evening or on Sunday in Karachi?",
+    answer:
+      "Yes, registered Nikah Khawans frequently accommodate evening and Sunday home or mosque ceremonies when booked a few hours ahead via WhatsApp.",
+  },
+  {
+    question: "What details should I send first on WhatsApp to save time?",
+    answer:
+      "Send clear photos of bride & groom CNICs (front and back), two witness CNICs, agreed Haq Mehr amount, your exact Karachi area, and preferred ceremony time.",
+  },
 ];
 
 export default function UrgentSameDayNikahKarachiPage() {
@@ -106,7 +141,8 @@ export default function UrgentSameDayNikahKarachiPage() {
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "Urgent Same-Day Nikah Khawan in Karachi: Booking Guide",
+    headline:
+      "Urgent Same-Day Nikah Khawan in Karachi: Fast Booking Guide (2027)",
     description:
       "How to arrange a verified, legally registered same-day Nikah Khawan in Karachi without risking unregistered paperwork.",
     author: { "@type": "Organization", name: siteConfig.name },
@@ -138,7 +174,7 @@ export default function UrgentSameDayNikahKarachiPage() {
 
       <main>
         <PageHero
-          badge="Same-Day Karachi Dispatch"
+          badge="Same-Day Karachi Dispatch · 2027"
           title="Urgent Same-Day Nikah Khawan in Karachi"
           description="How emergency doorstep or chamber Nikah bookings work in Karachi—with 18+ CNIC verification, pre-drafted Form II, and legal registration."
           breadcrumbs={[
@@ -208,6 +244,45 @@ export default function UrgentSameDayNikahKarachiPage() {
               directAnswer="Licensed Karachi Nikah Khawans can often be dispatched within 2–4 hours when bride, groom, and witness CNICs are shared upfront for Sindh 18+ verification."
               rows={URGENT_ROWS}
             />
+
+            {/* Comparison of Urgent Options */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2 text-brand-primary">
+                <ShieldCheck className="h-5 w-5" />
+                <span className="text-xs font-semibold uppercase tracking-wider">
+                  Choose Your Format
+                </span>
+              </div>
+              <h2 className="font-serif text-2xl font-bold text-brand-ink">
+                3 Same-Day Nikah Options in Karachi
+              </h2>
+              <div className="overflow-x-auto rounded-2xl border border-brand-border bg-brand-surface">
+                <table className="w-full text-left text-sm">
+                  <thead className="border-b border-brand-border bg-brand-surface-subtle text-xs uppercase text-brand-ink-secondary">
+                    <tr>
+                      <th className="px-5 py-3.5 font-semibold">Option</th>
+                      <th className="px-5 py-3.5 font-semibold">Best For</th>
+                      <th className="px-5 py-3.5 font-semibold">Typical Turnaround</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-brand-border">
+                    {URGENT_OPTIONS.map((row) => (
+                      <tr key={row.option}>
+                        <td className="px-5 py-4 font-semibold text-brand-ink">
+                          {row.option}
+                        </td>
+                        <td className="px-5 py-4 text-brand-ink-secondary">
+                          {row.bestFor}
+                        </td>
+                        <td className="px-5 py-4 text-brand-primary font-medium">
+                          {row.turnaround}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
 
             <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-6">
               <div className="flex items-start gap-3">

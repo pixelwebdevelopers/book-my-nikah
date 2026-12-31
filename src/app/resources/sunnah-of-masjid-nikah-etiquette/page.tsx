@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, BookOpen, CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, CheckCircle2, HeartHandshake, Sparkles } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { buildBreadcrumbSchema, constructMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -11,9 +11,9 @@ import { AeoSummaryTable } from "@/components/services/AeoSummaryTable";
 import { FaqAccordion } from "@/components/home/FaqAccordion";
 
 export const metadata: Metadata = constructMetadata({
-  title: "Sunnah of Masjid Nikah: Blessings, Hadith & Etiquette",
+  title: "Sunnah of Masjid Nikah: Blessings, Hadith & Practical Etiquette (2027)",
   description:
-    "Learn the Prophetic Sunnah of solemnizing Nikah in a Masjid, Hadith on simplicity and Barakah, Khutbah-tul-Haajah, and practical Masjid etiquette in Pakistan.",
+    "Discover the Prophetic Sunnah of solemnizing Nikah in a Masjid, authentic Hadith on simplicity and Barakah, Khutbah-tul-Haajah, and practical Masjid etiquette in Pakistan.",
   path: "/resources/sunnah-of-masjid-nikah-etiquette",
   type: "article",
   keywords: [
@@ -21,6 +21,7 @@ export const metadata: Metadata = constructMetadata({
     "Nikah in Mosque Hadith",
     "Masjid Nikah etiquette Pakistan",
     "Simple Islamic Nikah blessings",
+    "Benefits of Nikah in Masjid",
   ],
 });
 
@@ -51,6 +52,24 @@ const SUNNAH_PRINCIPLES = [
   },
 ];
 
+const SUNNAH_VS_CUSTOMS = [
+  {
+    aspect: "Ceremony Venue & Cost",
+    sunnah: "Simple Masjid gathering with zero extravagant stage or lighting expenses",
+    custom: "Heavy floral stages and multi-lakh venue rentals before Walima",
+  },
+  {
+    aspect: "Hospitality",
+    sunnah: "Simple dates (chuharay) or modest refreshments after Dua",
+    custom: "Mandatory lavish multi-course menus expected at the Nikah itself",
+  },
+  {
+    aspect: "Atmosphere",
+    sunnah: "Focus on Quran, Khutbah-tul-Haajah, consent, and heartfelt prayers",
+    custom: "Loud music, flash photography, and delayed prayer schedules",
+  },
+];
+
 const MASJID_FAQS = [
   {
     question: "Is it Sunnah to perform Nikah inside a Masjid?",
@@ -72,6 +91,16 @@ const MASJID_FAQS = [
     answer:
       "Post-Asr and post-Maghrib are the most common and peaceful windows, giving families time before the next prayer.",
   },
+  {
+    question: "How is the bride's consent taken if the Masjid has no ladies' section?",
+    answer:
+      "The licensed Nikah Khawan and two witnesses visit the bride in a nearby family room, home, or car to take her direct consent and signature before returning to the Masjid hall for the groom's Ijab-o-Qabool.",
+  },
+  {
+    question: "Can we host a simple Masjid Nikah now and a Walima later?",
+    answer:
+      "Yes. Many Pakistani families hold a peaceful Sunnah Masjid Nikah first and celebrate the Walima separately—keeping both occasions dignified and stress-free.",
+  },
 ];
 
 export default function SunnahMasjidNikahPage() {
@@ -87,7 +116,8 @@ export default function SunnahMasjidNikahPage() {
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: "Sunnah of Masjid Nikah: Blessings, Hadith & Etiquette",
+    headline:
+      "Sunnah of Masjid Nikah: Blessings, Hadith & Practical Etiquette (2027)",
     description:
       "Islamic guidance on the blessings of Masjid Nikah, simplicity in marriage, and practical Masjid etiquette for families in Pakistan.",
     author: { "@type": "Organization", name: siteConfig.name },
@@ -160,6 +190,45 @@ export default function SunnahMasjidNikahPage() {
               directAnswer="Performing Nikah in a Masjid follows the Prophetic Sunnah of simplicity, public announcement, Khutbah-tul-Haajah, and Dua—paired with legal Union Council registration."
               rows={SUNNAH_PRINCIPLES}
             />
+
+            {/* Sunnah vs Custom Table */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2 text-brand-primary">
+                <HeartHandshake className="h-5 w-5" />
+                <span className="text-xs font-semibold uppercase tracking-wider">
+                  Sunnah vs. Cultural Pressure
+                </span>
+              </div>
+              <h2 className="font-serif text-2xl font-bold text-brand-ink">
+                Sunnah Masjid Nikah vs. Costly Cultural Customs
+              </h2>
+              <div className="overflow-x-auto rounded-2xl border border-brand-border bg-brand-surface">
+                <table className="w-full text-left text-sm">
+                  <thead className="border-b border-brand-border bg-brand-surface-subtle text-xs uppercase text-brand-ink-secondary">
+                    <tr>
+                      <th className="px-5 py-3.5 font-semibold">Aspect</th>
+                      <th className="px-5 py-3.5 font-semibold">Sunnah Approach</th>
+                      <th className="px-5 py-3.5 font-semibold">Avoidable Custom</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-brand-border">
+                    {SUNNAH_VS_CUSTOMS.map((row) => (
+                      <tr key={row.aspect}>
+                        <td className="px-5 py-4 font-semibold text-brand-ink">
+                          {row.aspect}
+                        </td>
+                        <td className="px-5 py-4 text-brand-primary font-medium">
+                          {row.sunnah}
+                        </td>
+                        <td className="px-5 py-4 text-brand-ink-secondary">
+                          {row.custom}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
 
             <div className="rounded-2xl border border-brand-border bg-brand-surface p-6 sm:p-8">
               <div className="flex items-center gap-2 text-brand-primary">
