@@ -12,11 +12,13 @@ export const siteConfig = {
   supportWhatsappDigits: "923274428151",
   keywords: [
     "BookMyNikah",
-    "Nikah booking",
-    "Islamic marriage",
-    "Nikah officiant",
-    "Nikah ceremony",
-    "Nikah registration services",
+    "Nikah Khawan",
+    "Online Nikah",
+    "Court Marriage",
+    "Nikah Khawan in Lahore",
+    "Nikah Khawan in Karachi",
+    "Nikah Khawan in Islamabad",
+    "Nikah Nama registration",
   ],
 } as const;
 
