@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -58,10 +58,7 @@ const DROPDOWN_MENUS = {
   ],
 };
 
-export function SiteHeader() {
-  const pathname = usePathname() || "/";
-  const [mobileOpen, setMobileOpen] = useState(false);
-
+function DesktopNav({ pathname }: { pathname: string }) {
   const isHomeActive = pathname === "/";
   const isKhawansActive = pathname.startsWith("/nikah-khawans");
   const isServicesActive =
@@ -84,6 +81,146 @@ export function SiteHeader() {
     "border-b-2 border-brand-accent pb-1 text-sm font-semibold text-brand-ink";
   const inactiveNavClass =
     "pb-1 text-sm font-medium text-brand-ink-secondary transition-colors hover:text-brand-primary";
+
+  return (
+    <nav
+      aria-label="Primary navigation"
+      className="hidden items-center gap-7 lg:flex"
+    >
+      <Link
+        href="/"
+        className={`inline-flex items-center gap-1.5 ${
+          isHomeActive ? activeNavClass : inactiveNavClass
+        }`}
+      >
+        <Home className="h-3.5 w-3.5 text-brand-primary" />
+        <span>Home</span>
+      </Link>
+
+      <div className="group relative">
+        <Link
+          href="/nikah-khawans"
+          className={`inline-flex items-center gap-1 ${
+            isKhawansActive ? activeNavClass : inactiveNavClass
+          }`}
+        >
+          <span>Nikah Khawans</span>
+          <ChevronDown className="h-3.5 w-3.5" />
+        </Link>
+        <div className="invisible absolute left-0 top-full z-50 w-52 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
+          <div className="rounded-xl border border-brand-border bg-brand-surface p-2 shadow-lg">
+            {DROPDOWN_MENUS.nikahKhwans.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="block rounded-lg px-3 py-2 text-sm text-brand-ink-secondary transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="group relative">
+        <Link
+          href="/#services"
+          className={`inline-flex items-center gap-1 ${
+            isServicesActive ? activeNavClass : inactiveNavClass
+          }`}
+        >
+          <span>Our Services</span>
+          <ChevronDown className="h-3.5 w-3.5" />
+        </Link>
+        <div className="invisible absolute left-0 top-full z-50 w-52 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
+          <div className="rounded-xl border border-brand-border bg-brand-surface p-2 shadow-lg">
+            {DROPDOWN_MENUS.services.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="block rounded-lg px-3 py-2 text-sm text-brand-ink-secondary transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="group relative">
+        <Link
+          href="/#cities"
+          className={`inline-flex items-center gap-1 ${
+            isCitiesActive ? activeNavClass : inactiveNavClass
+          }`}
+        >
+          <span>Cities</span>
+          <ChevronDown className="h-3.5 w-3.5" />
+        </Link>
+        <div className="invisible absolute left-0 top-full z-50 w-48 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
+          <div className="rounded-xl border border-brand-border bg-brand-surface p-2 shadow-lg">
+            {DROPDOWN_MENUS.cities.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="block rounded-lg px-3 py-2 text-sm text-brand-ink-secondary transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <Link
+        href="/about-us"
+        className={isAboutActive ? activeNavClass : inactiveNavClass}
+      >
+        About Us
+      </Link>
+
+      <div className="group relative">
+        <Link
+          href="/resources"
+          className={`inline-flex items-center gap-1 ${
+            isResourcesActive ? activeNavClass : inactiveNavClass
+          }`}
+        >
+          <span>Resources</span>
+          <ChevronDown className="h-3.5 w-3.5" />
+        </Link>
+        <div className="invisible absolute left-0 top-full z-50 w-52 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
+          <div className="rounded-xl border border-brand-border bg-brand-surface p-2 shadow-lg">
+            {DROPDOWN_MENUS.resources.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="block rounded-lg px-3 py-2 text-sm text-brand-ink-secondary transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <Link
+        href="/reviews"
+        className={isReviewsActive ? activeNavClass : inactiveNavClass}
+      >
+        Reviews
+      </Link>
+    </nav>
+  );
+}
+
+function DesktopNavWithPathname() {
+  const pathname = usePathname() || "/";
+  return <DesktopNav pathname={pathname} />;
+}
+
+export function SiteHeader() {
+  const [mobileOpen, setMobileOpen] = useState(false);
   const [openSection, setOpenSection] = useState<
     "nikahKhwans" | "services" | "cities" | "resources" | null
   >("services");
@@ -119,134 +256,9 @@ export function SiteHeader() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav
-            aria-label="Primary navigation"
-            className="hidden items-center gap-7 lg:flex"
-          >
-            <Link
-              href="/"
-              className={`inline-flex items-center gap-1.5 ${
-                isHomeActive ? activeNavClass : inactiveNavClass
-              }`}
-            >
-              <Home className="h-3.5 w-3.5 text-brand-primary" />
-              <span>Home</span>
-            </Link>
-
-            <div className="group relative">
-              <Link
-                href="/nikah-khawans"
-                className={`inline-flex items-center gap-1 ${
-                  isKhawansActive ? activeNavClass : inactiveNavClass
-                }`}
-              >
-                <span>Nikah Khawans</span>
-                <ChevronDown className="h-3.5 w-3.5" />
-              </Link>
-              <div className="invisible absolute left-0 top-full z-50 w-52 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
-                <div className="rounded-xl border border-brand-border bg-brand-surface p-2 shadow-lg">
-                  {DROPDOWN_MENUS.nikahKhwans.map((item) => (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      className="block rounded-lg px-3 py-2 text-sm text-brand-ink-secondary transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="group relative">
-              <Link
-                href="/#services"
-                className={`inline-flex items-center gap-1 ${
-                  isServicesActive ? activeNavClass : inactiveNavClass
-                }`}
-              >
-                <span>Our Services</span>
-                <ChevronDown className="h-3.5 w-3.5" />
-              </Link>
-              <div className="invisible absolute left-0 top-full z-50 w-52 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
-                <div className="rounded-xl border border-brand-border bg-brand-surface p-2 shadow-lg">
-                  {DROPDOWN_MENUS.services.map((item) => (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      className="block rounded-lg px-3 py-2 text-sm text-brand-ink-secondary transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="group relative">
-              <Link
-                href="/#cities"
-                className={`inline-flex items-center gap-1 ${
-                  isCitiesActive ? activeNavClass : inactiveNavClass
-                }`}
-              >
-                <span>Cities</span>
-                <ChevronDown className="h-3.5 w-3.5" />
-              </Link>
-              <div className="invisible absolute left-0 top-full z-50 w-48 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
-                <div className="rounded-xl border border-brand-border bg-brand-surface p-2 shadow-lg">
-                  {DROPDOWN_MENUS.cities.map((item) => (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      className="block rounded-lg px-3 py-2 text-sm text-brand-ink-secondary transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <Link
-              href="/about-us"
-              className={isAboutActive ? activeNavClass : inactiveNavClass}
-            >
-              About Us
-            </Link>
-
-            <div className="group relative">
-              <Link
-                href="/resources"
-                className={`inline-flex items-center gap-1 ${
-                  isResourcesActive ? activeNavClass : inactiveNavClass
-                }`}
-              >
-                <span>Resources</span>
-                <ChevronDown className="h-3.5 w-3.5" />
-              </Link>
-              <div className="invisible absolute left-0 top-full z-50 w-52 pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100">
-                <div className="rounded-xl border border-brand-border bg-brand-surface p-2 shadow-lg">
-                  {DROPDOWN_MENUS.resources.map((item) => (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      className="block rounded-lg px-3 py-2 text-sm text-brand-ink-secondary transition-colors hover:bg-brand-surface-subtle hover:text-brand-primary"
-                    >
-                      {item.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <Link
-              href="/reviews"
-              className={isReviewsActive ? activeNavClass : inactiveNavClass}
-            >
-              Reviews
-            </Link>
-          </nav>
+          <Suspense fallback={<DesktopNav pathname="" />}>
+            <DesktopNavWithPathname />
+          </Suspense>
 
           {/* Mobile Sidebar Trigger */}
           <button
