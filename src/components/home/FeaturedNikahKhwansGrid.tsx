@@ -31,7 +31,7 @@ interface FeaturedNikahKhwansGridProps {
 
 function hasService(
   nk: FeaturedKhwanItem,
-  type: "TRADITIONAL_NIKAH" | "COURT_MARRIAGE"
+  type: "TRADITIONAL_NIKAH" | "ONLINE_NIKAH" | "COURT_MARRIAGE"
 ): boolean {
   return nk.services.some((s) => s.serviceType === type);
 }
@@ -67,34 +67,32 @@ export function FeaturedNikahKhwansGrid({
     const primaryTraditional = providers.filter(
       (nk) => isPrimary(nk) && hasService(nk, "TRADITIONAL_NIKAH")
     );
-    const primaryCourt = providers.filter(
-      (nk) =>
-        isPrimary(nk) &&
-        !hasService(nk, "TRADITIONAL_NIKAH") &&
-        hasService(nk, "COURT_MARRIAGE")
+    const secondaryTraditional =
+      primaryTraditional.length === 0
+        ? providers.filter(
+            (nk) =>
+              !isPrimary(nk) &&
+              matchesSecondaryCity(nk.secondaryCities, detectedCity) &&
+              hasService(nk, "TRADITIONAL_NIKAH")
+          )
+        : [];
+
+    const primaryOnline = providers.filter(
+      (nk) => isPrimary(nk) && hasService(nk, "ONLINE_NIKAH")
     );
 
-    const hasMainCityTraditionalOrCourt =
-      primaryTraditional.length > 0 || primaryCourt.length > 0;
-
-    const secondaryTraditional = !hasMainCityTraditionalOrCourt
-      ? providers.filter(
-          (nk) =>
-            !isPrimary(nk) &&
-            matchesSecondaryCity(nk.secondaryCities, detectedCity) &&
-            hasService(nk, "TRADITIONAL_NIKAH")
-        )
-      : [];
-
-    const secondaryCourt = !hasMainCityTraditionalOrCourt
-      ? providers.filter(
-          (nk) =>
-            !isPrimary(nk) &&
-            matchesSecondaryCity(nk.secondaryCities, detectedCity) &&
-            !hasService(nk, "TRADITIONAL_NIKAH") &&
-            hasService(nk, "COURT_MARRIAGE")
-        )
-      : [];
+    const primaryCourt = providers.filter(
+      (nk) => isPrimary(nk) && hasService(nk, "COURT_MARRIAGE")
+    );
+    const secondaryCourt =
+      primaryCourt.length === 0
+        ? providers.filter(
+            (nk) =>
+              !isPrimary(nk) &&
+              matchesSecondaryCity(nk.secondaryCities, detectedCity) &&
+              hasService(nk, "COURT_MARRIAGE")
+          )
+        : [];
 
     const prioritized: Array<{ nk: FeaturedKhwanItem; displayCity: string }> =
       [];
@@ -111,10 +109,15 @@ export function FeaturedNikahKhwansGrid({
       }
     };
 
+    // 1. Traditional Nikah in detected city (main city first, else secondary city)
     pushList(primaryTraditional);
-    pushList(primaryCourt);
     pushList(secondaryTraditional, detectedCity);
+    // 2. Online Nikah in detected city
+    pushList(primaryOnline);
+    // 3. Court Marriage in detected city (main city first, else secondary city)
+    pushList(primaryCourt);
     pushList(secondaryCourt, detectedCity);
+    // 4. Fill remaining slots up to 4 with other active Nikah Khawans
     pushList(providers);
 
     return prioritized.slice(0, 4);
