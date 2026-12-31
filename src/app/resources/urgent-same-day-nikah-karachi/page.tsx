@@ -318,6 +318,12 @@ export default function UrgentSameDayNikahKarachiPage() {
                 <CheckCircle2 className="h-4 w-4 text-brand-primary" />
                 <span>Karachi Document Checklist</span>
               </Link>
+              <Link
+                href="/resources/best-mosques-for-nikah-in-karachi"
+                className="inline-flex items-center gap-2 rounded-full border border-brand-border-strong bg-brand-surface px-5 py-2.5 text-sm font-semibold text-brand-ink hover:border-brand-accent"
+              >
+                <span>Best Mosques for Nikah in Karachi</span>
+              </Link>
             </div>
           </div>
         </section>

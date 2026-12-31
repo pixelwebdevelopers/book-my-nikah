@@ -328,6 +328,27 @@ export default function KarachiCityHubPage() {
             <div className="mt-8">
               <FaqAccordion items={KARACHI_FAQS} />
             </div>
+
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-3 text-xs font-semibold">
+              <Link
+                href="/resources/documents-required-for-nikah-in-karachi"
+                className="rounded-full border border-brand-border bg-brand-surface px-4 py-2 text-brand-primary hover:border-brand-accent"
+              >
+                Karachi Nikah Documents Checklist &rarr;
+              </Link>
+              <Link
+                href="/resources/best-mosques-for-nikah-in-karachi"
+                className="rounded-full border border-brand-border bg-brand-surface px-4 py-2 text-brand-primary hover:border-brand-accent"
+              >
+                Best Mosques for Nikah in Karachi &rarr;
+              </Link>
+              <Link
+                href="/resources/urgent-same-day-nikah-karachi"
+                className="rounded-full border border-brand-border bg-brand-surface px-4 py-2 text-brand-primary hover:border-brand-accent"
+              >
+                Urgent Same-Day Nikah in Karachi &rarr;
+              </Link>
+            </div>
           </div>
         </section>
       </main>

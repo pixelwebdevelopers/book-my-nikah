@@ -348,6 +348,12 @@ export default function KarachiMosqueNikahPage() {
               <Link href="/traditional-nikah/karachi/home" className="inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-brand-surface px-4 py-2 text-xs font-semibold text-brand-ink hover:border-brand-accent">
                 <span>Nikah at Home in Karachi</span><ArrowRight className="h-3.5 w-3.5" />
               </Link>
+              <Link href="/resources/best-mosques-for-nikah-in-karachi" className="inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-brand-surface px-4 py-2 text-xs font-semibold text-brand-primary hover:border-brand-accent">
+                <span>Best Mosques for Nikah in Karachi</span><ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link href="/resources/sunnah-of-masjid-nikah-etiquette" className="inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-brand-surface px-4 py-2 text-xs font-semibold text-brand-primary hover:border-brand-accent">
+                <span>Sunnah &amp; Etiquette of Masjid Nikah</span><ArrowRight className="h-3.5 w-3.5" />
+              </Link>
               <Link href="/traditional-nikah/karachi/registrar-office" className="inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-brand-surface px-4 py-2 text-xs font-semibold text-brand-ink hover:border-brand-accent">
                 <span>Registrar Office in Karachi</span><ArrowRight className="h-3.5 w-3.5" />
               </Link>

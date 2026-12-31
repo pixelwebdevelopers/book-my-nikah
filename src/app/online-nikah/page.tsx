@@ -386,6 +386,20 @@ export default function OnlineNikahPage() {
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4 text-sm font-semibold">
               <Link
+                href="/resources/is-online-nikah-valid-in-islam"
+                className="text-brand-primary hover:text-brand-accent-ink"
+              >
+                Is Online Nikah Valid in Islam? &rarr;
+              </Link>
+              <span className="text-brand-border-strong">|</span>
+              <Link
+                href="/resources/how-online-nikah-works-step-by-step"
+                className="text-brand-primary hover:text-brand-accent-ink"
+              >
+                How Online Nikah Works Step-by-Step &rarr;
+              </Link>
+              <span className="text-brand-border-strong">|</span>
+              <Link
                 href="/traditional-nikah"
                 className="text-brand-accent-ink hover:text-brand-primary"
               >

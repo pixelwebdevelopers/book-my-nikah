@@ -318,6 +318,12 @@ export default function BestMosquesKarachiPage() {
               >
                 <span>Sunnah &amp; Etiquette of Masjid Nikah</span>
               </Link>
+              <Link
+                href="/resources/documents-required-for-nikah-in-karachi"
+                className="inline-flex items-center gap-2 rounded-full border border-brand-border-strong bg-brand-surface px-5 py-2.5 text-sm font-semibold text-brand-ink hover:border-brand-accent"
+              >
+                <span>Karachi Document Checklist</span>
+              </Link>
             </div>
           </div>
         </section>

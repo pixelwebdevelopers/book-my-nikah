@@ -410,6 +410,13 @@ export default function TraditionalNikahPage() {
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-4 text-sm font-semibold">
               <Link
+                href="/resources/sunnah-of-masjid-nikah-etiquette"
+                className="text-brand-primary hover:text-brand-accent-ink"
+              >
+                Sunnah of Masjid Nikah &rarr;
+              </Link>
+              <span className="text-brand-border-strong">|</span>
+              <Link
                 href="/online-nikah"
                 className="text-brand-accent-ink hover:text-brand-primary"
               >

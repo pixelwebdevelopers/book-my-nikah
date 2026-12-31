@@ -423,6 +423,20 @@ export default function TraditionalNikahKarachiPage() {
                     <span>Online Nikah for Overseas Families</span>
                     <ArrowRight className="h-4 w-4 text-brand-primary" />
                   </Link>
+                  <Link
+                    href="/resources/documents-required-for-nikah-in-karachi"
+                    className="inline-flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-accent"
+                  >
+                    <span>Karachi Nikah Documents Checklist (2027)</span>
+                    <ArrowRight className="h-4 w-4 text-brand-primary" />
+                  </Link>
+                  <Link
+                    href="/resources/urgent-same-day-nikah-karachi"
+                    className="inline-flex items-center justify-between rounded-xl border border-brand-border bg-brand-surface px-4 py-3 text-sm font-semibold text-brand-ink transition-colors hover:border-brand-accent"
+                  >
+                    <span>Urgent Same-Day Nikah in Karachi</span>
+                    <ArrowRight className="h-4 w-4 text-brand-primary" />
+                  </Link>
                 </div>
               </div>
             </div>

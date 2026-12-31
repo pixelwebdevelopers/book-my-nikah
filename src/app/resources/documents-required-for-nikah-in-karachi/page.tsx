@@ -406,6 +406,12 @@ export default function DocumentsKarachiNikahPage() {
               >
                 <span>Nikah Nama Columns 13–19 Guide</span>
               </Link>
+              <Link
+                href="/resources/urgent-same-day-nikah-karachi"
+                className="inline-flex items-center gap-2 rounded-full border border-brand-border-strong bg-brand-surface px-5 py-2.5 text-sm font-semibold text-brand-ink hover:border-brand-accent"
+              >
+                <span>Urgent Same-Day Nikah in Karachi</span>
+              </Link>
             </div>
           </div>
         </section>
