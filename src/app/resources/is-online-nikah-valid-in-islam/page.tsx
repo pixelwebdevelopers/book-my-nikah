@@ -157,7 +157,7 @@ export default function IsOnlineNikahValidPage() {
             { label: "Resources", href: "/resources" },
             { label: "Is Online Nikah Valid in Islam?" },
           ]}
-          imageSrc="/images/service-online.webp"
+          imageSrc="/images/resources/online-nikah-shariah-validity.jpg"
           imageAlt="Online Nikah video ceremony conducted by a licensed Islamic scholar"
           primaryCta={{ label: "Book Online Nikah", href: "/online-nikah" }}
           secondaryCta={{

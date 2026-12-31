@@ -182,7 +182,7 @@ export default function UrgentSameDayNikahKarachiPage() {
             { label: "Resources", href: "/resources" },
             { label: "Urgent Same-Day Nikah Karachi" },
           ]}
-          imageSrc="/images/venues/nikah-home.webp"
+          imageSrc="/images/resources/urgent-same-day-nikah-karachi.jpg"
           imageAlt="Elegant Karachi home drawing room setup for same-day Nikah ceremony"
           primaryCta={{
             label: "Book Karachi Nikah Khawan Now",

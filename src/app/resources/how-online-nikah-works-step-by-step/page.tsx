@@ -180,7 +180,7 @@ export default function HowOnlineNikahWorksPage() {
             { label: "Resources", href: "/resources" },
             { label: "How Online Nikah Works" },
           ]}
-          imageSrc="/images/resources/wakalat-nama-guide.webp"
+          imageSrc="/images/resources/online-nikah-step-by-step.jpg"
           imageAlt="Official Wakalat Nama and Nikah documentation for Online Nikah in Pakistan"
           primaryCta={{ label: "Book Online Nikah", href: "/online-nikah" }}
           secondaryCta={{

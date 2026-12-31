@@ -213,7 +213,7 @@ export default function DocumentsKarachiNikahPage() {
             { label: "Resources", href: "/resources" },
             { label: "Karachi Nikah Documents" },
           ]}
-          imageSrc="/images/city-karachi.webp"
+          imageSrc="/images/resources/karachi-nikah-documents.jpg"
           imageAlt="Mazar-e-Quaid in Karachi representing official Nikah registration in Sindh"
           primaryCta={{
             label: "Book Karachi Nikah Khawan",

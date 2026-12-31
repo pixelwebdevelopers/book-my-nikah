@@ -174,7 +174,7 @@ export default function BestMosquesKarachiPage() {
             { label: "Resources", href: "/resources" },
             { label: "Karachi Masjid Nikah Guide" },
           ]}
-          imageSrc="/images/service-traditional.webp"
+          imageSrc="/images/resources/karachi-best-mosques-nikah.jpg"
           imageAlt="Serene Pakistani mosque courtyard prepared for a Sunnah Nikah ceremony"
           primaryCta={{
             label: "Book Karachi Masjid Nikah Khawan",

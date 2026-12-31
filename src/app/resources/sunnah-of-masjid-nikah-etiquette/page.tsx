@@ -150,7 +150,7 @@ export default function SunnahMasjidNikahPage() {
             { label: "Resources", href: "/resources" },
             { label: "Sunnah of Masjid Nikah" },
           ]}
-          imageSrc="/images/service-traditional.webp"
+          imageSrc="/images/resources/sunnah-masjid-nikah.jpg"
           imageAlt="Grand Pakistani mosque courtyard for a blessed Sunnah Nikah"
           primaryCta={{
             label: "Book Traditional Nikah",

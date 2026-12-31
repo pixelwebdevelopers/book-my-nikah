@@ -19,7 +19,7 @@ export const PILLAR_GUIDES: ResourceGuideItem[] = [
     title: "Documents Required for Nikah in Karachi (2027 Checklist)",
     description:
       "Sindh 18+ age verification, CNICs, witnesses, Talaq Nama, Haq Mehr entries, and TMC/CBC filing requirements.",
-    image: "/images/city-karachi.webp",
+    image: "/images/resources/karachi-nikah-documents.jpg",
     publishedAt: "2027-01-01T00:50:00.000Z",
     readTimeMinutes: 7,
   },
@@ -29,7 +29,7 @@ export const PILLAR_GUIDES: ResourceGuideItem[] = [
     title: "Is Online Nikah Valid in Islam? Shariah & Legal Rulings",
     description:
       "Majlis-e-Aqd, Wakeel proxy representation, witnesses, and MFLO 1961 legal registration explained.",
-    image: "/images/service-online.webp",
+    image: "/images/resources/online-nikah-shariah-validity.jpg",
     publishedAt: "2027-01-01T00:48:00.000Z",
     readTimeMinutes: 7,
   },
@@ -39,7 +39,7 @@ export const PILLAR_GUIDES: ResourceGuideItem[] = [
     title: "How Online Nikah Works Step-by-Step in Pakistan",
     description:
       "6-step remote video Nikah workflow from document checks and Wakeel setup to NADRA MRC and MoFA delivery.",
-    image: "/images/resources/wakalat-nama-guide.webp",
+    image: "/images/resources/online-nikah-step-by-step.jpg",
     publishedAt: "2027-01-01T00:46:00.000Z",
     readTimeMinutes: 6,
   },
@@ -49,7 +49,7 @@ export const PILLAR_GUIDES: ResourceGuideItem[] = [
     title: "Best Mosques for Nikah in Karachi: Permissions & Timings",
     description:
       "DHA, Clifton, PECHS, Gulshan, and North Nazimabad Masjid permissions, prayer windows, and registrar rules.",
-    image: "/images/service-traditional.webp",
+    image: "/images/resources/karachi-best-mosques-nikah.jpg",
     publishedAt: "2027-01-01T00:44:00.000Z",
     readTimeMinutes: 6,
   },
@@ -59,7 +59,7 @@ export const PILLAR_GUIDES: ResourceGuideItem[] = [
     title: "Urgent Same-Day Nikah Khawan in Karachi: Booking Guide",
     description:
       "Rapid doorstep dispatch, WhatsApp Form II pre-drafting, 18+ CNIC checks, and avoiding unregistered agents.",
-    image: "/images/venues/nikah-home.webp",
+    image: "/images/resources/urgent-same-day-nikah-karachi.jpg",
     publishedAt: "2027-01-01T00:42:00.000Z",
     readTimeMinutes: 6,
   },
@@ -69,7 +69,7 @@ export const PILLAR_GUIDES: ResourceGuideItem[] = [
     title: "Sunnah of Masjid Nikah: Blessings, Hadith & Etiquette",
     description:
       "Prophetic traditions on simple Masjid Nikah, Khutbah-tul-Haajah, practical etiquette, and legal filing.",
-    image: "/images/traditional-karachi.webp",
+    image: "/images/resources/sunnah-masjid-nikah.jpg",
     publishedAt: "2027-01-01T00:40:00.000Z",
     readTimeMinutes: 5,
   },
