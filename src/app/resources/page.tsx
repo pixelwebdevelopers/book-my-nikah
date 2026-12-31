@@ -96,6 +96,54 @@ const PILLAR_GUIDES = [
       "4-point verification checklist and red flags to protect your marriage registration before signing.",
     image: "/images/nikah-khwans-hero.webp",
   },
+  {
+    slug: "/resources/documents-required-for-nikah-in-karachi",
+    category: "Karachi Checklist",
+    title: "Documents Required for Nikah in Karachi (2027 Checklist)",
+    description:
+      "Sindh 18+ age verification, CNICs, witnesses, Talaq Nama, Haq Mehr entries, and TMC/CBC filing requirements.",
+    image: "/images/city-karachi.webp",
+  },
+  {
+    slug: "/resources/is-online-nikah-valid-in-islam",
+    category: "Online Nikah",
+    title: "Is Online Nikah Valid in Islam? Shariah & Legal Rulings",
+    description:
+      "Majlis-e-Aqd, Wakeel proxy representation, witnesses, and MFLO 1961 legal registration explained.",
+    image: "/images/service-online.webp",
+  },
+  {
+    slug: "/resources/how-online-nikah-works-step-by-step",
+    category: "Online Nikah",
+    title: "How Online Nikah Works Step-by-Step in Pakistan",
+    description:
+      "6-step remote video Nikah workflow from document checks and Wakeel setup to NADRA MRC and MoFA delivery.",
+    image: "/images/resources/wakalat-nama-guide.webp",
+  },
+  {
+    slug: "/resources/best-mosques-for-nikah-in-karachi",
+    category: "Karachi Venues",
+    title: "Best Mosques for Nikah in Karachi: Permissions & Timings",
+    description:
+      "DHA, Clifton, PECHS, Gulshan, and North Nazimabad Masjid permissions, prayer windows, and registrar rules.",
+    image: "/images/venues/nikah-mosque.webp",
+  },
+  {
+    slug: "/resources/urgent-same-day-nikah-karachi",
+    category: "Same-Day Karachi",
+    title: "Urgent Same-Day Nikah Khawan in Karachi: Booking Guide",
+    description:
+      "Rapid doorstep dispatch, WhatsApp Form II pre-drafting, 18+ CNIC checks, and avoiding unregistered agents.",
+    image: "/images/venues/nikah-home.webp",
+  },
+  {
+    slug: "/resources/sunnah-of-masjid-nikah-etiquette",
+    category: "Islamic Etiquette",
+    title: "Sunnah of Masjid Nikah: Blessings, Hadith & Etiquette",
+    description:
+      "Prophetic traditions on simple Masjid Nikah, Khutbah-tul-Haajah, practical etiquette, and legal filing.",
+    image: "/images/service-traditional.webp",
+  },
 ];
 
 async function ResourcesGrid() {
